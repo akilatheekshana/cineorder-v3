@@ -2,7 +2,7 @@
 
 This repository is for the separate Cineorder V3 staging Worker. No production routes, custom domains, databases, or paid services are configured. The original cineorder repository is unchanged and remains the V2 backup and requirements reference.
 
-## Workers Builds settings (not connected yet)
+## Workers Builds settings (connected December 9, 2026; first build pending validation)
 - Existing Worker: cineorder-v3-staging, account Cineorder.top.
 - Git repository: akilatheekshana/cineorder-v3; branch main.
 - Root directory: repository root.
@@ -18,3 +18,6 @@ Install dependencies with npm install (a lockfile is not yet generated). Run npm
 
 Public URL: https://cineorder-v3-staging.cineorder-top.workers.dev/
 The noindex header is not authentication. Do not deploy private documents or secrets to the public Worker.
+
+## Initial CI validation
+This documentation-only commit is intended to trigger the first automated staging build. Confirm installation, tests, build, deployment target, and HTTP responses before treating CI as operational. Production and existing repositories are excluded.
