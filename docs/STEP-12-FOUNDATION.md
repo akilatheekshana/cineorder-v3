@@ -1,0 +1,13 @@
+# Step 12 — Foundation milestone (2026-12-09)
+## Source audit
+Reviewed both supplied ZIP archives and R2. V1: 19 HTML files, 11 guides, 89 entries, 50 files total. V2: 35 HTML files, 27 guides, 250 entries (76 TV/animated seasons), 336 files total. Both catalogues match guide HTML row IDs/order. V2 retains all 89 V1 IDs. V2 JS catalogue blob c5a4328014ec455b486ef8d107b529c6b381d0c9 matches the uploaded archive. R2 is copied unchanged; the latest owner instruction reinstates a target of fewer than 75 physical HTML files.
+## Implemented in this milestone
+Canonical inherited catalogue, original IDs and story-order permutations; shared server-rendered shell; homepage, directory, search, guide and title views; legacy index/universes/watchlist/guide URLs; initial per-universe accent tokens; browser-local watched/saved controls using the existing cine-progress-v1 schema, preserving unknown fields/IDs and refusing to overwrite invalid data. Old source remains untouched. No HTML files emitted: routes render using reusable templates. All staging responses noindex and no-store; CSP, method restrictions, custom 404; no credentials, external requests, bindings or new services. The existing staging configuration and deployment commands are unchanged.
+## Acceptance and remaining work
+CI must run the included route/catalogue tests and deployment; browser-test search, guide ordering, tracking and storage failures/cross-tab sync. No production changes. Current rendering invokes Worker for each request, so use static delivery for appropriate pages/assets before scaling; verify actual free-tier request/CPU/build headroom. Title descriptions, source dates, chronological accuracy and assets are not reverified. Existing privacy, terms, FAQ, how-to-watch and other indexed paths need implementation before any release. The new watchlist is an initial progress overview, not full resume/collections. No import/export or account/episode features yet. Do not assume staging storage is shared with production; migration via explicit backup/import must be tested.
+## Next milestones
+1. Static delivery strategy and tested progress migration, merge/replace import/export, episode/status model.
+2. Final design system, original/licensed artwork, individual universe layouts, accessibility and responsive QA.
+3. Catalogue enrichment, provenance, new franchises (including Percy Jackson), series/season/episode hierarchy, search/filter expansion, timeline/release calendar.
+4. Editorial/SEO/legal routes, security and operational readiness, free quota testing, production release approval.
+Marvel integration, auth/database, analytics, ads and commercial metadata providers remain pending owner approval/rights checks.

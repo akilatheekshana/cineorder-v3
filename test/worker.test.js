@@ -1,20 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/worker.js";
-
-const origin = "https://cineorder-v3-staging.cineorder-top.workers.dev";
-test("homepage placeholder is not indexable or cacheable", async () => {
-  const response = worker.fetch(new Request(origin));
-  assert.equal(response.status, 200);
-  assert.equal(await response.text(), "Cineorder V3 staging — placeholder only");
-  assert.equal(response.headers.get("X-Robots-Tag"), "noindex, nofollow");
-  assert.equal(response.headers.get("Cache-Control"), "no-store");
-});
-test("health identifies staging", async () => {
-  const response = worker.fetch(new Request(origin + "/health"));
-  assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), {status: "ok", environment: "staging"});
-});
-test("unknown path returns 404", () => {
-  assert.equal(worker.fetch(new Request(origin + "/missing")).status, 404);
-});
+import catalogue from "../src/catalogue.js";
+import {local,titles,searchCatalogue} from "../src/site.js";
+const origin="https://cineorder-v3-staging.cineorder-top.workers.dev";
+const get=(path,options)=>worker.fetch(new Request(origin+path,options));
+test("homepage exact brand and staging protections",async()=>{const r=get("/");assert.equal(r.status,200);assert.match(await r.text(),/Cineorder\.Top/);assert.equal(r.headers.get("X-Robots-Tag"),"noindex, nofollow");assert.equal(r.headers.get("Cache-Control"),"no-store");assert.match(r.headers.get("Content-Security-Policy"),/frame-ancestors 'none'/)});
+test("health identifies staging",async()=>assert.deepEqual(await get("/health").json(),{status:"ok",environment:"staging"}));
+test("unknown path and write methods rejected",()=>{assert.equal(get("/missing").status,404);assert.equal(get("/",{method:"POST"}).status,405)});
+test("catalogue integrity and legacy IDs",()=>{assert.equal(catalogue.length,28);assert.equal(local.length,27);assert.equal(titles.length,250);const ids=new Set(titles.map(x=>x.e.id));assert.equal(ids.size,250);assert.equal(titles.filter(x=>x.e.kind.includes("season")).length,76);for(const id of ["star-wars-1","star-wars-2","star-wars-3","star-wars-4","star-wars-5","star-wars-6","star-wars-7","star-wars-8","star-wars-9","star-wars-10","star-wars-11","wizarding-world-1","wizarding-world-2","wizarding-world-3","wizarding-world-4","wizarding-world-5","wizarding-world-6","wizarding-world-7","wizarding-world-8","wizarding-world-9","wizarding-world-10","wizarding-world-11","middle-earth-1","middle-earth-2","middle-earth-3","middle-earth-4","middle-earth-5","middle-earth-6","monsterverse-1","monsterverse-2","monsterverse-3","monsterverse-4","monsterverse-5","planet-of-the-apes-1","planet-of-the-apes-2","planet-of-the-apes-3","planet-of-the-apes-4","john-wick-1","john-wick-2","john-wick-3","john-wick-4","john-wick-5","mission-impossible-1","mission-impossible-2","mission-impossible-3","mission-impossible-4","mission-impossible-5","mission-impossible-6","mission-impossible-7","mission-impossible-8","hunger-games-1","hunger-games-2","hunger-games-3","hunger-games-4","hunger-games-5","hunger-games-6","dc-extended-universe-1","dc-extended-universe-2","dc-extended-universe-3","dc-extended-universe-4","dc-extended-universe-5","dc-extended-universe-6","dc-extended-universe-7","dc-extended-universe-8","dc-extended-universe-9","dc-extended-universe-10","dc-extended-universe-11","dc-extended-universe-12","dc-extended-universe-13","dc-extended-universe-14","dc-extended-universe-15","jurassic-1","jurassic-2","jurassic-3","jurassic-4","jurassic-5","jurassic-6","jurassic-7","fast-and-furious-1","fast-and-furious-2","fast-and-furious-3","fast-and-furious-4","fast-and-furious-5","fast-and-furious-6","fast-and-furious-7","fast-and-furious-8","fast-and-furious-9","fast-and-furious-10","fast-and-furious-11"])assert.ok(ids.has(id),id);for(const g of local)assert.deepEqual([...g.chron].sort((a,b)=>a-b),g.entries.map((_,i)=>i));});
+test("all inherited guide and detail routes render",async()=>{for(const g of local){const r=get("/guides/"+g.id+".html");assert.equal(r.status,200);const h=await r.text();for(const e of g.entries)assert.ok(h.includes('id="'+e.id+'"'));assert.equal(get("/guides/"+g.id+".html?order=chronological").status,200)}for(const {e} of titles)assert.equal(get("/title/"+e.id).status,200);});
+test("legacy pages, local search, robots and client assets",async()=>{for(const path of ["/index.html","/universes.html","/watchlist.html","/search","/assets/foundation.css","/assets/foundation.js"])assert.equal(get(path).status,200);assert.equal(searchCatalogue("A New Hope")[0].label,"A New Hope");assert.match(await get("/search?q=%3Cscript%3E").text(),/&lt;script&gt;/);assert.match(await get("/robots.txt").text(),/Disallow: \//);assert.equal(await get("/",{method:"HEAD"}).text(),"");});
