@@ -553,6 +553,10 @@ E6 direct research reopened TVmaze Spy Racers (uniform 24 minutes), TV Guide S5 
 
 ---
 
+E6 follow-up: static read-back identified missing `episodes` import for the aggregate coverage page. Added import before claiming build success. No data changes; verify latest repair revision (185 expected tests).
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

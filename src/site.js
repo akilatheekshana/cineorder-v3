@@ -4,7 +4,7 @@ import {pendingEpisodeFields,episodeExceptionReasons,episodeFieldNames} from "./
 import {orderGuides,orderModes,orderRows,customRows,cloneOrderRows,relationshipGroups,runtimeSummary} from "./watch-orders.js";
 import {searchCatalogue,searchOptions,normalizeFilters} from "./search.js";
 export {searchCatalogue};
-import { checked, cloneSource, cloneChronology, episodesFor, episodeById, details, episodeFacts } from "./editorial.js";
+import { checked, cloneSource, cloneChronology, episodes, episodesFor, episodeById, details, episodeFacts } from "./editorial.js";
 export const local = catalogue.filter(g => !g.url);
 export const titles = local.flatMap(g => g.entries.map(e => ({g,e})));
 const byGuide = new Map(local.map(g => [g.id,g]));
