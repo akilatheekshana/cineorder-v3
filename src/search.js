@@ -1,0 +1,46 @@
+import catalogue from "./catalogue.js";
+import { episodes, details } from "./editorial.js";
+const norm=v=>String(v??"").normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const words=v=>norm(v).split(" ").filter(Boolean);
+const aliases={"star-wars-1":["Star Wars Episode IV","Star Wars Episode 4"],"star-wars-2":["Star Wars Episode V","Star Wars Episode 5"],"star-wars-3":["Star Wars Episode VI","Star Wars Episode 6"],"star-wars-4":["Star Wars Episode I","Star Wars Episode 1"],"star-wars-5":["Star Wars Episode II","Star Wars Episode 2"],"star-wars-6":["Star Wars Episode III","Star Wars Episode 3"],"wizarding-world-1":["Harry Potter and the Sorcerer's Stone"],"dc-extended-universe-1":["Superman Man of Steel"]};
+const guideAliases={"dc-extended-universe":["DCEU"],"wizarding-world":["Harry Potter"],"middle-earth":["LOTR","Lord of the Rings"],"star-wars":["SW"],"fast-and-furious":["Fast and Furious"]};
+const groupType=kind=>kind.toLowerCase().includes("season")?"season":kind.toLowerCase().includes("film")?"film":kind==="Short"?"short":"alternate";
+const guideHref=g=>g.url||"/guides/"+g.id+".html";
+const parent=new Map(catalogue.filter(g=>!g.url).flatMap(g=>g.entries.map(e=>[e.id,{g,e}])));
+const make=r=>({...r,primary:[r.label,...(r.aliases||[])].map(norm),tokens:[...new Set(words([r.label,...(r.aliases||[]),r.meta,...(r.cast||[]),r.director||"",...(r.genres||[]),...(r.extra||[])].join(" ")))],titleTokens:[...new Set(words([r.label,...(r.aliases||[])].join(" ")))]});
+const index=[
+ ...catalogue.map(g=>make({id:g.id,label:g.name,meta:g.url?"External guide":"Universe",href:guideHref(g),type:"universe",universe:g.id,aliases:guideAliases[g.id]})),
+ ...[...parent.values()].map(({g,e})=>{const d=details[e.id]||{};return make({id:e.id,label:e.title,meta:g.name+" · "+e.year+" · "+e.kind,href:"/title/"+e.id,type:groupType(e.kind),universe:g.id,year:e.year,aliases:aliases[e.id],cast:d.cast,director:d.director,genres:d.genres,extra:[...guideAliases[g.id]||[]]});}),
+ ...episodes.map(ep=>{const {g,e}=parent.get(ep.parentId);return make({id:ep.id,label:ep.name||ep.label,meta:e.title+" · Season "+ep.season+" · "+ep.label+" · "+g.name,href:"/episode/"+ep.id,type:"episode",universe:g.id,extra:[e.title,g.name,"S"+ep.season+"E"+ep.number,"S"+String(ep.season).padStart(2,"0")+"E"+String(ep.number).padStart(2,"0"),"Season "+ep.season+" Episode "+ep.number]});})
+];
+export const searchOptions={types:[["universe","Universe"],["film","Film / animated film"],["season","TV / animated season"],["episode","Episode"],["short","Short"],["alternate","Alternate cut"]],years:[...new Set(index.map(r=>r.year).filter(Boolean))].sort((a,b)=>b-a),universes:catalogue.map(g=>[g.id,g.name]),genres:[...new Set(index.flatMap(r=>r.genres||[]))].sort()};
+export function normalizeFilters(input={}){
+ const pick=(v,choices)=>choices.some(x=>String(x)===String(v))?String(v):"";
+ return {type:pick(input.type,searchOptions.types.map(x=>x[0])),year:pick(input.year,searchOptions.years),universe:pick(input.universe,searchOptions.universes.map(x=>x[0])),genre:pick(input.genre,searchOptions.genres)};
+}
+// Bounded one-character edit, including adjacent transposition. No quadratic edit-distance matrix.
+function near(a,b){
+ if(a.length<4||b.length<4||Math.abs(a.length-b.length)>1)return false;
+ if(a.length===b.length){const d=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i]){d.push(i);if(d.length>2)return false;}return d.length===1||(d.length===2&&d[1]===d[0]+1&&a[d[0]]===b[d[1]]&&a[d[1]]===b[d[0]]);}
+ const [short,long]=a.length<b.length?[a,b]:[b,a];let i=0;while(i<short.length&&short[i]===long[i])i++;return short.slice(i)===long.slice(i+1);
+}
+export function searchCatalogue(query="",input={}){
+ const q=norm(String(query??"").slice(0,120)),terms=[...new Set(words(q))].slice(0,12),filters=normalizeFilters(input);
+ if(String(query??"").trim()&&!q)return [];
+ const eligible=index.filter(r=>(!filters.type||r.type===filters.type)&&(!filters.year||String(r.year)===filters.year)&&(!filters.universe||r.universe===filters.universe)&&(!filters.genre||(r.genres||[]).includes(filters.genre)));
+ const hits=[];
+ for(const r of eligible){
+  let rank=0,fuzzy=false;
+  if(!q)rank=1;
+  else if(r.primary.includes(q))rank=1200;
+  else if(r.primary.some(x=>x.startsWith(q)))rank=1000;
+  else if(r.primary.some(x=>x.includes(q)))rank=800;
+  else{
+   let edits=0,matched=true,titleMatches=0;
+   for(const t of terms){if(r.titleTokens.includes(t))titleMatches++;if(r.tokens.some(w=>w===t||(t.length>=3&&w.startsWith(t))))continue;if(edits===0&&r.titleTokens.some(w=>near(t,w))){edits++;continue;}matched=false;break;}
+   if(matched){fuzzy=edits>0;rank=(fuzzy?100:400)+titleMatches*10;}
+  }
+  if(rank)hits.push({id:r.id,label:r.label,meta:r.meta,href:r.href,type:r.type,year:r.year,universe:r.universe,rank,fuzzy});
+ }
+ return hits.sort((a,b)=>b.rank-a.rank||a.label.localeCompare(b.label)||a.id.localeCompare(b.id));
+}
