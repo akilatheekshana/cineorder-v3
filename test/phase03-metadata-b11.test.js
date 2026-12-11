@@ -1,3 +1,4 @@
+import {mixedB12} from "../src/editorial-12-15-b12.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -17,7 +18,7 @@ test("B11 fills only existing gaps with individual source evidence and preserves
 test("B11 gap inventory matches every current missing field",()=>{
  const snapshot=JSON.parse(readFileSync(new URL("../docs/PHASE03-EPISODE-GAPS-B11.json",import.meta.url),"utf8"));
  const missing={summary:0,runtime:0,date:0},groups={};
- for(const e of episodes)for(const k of Object.keys(missing))if(!episodeFacts[e.id]?.[k]){
+ for(const e of episodes)for(const k of Object.keys(missing))if(!episodeFacts[e.id]?.[k]||mixedB12[e.id]?.[k]){
   missing[k]++;const g=groups[e.parentId]??={summary:[],runtime:[],date:[]};g[k].push(e.id);
  }
  for(const g of Object.values(groups))for(const k of Object.keys(g))g[k].sort();
