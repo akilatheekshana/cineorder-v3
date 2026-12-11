@@ -1,4 +1,5 @@
 import { cloneNames, daredevilNames, daredevilSource, expandedDetails, episodeFacts } from "./editorial-expansion.js";
+import {priorityDetails} from "./editorial-12-11-c.js";
 import {batchDetails} from "./editorial-12-11-b.js";
 import {newDetails,percyEpisodes} from "./editorial-12-11.js";
 // Original editorial summaries and factual identifiers only. No imported artwork or third-party API.
@@ -19,6 +20,7 @@ export const details={
  ...expandedDetails,
  ...newDetails,
  ...batchDetails,
+ ...priorityDetails,
  "star-wars-4":{date:"1999-05-19",dateLabel:"Original release date (official listing)",runtime:136,rating:"PG (US)",genres:["Action","Adventure","Fantasy","Science fiction"],director:"George Lucas",summary:"Two Jedi escort Naboo’s queen away from an invasion and meet a gifted boy on Tatooine whose future may reshape their order.",sources:[phantomSource,"https://www.starwars.com/news/star-wars-episode-i-the-phantom-menace-oral-history"]},
  "star-wars-obi":{date:"2022-05-27",dateLabel:"Series premiere (official listing)",rating:"TV-14 (US)",genres:["Action","Adventure","Science fiction"],director:"Deborah Chow",summary:"A Jedi living in hiding during Imperial rule is pulled back into danger when a mission forces him to confront his past.",sources:[obiSource]},
  ...Object.fromEntries(Array.from({length:7},(_,i)=>["star-wars-cw"+(i+1),{sources:[cloneSource]}])),

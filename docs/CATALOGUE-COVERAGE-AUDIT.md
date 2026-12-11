@@ -28,3 +28,7 @@ All 28 guides have at least one enriched title. Priority: Star Wars 7/43, Fast &
 | Source | 72 | 203 |
 
 All 255 preceding title IDs retained. Twenty new films and two existing Pirates entries have new source-linked facts. Native deployment verification pending.
+
+
+## Third tranche — priority metadata enrichment (2026-12-11)
+Added 40 existing-title metadata records: Star Wars (6), Fast & Furious (10), Jurassic (6), Wizarding World (10), Middle-earth (8). Catalogue remains 275 titles, 33 guides, 176 episode references. Expected coverage 104/275 fact-bearing; 112/275 source-linked. Original short editorial summaries, official sources or explicitly independent sources where applicable; studio-listed dates are labelled rather than asserted as universal release dates. No runtime for uncertain editions, no copying of images or promotional descriptions, no streaming availability claims, no new dependencies, no changes to catalogue IDs, routes, progress schema or deployment configuration. Remaining season/episode facts, title-level credits, ratings, direct links and continuity review remain pending. Regression and staging status must be established from CI after the commit.
