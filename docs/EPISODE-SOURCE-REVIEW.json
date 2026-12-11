@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 303,
+  "currentDistinctUrls": 306,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,28 +13,28 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 276,
+    "retrieved": 279,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.",
   "reconciliation": {
-    "step": "12.15B.5 (Rebels and Resistance dates; CI pending)",
+    "step": "12.15B.6 (selected Mandalorian, Andor and Bad Batch facts; CI pending)",
     "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 307,
+    "totalLedgerRecords": 310,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 46,
+    "newActiveUrls": 49,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 276,
+      "retrieved": 279,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -658,6 +658,46 @@
       ],
       "comparisonUrl": "https://en.wikipedia.org/wiki/List_of_Star_Wars_Rebels_episodes",
       "limitations": "No new runtimes or summaries. Combined and split story numbering preserved."
+    },
+    "phase03B6": {
+      "previous": {
+        "currentDistinctUrls": 303,
+        "currentStatus": {
+          "retrieved": 276,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 307
+      },
+      "episodesReviewed": 95,
+      "episodesUpdated": 77,
+      "added": {
+        "summaries": 28,
+        "runtimes": 69,
+        "dates": 36
+      },
+      "coverage": {
+        "summaries": 724,
+        "runtimes": 675,
+        "dates": 754
+      },
+      "newSourceUrls": [
+        "https://www.tvmaze.com/shows/38963/the-mandalorian/episodeguide",
+        "https://www.tvmaze.com/shows/52341/andor/episodeguide",
+        "https://www.tvmaze.com/shows/49190/star-wars-the-bad-batch/episodeguide"
+      ],
+      "withheldRuntimeIds": [
+        "star-wars-bad2-ep1",
+        "star-wars-bad2-ep2",
+        "star-wars-bad2-ep3",
+        "star-wars-bad2-ep4",
+        "star-wars-bad2-ep5",
+        "star-wars-bad2-ep6",
+        "star-wars-bad2-ep12",
+        "star-wars-bad2-ep14"
+      ],
+      "limitations": "TVmaze source-specific fields; eight repeated Bad Batch S2 30-minute durations withheld. Existing sourced values retained; other missing summaries not filled in this batch."
     }
   },
   "rows": [
@@ -14292,6 +14332,241 @@
         "limitations": [
           "Source-specific reported airdate, not necessarily earliest release. Combined broadcast duration not attributed to separate parts. Eight Rebels date discrepancies withheld after comparison with https://en.wikipedia.org/wiki/List_of_Star_Wars_Rebels_episodes.",
           "No raw HTTP status or commercial reuse approval. No API integration or media imported."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/38963/the-mandalorian/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 23,
+      "currentEpisodeIds": [
+        "star-wars-mando1-ep2",
+        "star-wars-mando1-ep3",
+        "star-wars-mando1-ep4",
+        "star-wars-mando1-ep5",
+        "star-wars-mando1-ep6",
+        "star-wars-mando1-ep7",
+        "star-wars-mando1-ep8",
+        "star-wars-mando2-ep1",
+        "star-wars-mando2-ep2",
+        "star-wars-mando2-ep3",
+        "star-wars-mando2-ep4",
+        "star-wars-mando2-ep5",
+        "star-wars-mando2-ep6",
+        "star-wars-mando2-ep7",
+        "star-wars-mando2-ep8",
+        "star-wars-mando3-ep1",
+        "star-wars-mando3-ep2",
+        "star-wars-mando3-ep3",
+        "star-wars-mando3-ep4",
+        "star-wars-mando3-ep5",
+        "star-wars-mando3-ep6",
+        "star-wars-mando3-ep7",
+        "star-wars-mando3-ep8"
+      ],
+      "review": {
+        "step": "12.15B.6",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode guide inspected; matched season, number and title; missing individual facts only",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-mando1-ep2",
+              "star-wars-mando1-ep3",
+              "star-wars-mando1-ep4",
+              "star-wars-mando1-ep5",
+              "star-wars-mando1-ep6",
+              "star-wars-mando1-ep7",
+              "star-wars-mando1-ep8",
+              "star-wars-mando2-ep1",
+              "star-wars-mando2-ep2",
+              "star-wars-mando2-ep3",
+              "star-wars-mando2-ep4",
+              "star-wars-mando2-ep5",
+              "star-wars-mando2-ep6",
+              "star-wars-mando2-ep7",
+              "star-wars-mando2-ep8",
+              "star-wars-mando3-ep1",
+              "star-wars-mando3-ep2",
+              "star-wars-mando3-ep3",
+              "star-wars-mando3-ep4",
+              "star-wars-mando3-ep5",
+              "star-wars-mando3-ep6",
+              "star-wars-mando3-ep7",
+              "star-wars-mando3-ep8"
+            ],
+            "observation": "Selected individually listed episode durations and missing reported dates; short original editorial descriptions for selected episodes. Existing values retained."
+          }
+        ],
+        "limitations": [
+          "Single-source runtime and dates; edition not established. Bad Batch S2 repeated 30-minute listings withheld as potential placeholders. Andor S2 E9 60 minutes is a distinct individual listing, not uniform across season; Apple episode direct open unavailable, not corroborated.",
+          "No raw HTTP status, playback or commercial reuse approval. No API integration, media or copied synopsis imported."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/52341/andor/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 17,
+      "currentEpisodeIds": [
+        "star-wars-andor1-ep10",
+        "star-wars-andor1-ep11",
+        "star-wars-andor1-ep12",
+        "star-wars-andor1-ep7",
+        "star-wars-andor1-ep8",
+        "star-wars-andor1-ep9",
+        "star-wars-andor2-ep10",
+        "star-wars-andor2-ep11",
+        "star-wars-andor2-ep12",
+        "star-wars-andor2-ep2",
+        "star-wars-andor2-ep3",
+        "star-wars-andor2-ep4",
+        "star-wars-andor2-ep5",
+        "star-wars-andor2-ep6",
+        "star-wars-andor2-ep7",
+        "star-wars-andor2-ep8",
+        "star-wars-andor2-ep9"
+      ],
+      "review": {
+        "step": "12.15B.6",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode guide inspected; matched season, number and title; missing individual facts only",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-andor1-ep10",
+              "star-wars-andor1-ep11",
+              "star-wars-andor1-ep12",
+              "star-wars-andor1-ep7",
+              "star-wars-andor1-ep8",
+              "star-wars-andor1-ep9",
+              "star-wars-andor2-ep10",
+              "star-wars-andor2-ep11",
+              "star-wars-andor2-ep12",
+              "star-wars-andor2-ep2",
+              "star-wars-andor2-ep3",
+              "star-wars-andor2-ep4",
+              "star-wars-andor2-ep5",
+              "star-wars-andor2-ep6",
+              "star-wars-andor2-ep7",
+              "star-wars-andor2-ep8",
+              "star-wars-andor2-ep9"
+            ],
+            "observation": "Selected individually listed episode durations and missing reported dates; short original editorial descriptions for selected episodes. Existing values retained."
+          }
+        ],
+        "limitations": [
+          "Single-source runtime and dates; edition not established. Bad Batch S2 repeated 30-minute listings withheld as potential placeholders. Andor S2 E9 60 minutes is a distinct individual listing, not uniform across season; Apple episode direct open unavailable, not corroborated.",
+          "No raw HTTP status, playback or commercial reuse approval. No API integration, media or copied synopsis imported."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/49190/star-wars-the-bad-batch/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 37,
+      "currentEpisodeIds": [
+        "star-wars-bad1-ep10",
+        "star-wars-bad1-ep11",
+        "star-wars-bad1-ep12",
+        "star-wars-bad1-ep13",
+        "star-wars-bad1-ep14",
+        "star-wars-bad1-ep15",
+        "star-wars-bad1-ep16",
+        "star-wars-bad1-ep3",
+        "star-wars-bad1-ep4",
+        "star-wars-bad1-ep5",
+        "star-wars-bad1-ep6",
+        "star-wars-bad1-ep7",
+        "star-wars-bad1-ep8",
+        "star-wars-bad1-ep9",
+        "star-wars-bad2-ep10",
+        "star-wars-bad2-ep11",
+        "star-wars-bad2-ep13",
+        "star-wars-bad2-ep15",
+        "star-wars-bad2-ep16",
+        "star-wars-bad2-ep7",
+        "star-wars-bad2-ep8",
+        "star-wars-bad2-ep9",
+        "star-wars-bad3-ep1",
+        "star-wars-bad3-ep10",
+        "star-wars-bad3-ep11",
+        "star-wars-bad3-ep12",
+        "star-wars-bad3-ep13",
+        "star-wars-bad3-ep14",
+        "star-wars-bad3-ep15",
+        "star-wars-bad3-ep2",
+        "star-wars-bad3-ep3",
+        "star-wars-bad3-ep4",
+        "star-wars-bad3-ep5",
+        "star-wars-bad3-ep6",
+        "star-wars-bad3-ep7",
+        "star-wars-bad3-ep8",
+        "star-wars-bad3-ep9"
+      ],
+      "review": {
+        "step": "12.15B.6",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode guide inspected; matched season, number and title; missing individual facts only",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-bad1-ep10",
+              "star-wars-bad1-ep11",
+              "star-wars-bad1-ep12",
+              "star-wars-bad1-ep13",
+              "star-wars-bad1-ep14",
+              "star-wars-bad1-ep15",
+              "star-wars-bad1-ep16",
+              "star-wars-bad1-ep3",
+              "star-wars-bad1-ep4",
+              "star-wars-bad1-ep5",
+              "star-wars-bad1-ep6",
+              "star-wars-bad1-ep7",
+              "star-wars-bad1-ep8",
+              "star-wars-bad1-ep9",
+              "star-wars-bad2-ep10",
+              "star-wars-bad2-ep11",
+              "star-wars-bad2-ep13",
+              "star-wars-bad2-ep15",
+              "star-wars-bad2-ep16",
+              "star-wars-bad2-ep7",
+              "star-wars-bad2-ep8",
+              "star-wars-bad2-ep9",
+              "star-wars-bad3-ep1",
+              "star-wars-bad3-ep10",
+              "star-wars-bad3-ep11",
+              "star-wars-bad3-ep12",
+              "star-wars-bad3-ep13",
+              "star-wars-bad3-ep14",
+              "star-wars-bad3-ep15",
+              "star-wars-bad3-ep2",
+              "star-wars-bad3-ep3",
+              "star-wars-bad3-ep4",
+              "star-wars-bad3-ep5",
+              "star-wars-bad3-ep6",
+              "star-wars-bad3-ep7",
+              "star-wars-bad3-ep8",
+              "star-wars-bad3-ep9"
+            ],
+            "observation": "Selected individually listed episode durations and missing reported dates; short original editorial descriptions for selected episodes. Existing values retained."
+          }
+        ],
+        "limitations": [
+          "Single-source runtime and dates; edition not established. Bad Batch S2 repeated 30-minute listings withheld as potential placeholders. Andor S2 E9 60 minutes is a distinct individual listing, not uniform across season; Apple episode direct open unavailable, not corroborated.",
+          "No raw HTTP status, playback or commercial reuse approval. No API integration, media or copied synopsis imported."
         ]
       }
     }
