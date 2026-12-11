@@ -704,5 +704,17 @@ export const finalRemainingDetails={
       "https://tv.apple.com/gb/movie/the-matrix-resurrections/umc.cmc.1xfut1sq2hvb9faupyabxog7q"
     ],
     "director": "Lana Wachowski"
+  },
+  "planet-classic-7": {
+    "sources": [
+      "https://www.televisionacademy.com/bios/claudette-nevins",
+      "https://www.televisionacademy.com/bios/david-h-depatie"
+    ],
+    "cast": [
+      "Claudette Nevins"
+    ],
+    "genres": [
+      "Animation"
+    ]
   }
 };

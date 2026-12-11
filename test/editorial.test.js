@@ -18,7 +18,8 @@ test("Clone Wars official sequence covers all 133 episodes and film exactly once
 test("pilot metadata is source-labelled and missing fields remain explicit",()=>{
  assert.equal(details["star-wars-4"].runtime,136);assert.equal(checked,"2026-12-11");assert.equal(episodesFor("star-wars-obi").length,6);
  const h=renderRoute("/title/star-wars-4").html;assert.match(h,/1999-05-19/);assert.match(h,/136 min/);assert.match(h,/Selected fields source-checked/);assert.match(h,/data-watch="star-wars-4"/);
- assert.match(renderRoute("/title/planet-classic-7").html,/Pending editorial review/);
+ assert.match(renderRoute("/title/planet-classic-7").html,/Selected fields source-checked/);
+ assert.match(renderRoute("/title/planet-classic-7").html,/Unlisted facts/);
  assert.deepEqual(details["star-wars-cw1"].sources,[cloneSource]);
  assert.match(renderRoute("/title/star-wars-cw1").html,/Unlisted facts/);
  assert.match(renderRoute("/title/star-wars-obi").html,/\/episode\/star-wars-obi-ep6/);
@@ -38,7 +39,7 @@ test("new dynamic routes retain staging security and read-only methods",()=>{
 test("expanded metadata reaches all existing local universes without changing catalogue IDs",()=>{
  for(const g of local){assert.ok(g.entries.some(e=>{const d=details[e.id];return d?.sources?.length&&(d.summary||d.runtime||d.director||d.cast||d.rating||d.date||d.genres)}),g.id)}
  for(const [id,d] of Object.entries(details)){assert.ok(titles.some(t=>t.e.id===id),id);assert.ok(d.sources.length);for(const s of d.sources)assert.equal(new URL(s).protocol,"https:")}
- assert.match(renderRoute("/universes").html,/Editorial coverage: 274 of 275/);
+ assert.match(renderRoute("/universes").html,/Editorial coverage: 275 of 275/);
  assert.match(renderRoute("/title/avatar-2").html,/192 min/);assert.match(renderRoute("/title/avatar-2").html,/James Cameron/);
  assert.match(renderRoute("/title/wizarding-world-1").html,/britishcouncil\.org/);
 });
