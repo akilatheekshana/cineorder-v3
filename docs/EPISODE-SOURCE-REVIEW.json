@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 270,
+  "currentDistinctUrls": 283,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,28 +13,28 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 248,
+    "retrieved": 261,
     "limited_content": 9,
     "indexed_direct_unavailable": 12,
     "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.",
   "reconciliation": {
-    "step": "12.14-F2.1-D (partial: all original targets attempted; unresolved evidence retained)",
-    "catalogueCommit": "b907336e8e2ed1de8b44feb8c8012a00ed07bb8f",
+    "step": "12.14-F2.1-E (final catalogue claim/source review; CI pending)",
+    "catalogueCommit": "d5bd5002c985ab39afa9a47c5da7ec5388526278",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 274,
+    "totalLedgerRecords": 287,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 13,
+    "newActiveUrls": 26,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 248,
+      "retrieved": 261,
       "limited_content": 10,
       "indexed_direct_unavailable": 12,
       "direct_unavailable": 2,
@@ -162,10 +162,17 @@
       ]
     },
     "validation": {
-      "method": "Targeted mapping checks and identity patch unchanged; full source union, identity, coverage and render assertions in CI.",
-      "allExistingUrlCountsMatched": false,
-      "allExistingEpisodeIdsPreserved": true,
-      "externalStatusUnchanged": false
+      "currentSourceMappingsExact": true,
+      "allCurrentEpisodeIdsPreserved": true,
+      "baselineEpisodeIdsPreserved": true,
+      "allEpisodeIdsUnique": true,
+      "all83SeasonListsSequential": true,
+      "allPopulatedRuntimeAndDateFieldsLabelled": true,
+      "allFactRecordsHaveSources": true,
+      "allSourceUrlsHttps": true,
+      "rawHttpStatusesMeasured": false,
+      "rawHttpStatusValuesAllNull": true,
+      "productionDnsAndOldReposUntouched": true
     },
     "catalogueCommitNote": "Pinned input; D adds five dates/runtimes, two summaries and three official sources; conflicting Spy Racers runtime candidates remain audit-only; expands TVmaze Monarch mapping.",
     "appleReview": {
@@ -212,6 +219,157 @@
         "fast-and-furious-spy5-ep3",
         "fast-and-furious-spy5-ep7",
         "fast-and-furious-spy6-ep10"
+      ]
+    },
+    "catalogueReview": {
+      "step": "12.14-F2.1-E",
+      "reviewed": "2026-12-11",
+      "episodesReviewed": 910,
+      "uniqueEpisodeIds": 910,
+      "parentSeasonGroups": 83,
+      "sequentialNumberingGroups": 83,
+      "missingExplicitNames": 0,
+      "missingPrimarySources": 0,
+      "orphanFactRecords": 0,
+      "sourceMappingMismatches": 0,
+      "activeSourceUrls": 283,
+      "sourceMappingVerified": "Exact URL-to-episode-ID set comparison against the generated catalogue source set; all active rows match.",
+      "factCoverage": {
+        "summaries": 559,
+        "runtimes": 367,
+        "dates": 346
+      },
+      "factProvenance": "Every populated runtime/date has a source label and at least one mapped episode source; platform/edition discrepancies are listed below.",
+      "unresolvedUrlCount": 22,
+      "unresolvedEpisodeCount": 94,
+      "corrections": [
+        {
+          "episodeId": "planet-classic-7-ep1",
+          "field": "runtime",
+          "previousValue": 24,
+          "action": "withheld",
+          "reason": "Only cited IAD entry remains unrecovered; alternatives support episode identity/order, not duration."
+        },
+        {
+          "episodeId": "fast-and-furious-spy3-ep4",
+          "field": "date",
+          "value": "2020-12-26",
+          "action": "added",
+          "reason": "Apple TV US listing and TV Guide S3 guide agree."
+        },
+        {
+          "episodes": [
+            "dc-extended-universe-peace1-ep1",
+            "dc-extended-universe-peace1-ep2",
+            "dc-extended-universe-peace1-ep3",
+            "dc-extended-universe-peace1-ep4",
+            "dc-extended-universe-peace1-ep5"
+          ],
+          "field": "runtime",
+          "action": "added",
+          "values": [
+            39,
+            47,
+            42,
+            39,
+            39
+          ],
+          "reason": "Apple TV US page supports E3–E5; TV Guide US and Apple Singapore support E7; Apple TV US individual listing supports E8."
+        }
+      ],
+      "regionalAndEditionDiscrepancies": [
+        {
+          "series": "Monarch: Legacy of Monsters S1",
+          "field": "dates",
+          "decision": "Keep Prime Video US-facing dates with explicit label; TheTVDB Apple TV order is one calendar day later on weekly dates, matching Apple's official Friday announcement. Do not assert why dates differ."
+        },
+        {
+          "series": "Monarch: Legacy of Monsters S1",
+          "field": "runtimes",
+          "decision": "Keep Prime Video values; TheTVDB Apple TV values are 1–3 minutes shorter. No verified cut/edition cause."
+        },
+        {
+          "series": "Sonic Prime S2 E8 — Ghost of a Chance",
+          "field": "runtime",
+          "decision": "Keep BBFC 23m33s rounded to 24m. Apple TV US index says 18m; TheTVDB says 24m."
+        },
+        {
+          "series": "Sonic Prime S3 E7 — From the Top",
+          "field": "runtime",
+          "decision": "Keep BBFC 25m8s rounded to 25m despite Apple US indexed 19m."
+        },
+        {
+          "series": "Fast & Furious: Spy Racers S3 E1/E4",
+          "field": "runtime",
+          "decision": "Keep Apple US 23m; TV Guide 23m; TVmaze 24m."
+        },
+        {
+          "series": "Fast & Furious: Spy Racers S6 E4",
+          "field": "runtime",
+          "decision": "Keep Apple US indexed 21m; TV Guide 23m and TVmaze 24m. No cause asserted."
+        },
+        {
+          "series": "Peacemaker S1 E7",
+          "field": "runtime",
+          "decision": "Use TV Guide US 39m; Apple Singapore 39m and Apple Australia 37m. Regional difference recorded."
+        },
+        {
+          "series": "Peacemaker S1 E8",
+          "field": "runtime",
+          "decision": "Use Apple TV US 39m; TV Guide US lists 45m. Keep platform-specific value."
+        },
+        {
+          "series": "Peacemaker S1 E1/E2/E4/E6",
+          "field": "runtime",
+          "decision": "Keep Apple TV US values; TV Guide differs by one minute. E3/E5 agree."
+        },
+        {
+          "series": "Pacific Rim: The Black S2 E2",
+          "field": "runtime",
+          "decision": "Apple US and TV Guide both list 21m; date Apr 19 2022."
+        }
+      ],
+      "scheduleVsReportedDates": [
+        {
+          "series": "Percy Jackson S2",
+          "decision": "Dates labelled reported US airdates from TVmaze, corroborated by Disney+ schedule."
+        },
+        {
+          "series": "Percy Jackson S3 E1–E6",
+          "decision": "Dates labelled reported US airdates from TVmaze Season 3 guide; Disney+ schedule also announced."
+        },
+        {
+          "series": "Percy Jackson S3 E7–E8",
+          "decision": "Keep announced Dec 11 schedule; TVmaze lists dates but no runtimes and marks entries waiting for votes; availability unverified."
+        },
+        {
+          "series": "Peacemaker S1",
+          "decision": "US release dates from TV Guide episode guide; HBO Max schedule corroborates."
+        },
+        {
+          "series": "Monarch S1",
+          "decision": "Keep Prime Video US-facing listing dates and note Apple TV Friday dates differ."
+        }
+      ],
+      "irrecoverableEvidence": [
+        {
+          "episodeId": "planet-classic-7-ep1",
+          "field": "runtime",
+          "reason": "IAD entry unavailable; DVD/TV Guide alternatives do not establish exact duration."
+        },
+        {
+          "episodeIds": [
+            "percy-jackson-s3-ep7",
+            "percy-jackson-s3-ep8"
+          ],
+          "field": "runtime",
+          "reason": "TVmaze season guide has no runtime; official schedule does not provide duration."
+        },
+        {
+          "episodeId": "planet-classic-6-ep13",
+          "field": "date",
+          "reason": "The Liberator's original broadcast date remains disputed; produced/broadcast records differ."
+        }
       ]
     }
   },
@@ -1168,6 +1326,96 @@
       }
     },
     {
+      "url": "https://thetvdb.com/series/godzilla-and-the-titans/seasons/absolute/1",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 10,
+      "currentEpisodeIds": [
+        "monsterverse-monarch1-ep1",
+        "monsterverse-monarch1-ep10",
+        "monsterverse-monarch1-ep2",
+        "monsterverse-monarch1-ep3",
+        "monsterverse-monarch1-ep4",
+        "monsterverse-monarch1-ep5",
+        "monsterverse-monarch1-ep6",
+        "monsterverse-monarch1-ep7",
+        "monsterverse-monarch1-ep8",
+        "monsterverse-monarch1-ep9"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "monsterverse-monarch1-ep1",
+              "monsterverse-monarch1-ep2",
+              "monsterverse-monarch1-ep3",
+              "monsterverse-monarch1-ep4",
+              "monsterverse-monarch1-ep5",
+              "monsterverse-monarch1-ep6",
+              "monsterverse-monarch1-ep7",
+              "monsterverse-monarch1-ep8",
+              "monsterverse-monarch1-ep9",
+              "monsterverse-monarch1-ep10"
+            ],
+            "observation": "TheTVDB Apple TV order lists all ten S1 titles, dates Nov 17 2023–Jan 12 2024 and runtimes 49,46,42,41,50,49,47,42,44,44 minutes; Prime Video US-facing dates/runtimes differ."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted.",
+          "Secondary comparison; do not infer a different cut or cause."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/sonic-prime/seasons/official/2",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "sonic-prime-2-ep1",
+        "sonic-prime-2-ep2",
+        "sonic-prime-2-ep3",
+        "sonic-prime-2-ep4",
+        "sonic-prime-2-ep5",
+        "sonic-prime-2-ep6",
+        "sonic-prime-2-ep7",
+        "sonic-prime-2-ep8"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "sonic-prime-2-ep1",
+              "sonic-prime-2-ep2",
+              "sonic-prime-2-ep3",
+              "sonic-prime-2-ep4",
+              "sonic-prime-2-ep5",
+              "sonic-prime-2-ep6",
+              "sonic-prime-2-ep7",
+              "sonic-prime-2-ep8"
+            ],
+            "observation": "TheTVDB Netflix S2 order lists all eight titles and Jul 13 2023 release date; runtimes 24,25,24,25,24,24,23,24 minutes differ from BBFC classified submissions."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted.",
+          "Secondary comparison; catalogue retains BBFC edition-specific runtimes."
+        ]
+      }
+    },
+    {
       "url": "https://thetvdb.com/series/the-lord-of-the-rings/allseasons/official",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
@@ -1194,6 +1442,35 @@
         "middle-earth-rings3-ep7",
         "middle-earth-rings3-ep8"
       ]
+    },
+    {
+      "url": "https://tv.apple.com/au/episode/stop-dragon-my-heart-around/umc.cmc.qrrhjeisfdzjptjj7so22hxe?showId=umc.cmc.29be4iil4rn1ov8vrdxhh4375",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "dc-extended-universe-peace1-ep7"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "dc-extended-universe-peace1-ep7"
+            ],
+            "observation": "Apple TV Australia individual listing shows Stop Dragon My Heart Around at 37 minutes, versus 39 minutes on Singapore Apple TV and TV Guide US."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted.",
+          "Regional listing difference; not treated as US runtime."
+        ]
+      }
     },
     {
       "url": "https://tv.apple.com/au/episode/the-fugitives/umc.cmc.2dz4hafecuxeidsrd62a96l2w?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
@@ -2095,6 +2372,34 @@
         "star-wars-obi-ep5",
         "star-wars-obi-ep6"
       ]
+    },
+    {
+      "url": "https://tv.apple.com/sg/show/peacemaker/umc.cmc.29be4iil4rn1ov8vrdxhh4375",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "dc-extended-universe-peace1-ep7"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "dc-extended-universe-peace1-ep7"
+            ],
+            "observation": "Apple TV Singapore show page lists Stop Dragon My Heart Around at 39 minutes."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted."
+        ]
+      }
     },
     {
       "url": "https://tv.apple.com/sg/show/the-penguin/umc.cmc.19x702tdhe5kelq9tz0fcpqg9",
@@ -3349,6 +3654,21 @@
         "alternativeSources": [
           "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-6/1030779421/"
         ]
+      },
+      "fieldReview": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "observations": [
+          {
+            "episodeIds": [
+              "fast-and-furious-spy6-ep4"
+            ],
+            "observation": "Apple US indexed listing reports 21m; TV Guide reports 23m and TVmaze 24m. Keep Apple US-labelled value."
+          }
+        ],
+        "limitations": [
+          "Direct extraction remains indexed_direct_unavailable; no edition explanation established."
+        ]
       }
     },
     {
@@ -3383,6 +3703,21 @@
         "observation": "Sonic Prime S2E8 Ghost of a Chance identity and plot indexed; retain existing BBFC runtime and labelled date.",
         "limitations": [
           "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      },
+      "fieldReview": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "observations": [
+          {
+            "episodeIds": [
+              "sonic-prime-2-ep8"
+            ],
+            "observation": "Apple TV US indexed listing gives Jul 13 2023 and 18m; BBFC classified submission is 23m33s rounded to 24; TheTVDB also lists 24m. Keep BBFC runtime."
+          }
+        ],
+        "limitations": [
+          "Do not merge platform/edition runtimes."
         ]
       }
     },
@@ -3506,6 +3841,35 @@
         "observation": "Spy Racers S1E7 Ignition; Dec 26 2019; 23m; episode-specific premise.",
         "limitations": [
           "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
+    },
+    {
+      "url": "https://tv.apple.com/us/episode/its-cow-or-never/umc.cmc.1bsz82nn3un281y6na9jxm1xs?showId=umc.cmc.29be4iil4rn1ov8vrdxhh4375",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "dc-extended-universe-peace1-ep8"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "dc-extended-universe-peace1-ep8"
+            ],
+            "observation": "Apple TV US individual listing for It's Cow or Never: Feb 17 2022, 39 minutes; TV Guide US lists 45 minutes."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted.",
+          "Keep source-specific Apple US duration; no common-cut explanation established."
         ]
       }
     },
@@ -4744,6 +5108,21 @@
           "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ],
         "alternativeSources": []
+      },
+      "fieldReview": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "observations": [
+          {
+            "episodeIds": [
+              "fast-and-furious-spy3-ep1"
+            ],
+            "observation": "Apple TV US indexed content confirms Dec 26 2020 and 23m; TV Guide 23m, TVmaze 24m."
+          }
+        ],
+        "limitations": [
+          "Direct extraction remains indexed_direct_unavailable."
+        ]
       }
     },
     {
@@ -4820,6 +5199,21 @@
         "observation": "Spy Racers S3E4 The Hunt identity; no new runtime/date adopted from title alone.",
         "limitations": [
           "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      },
+      "fieldReview": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "observations": [
+          {
+            "episodeIds": [
+              "fast-and-furious-spy3-ep4"
+            ],
+            "observation": "Apple TV US indexed content confirms Dec 26 2020 and 23m; TV Guide 23m, TVmaze 24m."
+          }
+        ],
+        "limitations": [
+          "Direct extraction remains indexed_direct_unavailable."
         ]
       }
     },
@@ -5023,6 +5417,21 @@
         "observation": "Pacific Rim: The Black S2E2 The Never Never identity; no new runtime/date adopted.",
         "limitations": [
           "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      },
+      "fieldReview": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "observations": [
+          {
+            "episodeIds": [
+              "pacific-rim-4-ep2"
+            ],
+            "observation": "Apple TV US indexed content confirms Apr 19 2022 and 21m; TV Guide also lists 21m."
+          }
+        ],
+        "limitations": [
+          "Direct extraction remains indexed_direct_unavailable; TV Guide is a retrieved alternative."
         ]
       }
     },
@@ -5633,6 +6042,44 @@
       }
     },
     {
+      "url": "https://tv.apple.com/us/show/ahsoka/umc.cmc.xyg7ow1z2rclag9hsewhqdls",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 6,
+      "currentEpisodeIds": [
+        "star-wars-ahsoka1-ep1",
+        "star-wars-ahsoka1-ep2",
+        "star-wars-ahsoka1-ep3",
+        "star-wars-ahsoka1-ep4",
+        "star-wars-ahsoka1-ep5",
+        "star-wars-ahsoka1-ep6"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-ahsoka1-ep1",
+              "star-wars-ahsoka1-ep2",
+              "star-wars-ahsoka1-ep3",
+              "star-wars-ahsoka1-ep4",
+              "star-wars-ahsoka1-ep5",
+              "star-wars-ahsoka1-ep6"
+            ],
+            "observation": "Apple TV US show page lists all six Ahsoka S1 episode titles and runtimes: 55,44,37,40,52,49 minutes."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted."
+        ]
+      }
+    },
+    {
       "url": "https://tv.apple.com/us/show/alien-earth/umc.cmc.4rv9ncl211uqsyev7vzmhgnwm",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
@@ -5738,6 +6185,26 @@
         "alternativeSources": [
           "https://www.disneyplus.com/en-sx/browse/entity-ac314a24-c615-48ee-8e24-b26de75e64ef"
         ]
+      },
+      "fieldReview": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "observations": [
+          {
+            "episodeIds": [
+              "alien-8-ep1",
+              "alien-8-ep2",
+              "alien-8-ep3",
+              "alien-8-ep4",
+              "alien-8-ep5",
+              "alien-8-ep6"
+            ],
+            "observation": "Apple TV US page exposes E1–E6 runtimes 64,55,54,59,64,57 minutes; E7–E8 remain without runtimes."
+          }
+        ],
+        "limitations": [
+          "Original row remains limited_content because full eight-episode details are not visible."
+        ]
       }
     },
     {
@@ -5831,6 +6298,45 @@
       }
     },
     {
+      "url": "https://tv.apple.com/us/show/lanterns/umc.cmc.13oon2dqireb1lhg9h97cudjj",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 6,
+      "currentEpisodeIds": [
+        "dcu-5-ep1",
+        "dcu-5-ep2",
+        "dcu-5-ep3",
+        "dcu-5-ep4",
+        "dcu-5-ep5",
+        "dcu-5-ep6"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "dcu-5-ep1",
+              "dcu-5-ep2",
+              "dcu-5-ep3",
+              "dcu-5-ep4",
+              "dcu-5-ep5",
+              "dcu-5-ep6"
+            ],
+            "observation": "Canonical Apple TV US page lists Lanterns S1 episodes 1–6 and runtimes 57,52,54,52,53,53 minutes."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted.",
+          "Episodes 7–8 have separate individual Apple listings; this row maps only episodes 1–6."
+        ]
+      }
+    },
+    {
       "url": "https://tv.apple.com/us/show/lanterns/umc.cmc.13oon2dqireb1lhg9h97cudjj?at=10l66A&itscg=30200&itsct=tv_box_link&mttnsubad=umc.cmc.13oon2dqireb1lhg9h97cudjj",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
@@ -5879,6 +6385,65 @@
         ],
         "alternativeSources": [
           "https://press.wbd.com/us/media-release/whats-new-hbo-max-august-1"
+        ]
+      },
+      "fieldReview": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "observations": [
+          {
+            "episodeIds": [
+              "dcu-5-ep1",
+              "dcu-5-ep2",
+              "dcu-5-ep3",
+              "dcu-5-ep4",
+              "dcu-5-ep5",
+              "dcu-5-ep6"
+            ],
+            "observation": "Canonical Apple US page exposes E1–E6 runtimes; E7 and E8 have separate individual Apple listings."
+          }
+        ],
+        "limitations": [
+          "Original tracked URL remains limited_content; canonical page added separately for six episodes."
+        ]
+      }
+    },
+    {
+      "url": "https://tv.apple.com/us/show/marvels-daredevil/umc.cmc.1b5xq7ok0kvsa3uelan6roj6v",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 6,
+      "currentEpisodeIds": [
+        "defenders-1-ep1",
+        "defenders-1-ep2",
+        "defenders-1-ep3",
+        "defenders-1-ep4",
+        "defenders-1-ep5",
+        "defenders-1-ep6"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "defenders-1-ep1",
+              "defenders-1-ep2",
+              "defenders-1-ep3",
+              "defenders-1-ep4",
+              "defenders-1-ep5",
+              "defenders-1-ep6"
+            ],
+            "observation": "Apple TV US show page exposes Daredevil S1 episode titles and runtimes: 53,52,52,52,55,48 minutes."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted.",
+          "Only episodes 1–6 are used for runtime claims."
         ]
       }
     },
@@ -5960,6 +6525,26 @@
         ],
         "alternativeSources": [
           "https://www.classification.gov.au/titles/peacemaker-season-1"
+        ]
+      },
+      "fieldReview": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "observations": [
+          {
+            "episodeIds": [
+              "dc-extended-universe-peace1-ep1",
+              "dc-extended-universe-peace1-ep2",
+              "dc-extended-universe-peace1-ep3",
+              "dc-extended-universe-peace1-ep4",
+              "dc-extended-universe-peace1-ep5",
+              "dc-extended-universe-peace1-ep6"
+            ],
+            "observation": "Apple TV US page exposes S1 E1–E6 runtimes 47,41,39,47,42,47 minutes."
+          }
+        ],
+        "limitations": [
+          "Original row remains limited_content for full-season completeness; E7–E8 are covered separately."
         ]
       }
     },
@@ -8291,6 +8876,21 @@
         ],
         "alternativeSources": [
           "https://www.awn.com/news/animated-planet-apes-tv-series-bows-dvd"
+        ]
+      },
+      "fieldReview": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "observations": [
+          {
+            "episodeIds": [
+              "planet-classic-7-ep1"
+            ],
+            "observation": "Exact IAD entry still not recovered; AWN/DVD and TV Guide alternatives support title/order only, not 24m23s. Runtime and label withdrawn."
+          }
+        ],
+        "limitations": [
+          "Evidence gap remains irrecoverable within this pass; URL retained for future recovery."
         ]
       }
     },
@@ -11076,6 +11676,48 @@
       }
     },
     {
+      "url": "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-3/1030779421/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "fast-and-furious-spy3-ep1",
+        "fast-and-furious-spy3-ep2",
+        "fast-and-furious-spy3-ep3",
+        "fast-and-furious-spy3-ep4",
+        "fast-and-furious-spy3-ep5",
+        "fast-and-furious-spy3-ep6",
+        "fast-and-furious-spy3-ep7",
+        "fast-and-furious-spy3-ep8"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "fast-and-furious-spy3-ep1",
+              "fast-and-furious-spy3-ep2",
+              "fast-and-furious-spy3-ep3",
+              "fast-and-furious-spy3-ep4",
+              "fast-and-furious-spy3-ep5",
+              "fast-and-furious-spy3-ep6",
+              "fast-and-furious-spy3-ep7",
+              "fast-and-furious-spy3-ep8"
+            ],
+            "observation": "TV Guide US season guide lists all eight S3 titles and Dec 26 2020 airdate; indexed guide gives 23-minute durations."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted."
+        ]
+      }
+    },
+    {
       "url": "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-5/1030779421/",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
@@ -11156,6 +11798,89 @@
         "observation": "TV Guide S6 Dec 17 2021; Oil and Water 23m, TVmaze 24m. Keep Oil and Water runtime blank under existing D2 restriction; retain other Apple 21m values.",
         "limitations": [
           "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/pacific-rim-the-black/episodes-season-2/1000866207/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 7,
+      "currentEpisodeIds": [
+        "pacific-rim-4-ep1",
+        "pacific-rim-4-ep2",
+        "pacific-rim-4-ep3",
+        "pacific-rim-4-ep4",
+        "pacific-rim-4-ep5",
+        "pacific-rim-4-ep6",
+        "pacific-rim-4-ep7"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "pacific-rim-4-ep1",
+              "pacific-rim-4-ep2",
+              "pacific-rim-4-ep3",
+              "pacific-rim-4-ep4",
+              "pacific-rim-4-ep5",
+              "pacific-rim-4-ep6",
+              "pacific-rim-4-ep7"
+            ],
+            "observation": "TV Guide US episode guide lists all seven Pacific Rim: The Black S2 episodes, Apr 19 2022; E2 The Never Never is 21 minutes."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/peacemaker/episodes-season-1/1030870331/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "dc-extended-universe-peace1-ep1",
+        "dc-extended-universe-peace1-ep2",
+        "dc-extended-universe-peace1-ep3",
+        "dc-extended-universe-peace1-ep4",
+        "dc-extended-universe-peace1-ep5",
+        "dc-extended-universe-peace1-ep6",
+        "dc-extended-universe-peace1-ep7",
+        "dc-extended-universe-peace1-ep8"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "dc-extended-universe-peace1-ep1",
+              "dc-extended-universe-peace1-ep2",
+              "dc-extended-universe-peace1-ep3",
+              "dc-extended-universe-peace1-ep4",
+              "dc-extended-universe-peace1-ep5",
+              "dc-extended-universe-peace1-ep6",
+              "dc-extended-universe-peace1-ep7",
+              "dc-extended-universe-peace1-ep8"
+            ],
+            "observation": "TV Guide US S1 guide lists all eight US release dates and runtimes: 46,40,39,46,42,46,39,45 minutes."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted.",
+          "Secondary guide; Apple US listing values retained where explicitly labelled."
         ]
       }
     },
@@ -11247,6 +11972,94 @@
         "planet-classic-7-ep12",
         "planet-classic-7-ep13"
       ]
+    },
+    {
+      "url": "https://www.tvmaze.com/seasons/117373/fast-furious-spy-racers-season-3/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "fast-and-furious-spy3-ep1",
+        "fast-and-furious-spy3-ep2",
+        "fast-and-furious-spy3-ep3",
+        "fast-and-furious-spy3-ep4",
+        "fast-and-furious-spy3-ep5",
+        "fast-and-furious-spy3-ep6",
+        "fast-and-furious-spy3-ep7",
+        "fast-and-furious-spy3-ep8"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "fast-and-furious-spy3-ep1",
+              "fast-and-furious-spy3-ep2",
+              "fast-and-furious-spy3-ep3",
+              "fast-and-furious-spy3-ep4",
+              "fast-and-furious-spy3-ep5",
+              "fast-and-furious-spy3-ep6",
+              "fast-and-furious-spy3-ep7",
+              "fast-and-furious-spy3-ep8"
+            ],
+            "observation": "TVmaze S3 guide lists all eight episode titles, Dec 26 2020 airdates and 24-minute rounded runtimes; differs from Apple/TV Guide 23-minute listings."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted.",
+          "Secondary comparison only; keep Apple TV US 23-minute values where individually attributed."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/seasons/188988/percy-jackson-and-the-olympians-season-3/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "percy-jackson-s3-ep1",
+        "percy-jackson-s3-ep2",
+        "percy-jackson-s3-ep3",
+        "percy-jackson-s3-ep4",
+        "percy-jackson-s3-ep5",
+        "percy-jackson-s3-ep6",
+        "percy-jackson-s3-ep7",
+        "percy-jackson-s3-ep8"
+      ],
+      "review": {
+        "step": "12.14-F2.1-E",
+        "reviewed": "2026-12-11",
+        "method": "direct or indexed public episode-guide content",
+        "observations": [
+          {
+            "episodeIds": [
+              "percy-jackson-s3-ep1",
+              "percy-jackson-s3-ep2",
+              "percy-jackson-s3-ep3",
+              "percy-jackson-s3-ep4",
+              "percy-jackson-s3-ep5",
+              "percy-jackson-s3-ep6"
+            ],
+            "observation": "TVmaze Season 3 guide lists episode titles, US air dates and runtimes: 40,45,47,46,46,40 minutes."
+          },
+          {
+            "episodeIds": [],
+            "observation": "TVmaze lists episodes 7–8 and Dec 11 dates, but no runtimes; page shows waiting for more votes."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status asserted.",
+          "Secondary guide, not proof of Disney+ playback availability; final two runtimes remain blank."
+        ]
+      }
     },
     {
       "url": "https://www.tvmaze.com/shows/1133/planet-of-the-apes/episodes",

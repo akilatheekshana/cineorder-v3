@@ -1,4 +1,4 @@
-import { episodeIdentityUpdates, episodeFactUpdates, mergeEpisodeFacts } from "./editorial-12-14-f.js";
+import { episodeIdentityUpdates, episodeFactUpdates, episodeFactRemovals, mergeEpisodeFacts } from "./editorial-12-14-f.js";
 import { televisionEpisodes, televisionEpisodeFacts } from "./editorial-12-14-e.js";
 import { finalAnimatedEpisodes, finalAnimatedEpisodeFacts } from "./editorial-12-14-d2.js";
 import { animatedEpisodes, animatedEpisodeFacts } from "./editorial-12-14-d.js";
@@ -24,7 +24,7 @@ const cloneEpisode=code=>{const season=Math.floor(code/100),number=code%100,pare
 export const cloneChronology=sequence.map(code=>code==="film"?{id:"star-wars-cw-film",film:true}:cloneEpisode(code));
 const romans=["I","II","III","IV","V","VI"];
 export const episodes=[...cloneChronology.filter(e=>!e.film),...romans.map((r,i)=>({id:"star-wars-obi-ep"+(i+1),parentId:"star-wars-obi",season:1,number:i+1,label:"Part "+r,source:obiSource+"/part-"+r.toLowerCase()+"-guide"})),...daredevilNames.map((name,i)=>({id:"defenders-1-ep"+(i+1),parentId:"defenders-1",season:1,number:i+1,label:"Episode "+(i+1),name,source:daredevilSource})),...percyEpisodes,...newEpisodes,...starWarsEpisodes,...defendersEpisodes,...animatedEpisodes,...finalAnimatedEpisodes,...televisionEpisodes].map(e=>episodeIdentityUpdates[e.id]?{...e,...episodeIdentityUpdates[e.id]}:e);
-export const episodeFacts=mergeEpisodeFacts({...existingEpisodeFacts,...newEpisodeFacts,...starWarsEpisodeFacts,...defendersEpisodeFacts,...animatedEpisodeFacts,...finalAnimatedEpisodeFacts,...televisionEpisodeFacts},episodeFactUpdates);
+export const episodeFacts=mergeEpisodeFacts({...existingEpisodeFacts,...newEpisodeFacts,...starWarsEpisodeFacts,...defendersEpisodeFacts,...animatedEpisodeFacts,...finalAnimatedEpisodeFacts,...televisionEpisodeFacts},episodeFactUpdates,episodeFactRemovals);
 export const episodesFor=id=>episodes.filter(e=>e.parentId===id).sort((a,b)=>a.number-b.number);
 export const episodeById=id=>episodes.find(e=>e.id===id);
 export const details={
