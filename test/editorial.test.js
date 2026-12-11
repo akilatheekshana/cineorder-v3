@@ -36,7 +36,7 @@ test("new dynamic routes retain staging security and read-only methods",()=>{
 test("expanded metadata reaches all existing local universes without changing catalogue IDs",()=>{
  for(const g of local){assert.ok(g.entries.some(e=>{const d=details[e.id];return d?.sources?.length&&(d.summary||d.runtime||d.director||d.cast||d.rating||d.date||d.genres)}),g.id)}
  for(const [id,d] of Object.entries(details)){assert.ok(titles.some(t=>t.e.id===id),id);assert.ok(d.sources.length);for(const s of d.sources)assert.equal(new URL(s).protocol,"https:")}
- assert.match(renderRoute("/universes").html,/Editorial coverage: 104 of 275/);
+ assert.match(renderRoute("/universes").html,/Editorial coverage: 144 of 275/);
  assert.match(renderRoute("/title/avatar-2").html,/192 min/);assert.match(renderRoute("/title/avatar-2").html,/James Cameron/);
  assert.match(renderRoute("/title/wizarding-world-1").html,/britishcouncil\.org/);
 });
