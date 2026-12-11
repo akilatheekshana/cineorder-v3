@@ -3073,12 +3073,22 @@ export default [
       1,
       2
     ],
-    "chronNote": "Follow the selected theatrical sequence in release order.",
+    "chronNote": "Watch Parts I, II and III in release order to follow Marty and Doc's narrative. Sorting by the calendar years they visit would disrupt that story.",
     "sources": [
       "https://www.universalpicturesathome.com/movies/back-to-the-future",
       "https://www.universalpicturesathome.com/movies/back-to-the-future-part-ii",
       "https://www.universalpicturesathome.com/movies/back-to-the-future-part-iii"
-    ]
+    ],
+    "chronLabel": "Narrative sequence",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Universal's three film listings describe the first journey to 1955, the sequel's trip to 2015 and return to 1955, and the third film's journey from 1955 to 1885. These support the existing narrative sequence rather than sorting movies by their visited years. This review does not map every altered timeline or include the excluded animated series.",
+      "sources": [
+        "https://www.universalpicturesathome.com/movies/back-to-the-future",
+        "https://www.universalpicturesathome.com/movies/back-to-the-future-part-ii",
+        "https://www.universalpicturesathome.com/movies/back-to-the-future-part-iii"
+      ]
+    }
   },
   {
     "id": "the-mummy",
@@ -3220,7 +3230,7 @@ export default [
       4,
       5
     ],
-    "chronNote": "Compare release order across branches; choose a dedicated branch route for story viewing.",
+    "chronNote": "The six films are listed in release order for comparison, not as one fictional timeline. Choose an existing branch to follow a particular version of events.",
     "sources": [
       "https://ew.com/how-to-watch-terminator-movies-in-order-11862751",
       "https://time.com/5697301/terminator-movies-timeline-explained/"
@@ -3234,7 +3244,8 @@ export default [
           "terminator-2",
           "terminator-3",
           "terminator-4"
-        ]
+        ],
+        "note": "Follow the first two films, then Rise of the Machines and Salvation. This is one sequel branch, not the Dark Fate timeline."
       },
       {
         "mode": "route-dark-fate",
@@ -3243,16 +3254,28 @@ export default [
           "terminator-1",
           "terminator-2",
           "terminator-6"
-        ]
+        ],
+        "note": "Follow the first two films directly with Dark Fate; the other sequels are not required for this branch."
       },
       {
         "mode": "route-genisys",
         "label": "Genisys reimagining",
         "ids": [
           "terminator-5"
-        ]
+        ],
+        "note": "Genisys reimagines the original mission in an altered timeline; this selected route consists of the one film."
       }
-    ]
+    ],
+    "chronLabel": "Release-order comparison",
+    "branchIntro": "The first two films provide shared context for the Rise of the Machines and Dark Fate sequel branches. Genisys reworks the original premise as a separate viewing option.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Entertainment Weekly and GamesRadar distinguish the Rise of the Machines / Salvation continuation, Dark Fate as a sequel to Judgment Day that sets aside the intervening films, and the altered Genisys timeline. These are secondary editorial sources; no studio-wide canon certification or exact fictional date claim is made. Television and animation remain outside this selected guide.",
+      "sources": [
+        "https://ew.com/how-to-watch-terminator-movies-in-order-11862751",
+        "https://www.gamesradar.com/terminator-timeline-explained/"
+      ]
+    }
   },
   {
     "id": "ghostbusters",
@@ -3304,7 +3327,7 @@ export default [
       3,
       4
     ],
-    "chronNote": "Compare release order across branches; choose a dedicated branch route for story viewing.",
+    "chronNote": "The combined release sequence includes the 2016 reimagining for comparison. For the original continuity, follow the dedicated four-film branch instead.",
     "sources": [
       "https://www.sonypictures.com/movies/ghostbusters",
       "https://www.sonypictures.com/movies/ghostbustersii",
@@ -3321,16 +3344,31 @@ export default [
           "ghostbusters-2",
           "ghostbusters-4",
           "ghostbusters-5"
-        ]
+        ],
+        "note": "Follow the original two films, Afterlife and Frozen Empire; the 2016 reimagining is not required."
       },
       {
         "mode": "route-reboot",
         "label": "2016 reimagining",
         "ids": [
           "ghostbusters-3"
-        ]
+        ],
+        "note": "Watch Answer the Call as its own reimagining, rather than as a sequel to Ghostbusters II."
       }
-    ]
+    ],
+    "chronLabel": "Release-order comparison",
+    "branchIntro": "Choose the original continuity or the standalone 2016 reimagining. The latter is not a required chapter between Ghostbusters II and Afterlife.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Sony Pictures identifies Afterlife as a continuation of the original film universe and Frozen Empire as the next adventure involving the Spengler family and returning ghost hunters. Its Answer the Call listing presents a new interpretation of the original concept. These studio descriptions support retaining the two existing viewing branches; excluded media and future projects are not reviewed.",
+      "sources": [
+        "https://www.sonypictures.com/movies/ghostbusters",
+        "https://www.sonypictures.com/movies/ghostbustersii",
+        "https://www.sonypictures.com/movies/ghostbustersanswerthecall",
+        "https://www.sonypictures.com/movies/ghostbustersafterlife",
+        "https://www.sonypictures.com/movies/ghostbustersfrozenempire"
+      ]
+    }
   },
   {
     "id": "james-bond",

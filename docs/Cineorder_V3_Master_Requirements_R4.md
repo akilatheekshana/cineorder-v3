@@ -473,6 +473,14 @@ D4 reviewed selected continuity relationships for four DC guides (28 existing ti
 
 ---
 
+## R4.41 — Phase 03 / Step 12.15D.5 Time travel and alternate continuities
+
+D4 verified: Cloudflare build 3b946b81-7369-4bad-a2f9-36cc7fa5c4ea for 074c2e778e863ed38ac04d14e86ef4289eb584ce; 141/141 passed, zero failed/skipped, version 48a02603-bcbf-4563-88ac-78f888131b7d, 151.74 KiB gzip, 104 ms startup.
+
+D5 reviewed three guides (14 existing films). Directly retrieved Entertainment Weekly and GamesRadar editorial references support the three inherited Terminator branches; historical TIME URL returned unrelated sponsored content in the retrieved extract and is not used as fresh evidence. Five Sony Pictures title pages support Ghostbusters viewing groups; three Universal title pages support Back to the Future narrative sequence rather than sorting visited years. Added evidence panels, labels Release-order comparison (Terminator, Ghostbusters) and Narrative sequence (Back to the Future), and five branch-specific route notes. Existing 24 branch routes, all IDs, release/story sequences, catalogue scope and progress schema preserved. Three new deterministic tests; 144 expected. D-series source-based guide coverage 12/39; limited review, not exhaustive canon verification. CI/deployment pending. No independent manual browser acceptance, new media, licensing claim, production, DNS or paid service changes. Next: verify D5 and continue franchise chronology review.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
