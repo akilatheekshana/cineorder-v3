@@ -4,7 +4,7 @@ import {cloneChronology,episodes,episodesFor,episodeById,details,checked} from "
 import {local,titles,renderRoute} from "../src/site.js";
 import worker from "../src/worker.js";
 test("episode IDs are stable unique children and never replace legacy titles",()=>{
- assert.equal(episodes.length,139);assert.equal(new Set(episodes.map(e=>e.id)).size,139);
+ assert.equal(episodes.length,152);assert.equal(new Set(episodes.map(e=>e.id)).size,152);
  const parents=new Set(titles.map(t=>t.e.id));for(const e of episodes){assert.ok(parents.has(e.parentId));assert.ok(!parents.has(e.id));assert.equal(episodeById(e.id),e);}
  assert.equal(titles.length,250);assert.equal(local.length,27);
 });
@@ -18,7 +18,7 @@ test("Clone Wars official sequence covers all 133 episodes and film exactly once
 test("pilot metadata is source-labelled and missing fields remain explicit",()=>{
  assert.equal(details["star-wars-4"].runtime,136);assert.equal(checked,"2026-12-11");assert.equal(episodesFor("star-wars-obi").length,6);
  const h=renderRoute("/title/star-wars-4").html;assert.match(h,/1999-05-19/);assert.match(h,/136 min/);assert.match(h,/Selected fields source-checked/);assert.match(h,/data-watch="star-wars-4"/);
- assert.match(renderRoute("/title/star-wars-2").html,/Pending editorial review/);
+ assert.match(renderRoute("/title/star-wars-5").html,/Pending editorial review/);
  assert.match(renderRoute("/title/star-wars-obi").html,/\/episode\/star-wars-obi-ep6/);
 });
 test("chronology and episode routes link correctly without creating watched IDs",()=>{
@@ -31,4 +31,32 @@ test("chronology and episode routes link correctly without creating watched IDs"
 test("new dynamic routes retain staging security and read-only methods",()=>{
  const origin="https://cineorder-v3-staging.cineorder-top.workers.dev";
  for(const path of ["/episode/star-wars-obi-ep1","/guides/star-wars/clone-wars"]){const r=worker.fetch(new Request(origin+path));assert.equal(r.status,200);assert.equal(r.headers.get("X-Robots-Tag"),"noindex, nofollow");assert.equal(r.headers.get("Cache-Control"),"no-store");assert.equal(worker.fetch(new Request(origin+path,{method:"POST"})).status,405);}
+});
+
+test("expanded metadata reaches all existing local universes without changing catalogue IDs",()=>{
+ for(const g of local){assert.ok(g.entries.some(e=>{const d=details[e.id];return d?.sources?.length&&(d.summary||d.runtime||d.director||d.cast||d.rating||d.date||d.genres)}),g.id)}
+ for(const [id,d] of Object.entries(details)){assert.ok(titles.some(t=>t.e.id===id),id);assert.ok(d.sources.length);for(const s of d.sources)assert.equal(new URL(s).protocol,"https:")}
+ assert.match(renderRoute("/universes").html,/Editorial coverage: 31 of 250/);
+ assert.match(renderRoute("/title/avatar-2").html,/192 min/);assert.match(renderRoute("/title/avatar-2").html,/James Cameron/);
+ assert.match(renderRoute("/title/wizarding-world-1").html,/britishcouncil\.org/);
+});
+test("all Clone Wars broadcast entries now have names and preserve original IDs and chronology",()=>{
+ const eps=cloneChronology.filter(e=>!e.film);
+ assert.equal(eps.length,133);assert.ok(eps.every(e=>typeof e.name==="string"&&e.name.length>0));
+ assert.equal(episodeById("star-wars-cw2-ep16").name,"Cat and Mouse");
+ assert.equal(episodeById("star-wars-cw1-ep16").name,"The Hidden Enemy");
+ assert.equal(episodeById("star-wars-cw7-ep12").name,"Victory and Death");
+ const h=renderRoute("/guides/star-wars/clone-wars").html;
+ assert.match(h,/Cat and Mouse/);assert.match(h,/Victory and Death/);assert.match(h,/data-universe="star-wars"/);
+});
+test("Daredevil season one has 13 read-only episode references and named broadcast links",()=>{
+ const eps=episodesFor("defenders-1");assert.equal(eps.length,13);assert.equal(eps[0].name,"Into the Ring");assert.equal(eps[12].name,"Daredevil");
+ const season=renderRoute("/title/defenders-1").html;assert.match(season,/data-watch="defenders-1"/);assert.match(season,/\/episode\/defenders-1-ep13/);
+ for(const e of eps){const r=renderRoute("/episode/"+e.id);assert.equal(r.status,200);assert.ok(r.html.includes("/title/defenders-1"));assert.doesNotMatch(r.html,/data-watch=/);}
+});
+test("selected episode facts render with attribution and explicit missing fields",()=>{
+ const clone=renderRoute("/episode/star-wars-cw2-ep16").html;assert.match(clone,/Cat and Mouse/);assert.match(clone,/cat-and-mouse-episode-guide/);
+ const obi=renderRoute("/episode/star-wars-obi-ep1").html;assert.match(obi,/53 min/);assert.match(obi,/Apple TV Singapore listing/);assert.match(obi,/Unlisted episode facts remain pending/);
+ const dd=renderRoute("/episode/defenders-1-ep1").html;assert.match(dd,/53 min/);assert.match(dd,/watch\.plex\.tv/);
+ assert.doesNotMatch(renderRoute("/episode/star-wars-cw7-ep12").html,/<dt>Runtime/);
 });
