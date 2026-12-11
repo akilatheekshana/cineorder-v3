@@ -535,6 +535,14 @@ E4 CI build 2e463adf-3399-4874-9338-6ca88180803d for cae4354496a07fec04cd237e7f1
 
 ---
 
+## R4.49 — Phase 03 / Step 12.15E.5 Rebels combined premiere dates
+
+E4 repair verified: Cloudflare build 4806215c-a811-4ba5-bd40-1402af578cf4 for fabed3e3436f6a14fa166dde07720bfbcb56da7c; 181/181 passed, zero failed/skipped, staging version a733e81c-9e03-43ab-a275-857617d496e1, 157.12 KiB gzip, 104 ms startup.
+
+E5 directly retrieved Lucasfilm's October 2024 anniversary retrospective and September 24 2014 streaming announcement. Both split Spark of Rebellion records receive October 3 2014 combined-story television premiere, explicitly distinguished from September 26 restricted streaming preview. No new standalone Part 2 summary: TheTVDB indexed excerpt was not directly accessible, and official retrospective discusses combined story. Existing durations and identities preserved. Two new active retrieved source URLs, expected 364 active/337 retrieved/27 unresolved; 907 summaries, 887 runtimes, 899 dates; 37 fields missing across nine parents. Historical E4 snapshot scoped and current coverage assertions updated. Two new tests, 183 expected; CI pending. No production, DNS, paid services, media import, licensing or progress changes. Next verify E5 then investigate Spy Racers and Percy Jackson exceptions; avoid indefinite repeated searches of unresolved historical sources.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

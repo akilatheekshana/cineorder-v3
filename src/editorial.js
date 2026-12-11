@@ -49,7 +49,9 @@ import {splitE3} from "./editorial-12-15-e3.js";
 export const episodeFactsThroughE2=fillMissingEpisodeFacts(episodeFactsThroughB13,[maulE2]);
 import {apesE4} from "./editorial-12-15-e4.js";
 export const episodeFactsThroughE3=fillMissingEpisodeFacts(episodeFactsThroughE2,[splitE3]);
-export const episodeFacts=fillMissingEpisodeFacts(episodeFactsThroughE3,[apesE4]);
+import {rebelsE5} from "./editorial-12-15-e5.js";
+export const episodeFactsThroughE4=fillMissingEpisodeFacts(episodeFactsThroughE3,[apesE4]);
+export const episodeFacts=fillMissingEpisodeFacts(episodeFactsThroughE4,[rebelsE5]);
 export const episodesFor=id=>episodes.filter(e=>e.parentId===id).sort((a,b)=>a.number-b.number);
 export const episodeById=id=>episodes.find(e=>e.id===id);
 const baseDetails={

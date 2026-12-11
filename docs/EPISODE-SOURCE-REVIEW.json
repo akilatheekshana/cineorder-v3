@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 362,
+  "currentDistinctUrls": 364,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,7 +13,7 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 335,
+    "retrieved": 337,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
@@ -25,16 +25,16 @@
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 366,
+    "totalLedgerRecords": 368,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 105,
+    "newActiveUrls": 107,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 335,
+      "retrieved": 337,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -1083,6 +1083,37 @@
       "affectedParents": 9,
       "gapInventory": "docs/PHASE03-EPISODE-GAPS-E4.json",
       "exceptionRegister": "docs/PHASE03-EPISODE-EXCEPTIONS-E4.json"
+    },
+    "phase03E5": {
+      "previous": {
+        "currentDistinctUrls": 362,
+        "currentStatus": {
+          "retrieved": 335,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 366
+      },
+      "episodesUpdated": 2,
+      "added": {
+        "summaries": 0,
+        "runtimes": 0,
+        "dates": 2
+      },
+      "coverage": {
+        "summaries": 907,
+        "runtimes": 887,
+        "dates": 899
+      },
+      "newSourceUrls": [
+        "https://www.starwars.com/news/star-wars-rebels-turns-10",
+        "https://www.starwars.com/news/star-wars-rebels-spark-of-rebellion-to-debut-early-on-watch-disney-xd"
+      ],
+      "remainingFields": 37,
+      "affectedParents": 9,
+      "gapInventory": "docs/PHASE03-EPISODE-GAPS-E5.json",
+      "exceptionRegister": "docs/PHASE03-EPISODE-EXCEPTIONS-E5.json"
     }
   },
   "rows": [
@@ -17464,6 +17495,66 @@
         ],
         "limitations": [
           "Approximate reviewer-reported content duration; edition-specific; no raw HTTP status or commercial reuse approval."
+        ]
+      }
+    },
+    {
+      "url": "https://www.starwars.com/news/star-wars-rebels-turns-10",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 2,
+      "currentEpisodeIds": [
+        "star-wars-reb1-ep1",
+        "star-wars-reb1-ep2"
+      ],
+      "review": {
+        "step": "12.15E.5",
+        "reviewed": "2026-12-12",
+        "method": "Direct Lucasfilm article inspected",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-reb1-ep1",
+              "star-wars-reb1-ep2"
+            ],
+            "observation": "October 3 2024 retrospective identifies October 3 2014 debut as two episodes combined into a one-hour television event."
+          }
+        ],
+        "limitations": [
+          "Combined-story television date, not earliest screening or individual split-edition release. No raw HTTP status or commercial reuse claim."
+        ]
+      }
+    },
+    {
+      "url": "https://www.starwars.com/news/star-wars-rebels-spark-of-rebellion-to-debut-early-on-watch-disney-xd",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 2,
+      "currentEpisodeIds": [
+        "star-wars-reb1-ep1",
+        "star-wars-reb1-ep2"
+      ],
+      "review": {
+        "step": "12.15E.5",
+        "reviewed": "2026-12-12",
+        "method": "Direct Lucasfilm article inspected",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-reb1-ep1",
+              "star-wars-reb1-ep2"
+            ],
+            "observation": "September 24 2014 announcement distinguishes September 26 verified-user streaming preview from October 3 global television debut."
+          }
+        ],
+        "limitations": [
+          "Combined-story television date, not earliest screening or individual split-edition release. No raw HTTP status or commercial reuse claim."
         ]
       }
     }

@@ -1,0 +1,304 @@
+{
+  "checkpoint": "12.15E.5",
+  "scope": "Remaining gaps following E5; original exception reasons retained except where reviewed.",
+  "total": 37,
+  "policy": "Keep unsupported fields blank; reopen with adequate episode-specific evidence. Preserve IDs and prior selected values.",
+  "exceptions": [
+    {
+      "episodeId": "fast-and-furious-spy2-ep8",
+      "parentId": "fast-and-furious-spy2",
+      "field": "runtime",
+      "category": "edition_conflict",
+      "reason": "Earlier edition/slot duration evidence differs or is incomplete; seek individual stream or classification runtime.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "fast-and-furious-spy3-ep8",
+      "parentId": "fast-and-furious-spy3",
+      "field": "runtime",
+      "category": "edition_conflict",
+      "reason": "Earlier edition/slot duration evidence differs or is incomplete; seek individual stream or classification runtime.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "fast-and-furious-spy4-ep1",
+      "parentId": "fast-and-furious-spy4",
+      "field": "runtime",
+      "category": "edition_conflict",
+      "reason": "Earlier edition/slot duration evidence differs or is incomplete; seek individual stream or classification runtime.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "fast-and-furious-spy5-ep3",
+      "parentId": "fast-and-furious-spy5",
+      "field": "runtime",
+      "category": "edition_conflict",
+      "reason": "Earlier edition/slot duration evidence differs or is incomplete; seek individual stream or classification runtime.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "fast-and-furious-spy5-ep7",
+      "parentId": "fast-and-furious-spy5",
+      "field": "runtime",
+      "category": "edition_conflict",
+      "reason": "Earlier edition/slot duration evidence differs or is incomplete; seek individual stream or classification runtime.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "fast-and-furious-spy6-ep10",
+      "parentId": "fast-and-furious-spy6",
+      "field": "runtime",
+      "category": "edition_conflict",
+      "reason": "Earlier edition/slot duration evidence differs or is incomplete; seek individual stream or classification runtime.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "percy-jackson-s3-ep7",
+      "parentId": "percy-jackson-s3",
+      "field": "summary",
+      "category": "insufficient_evidence",
+      "reason": "Prior recorded schedule/date labels retained; individual story and duration evidence not established. Seek episode-specific listing.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "percy-jackson-s3-ep8",
+      "parentId": "percy-jackson-s3",
+      "field": "summary",
+      "category": "insufficient_evidence",
+      "reason": "Prior recorded schedule/date labels retained; individual story and duration evidence not established. Seek episode-specific listing.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "percy-jackson-s3-ep7",
+      "parentId": "percy-jackson-s3",
+      "field": "runtime",
+      "category": "insufficient_evidence",
+      "reason": "Prior recorded schedule/date labels retained; individual story and duration evidence not established. Seek episode-specific listing.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "percy-jackson-s3-ep8",
+      "parentId": "percy-jackson-s3",
+      "field": "runtime",
+      "category": "insufficient_evidence",
+      "reason": "Prior recorded schedule/date labels retained; individual story and duration evidence not established. Seek episode-specific listing.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep10",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep11",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep12",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep13",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep14",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep2",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep3",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep4",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep5",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep6",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep7",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep8",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep9",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep13",
+      "parentId": "planet-classic-6",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep11",
+      "parentId": "planet-classic-7",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep9",
+      "parentId": "planet-classic-7",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep10",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep11",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep12",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep13",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep3",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep5",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep6",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep7",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep8",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep9",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "star-wars-reb1-ep2",
+      "parentId": "star-wars-reb1",
+      "field": "summary",
+      "category": "split_story",
+      "reason": "E5 official Lucasfilm retrospective establishes combined television premiere date and rescue of Wookiee captives in combined story. TheTVDB Part 2 search excerpt references that rescue but direct open failed; exact part-specific summary remains withheld.",
+      "disposition": "withheld_pending_evidence"
+    }
+  ]
+}
