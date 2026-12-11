@@ -275,6 +275,14 @@ Phase 03 / Step 12.15A: read-only /catalogue-coverage dashboard with per-univers
 
 ---
 
+## R4.17 — Phase 03 / Step 12.15B.1 Clone Wars metadata enrichment
+
+12.15A verified: Cloudflare build `764f0acd-3fe5-4bde-a842-cf4748978299` on `fe4e879072fa12e8d326296c399fad6e551bd7c1` completed successfully 2026-12-11T19:00:34.214Z; logs confirm 98/98 tests, 0 failed/skipped/cancelled, staging deployment version `407b9bf4-c610-4677-8a07-7cf50bcfbc7c`, 125.21 KiB gzip, 46 ms startup. No independent live-browser acceptance; owner deferral remains.
+
+B1 implementation: 66 existing Clone Wars S1–3 records reviewed against three directly retrieved TV Guide episode listings and TVmaze episode list. 57 brief original editorial overviews, 60 missing individually listed runtimes and 63 dates agreed between the two listings added; 180 populated fields. Dates for S2 E4 (Oct 17 vs Oct 16 2009), S2 E15 (Mar 5 vs Mar 19 2010), and S3 E18 (Feb 11 vs Feb 18 2011) withheld. S1 E1–6 Apple TV US runtime values remain unchanged despite shorter TV Guide listings; new runtimes labelled edition not established. No broadcast-slot runtimes or source ratings imported. No new titles, altered IDs, episode numbering, chronology, legacy data or progress schema changes. No media imported or commercial licence inferred. Active source ledger increases from 283 to 287, 260 retrieved, 27 unresolved across the same 100 episodes; historical E snapshot retained. Expected coverage 616/910 summaries, 427/910 runtimes, 409/910 dates. Two additive regression tests and current-count assertions updated; full CI pending. Raw HTTP statuses not measured. Further independent fact review and commercial rights remain open. Next: verify B1 build; B2 additional missing fields, then 12.15C descriptions, 12.15D canon/continuity, 12.15E final catalogue audit (proposed decomposition approved for continuation, not permission to fabricate facts or deploy production). No screenshots requested before final QA. No paid service activation, DNS, old repository or production changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
