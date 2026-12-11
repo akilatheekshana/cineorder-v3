@@ -10,30 +10,30 @@ Baseline 83 season entries, 176 existing episode references. First tranche adds 
 | star-wars | star-wars-cw4 | The Clone Wars — Season 4 | 22 | 22 | Existing references; further verification pending |
 | star-wars | star-wars-cw5 | The Clone Wars — Season 5 | 20 | 20 | Existing references; further verification pending |
 | star-wars | star-wars-cw6 | The Clone Wars — Season 6 | 13 | 13 | Existing references; further verification pending |
-| star-wars | star-wars-reb1 | Star Wars Rebels — Season 1 | 0 | 0 | Pending |
-| star-wars | star-wars-reb2 | Star Wars Rebels — Season 2 | 0 | 0 | Pending |
-| star-wars | star-wars-reb3 | Star Wars Rebels — Season 3 | 0 | 0 | Pending |
-| star-wars | star-wars-reb4 | Star Wars Rebels — Season 4 | 0 | 0 | Pending |
-| star-wars | star-wars-res1 | Star Wars Resistance — Season 1 | 0 | 0 | Pending |
-| star-wars | star-wars-res2 | Star Wars Resistance — Season 2 | 0 | 0 | Pending |
+| star-wars | star-wars-reb1 | Star Wars Rebels — Season 1 | 0 | 15 | New complete numbered list (12.14-B) |
+| star-wars | star-wars-reb2 | Star Wars Rebels — Season 2 | 0 | 22 | New complete numbered list (12.14-B) |
+| star-wars | star-wars-reb3 | Star Wars Rebels — Season 3 | 0 | 22 | New complete numbered list (12.14-B) |
+| star-wars | star-wars-reb4 | Star Wars Rebels — Season 4 | 0 | 15 | New complete numbered list (12.14-B) |
+| star-wars | star-wars-res1 | Star Wars Resistance — Season 1 | 0 | 21 | New complete numbered list (12.14-B) |
+| star-wars | star-wars-res2 | Star Wars Resistance — Season 2 | 0 | 19 | New complete numbered list (12.14-B) |
 | star-wars | star-wars-mando1 | The Mandalorian — Season 1 | 0 | 8 | New complete list |
 | star-wars | star-wars-cw7 | The Clone Wars — Season 7 | 12 | 12 | Existing references; further verification pending |
 | star-wars | star-wars-mando2 | The Mandalorian — Season 2 | 0 | 8 | New complete list |
-| star-wars | star-wars-bad1 | The Bad Batch — Season 1 | 0 | 0 | Pending |
+| star-wars | star-wars-bad1 | The Bad Batch — Season 1 | 0 | 16 | New complete numbered list (12.14-B) |
 | star-wars | star-wars-boba | The Book of Boba Fett | 0 | 7 | New complete list |
 | star-wars | star-wars-obi | Obi-Wan Kenobi | 6 | 6 | Existing references; further verification pending |
 | star-wars | star-wars-andor1 | Andor — Season 1 | 0 | 12 | New complete list |
-| star-wars | star-wars-tales-jedi | Tales of the Jedi | 0 | 0 | Pending |
-| star-wars | star-wars-bad2 | The Bad Batch — Season 2 | 0 | 0 | Pending |
+| star-wars | star-wars-tales-jedi | Tales of the Jedi | 0 | 6 | New complete numbered list (12.14-B) |
+| star-wars | star-wars-bad2 | The Bad Batch — Season 2 | 0 | 16 | New complete numbered list (12.14-B) |
 | star-wars | star-wars-mando3 | The Mandalorian — Season 3 | 0 | 8 | New complete list |
 | star-wars | star-wars-ahsoka1 | Ahsoka — Season 1 | 0 | 8 | New complete list |
-| star-wars | star-wars-bad3 | The Bad Batch — Season 3 | 0 | 0 | Pending |
-| star-wars | star-wars-tales-empire | Tales of the Empire | 0 | 0 | Pending |
-| star-wars | star-wars-acolyte | The Acolyte | 0 | 0 | Pending |
-| star-wars | star-wars-skeleton | Skeleton Crew | 0 | 0 | Pending |
+| star-wars | star-wars-bad3 | The Bad Batch — Season 3 | 0 | 15 | New complete numbered list (12.14-B) |
+| star-wars | star-wars-tales-empire | Tales of the Empire | 0 | 6 | New complete numbered list (12.14-B) |
+| star-wars | star-wars-acolyte | The Acolyte | 0 | 8 | New complete numbered list (12.14-B) |
+| star-wars | star-wars-skeleton | Skeleton Crew | 0 | 8 | New complete numbered list (12.14-B) |
 | star-wars | star-wars-andor2 | Andor — Season 2 | 0 | 12 | New complete list |
-| star-wars | star-wars-tales-underworld | Tales of the Underworld | 0 | 0 | Pending |
-| star-wars | star-wars-maul1 | Maul – Shadow Lord — Season 1 | 0 | 0 | Pending |
+| star-wars | star-wars-tales-underworld | Tales of the Underworld | 0 | 6 | New complete numbered list (12.14-B) |
+| star-wars | star-wars-maul1 | Maul – Shadow Lord — Season 1 | 0 | 10 | New complete numbered list (12.14-B) |
 | middle-earth | middle-earth-rings1 | The Lord of the Rings: The Rings of Power — Season 1 | 0 | 0 | Pending |
 | middle-earth | middle-earth-rings2 | The Lord of the Rings: The Rings of Power — Season 2 | 0 | 0 | Pending |
 | middle-earth | middle-earth-rings3 | The Lord of the Rings: The Rings of Power — Season 3 | 0 | 0 | Pending |
@@ -88,4 +88,7 @@ Baseline 83 season entries, 176 existing episode references. First tranche adds 
 | sonic | sonic-prime-3 | Sonic Prime — Season 3 | 0 | 0 | Pending |
 | sonic | sonic-knuckles | Knuckles | 0 | 0 | Pending |
 
-Total: 19 of 83 seasons have references, 64 remain pending; 239 episode IDs. Exact air dates are source-labelled; Andor season 1 weekly dates are derived from Lucasfilm's announced three-episode premiere and weekly Wednesday schedule, confirmed by Disney's finale announcement. No availability claim. Runtimes are distributor listing values. No season total runtime, external artwork, paid API or dependency. No progress schema changes.
+Total: 34 of 83 seasons have references, 49 remain pending; 444 episode IDs. Exact air dates are source-labelled; Andor season 1 weekly dates are derived from Lucasfilm's announced three-episode premiere and weekly Wednesday schedule, confirmed by Disney's finale announcement. No availability claim. Runtimes are distributor listing values. No season total runtime, external artwork, paid API or dependency. No progress schema changes.
+
+## 12.14-B
+All 30 existing Star Wars season entries now have episode references. Added 205 identities across 15 complete lists. Rebels and Resistance use Disney+ split-part numbering, with Rebels S4 finale a single listed item; no combined distributor runtimes copied onto individual parts. Bad Batch S2/S3 dates from official schedules; Acolyte and Maul dates derived from official premiere and weekly cadence, anthology dates from official full-season releases. Some dates and runtimes remain unknown. No claims of region-specific availability. Older episode references and titles untouched. Full metadata research and other franchises pending.

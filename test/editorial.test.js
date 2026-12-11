@@ -4,7 +4,7 @@ import {cloneChronology,episodes,episodesFor,episodeById,details,checked,cloneSo
 import {local,titles,renderRoute} from "../src/site.js";
 import worker from "../src/worker.js";
 test("episode IDs are stable unique children and never replace legacy titles",()=>{
- assert.equal(episodes.length,239);assert.equal(new Set(episodes.map(e=>e.id)).size,239);
+ assert.equal(episodes.length,444);assert.equal(new Set(episodes.map(e=>e.id)).size,444);
  const parents=new Set(titles.map(t=>t.e.id));for(const e of episodes){assert.ok(parents.has(e.parentId));assert.ok(!parents.has(e.id));assert.equal(episodeById(e.id),e);}
  assert.equal(titles.length,328);assert.equal(local.length,39);
 });
