@@ -253,6 +253,14 @@ CI covers exact 910 episode IDs and 83 numbered parent groups, exact source-to-I
 
 ---
 
+## R4.15 — Step 12.14-F2.1-G staging validation checkpoint
+
+**PARTIAL / BLOCKED for independent live HTTP and real browser verification.** Latest tested revision `6157024b498285342a00aab24a05af0b78d59841` (F documentation only), Cloudflare build `097c8030-3c8a-4d45-b7d8-727356b419a7`, successful completion 2026-12-11T18:40:57.173Z. Logs confirm 95/95 tests passed, zero failed/skipped/cancelled, 2944.473413 ms, 123.90 KiB gzip upload, 42 ms startup. Deployment `df894947-afbe-4bb3-a44c-1e19e9315cdd`, version `3f12c654-36a3-4fce-9e3c-b82e0c8b7718` at 100% staging traffic at inspection. Cloudflare read-only account and Worker settings confirm account subdomain cineorder-top, workers.dev enabled, version previews disabled, no bindings. Source configuration and worker tests confirm expected read-only methods, noindex/no-store/CSP, robots, favicon and custom 404 behavior, but these are not live HTTP measurements.
+
+Independent local curl /health failed DNS resolution. Web retrieval for /health, /, /episode/dc-extended-universe-peace1-ep3, /robots.txt, /search?q=A%20New%20Hope and /data-vault reported inaccessible; no HTTP status, response body or headers obtained. Do not infer outage or verified reachability. No metered browser automation or billing-dependent service invoked. A separate downloadable Windows PowerShell smoke-check script was prepared for the owner to run on their own connection, covering 18 GET/HEAD status/header/body-marker cases; script not executed against staging here, and it does not test interactive browser behavior. Next: owner provides HTTP smoke report or another permitted independent live connection; then browser/device interactions, accessibility and progress checks in isolated test storage. Do not close G on the basis of CI alone. Source completeness, commercial rights and free-tier billing confirmation remain open. No production, DNS, old repository, paid service, catalogue, or user data changes. Documentation-only update may trigger staging build; evidence is pinned to the preceding tested revision.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
