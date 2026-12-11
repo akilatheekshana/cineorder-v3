@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 326,
+  "currentDistinctUrls": 333,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,28 +13,28 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 299,
+    "retrieved": 306,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.; 12.15B.8: 40 Resistance records reviewed; 34 original short summaries, 38 individually listed durations; two premiere runtimes withheld.; 12.15B.9: Rebels 74 records reviewed, 72 updated with 59 original summaries, 72 source-specific runtimes and six reported Disney XD broadcast dates.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.; 12.15B.8: 40 Resistance records reviewed; 34 original short summaries, 38 individually listed durations; two premiere runtimes withheld.; 12.15B.9: Rebels 74 records reviewed, 72 updated with 59 original summaries, 72 source-specific runtimes and six reported Disney XD broadcast dates.; 12.15B.10: Jurassic 88 numbered records reviewed, 73 updated, 126 added fields; global remaining-field inventory.",
   "reconciliation": {
-    "step": "12.15B.9 (Rebels metadata; CI pending)",
+    "step": "12.15B.10 (Jurassic animation metadata and global gap inventory; CI pending)",
     "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 330,
+    "totalLedgerRecords": 337,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 69,
+    "newActiveUrls": 76,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 299,
+      "retrieved": 306,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -839,6 +839,46 @@
         "TheTVDB alternate order seasons 1–4 direct open inaccessible",
         "Disney+ en-as direct open inaccessible; no split S1 premiere facts imported"
       ]
+    },
+    "phase03B10": {
+      "previous": {
+        "currentDistinctUrls": 326,
+        "currentStatus": {
+          "retrieved": 299,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 330
+      },
+      "episodesReviewed": 88,
+      "episodesUpdated": 73,
+      "added": {
+        "summaries": 29,
+        "runtimes": 27,
+        "dates": 70
+      },
+      "coverage": {
+        "summaries": 870,
+        "runtimes": 820,
+        "dates": 830
+      },
+      "newSourceUrls": [
+        "https://www.tvmaze.com/shows/42435/jurassic-world-camp-cretaceous/episodeguide",
+        "https://thetvdb.com/series/jurassic-world-camp-cretaceous/seasons/official/1",
+        "https://thetvdb.com/series/jurassic-world-camp-cretaceous/seasons/official/2",
+        "https://thetvdb.com/series/jurassic-world-camp-cretaceous/seasons/official/3",
+        "https://thetvdb.com/series/jurassic-world-camp-cretaceous/seasons/official/4",
+        "https://thetvdb.com/series/jurassic-world-camp-cretaceous/seasons/official/5",
+        "https://www.tvmaze.com/shows/74883/jurassic-world-chaos-theory/episodeguide"
+      ],
+      "limitations": "Camp Cretaceous TheTVDB rounded individual durations; TVmaze dates agree. S4 uniform 24-minute listings are explicitly source-labelled, not measured playback; preserve prior BBFC values. Chaos Theory dates from TVmaze individual guide; brief original S2–4 summaries. No special added.",
+      "otherEvidence": [
+        "https://thetvdb.com/series/jurassic-world-camp-cretaceous/allseasons/official",
+        "https://thetvdb.com/series/jurassic-world-chaos-theory/allseasons/official",
+        "https://amblin.com/tv/jurassic-world-chaos-theory/"
+      ],
+      "gapInventory": "docs/PHASE03-EPISODE-GAPS-B10.json"
     }
   },
   "rows": [
@@ -15698,6 +15738,409 @@
         "limitations": [
           "Source-specific listing, not verified playback duration. TV Guide and TheTVDB differ by one minute for selected episodes; labels distinguish discrepancies.",
           "No raw HTTP status, commercial reuse approval, API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/42435/jurassic-world-camp-cretaceous/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 34,
+      "currentEpisodeIds": [
+        "jurassic-camp1-ep1",
+        "jurassic-camp1-ep2",
+        "jurassic-camp1-ep3",
+        "jurassic-camp1-ep4",
+        "jurassic-camp1-ep5",
+        "jurassic-camp1-ep6",
+        "jurassic-camp1-ep7",
+        "jurassic-camp1-ep8",
+        "jurassic-camp2-ep1",
+        "jurassic-camp2-ep2",
+        "jurassic-camp2-ep3",
+        "jurassic-camp2-ep4",
+        "jurassic-camp2-ep5",
+        "jurassic-camp2-ep6",
+        "jurassic-camp2-ep7",
+        "jurassic-camp2-ep8",
+        "jurassic-camp3-ep4",
+        "jurassic-camp3-ep8",
+        "jurassic-camp4-ep1",
+        "jurassic-camp4-ep2",
+        "jurassic-camp4-ep3",
+        "jurassic-camp4-ep4",
+        "jurassic-camp4-ep6",
+        "jurassic-camp4-ep7",
+        "jurassic-camp4-ep8",
+        "jurassic-camp4-ep9",
+        "jurassic-camp5-ep10",
+        "jurassic-camp5-ep2",
+        "jurassic-camp5-ep3",
+        "jurassic-camp5-ep5",
+        "jurassic-camp5-ep6",
+        "jurassic-camp5-ep7",
+        "jurassic-camp5-ep8",
+        "jurassic-camp5-ep9"
+      ],
+      "review": {
+        "step": "12.15B.10",
+        "reviewed": "2026-12-12",
+        "method": "Direct public listing snapshot inspected; existing season, number and title matched manually",
+        "observations": [
+          {
+            "episodeIds": [
+              "jurassic-camp1-ep1",
+              "jurassic-camp1-ep2",
+              "jurassic-camp1-ep3",
+              "jurassic-camp1-ep4",
+              "jurassic-camp1-ep5",
+              "jurassic-camp1-ep6",
+              "jurassic-camp1-ep7",
+              "jurassic-camp1-ep8",
+              "jurassic-camp2-ep1",
+              "jurassic-camp2-ep2",
+              "jurassic-camp2-ep3",
+              "jurassic-camp2-ep4",
+              "jurassic-camp2-ep5",
+              "jurassic-camp2-ep6",
+              "jurassic-camp2-ep7",
+              "jurassic-camp2-ep8",
+              "jurassic-camp3-ep4",
+              "jurassic-camp3-ep8",
+              "jurassic-camp4-ep1",
+              "jurassic-camp4-ep2",
+              "jurassic-camp4-ep3",
+              "jurassic-camp4-ep4",
+              "jurassic-camp4-ep6",
+              "jurassic-camp4-ep7",
+              "jurassic-camp4-ep8",
+              "jurassic-camp4-ep9",
+              "jurassic-camp5-ep10",
+              "jurassic-camp5-ep2",
+              "jurassic-camp5-ep3",
+              "jurassic-camp5-ep5",
+              "jurassic-camp5-ep6",
+              "jurassic-camp5-ep7",
+              "jurassic-camp5-ep8",
+              "jurassic-camp5-ep9"
+            ],
+            "observation": "All five numbered seasons list shared seasonal Netflix dates; Hidden Adventure special excluded from this batch. No runtime shown on this TVmaze listing."
+          }
+        ],
+        "limitations": [
+          "Reported listing date, not verification of present availability. Runtime edition not established. No raw HTTP status measured.",
+          "Public factual reference only; commercial data rights remain pending. No API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/jurassic-world-camp-cretaceous/seasons/official/1",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "jurassic-camp1-ep1",
+        "jurassic-camp1-ep2",
+        "jurassic-camp1-ep3",
+        "jurassic-camp1-ep4",
+        "jurassic-camp1-ep5",
+        "jurassic-camp1-ep6",
+        "jurassic-camp1-ep7",
+        "jurassic-camp1-ep8"
+      ],
+      "review": {
+        "step": "12.15B.10",
+        "reviewed": "2026-12-12",
+        "method": "Direct public listing snapshot inspected; existing season, number and title matched manually",
+        "observations": [
+          {
+            "episodeIds": [
+              "jurassic-camp1-ep1",
+              "jurassic-camp1-ep2",
+              "jurassic-camp1-ep3",
+              "jurassic-camp1-ep4",
+              "jurassic-camp1-ep5",
+              "jurassic-camp1-ep6",
+              "jurassic-camp1-ep7",
+              "jurassic-camp1-ep8"
+            ],
+            "observation": "Individual aired-order rows list the dates and rounded minutes; these durations are used only for missing fields. TVmaze dates agree."
+          }
+        ],
+        "limitations": [
+          "Reported listing date, not verification of present availability. Runtime edition not established. No raw HTTP status measured.",
+          "Public factual reference only; commercial data rights remain pending. No API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/jurassic-world-camp-cretaceous/seasons/official/2",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "jurassic-camp2-ep1",
+        "jurassic-camp2-ep2",
+        "jurassic-camp2-ep3",
+        "jurassic-camp2-ep4",
+        "jurassic-camp2-ep5",
+        "jurassic-camp2-ep6",
+        "jurassic-camp2-ep7",
+        "jurassic-camp2-ep8"
+      ],
+      "review": {
+        "step": "12.15B.10",
+        "reviewed": "2026-12-12",
+        "method": "Direct public listing snapshot inspected; existing season, number and title matched manually",
+        "observations": [
+          {
+            "episodeIds": [
+              "jurassic-camp2-ep1",
+              "jurassic-camp2-ep2",
+              "jurassic-camp2-ep3",
+              "jurassic-camp2-ep4",
+              "jurassic-camp2-ep5",
+              "jurassic-camp2-ep6",
+              "jurassic-camp2-ep7",
+              "jurassic-camp2-ep8"
+            ],
+            "observation": "Individual aired-order rows list the dates and rounded minutes; these durations are used only for missing fields. TVmaze dates agree."
+          }
+        ],
+        "limitations": [
+          "Reported listing date, not verification of present availability. Runtime edition not established. No raw HTTP status measured.",
+          "Public factual reference only; commercial data rights remain pending. No API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/jurassic-world-camp-cretaceous/seasons/official/3",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 2,
+      "currentEpisodeIds": [
+        "jurassic-camp3-ep4",
+        "jurassic-camp3-ep8"
+      ],
+      "review": {
+        "step": "12.15B.10",
+        "reviewed": "2026-12-12",
+        "method": "Direct public listing snapshot inspected; existing season, number and title matched manually",
+        "observations": [
+          {
+            "episodeIds": [
+              "jurassic-camp3-ep4",
+              "jurassic-camp3-ep8"
+            ],
+            "observation": "Individual aired-order rows list the dates and rounded minutes; these durations are used only for missing fields. TVmaze dates agree."
+          }
+        ],
+        "limitations": [
+          "Reported listing date, not verification of present availability. Runtime edition not established. No raw HTTP status measured.",
+          "Public factual reference only; commercial data rights remain pending. No API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/jurassic-world-camp-cretaceous/seasons/official/4",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "jurassic-camp4-ep1",
+        "jurassic-camp4-ep2",
+        "jurassic-camp4-ep3",
+        "jurassic-camp4-ep4",
+        "jurassic-camp4-ep6",
+        "jurassic-camp4-ep7",
+        "jurassic-camp4-ep8",
+        "jurassic-camp4-ep9"
+      ],
+      "review": {
+        "step": "12.15B.10",
+        "reviewed": "2026-12-12",
+        "method": "Direct public listing snapshot inspected; existing season, number and title matched manually",
+        "observations": [
+          {
+            "episodeIds": [
+              "jurassic-camp4-ep1",
+              "jurassic-camp4-ep2",
+              "jurassic-camp4-ep3",
+              "jurassic-camp4-ep4",
+              "jurassic-camp4-ep6",
+              "jurassic-camp4-ep7",
+              "jurassic-camp4-ep8",
+              "jurassic-camp4-ep9"
+            ],
+            "observation": "Individual aired-order rows list the dates and rounded minutes; these durations are used only for missing fields. TVmaze dates agree."
+          }
+        ],
+        "limitations": [
+          "Reported listing date, not verification of present availability. Runtime edition not established. No raw HTTP status measured.",
+          "Public factual reference only; commercial data rights remain pending. No API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/jurassic-world-camp-cretaceous/seasons/official/5",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "jurassic-camp5-ep10",
+        "jurassic-camp5-ep2",
+        "jurassic-camp5-ep3",
+        "jurassic-camp5-ep5",
+        "jurassic-camp5-ep6",
+        "jurassic-camp5-ep7",
+        "jurassic-camp5-ep8",
+        "jurassic-camp5-ep9"
+      ],
+      "review": {
+        "step": "12.15B.10",
+        "reviewed": "2026-12-12",
+        "method": "Direct public listing snapshot inspected; existing season, number and title matched manually",
+        "observations": [
+          {
+            "episodeIds": [
+              "jurassic-camp5-ep10",
+              "jurassic-camp5-ep2",
+              "jurassic-camp5-ep3",
+              "jurassic-camp5-ep5",
+              "jurassic-camp5-ep6",
+              "jurassic-camp5-ep7",
+              "jurassic-camp5-ep8",
+              "jurassic-camp5-ep9"
+            ],
+            "observation": "Individual aired-order rows list the dates and rounded minutes; these durations are used only for missing fields. TVmaze dates agree."
+          }
+        ],
+        "limitations": [
+          "Reported listing date, not verification of present availability. Runtime edition not established. No raw HTTP status measured.",
+          "Public factual reference only; commercial data rights remain pending. No API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/74883/jurassic-world-chaos-theory/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 39,
+      "currentEpisodeIds": [
+        "jurassic-chaos1-ep1",
+        "jurassic-chaos1-ep10",
+        "jurassic-chaos1-ep2",
+        "jurassic-chaos1-ep3",
+        "jurassic-chaos1-ep4",
+        "jurassic-chaos1-ep5",
+        "jurassic-chaos1-ep6",
+        "jurassic-chaos1-ep7",
+        "jurassic-chaos1-ep8",
+        "jurassic-chaos1-ep9",
+        "jurassic-chaos2-ep1",
+        "jurassic-chaos2-ep10",
+        "jurassic-chaos2-ep2",
+        "jurassic-chaos2-ep3",
+        "jurassic-chaos2-ep4",
+        "jurassic-chaos2-ep5",
+        "jurassic-chaos2-ep6",
+        "jurassic-chaos2-ep7",
+        "jurassic-chaos2-ep8",
+        "jurassic-chaos2-ep9",
+        "jurassic-chaos3-ep1",
+        "jurassic-chaos3-ep10",
+        "jurassic-chaos3-ep2",
+        "jurassic-chaos3-ep3",
+        "jurassic-chaos3-ep4",
+        "jurassic-chaos3-ep5",
+        "jurassic-chaos3-ep6",
+        "jurassic-chaos3-ep7",
+        "jurassic-chaos3-ep8",
+        "jurassic-chaos3-ep9",
+        "jurassic-chaos4-ep1",
+        "jurassic-chaos4-ep2",
+        "jurassic-chaos4-ep3",
+        "jurassic-chaos4-ep4",
+        "jurassic-chaos4-ep5",
+        "jurassic-chaos4-ep6",
+        "jurassic-chaos4-ep7",
+        "jurassic-chaos4-ep8",
+        "jurassic-chaos4-ep9"
+      ],
+      "review": {
+        "step": "12.15B.10",
+        "reviewed": "2026-12-12",
+        "method": "Direct public listing snapshot inspected; existing season, number and title matched manually",
+        "observations": [
+          {
+            "episodeIds": [
+              "jurassic-chaos1-ep1",
+              "jurassic-chaos1-ep10",
+              "jurassic-chaos1-ep2",
+              "jurassic-chaos1-ep3",
+              "jurassic-chaos1-ep4",
+              "jurassic-chaos1-ep5",
+              "jurassic-chaos1-ep6",
+              "jurassic-chaos1-ep7",
+              "jurassic-chaos1-ep8",
+              "jurassic-chaos1-ep9",
+              "jurassic-chaos2-ep1",
+              "jurassic-chaos2-ep10",
+              "jurassic-chaos2-ep2",
+              "jurassic-chaos2-ep3",
+              "jurassic-chaos2-ep4",
+              "jurassic-chaos2-ep5",
+              "jurassic-chaos2-ep6",
+              "jurassic-chaos2-ep7",
+              "jurassic-chaos2-ep8",
+              "jurassic-chaos2-ep9",
+              "jurassic-chaos3-ep1",
+              "jurassic-chaos3-ep10",
+              "jurassic-chaos3-ep2",
+              "jurassic-chaos3-ep3",
+              "jurassic-chaos3-ep4",
+              "jurassic-chaos3-ep5",
+              "jurassic-chaos3-ep6",
+              "jurassic-chaos3-ep7",
+              "jurassic-chaos3-ep8",
+              "jurassic-chaos3-ep9",
+              "jurassic-chaos4-ep1",
+              "jurassic-chaos4-ep2",
+              "jurassic-chaos4-ep3",
+              "jurassic-chaos4-ep4",
+              "jurassic-chaos4-ep5",
+              "jurassic-chaos4-ep6",
+              "jurassic-chaos4-ep7",
+              "jurassic-chaos4-ep8",
+              "jurassic-chaos4-ep9"
+            ],
+            "observation": "All four seasons list individual titles, shared season release dates, and plot premises; dates added only where missing; brief original summaries for S2–4. No duration imported because all already populated."
+          }
+        ],
+        "limitations": [
+          "Reported listing date, not verification of present availability. Runtime edition not established. No raw HTTP status measured.",
+          "Public factual reference only; commercial data rights remain pending. No API integration or imported media."
         ]
       }
     }
