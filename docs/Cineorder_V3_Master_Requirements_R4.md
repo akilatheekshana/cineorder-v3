@@ -385,6 +385,16 @@ Exact inventory `docs/PHASE03-EPISODE-GAPS-B13.json` and field-level exception r
 
 ---
 
+## R4.30 — Phase 03 / Step 12.15C.1 title-description audit and first corrections
+
+B13 confirmed from Cloudflare build 21ce2997-4e66-4774-a0bc-d9f819965fd4, commit 869440578dcca5ba8b01776a5062349d5b30f7e0: 124/124 tests, zero failed/skipped/cancelled, deployed version aacff385-d6cb-451d-b110-22b8f8915cd2; startup 41 ms, 144.36 KiB gzip. Independent browser QA remains deferred.
+
+C1 inspected all 328 catalogue entries in 40 guide records (one is the external Marvel guide), identifying 158 exact duplicated legacy descriptions in three groups, including 156 generic tracking placeholders. The legacy descriptions were not referenced by inspected site.js, search.js or watch-orders.js; do not count them as missing visible story overviews. Static source inspection estimated 282/328 dedicated title summaries, 46 missing; no duplicate present summaries. Added eight original short overviews for Dark Knight 2–3, X-Men, Deadpool 2, Matrix Resurrections and Conjuring entries 2, 3, 7. Expected 290/328 summaries (88.41%), 38 remaining; one new automated regression test, 125 expected total. Preserve catalogue/order/episode data and progress schema. No raw source copy, images, API, or commercial rights approval.
+
+Source issue: the X-Men studio page has the correct 2000 metadata but describes a sequel in its synopsis; use the separate Wikipedia plot evidence for the new independently written overview. Deadpool 2's studio synopsis is too thin; Apple title listing supplied plot evidence. The earlier HBO press URL for Conjuring 3 could not be opened directly; Apple title listing supplied plot evidence. Existing source URLs are preserved. The other new summaries use directly retrieved Legendary and Apple title listings; no streaming availability claim. This is an initial gap-focused audit, not a full factual revalidation of existing summaries. Do not mark C or Phase 03 complete. CI/deploy pending; no production, DNS, old repositories, paid products or storage changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

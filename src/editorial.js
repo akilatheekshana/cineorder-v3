@@ -46,7 +46,7 @@ export function fillMissingEpisodeFacts(base,batches){
 export const episodeFacts=fillMissingEpisodeFacts(priorEpisodeFacts,[cloneWarsB1,cloneWarsB2,daredevilB3,defendersB4,rebelsResistanceB5,starWarsB6,badBatchB7,resistanceB8,rebelsB9,jurassicB10,mixedB11,mixedB12,mixedB13]);
 export const episodesFor=id=>episodes.filter(e=>e.parentId===id).sort((a,b)=>a.number-b.number);
 export const episodeById=id=>episodes.find(e=>e.id===id);
-export const details={
+const baseDetails={
  ...expandedDetails,
  ...newDetails,
  ...batchDetails,
@@ -59,3 +59,10 @@ export const details={
  "star-wars-obi":{date:"2022-05-27",dateLabel:"Series premiere (official listing)",rating:"TV-14 (US)",genres:["Action","Adventure","Science fiction"],director:"Deborah Chow",summary:"A Jedi living in hiding during Imperial rule is pulled back into danger when a mission forces him to confront his past.",sources:[obiSource]},
 
 };
+
+// C1 fills only missing title summaries; never replaces existing facts or IDs.
+import { titleSummaryC1 } from "./editorial-12-15-c1.js";
+export const details=Object.fromEntries(Object.entries(baseDetails).map(([id,f])=>{
+ const addition=titleSummaryC1[id];
+ return [id,addition&&!f.summary?{...f,summary:addition.summary,sources:[...new Set([...(f.sources||[]),addition.source])]}:f];
+}));
