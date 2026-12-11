@@ -375,6 +375,16 @@ B12: updated 36 existing records with 18 short original overviews, 10 title-matc
 
 ---
 
+## R4.29 — Phase 03 / Step 12.15B.13 metadata checkpoint and exceptions
+
+B12 verified: commit `293111a2c3b9ed22935dd9780fd096ff1f8e8ba6`, build `46d3c5c6-999c-43dd-be46-233d6bba87a4`, completed 2026-12-11T20:11:30.741Z; 122/122 tests passed, zero failed/skipped/cancelled, staging deployment version `ce056e11-f8a1-45c0-8af5-bec5d7994437`, 143.83 KiB gzip, 74 ms startup. No independent browser acceptance.
+
+B13: 16 existing records updated with 3 original short summaries, 11 individually listed runtimes and 5 previously withheld Clone Wars dates, 19 fields. Alien: Earth E7/E8 TV Guide 44/47 minutes; indexed Apple E7 agrees but direct access failed, no direct Apple corroboration claimed. Penguin E7/E8 TV Guide 46/68 vs TVmaze 60/72; Peacemaker S2 E1–7 TV Guide 44/48/38/39/37/36/33 vs TheTVDB 45/48/38/38/37/34/33, matching and discrepant values labelled. Clone Wars S2 E4, S2 E15 and S3 E18 TVmaze and Wikipedia dates agree; S2 E15 US date explicitly distinguished from earlier Canadian and UK broadcasts. S5 E9/E10 Wikipedia reports Nov 24/Dec 1 vs TVmaze Nov 23/Nov 25, selected reported US dates with differences labelled. Historical B1/B2 withholding tests scoped to original evidence. Seven directly retrieved new active source references, 356 active / 329 retrieved / 27 unresolved across previous 100 episodes; no raw HTTP status, verified playback, rights approval, API integration or imported media. Expected coverage 901 summaries, 877 runtimes, 897 dates of 910 (2675/2730, 97.99%). All stable identities and order preserved.
+
+Exact inventory `docs/PHASE03-EPISODE-GAPS-B13.json` and field-level exception register `docs/PHASE03-EPISODE-EXCEPTIONS-B13.json` cover 55 remaining fields across 11 parents: 9 summaries, 33 runtimes, 13 dates; 6 edition-conflict, 14 insufficient-evidence, 28 historical-conflict and 7 split-story fields. Reasons inherited from documented earlier reviews, not an exhaustive new search of every remaining field or confirmation that none can be solved. Withhold until evidence; do not use invented values to force 100%. Historical snapshots remain intact and tests reconcile them. Two new tests, 124 expected total; CI/deploy pending. Step B enrichment checkpoint ready for CI; after verification, proceed with Step 12.15C title-description audit rather than blocking indefinitely on exceptions. Phase 03 remains open, chronology and factual quality audit remain open, commercial licensing unresolved, manual QA deferred. No production, DNS, old repo, paid service or progress schema changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
