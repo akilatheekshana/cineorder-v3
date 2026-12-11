@@ -3117,6 +3117,654 @@ export default [
     ]
   },
   {
+    "id": "james-bond",
+    "name": "James Bond",
+    "category": "Action",
+    "tagline": "Six decades of espionage adventures.",
+    "scope": "All 25 released official Bond features, 1962–2021. Unofficial Casino Royale (1967), Never Say Never Again (1983), television and documentaries excluded. No release date assumed for a future film.",
+    "entries": [
+      {
+        "id": "james-bond-1",
+        "title": "Dr. No",
+        "year": 1962,
+        "kind": "Film",
+        "desc": "Bond investigates interference with US rocket launches in Jamaica."
+      },
+      {
+        "id": "james-bond-2",
+        "title": "From Russia with Love",
+        "year": 1963,
+        "kind": "Film",
+        "desc": "An intelligence assignment draws Bond into a SPECTRE trap."
+      },
+      {
+        "id": "james-bond-3",
+        "title": "Goldfinger",
+        "year": 1964,
+        "kind": "Film",
+        "desc": "A wealthy criminal's scheme threatens Fort Knox."
+      },
+      {
+        "id": "james-bond-4",
+        "title": "Thunderball",
+        "year": 1965,
+        "kind": "Film",
+        "desc": "Bond investigates a nuclear blackmail plot in the Bahamas."
+      },
+      {
+        "id": "james-bond-5",
+        "title": "You Only Live Twice",
+        "year": 1967,
+        "kind": "Film",
+        "desc": "Vanishing spacecraft draw Bond to Japan."
+      },
+      {
+        "id": "james-bond-6",
+        "title": "On Her Majesty's Secret Service",
+        "year": 1969,
+        "kind": "Film",
+        "desc": "An undercover mission in Switzerland intersects with Bond's romance."
+      },
+      {
+        "id": "james-bond-7",
+        "title": "Diamonds Are Forever",
+        "year": 1971,
+        "kind": "Film",
+        "desc": "A diamond-smuggling investigation leads to Blofeld."
+      },
+      {
+        "id": "james-bond-8",
+        "title": "Live and Let Die",
+        "year": 1973,
+        "kind": "Film",
+        "desc": "Bond investigates a criminal operation across America."
+      },
+      {
+        "id": "james-bond-9",
+        "title": "The Man with the Golden Gun",
+        "year": 1974,
+        "kind": "Film",
+        "desc": "Bond confronts a rival assassin and seeks stolen technology."
+      },
+      {
+        "id": "james-bond-10",
+        "title": "The Spy Who Loved Me",
+        "year": 1977,
+        "kind": "Film",
+        "desc": "British and Soviet agents investigate disappearing submarines."
+      },
+      {
+        "id": "james-bond-11",
+        "title": "Moonraker",
+        "year": 1979,
+        "kind": "Film",
+        "desc": "A stolen spacecraft leads Bond toward a global conspiracy."
+      },
+      {
+        "id": "james-bond-12",
+        "title": "For Your Eyes Only",
+        "year": 1981,
+        "kind": "Film",
+        "desc": "Bond searches for a lost submarine-control device."
+      },
+      {
+        "id": "james-bond-13",
+        "title": "Octopussy",
+        "year": 1983,
+        "kind": "Film",
+        "desc": "An agent's death leads Bond to an international conspiracy."
+      },
+      {
+        "id": "james-bond-14",
+        "title": "A View to a Kill",
+        "year": 1985,
+        "kind": "Film",
+        "desc": "Bond investigates an industrialist's microchip ambitions."
+      },
+      {
+        "id": "james-bond-15",
+        "title": "The Living Daylights",
+        "year": 1987,
+        "kind": "Film",
+        "desc": "Bond follows a conspiracy involving arms dealers."
+      },
+      {
+        "id": "james-bond-16",
+        "title": "Licence to Kill",
+        "year": 1989,
+        "kind": "Film",
+        "desc": "Bond leaves official duty to pursue a personal vendetta."
+      },
+      {
+        "id": "james-bond-17",
+        "title": "GoldenEye",
+        "year": 1995,
+        "kind": "Film",
+        "desc": "A former ally becomes Bond's adversary."
+      },
+      {
+        "id": "james-bond-18",
+        "title": "Tomorrow Never Dies",
+        "year": 1997,
+        "kind": "Film",
+        "desc": "A media magnate attempts to provoke international conflict."
+      },
+      {
+        "id": "james-bond-19",
+        "title": "The World Is Not Enough",
+        "year": 1999,
+        "kind": "Film",
+        "desc": "Protecting an heiress draws Bond into danger."
+      },
+      {
+        "id": "james-bond-20",
+        "title": "Die Another Day",
+        "year": 2002,
+        "kind": "Film",
+        "desc": "After captivity, Bond investigates a mysterious billionaire."
+      },
+      {
+        "id": "james-bond-21",
+        "title": "Casino Royale",
+        "year": 2006,
+        "kind": "Film",
+        "desc": "A newly qualified 00 agent confronts a criminal financier."
+      },
+      {
+        "id": "james-bond-22",
+        "title": "Quantum of Solace",
+        "year": 2008,
+        "kind": "Film",
+        "desc": "Bond investigates Quantum alongside Camille."
+      },
+      {
+        "id": "james-bond-23",
+        "title": "Skyfall",
+        "year": 2012,
+        "kind": "Film",
+        "desc": "An attack on MI6 forces Bond to confront Silva."
+      },
+      {
+        "id": "james-bond-24",
+        "title": "Spectre",
+        "year": 2015,
+        "kind": "Film",
+        "desc": "A clue sends Bond toward a secret organization."
+      },
+      {
+        "id": "james-bond-25",
+        "title": "No Time to Die",
+        "year": 2021,
+        "kind": "Film",
+        "desc": "Bond returns from retirement when an old friend needs help."
+      }
+    ],
+    "chron": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "chronNote": "Release order is the safe default; the Craig films start with Bond earning his 00 status. The earlier films are not treated as one precisely dated timeline.",
+    "sources": [
+      "https://www.007.com/the-films/",
+      "https://www.007.com/the-2024-advent-calendar-is-unveiled/",
+      "https://www.007.com/no-time-to-die-the-biggest-film-of-2021/"
+    ],
+    "verifiedScope": true,
+    "routes": [
+      {
+        "mode": "route-classic",
+        "label": "Pre-Craig official films",
+        "ids": [
+          "james-bond-1",
+          "james-bond-2",
+          "james-bond-3",
+          "james-bond-4",
+          "james-bond-5",
+          "james-bond-6",
+          "james-bond-7",
+          "james-bond-8",
+          "james-bond-9",
+          "james-bond-10",
+          "james-bond-11",
+          "james-bond-12",
+          "james-bond-13",
+          "james-bond-14",
+          "james-bond-15",
+          "james-bond-16",
+          "james-bond-17",
+          "james-bond-18",
+          "james-bond-19",
+          "james-bond-20"
+        ]
+      },
+      {
+        "mode": "route-craig",
+        "label": "Daniel Craig era (five films)",
+        "ids": [
+          "james-bond-21",
+          "james-bond-22",
+          "james-bond-23",
+          "james-bond-24",
+          "james-bond-25"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sonic",
+    "name": "Sonic the Hedgehog",
+    "category": "Adventure",
+    "tagline": "Speed, friendship and parallel screen adventures.",
+    "scope": "Three released Paramount feature films, the Knuckles miniseries and three Netflix Sonic Prime seasons. Earlier animated adaptations, shorts and games are not included yet; announced Sonic 4 is reserved for the release radar.",
+    "entries": [
+      {
+        "id": "sonic-film-1",
+        "title": "Sonic the Hedgehog",
+        "year": 2020,
+        "kind": "Film",
+        "desc": "Sonic and his new human friend Tom face Dr. Robotnik."
+      },
+      {
+        "id": "sonic-film-2",
+        "title": "Sonic the Hedgehog 2",
+        "year": 2022,
+        "kind": "Film",
+        "desc": "Robotnik returns with Knuckles to seek a powerful emerald."
+      },
+      {
+        "id": "sonic-prime-1",
+        "title": "Sonic Prime — Season 1",
+        "year": 2022,
+        "kind": "Animated season",
+        "desc": "Sonic explores fractured realities after a confrontation with Robotnik."
+      },
+      {
+        "id": "sonic-prime-2",
+        "title": "Sonic Prime — Season 2",
+        "year": 2023,
+        "kind": "Animated season",
+        "desc": "The animated series continues Sonic's adventures across the Shatterverse."
+      },
+      {
+        "id": "sonic-prime-3",
+        "title": "Sonic Prime — Season 3",
+        "year": 2024,
+        "kind": "Animated season",
+        "desc": "The third and final listed season continues the animated adventure."
+      },
+      {
+        "id": "sonic-knuckles",
+        "title": "Knuckles",
+        "year": 2024,
+        "kind": "TV season",
+        "desc": "Knuckles trains Wade while learning to adapt to life on Earth."
+      },
+      {
+        "id": "sonic-film-3",
+        "title": "Sonic the Hedgehog 3",
+        "year": 2024,
+        "kind": "Film",
+        "desc": "Sonic, Tails and Knuckles face Shadow."
+      }
+    ],
+    "chron": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "chronNote": "The overall list is release order across adaptations, not one shared chronology. Paramount explicitly places Knuckles between films 2 and 3.",
+    "sources": [
+      "https://www.paramountplus.com/sneak-peak/how-to-watch-all-the-sonic-the-hedgehog-movies-in-order/",
+      "https://www.paramountpressexpress.com/paramount-plus/shows/knuckles",
+      "https://www.netflix.com/title/81294811",
+      "https://www.sega.co.jp/en/release/250122_1.html"
+    ],
+    "verifiedScope": true,
+    "routes": [
+      {
+        "mode": "route-live-action",
+        "label": "Paramount film and Knuckles continuity",
+        "ids": [
+          "sonic-film-1",
+          "sonic-film-2",
+          "sonic-knuckles",
+          "sonic-film-3"
+        ]
+      },
+      {
+        "mode": "route-prime",
+        "label": "Sonic Prime animated series",
+        "ids": [
+          "sonic-prime-1",
+          "sonic-prime-2",
+          "sonic-prime-3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shrek",
+    "name": "Shrek & Puss in Boots",
+    "category": "Fantasy",
+    "tagline": "Fairy-tale adventures and unlikely heroes.",
+    "scope": "Six released animated theatrical features, including both Puss in Boots spin-offs. Television, shorts and unreleased projects excluded.",
+    "entries": [
+      {
+        "id": "shrek-1",
+        "title": "Shrek",
+        "year": 2001,
+        "kind": "Animated film",
+        "desc": "An ogre undertakes a rescue mission to reclaim his swamp."
+      },
+      {
+        "id": "shrek-2",
+        "title": "Shrek 2",
+        "year": 2004,
+        "kind": "Animated film",
+        "desc": "A visit to Fiona's family brings Shrek into conflict with a fairy godmother."
+      },
+      {
+        "id": "shrek-3",
+        "title": "Shrek the Third",
+        "year": 2007,
+        "kind": "Animated film",
+        "desc": "Shrek and his companions search for a successor to the throne."
+      },
+      {
+        "id": "shrek-4",
+        "title": "Shrek Forever After",
+        "year": 2010,
+        "kind": "Animated film",
+        "desc": "Shrek finds himself in an unfamiliar version of his life."
+      },
+      {
+        "id": "shrek-puss-1",
+        "title": "Puss in Boots",
+        "year": 2011,
+        "kind": "Animated film",
+        "desc": "Puss joins Kitty and Humpty Dumpty on an adventure against two outlaws."
+      },
+      {
+        "id": "shrek-puss-2",
+        "title": "Puss in Boots: The Last Wish",
+        "year": 2022,
+        "kind": "Animated film",
+        "desc": "The outlaw cat returns for an adventure centered on a wish."
+      }
+    ],
+    "chron": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "chronNote": "Release order is shown rather than asserting an exact shared story chronology. Puss in Boots is a spin-off, not a separate canon.",
+    "sources": [
+      "https://www.dreamworks.com/shrek",
+      "https://www.dreamworks.com/movies/puss-in-boots-the-last-wish"
+    ],
+    "verifiedScope": true,
+    "routes": [
+      {
+        "mode": "route-shrek",
+        "label": "Main Shrek films",
+        "ids": [
+          "shrek-1",
+          "shrek-2",
+          "shrek-3",
+          "shrek-4"
+        ]
+      },
+      {
+        "mode": "route-puss",
+        "label": "Puss in Boots spin-off films",
+        "ids": [
+          "shrek-puss-1",
+          "shrek-puss-2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "how-to-train-your-dragon",
+    "name": "How to Train Your Dragon",
+    "category": "Fantasy",
+    "tagline": "Vikings and dragons learn to share a world.",
+    "scope": "The three animated theatrical features and the released 2025 live-action reimagining. TV series and specials are deferred; unreleased sequels excluded.",
+    "entries": [
+      {
+        "id": "how-to-train-your-dragon-animated-1",
+        "title": "How to Train Your Dragon",
+        "year": 2010,
+        "kind": "Animated film",
+        "desc": "A Viking teenager and a dragon form a friendship that changes both their worlds."
+      },
+      {
+        "id": "how-to-train-your-dragon-animated-2",
+        "title": "How to Train Your Dragon 2",
+        "year": 2014,
+        "kind": "Animated film",
+        "desc": "Hiccup and Toothless discover wild dragons and face a new conflict."
+      },
+      {
+        "id": "how-to-train-your-dragon-animated-3",
+        "title": "How to Train Your Dragon: The Hidden World",
+        "year": 2019,
+        "kind": "Animated film",
+        "desc": "Hiccup and Toothless face the challenge of growing up and letting go."
+      },
+      {
+        "id": "how-to-train-your-dragon-live-1",
+        "title": "How to Train Your Dragon (live-action)",
+        "year": 2025,
+        "kind": "Film",
+        "desc": "The first animated film's central adventure is reimagined in live action."
+      }
+    ],
+    "chron": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "chronNote": "Animated trilogy and live-action reimagining are separate viewing routes, not successive story chapters.",
+    "sources": [
+      "https://www.dreamworks.com/how-to-train-your-dragon",
+      "https://www.universalpicturesathome.com/press-release/how-to-train-your-dragon-2025-press-release"
+    ],
+    "verifiedScope": true,
+    "routes": [
+      {
+        "mode": "route-animated",
+        "label": "Animated trilogy",
+        "ids": [
+          "how-to-train-your-dragon-animated-1",
+          "how-to-train-your-dragon-animated-2",
+          "how-to-train-your-dragon-animated-3"
+        ]
+      },
+      {
+        "mode": "route-live-action",
+        "label": "Live-action adaptation",
+        "ids": [
+          "how-to-train-your-dragon-live-1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kung-fu-panda",
+    "name": "Kung Fu Panda",
+    "category": "Animation",
+    "tagline": "Po's journey as the Dragon Warrior.",
+    "scope": "Four released animated theatrical films. Television seasons, shorts and specials excluded for this tranche.",
+    "entries": [
+      {
+        "id": "kung-fu-panda-1",
+        "title": "Kung Fu Panda",
+        "year": 2008,
+        "kind": "Animated film",
+        "desc": "Po must learn to accept himself to become the Dragon Warrior."
+      },
+      {
+        "id": "kung-fu-panda-2",
+        "title": "Kung Fu Panda 2",
+        "year": 2011,
+        "kind": "Animated film",
+        "desc": "Po leads the Furious Five against a dangerous new opponent."
+      },
+      {
+        "id": "kung-fu-panda-3",
+        "title": "Kung Fu Panda 3",
+        "year": 2016,
+        "kind": "Animated film",
+        "desc": "Po trains a community of pandas to fight a supernatural adversary."
+      },
+      {
+        "id": "kung-fu-panda-4",
+        "title": "Kung Fu Panda 4",
+        "year": 2024,
+        "kind": "Animated film",
+        "desc": "Po returns for another martial-arts adventure."
+      }
+    ],
+    "chron": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "chronNote": "The numbered feature films follow their release sequence; no television placements are asserted.",
+    "sources": [
+      "https://www.dreamworks.com/kung-fu-panda"
+    ],
+    "verifiedScope": true
+  },
+  {
+    "id": "despicable-me",
+    "name": "Despicable Me & Minions",
+    "category": "Animation",
+    "tagline": "Gru's family and the Minions' adventures.",
+    "scope": "All seven released animated theatrical features through 2026, including Minions & Monsters. Shorts and television excluded.",
+    "entries": [
+      {
+        "id": "despicable-me-1",
+        "title": "Despicable Me",
+        "year": 2010,
+        "kind": "Animated film",
+        "desc": "Gru plans to steal the moon, aided by his Minions."
+      },
+      {
+        "id": "despicable-me-2",
+        "title": "Despicable Me 2",
+        "year": 2013,
+        "kind": "Animated film",
+        "desc": "A crime-fighting organization recruits the former villain."
+      },
+      {
+        "id": "despicable-me-minions-1",
+        "title": "Minions",
+        "year": 2015,
+        "kind": "Animated film",
+        "desc": "Three Minions look for a new leader in the 1960s."
+      },
+      {
+        "id": "despicable-me-3",
+        "title": "Despicable Me 3",
+        "year": 2017,
+        "kind": "Animated film",
+        "desc": "Gru discovers that his long-lost twin has criminal ambitions."
+      },
+      {
+        "id": "despicable-me-minions-2",
+        "title": "Minions: The Rise of Gru",
+        "year": 2022,
+        "kind": "Animated film",
+        "desc": "A young Gru and the Minions build their partnership in the 1970s."
+      },
+      {
+        "id": "despicable-me-4",
+        "title": "Despicable Me 4",
+        "year": 2024,
+        "kind": "Animated film",
+        "desc": "Gru returns as an Anti-Villain League agent for a new adventure."
+      },
+      {
+        "id": "despicable-me-minions-3",
+        "title": "Minions & Monsters",
+        "year": 2026,
+        "kind": "Animated film",
+        "desc": "A different group of Minions become involved in early Hollywood filmmaking."
+      }
+    ],
+    "chron": [
+      6,
+      2,
+      4,
+      0,
+      1,
+      3,
+      5
+    ],
+    "chronNote": "Main Gru films follow release sequence. The Minions stories have earlier settings; the separate spin-off route is a release order, not a claim of a single continuous canon.",
+    "sources": [
+      "https://www.illumination.com/",
+      "https://www.universalpicturesathome.com/movies/minions-3-movie-collection",
+      "https://www.illumination.com/movie/minions-the-rise-of-gru/"
+    ],
+    "verifiedScope": true,
+    "routes": [
+      {
+        "mode": "route-gru",
+        "label": "Main Gru films",
+        "ids": [
+          "despicable-me-1",
+          "despicable-me-2",
+          "despicable-me-3",
+          "despicable-me-4"
+        ]
+      },
+      {
+        "mode": "route-minions",
+        "label": "Minions spin-offs (release order)",
+        "ids": [
+          "despicable-me-minions-1",
+          "despicable-me-minions-2",
+          "despicable-me-minions-3"
+        ]
+      }
+    ]
+  },
+  {
     "id": "marvel",
     "name": "Marvel Cinematic Universe",
     "category": "Superhero",
