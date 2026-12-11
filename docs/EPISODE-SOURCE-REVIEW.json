@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 333,
+  "currentDistinctUrls": 346,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,28 +13,28 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 306,
+    "retrieved": 319,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.; 12.15B.8: 40 Resistance records reviewed; 34 original short summaries, 38 individually listed durations; two premiere runtimes withheld.; 12.15B.9: Rebels 74 records reviewed, 72 updated with 59 original summaries, 72 source-specific runtimes and six reported Disney XD broadcast dates.; 12.15B.10: Jurassic 88 numbered records reviewed, 73 updated, 126 added fields; global remaining-field inventory.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.; 12.15B.8: 40 Resistance records reviewed; 34 original short summaries, 38 individually listed durations; two premiere runtimes withheld.; 12.15B.9: Rebels 74 records reviewed, 72 updated with 59 original summaries, 72 source-specific runtimes and six reported Disney XD broadcast dates.; 12.15B.10: Jurassic 88 numbered records reviewed, 73 updated, 126 added fields; global remaining-field inventory.; 12.15B.11: 86 records enriched with 98 previously missing fields; 13 directly opened references.",
   "reconciliation": {
-    "step": "12.15B.10 (Jurassic animation metadata and global gap inventory; CI pending)",
+    "step": "12.15B.11 (remaining selected metadata; CI pending)",
     "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 337,
+    "totalLedgerRecords": 350,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 76,
+    "newActiveUrls": 89,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 306,
+      "retrieved": 319,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -879,6 +879,48 @@
         "https://amblin.com/tv/jurassic-world-chaos-theory/"
       ],
       "gapInventory": "docs/PHASE03-EPISODE-GAPS-B10.json"
+    },
+    "phase03B11": {
+      "previous": {
+        "currentDistinctUrls": 333,
+        "currentStatus": {
+          "retrieved": 306,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 337
+      },
+      "episodesUpdated": 86,
+      "added": {
+        "summaries": 10,
+        "runtimes": 36,
+        "dates": 52
+      },
+      "coverage": {
+        "summaries": 880,
+        "runtimes": 856,
+        "dates": 882
+      },
+      "newSourceUrls": [
+        "https://thetvdb.com/series/marvels-jessica-jones/seasons/official/1",
+        "https://thetvdb.com/series/marvels-luke-cage/seasons/official/1",
+        "https://thetvdb.com/series/marvels-the-punisher/seasons/official/1",
+        "https://thetvdb.com/series/marvels-luke-cage/seasons/official/2",
+        "https://www.tvmaze.com/shows/52523/the-book-of-boba-fett/episodeguide",
+        "https://www.tvmaze.com/shows/52343/ahsoka/episodeguide",
+        "https://www.tvmaze.com/shows/62271/star-wars-skeleton-crew/episodeguide",
+        "https://www.tvmaze.com/shows/52339/the-acolyte/episodeguide",
+        "https://www.tvmaze.com/shows/53174/pacific-rim-the-black/episodeguide",
+        "https://www.tvmaze.com/shows/53162/skull-island/episodeguide",
+        "https://www.tvmaze.com/shows/66738/creature-commandos/episodeguide",
+        "https://www.tvmaze.com/shows/42846/dune-prophecy/episodeguide",
+        "https://www.tvmaze.com/shows/52336/alien-earth/episodeguide"
+      ],
+      "remainingFields": 112,
+      "affectedParents": 19,
+      "gapInventory": "docs/PHASE03-EPISODE-GAPS-B11.json",
+      "limitations": "TheTVDB individually listed durations resolve 27 Defenders gaps, including the separately corroborated 60-minute Luke Cage entry. Alien: Earth TVmaze broadcast slots withheld. Other new facts source-labelled, not independent playback or rights verification."
     }
   },
   "rows": [
@@ -16141,6 +16183,529 @@
         "limitations": [
           "Reported listing date, not verification of present availability. Runtime edition not established. No raw HTTP status measured.",
           "Public factual reference only; commercial data rights remain pending. No API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/marvels-jessica-jones/seasons/official/1",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 12,
+      "currentEpisodeIds": [
+        "defenders-2-ep10",
+        "defenders-2-ep11",
+        "defenders-2-ep12",
+        "defenders-2-ep13",
+        "defenders-2-ep2",
+        "defenders-2-ep3",
+        "defenders-2-ep4",
+        "defenders-2-ep5",
+        "defenders-2-ep6",
+        "defenders-2-ep7",
+        "defenders-2-ep8",
+        "defenders-2-ep9"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "defenders-2-ep10",
+              "defenders-2-ep11",
+              "defenders-2-ep12",
+              "defenders-2-ep13",
+              "defenders-2-ep2",
+              "defenders-2-ep3",
+              "defenders-2-ep4",
+              "defenders-2-ep5",
+              "defenders-2-ep6",
+              "defenders-2-ep7",
+              "defenders-2-ep8",
+              "defenders-2-ep9"
+            ],
+            "observation": "Individual duration values used to resolve previous TVmaze placeholder uncertainty; Luke Cage S2 E3 60 minutes agrees with TVmaze."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/marvels-luke-cage/seasons/official/1",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 9,
+      "currentEpisodeIds": [
+        "defenders-4-ep10",
+        "defenders-4-ep11",
+        "defenders-4-ep2",
+        "defenders-4-ep4",
+        "defenders-4-ep5",
+        "defenders-4-ep6",
+        "defenders-4-ep7",
+        "defenders-4-ep8",
+        "defenders-4-ep9"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "defenders-4-ep10",
+              "defenders-4-ep11",
+              "defenders-4-ep2",
+              "defenders-4-ep4",
+              "defenders-4-ep5",
+              "defenders-4-ep6",
+              "defenders-4-ep7",
+              "defenders-4-ep8",
+              "defenders-4-ep9"
+            ],
+            "observation": "Individual duration values used to resolve previous TVmaze placeholder uncertainty; Luke Cage S2 E3 60 minutes agrees with TVmaze."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/marvels-the-punisher/seasons/official/1",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 5,
+      "currentEpisodeIds": [
+        "defenders-7-ep2",
+        "defenders-7-ep3",
+        "defenders-7-ep4",
+        "defenders-7-ep5",
+        "defenders-7-ep6"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "defenders-7-ep2",
+              "defenders-7-ep3",
+              "defenders-7-ep4",
+              "defenders-7-ep5",
+              "defenders-7-ep6"
+            ],
+            "observation": "Individual duration values used to resolve previous TVmaze placeholder uncertainty; Luke Cage S2 E3 60 minutes agrees with TVmaze."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/marvels-luke-cage/seasons/official/2",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "defenders-9-ep3"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "defenders-9-ep3"
+            ],
+            "observation": "Individual duration values used to resolve previous TVmaze placeholder uncertainty; Luke Cage S2 E3 60 minutes agrees with TVmaze."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/52523/the-book-of-boba-fett/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 6,
+      "currentEpisodeIds": [
+        "star-wars-boba-ep2",
+        "star-wars-boba-ep3",
+        "star-wars-boba-ep4",
+        "star-wars-boba-ep5",
+        "star-wars-boba-ep6",
+        "star-wars-boba-ep7"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-boba-ep2",
+              "star-wars-boba-ep3",
+              "star-wars-boba-ep4",
+              "star-wars-boba-ep5",
+              "star-wars-boba-ep6",
+              "star-wars-boba-ep7"
+            ],
+            "observation": "Reported dates and selected individual durations from TVmaze; short original editorial overviews where applicable."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/52343/ahsoka/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "star-wars-ahsoka1-ep1",
+        "star-wars-ahsoka1-ep2",
+        "star-wars-ahsoka1-ep3",
+        "star-wars-ahsoka1-ep4",
+        "star-wars-ahsoka1-ep5",
+        "star-wars-ahsoka1-ep6",
+        "star-wars-ahsoka1-ep7",
+        "star-wars-ahsoka1-ep8"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-ahsoka1-ep1",
+              "star-wars-ahsoka1-ep2",
+              "star-wars-ahsoka1-ep3",
+              "star-wars-ahsoka1-ep4",
+              "star-wars-ahsoka1-ep5",
+              "star-wars-ahsoka1-ep6",
+              "star-wars-ahsoka1-ep7",
+              "star-wars-ahsoka1-ep8"
+            ],
+            "observation": "Reported dates and selected individual durations from TVmaze; short original editorial overviews where applicable."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/62271/star-wars-skeleton-crew/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 7,
+      "currentEpisodeIds": [
+        "star-wars-skeleton-ep2",
+        "star-wars-skeleton-ep3",
+        "star-wars-skeleton-ep4",
+        "star-wars-skeleton-ep5",
+        "star-wars-skeleton-ep6",
+        "star-wars-skeleton-ep7",
+        "star-wars-skeleton-ep8"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-skeleton-ep2",
+              "star-wars-skeleton-ep3",
+              "star-wars-skeleton-ep4",
+              "star-wars-skeleton-ep5",
+              "star-wars-skeleton-ep6",
+              "star-wars-skeleton-ep7",
+              "star-wars-skeleton-ep8"
+            ],
+            "observation": "Reported dates and selected individual durations from TVmaze; short original editorial overviews where applicable."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/52339/the-acolyte/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 4,
+      "currentEpisodeIds": [
+        "star-wars-acolyte-ep4",
+        "star-wars-acolyte-ep6",
+        "star-wars-acolyte-ep7",
+        "star-wars-acolyte-ep8"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-acolyte-ep4",
+              "star-wars-acolyte-ep6",
+              "star-wars-acolyte-ep7",
+              "star-wars-acolyte-ep8"
+            ],
+            "observation": "Reported dates and selected individual durations from TVmaze; short original editorial overviews where applicable."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/53174/pacific-rim-the-black/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 11,
+      "currentEpisodeIds": [
+        "pacific-rim-3-ep1",
+        "pacific-rim-3-ep2",
+        "pacific-rim-3-ep3",
+        "pacific-rim-3-ep4",
+        "pacific-rim-3-ep5",
+        "pacific-rim-3-ep6",
+        "pacific-rim-3-ep7",
+        "pacific-rim-4-ep3",
+        "pacific-rim-4-ep5",
+        "pacific-rim-4-ep6",
+        "pacific-rim-4-ep7"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "pacific-rim-3-ep1",
+              "pacific-rim-3-ep2",
+              "pacific-rim-3-ep3",
+              "pacific-rim-3-ep4",
+              "pacific-rim-3-ep5",
+              "pacific-rim-3-ep6",
+              "pacific-rim-3-ep7",
+              "pacific-rim-4-ep3",
+              "pacific-rim-4-ep5",
+              "pacific-rim-4-ep6",
+              "pacific-rim-4-ep7"
+            ],
+            "observation": "Reported dates and selected individual durations from TVmaze; short original editorial overviews where applicable."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/53162/skull-island/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 7,
+      "currentEpisodeIds": [
+        "monsterverse-skull-ep2",
+        "monsterverse-skull-ep3",
+        "monsterverse-skull-ep4",
+        "monsterverse-skull-ep5",
+        "monsterverse-skull-ep6",
+        "monsterverse-skull-ep7",
+        "monsterverse-skull-ep8"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "monsterverse-skull-ep2",
+              "monsterverse-skull-ep3",
+              "monsterverse-skull-ep4",
+              "monsterverse-skull-ep5",
+              "monsterverse-skull-ep6",
+              "monsterverse-skull-ep7",
+              "monsterverse-skull-ep8"
+            ],
+            "observation": "Reported dates and selected individual durations from TVmaze; short original editorial overviews where applicable."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/66738/creature-commandos/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 5,
+      "currentEpisodeIds": [
+        "dcu-1-ep2",
+        "dcu-1-ep3",
+        "dcu-1-ep4",
+        "dcu-1-ep5",
+        "dcu-1-ep6"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "dcu-1-ep2",
+              "dcu-1-ep3",
+              "dcu-1-ep4",
+              "dcu-1-ep5",
+              "dcu-1-ep6"
+            ],
+            "observation": "Reported dates and selected individual durations from TVmaze; short original editorial overviews where applicable."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/42846/dune-prophecy/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 3,
+      "currentEpisodeIds": [
+        "dune-3-ep4",
+        "dune-3-ep5",
+        "dune-3-ep6"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "dune-3-ep4",
+              "dune-3-ep5",
+              "dune-3-ep6"
+            ],
+            "observation": "Reported dates and selected individual durations from TVmaze; short original editorial overviews where applicable."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/52336/alien-earth/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "alien-8-ep1",
+        "alien-8-ep2",
+        "alien-8-ep3",
+        "alien-8-ep4",
+        "alien-8-ep5",
+        "alien-8-ep6",
+        "alien-8-ep7",
+        "alien-8-ep8"
+      ],
+      "review": {
+        "step": "12.15B.11",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing opened; season and title aligned to existing catalogue gap IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "alien-8-ep1",
+              "alien-8-ep2",
+              "alien-8-ep3",
+              "alien-8-ep4",
+              "alien-8-ep5",
+              "alien-8-ep6",
+              "alien-8-ep7",
+              "alien-8-ep8"
+            ],
+            "observation": "Dates only; longer TVmaze broadcast slots not treated as content runtime."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
+          "Commercial reuse approval remains pending; no API integration or imported artwork."
         ]
       }
     }
