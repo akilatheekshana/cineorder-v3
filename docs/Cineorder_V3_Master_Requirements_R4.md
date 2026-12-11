@@ -323,6 +323,16 @@ B6: directly retrieved TVmaze episode guides for The Mandalorian, Andor and The 
 
 ---
 
+## R4.23 — Phase 03 / Step 12.15B.7 Bad Batch coverage and additive-merge safeguards
+
+B6 CI on `45f4f730fddfe495ba7cdf85f6d06c7b5397c520`, build `b1821d4c-b984-41f9-b554-d6a2195d4927`, stopped 2026-12-11T19:31:26.563Z, failed 109/110 tests because a historical fixture still expected Andor S2 E12 runtime absent. Updated fixture to verify the newly selected 50-minute TVmaze duration and retain explicit unknown-runtime checks on Planet of the Apes animated E1. Last verified staging build remains B5 until new CI passes.
+
+B7: 31 existing Bad Batch S2–3 episodes reviewed; 26 updated with 24 original short editorial summaries and eight previously withheld S2 runtimes. Official Disney+ episode listing, StarWars.com S2 recap and four S3 individual episode guides opened; TV Guide and TheTVDB S2 individually listed durations compared. Five of eight duration pairs agree; E1 23/22, E2 27/25 and E3 29/28 differ; TV Guide values selected and discrepancies explicitly labelled. Apple TV E1/E14 direct opens inaccessible; no Apple corroboration claimed. Existing B6 duration values retained, including S2 E13 29 minutes (other listings differ). No dates changed. All 47 existing Bad Batch episodes now expected to have summaries, runtimes and dates. Overall expected coverage 748 summaries, 683 runtimes, 754 dates of 910. Seven new source URLs, 313 active / 286 retrieved / 27 unresolved across the same 100 episodes. Existing Disney+ mapping unchanged. No raw HTTP status, commercial reuse or playback claim. No imported media.
+
+Engineering: replace shallow cross-batch spread with sequential fillMissingEpisodeFacts; earlier selected fields and accumulated source URLs survive overlapping enrichment. Historical B6 withholding test checks original B6 input rather than asserting a permanently missing runtime after later supported evidence is available. Two new tests verify all Bad Batch fields and additive merge behavior. Existing exact identity, source mappings and global counts tests retained. Full 112-test CI and deployment pending. No production, DNS, old repository, paid services or progress storage changes. Next: verify B7 and complete priority remaining episode gaps; continue title-description and continuity audits. Manual QA deferred per owner. Phase 03 open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
