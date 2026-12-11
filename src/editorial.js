@@ -1,3 +1,4 @@
+import {mixedB13} from "./editorial-12-15-b13.js";
 import {mixedB12} from "./editorial-12-15-b12.js";
 import { mixedB11 } from "./editorial-12-15-b11.js";
 import { jurassicB10 } from "./editorial-12-15-b10.js";
@@ -42,7 +43,7 @@ const priorEpisodeFacts=mergeEpisodeFacts({...existingEpisodeFacts,...newEpisode
 export function fillMissingEpisodeFacts(base,batches){
  return batches.reduce((current,batch)=>mergeEpisodeFacts(current,Object.fromEntries(Object.entries(batch).map(([id,f])=>[id,Object.fromEntries(Object.entries(f).filter(([k])=>k==="sources"||current[id]?.[k]===undefined))]))),base);
 }
-export const episodeFacts=fillMissingEpisodeFacts(priorEpisodeFacts,[cloneWarsB1,cloneWarsB2,daredevilB3,defendersB4,rebelsResistanceB5,starWarsB6,badBatchB7,resistanceB8,rebelsB9,jurassicB10,mixedB11,mixedB12]);
+export const episodeFacts=fillMissingEpisodeFacts(priorEpisodeFacts,[cloneWarsB1,cloneWarsB2,daredevilB3,defendersB4,rebelsResistanceB5,starWarsB6,badBatchB7,resistanceB8,rebelsB9,jurassicB10,mixedB11,mixedB12,mixedB13]);
 export const episodesFor=id=>episodes.filter(e=>e.parentId===id).sort((a,b)=>a.number-b.number);
 export const episodeById=id=>episodes.find(e=>e.id===id);
 export const details={
