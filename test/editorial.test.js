@@ -59,7 +59,7 @@ test("Daredevil season one has 13 separately trackable episode references and na
 });
 test("selected episode facts render with attribution and explicit missing fields",()=>{
  const clone=renderRoute("/episode/star-wars-cw2-ep16").html;assert.match(clone,/Cat and Mouse/);assert.match(clone,/cat-and-mouse-episode-guide/);
- const obi=renderRoute("/episode/star-wars-obi-ep1").html;assert.match(obi,/53 min/);assert.match(obi,/Apple TV Singapore listing/);assert.match(obi,/Unlisted episode facts remain pending/);
+ const obi=renderRoute("/episode/star-wars-obi-ep1").html;assert.match(obi,/55 min/);assert.match(obi,/Apple TV US listing/);assert.match(obi,/Unlisted episode facts remain pending/);
  const dd=renderRoute("/episode/defenders-1-ep1").html;assert.match(dd,/53 min/);assert.match(dd,/watch\.plex\.tv/);
  assert.doesNotMatch(renderRoute("/episode/star-wars-cw7-ep12").html,/<dt>Runtime/);
 });

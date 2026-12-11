@@ -75,3 +75,6 @@ Baseline 37b2584 / 7b518f71: 81 passing tests. Added 33 episodes, total 797, sea
 
 ## Step 12.14-E — remaining television episodes (2026-12-11)
 Baseline 2d59b04 / 8bffaf2d: 83 native tests passed. Added 113 episode references across 14 existing season entries. 910 episode references, 1278 searchable destinations and 83/83 season entries now have numbered lists. Selected new facts: {"summary":93,"runtime":75,"date":101}. Source conflicts and mixed primary/secondary provenance documented in SEASON-COVERAGE-AUDIT.md. Source-specific regional date/runtime labels; disputed historical dates and unsupported facts withheld. No new dependencies, paid APIs, artwork, storage schema, title IDs, DNS, or production changes. Two new tests; CI/deploy pending. Step 12.14-F still requires field-level audit and verification of inherited episodes.
+
+## Step 12.14-F1 — comprehensive structural audit and targeted corrections
+85-test baseline 8eac01c. All 910 identities, 83 seasons and 328 titles retained. Added repeatable offline audit and two regression tests. See EPISODE-METADATA-AUDIT.md. Native CI and staging verification pending; external field and URL verification not complete.
