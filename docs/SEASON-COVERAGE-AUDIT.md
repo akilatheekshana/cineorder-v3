@@ -1,0 +1,91 @@
+# Step 12.14 season coverage audit — 2026-12-11
+
+Baseline 83 season entries, 176 existing episode references. First tranche adds 63 episodes for seven complete seasons. Counts below indicate tracked episode references, not proof of release or comprehensive factual verification. Previously inherited Percy season 3 schedule remains unverified for actual release. Other seasons remain unresearched at episode level; no placeholders created. Season completion requires all listed episodes; only complete new season lists are added.
+
+| Universe | Season ID | Season | Before | After | Status |
+|---|---|---|---:|---:|---|
+| star-wars | star-wars-cw1 | The Clone Wars — Season 1 | 22 | 22 | Existing references; further verification pending |
+| star-wars | star-wars-cw2 | The Clone Wars — Season 2 | 22 | 22 | Existing references; further verification pending |
+| star-wars | star-wars-cw3 | The Clone Wars — Season 3 | 22 | 22 | Existing references; further verification pending |
+| star-wars | star-wars-cw4 | The Clone Wars — Season 4 | 22 | 22 | Existing references; further verification pending |
+| star-wars | star-wars-cw5 | The Clone Wars — Season 5 | 20 | 20 | Existing references; further verification pending |
+| star-wars | star-wars-cw6 | The Clone Wars — Season 6 | 13 | 13 | Existing references; further verification pending |
+| star-wars | star-wars-reb1 | Star Wars Rebels — Season 1 | 0 | 0 | Pending |
+| star-wars | star-wars-reb2 | Star Wars Rebels — Season 2 | 0 | 0 | Pending |
+| star-wars | star-wars-reb3 | Star Wars Rebels — Season 3 | 0 | 0 | Pending |
+| star-wars | star-wars-reb4 | Star Wars Rebels — Season 4 | 0 | 0 | Pending |
+| star-wars | star-wars-res1 | Star Wars Resistance — Season 1 | 0 | 0 | Pending |
+| star-wars | star-wars-res2 | Star Wars Resistance — Season 2 | 0 | 0 | Pending |
+| star-wars | star-wars-mando1 | The Mandalorian — Season 1 | 0 | 8 | New complete list |
+| star-wars | star-wars-cw7 | The Clone Wars — Season 7 | 12 | 12 | Existing references; further verification pending |
+| star-wars | star-wars-mando2 | The Mandalorian — Season 2 | 0 | 8 | New complete list |
+| star-wars | star-wars-bad1 | The Bad Batch — Season 1 | 0 | 0 | Pending |
+| star-wars | star-wars-boba | The Book of Boba Fett | 0 | 7 | New complete list |
+| star-wars | star-wars-obi | Obi-Wan Kenobi | 6 | 6 | Existing references; further verification pending |
+| star-wars | star-wars-andor1 | Andor — Season 1 | 0 | 12 | New complete list |
+| star-wars | star-wars-tales-jedi | Tales of the Jedi | 0 | 0 | Pending |
+| star-wars | star-wars-bad2 | The Bad Batch — Season 2 | 0 | 0 | Pending |
+| star-wars | star-wars-mando3 | The Mandalorian — Season 3 | 0 | 8 | New complete list |
+| star-wars | star-wars-ahsoka1 | Ahsoka — Season 1 | 0 | 8 | New complete list |
+| star-wars | star-wars-bad3 | The Bad Batch — Season 3 | 0 | 0 | Pending |
+| star-wars | star-wars-tales-empire | Tales of the Empire | 0 | 0 | Pending |
+| star-wars | star-wars-acolyte | The Acolyte | 0 | 0 | Pending |
+| star-wars | star-wars-skeleton | Skeleton Crew | 0 | 0 | Pending |
+| star-wars | star-wars-andor2 | Andor — Season 2 | 0 | 12 | New complete list |
+| star-wars | star-wars-tales-underworld | Tales of the Underworld | 0 | 0 | Pending |
+| star-wars | star-wars-maul1 | Maul – Shadow Lord — Season 1 | 0 | 0 | Pending |
+| middle-earth | middle-earth-rings1 | The Lord of the Rings: The Rings of Power — Season 1 | 0 | 0 | Pending |
+| middle-earth | middle-earth-rings2 | The Lord of the Rings: The Rings of Power — Season 2 | 0 | 0 | Pending |
+| middle-earth | middle-earth-rings3 | The Lord of the Rings: The Rings of Power — Season 3 | 0 | 0 | Pending |
+| monsterverse | monsterverse-skull | Skull Island — Season 1 | 0 | 0 | Pending |
+| monsterverse | monsterverse-monarch1 | Monarch: Legacy of Monsters — Season 1 | 0 | 0 | Pending |
+| monsterverse | monsterverse-monarch2 | Monarch: Legacy of Monsters — Season 2 | 0 | 0 | Pending |
+| john-wick | john-wick-continental | The Continental: From the World of John Wick | 0 | 0 | Pending |
+| dc-extended-universe | dc-extended-universe-peace1 | Peacemaker — Season 1 | 0 | 0 | Pending |
+| jurassic | jurassic-camp1 | Jurassic World: Camp Cretaceous — Season 1 | 0 | 0 | Pending |
+| jurassic | jurassic-camp2 | Jurassic World: Camp Cretaceous — Season 2 | 0 | 0 | Pending |
+| jurassic | jurassic-camp3 | Jurassic World: Camp Cretaceous — Season 3 | 0 | 0 | Pending |
+| jurassic | jurassic-camp4 | Jurassic World: Camp Cretaceous — Season 4 | 0 | 0 | Pending |
+| jurassic | jurassic-camp5 | Jurassic World: Camp Cretaceous — Season 5 | 0 | 0 | Pending |
+| jurassic | jurassic-chaos1 | Jurassic World: Chaos Theory — Season 1 | 0 | 0 | Pending |
+| jurassic | jurassic-chaos2 | Jurassic World: Chaos Theory — Season 2 | 0 | 0 | Pending |
+| jurassic | jurassic-chaos3 | Jurassic World: Chaos Theory — Season 3 | 0 | 0 | Pending |
+| jurassic | jurassic-chaos4 | Jurassic World: Chaos Theory — Season 4 | 0 | 0 | Pending |
+| fast-and-furious | fast-and-furious-spy1 | Fast & Furious: Spy Racers — Season 1 | 0 | 0 | Pending |
+| fast-and-furious | fast-and-furious-spy2 | Fast & Furious: Spy Racers — Season 2 | 0 | 0 | Pending |
+| fast-and-furious | fast-and-furious-spy3 | Fast & Furious: Spy Racers — Season 3 | 0 | 0 | Pending |
+| fast-and-furious | fast-and-furious-spy4 | Fast & Furious: Spy Racers — Season 4 | 0 | 0 | Pending |
+| fast-and-furious | fast-and-furious-spy5 | Fast & Furious: Spy Racers — Season 5 | 0 | 0 | Pending |
+| fast-and-furious | fast-and-furious-spy6 | Fast & Furious: Spy Racers — Season 6 | 0 | 0 | Pending |
+| dune | dune-3 | Dune: Prophecy — Season 1 | 0 | 0 | Pending |
+| the-batman | the-batman-2 | The Penguin — Season 1 | 0 | 0 | Pending |
+| dcu | dcu-1 | Creature Commandos — Season 1 | 0 | 0 | Pending |
+| dcu | dcu-3 | Peacemaker — Season 2 | 0 | 0 | Pending |
+| dcu | dcu-5 | Lanterns — Season 1 | 0 | 0 | Pending |
+| pacific-rim | pacific-rim-3 | Pacific Rim: The Black — Season 1 | 0 | 0 | Pending |
+| pacific-rim | pacific-rim-4 | Pacific Rim: The Black — Season 2 | 0 | 0 | Pending |
+| defenders | defenders-1 | Daredevil — Season 1 | 13 | 13 | Existing references; further verification pending |
+| defenders | defenders-2 | Jessica Jones — Season 1 | 0 | 0 | Pending |
+| defenders | defenders-3 | Daredevil — Season 2 | 0 | 0 | Pending |
+| defenders | defenders-4 | Luke Cage — Season 1 | 0 | 0 | Pending |
+| defenders | defenders-5 | Iron Fist — Season 1 | 0 | 0 | Pending |
+| defenders | defenders-6 | The Defenders | 0 | 0 | Pending |
+| defenders | defenders-7 | The Punisher — Season 1 | 0 | 0 | Pending |
+| defenders | defenders-8 | Jessica Jones — Season 2 | 0 | 0 | Pending |
+| defenders | defenders-9 | Luke Cage — Season 2 | 0 | 0 | Pending |
+| defenders | defenders-10 | Iron Fist — Season 2 | 0 | 0 | Pending |
+| defenders | defenders-11 | Daredevil — Season 3 | 0 | 0 | Pending |
+| defenders | defenders-12 | The Punisher — Season 2 | 0 | 0 | Pending |
+| defenders | defenders-13 | Jessica Jones — Season 3 | 0 | 0 | Pending |
+| planet-classic | planet-classic-6 | Planet of the Apes — Season 1 | 0 | 0 | Pending |
+| planet-classic | planet-classic-7 | Return to the Planet of the Apes | 0 | 0 | Pending |
+| alien | alien-8 | Alien: Earth — Season 1 | 0 | 0 | Pending |
+| percy-jackson | percy-jackson-s1 | Percy Jackson and the Olympians — Season 1 | 8 | 8 | Existing references; further verification pending |
+| percy-jackson | percy-jackson-s2 | Percy Jackson and the Olympians — Season 2 | 8 | 8 | Existing references; further verification pending |
+| percy-jackson | percy-jackson-s3 | Percy Jackson and the Olympians — Season 3 | 8 | 8 | Existing references; further verification pending |
+| sonic | sonic-prime-1 | Sonic Prime — Season 1 | 0 | 0 | Pending |
+| sonic | sonic-prime-2 | Sonic Prime — Season 2 | 0 | 0 | Pending |
+| sonic | sonic-prime-3 | Sonic Prime — Season 3 | 0 | 0 | Pending |
+| sonic | sonic-knuckles | Knuckles | 0 | 0 | Pending |
+
+Total: 19 of 83 seasons have references, 64 remain pending; 239 episode IDs. Exact air dates are source-labelled; Andor season 1 weekly dates are derived from Lucasfilm's announced three-episode premiere and weekly Wednesday schedule, confirmed by Disney's finale announcement. No availability claim. Runtimes are distributor listing values. No season total runtime, external artwork, paid API or dependency. No progress schema changes.
