@@ -41,7 +41,7 @@ function row(g,e,i){
 
 const chronologyHref="/guides/star-wars/clone-wars";
 const episodeHref=e=>"/episode/"+encodeURIComponent(e.id);
-const episodeLabel=e=>"Season "+e.season+" · "+e.label+(e.name?" — "+e.name:"");
+const episodeLabel=e=>"Season "+e.season+" · "+e.label+(e.name&&e.name!==e.label?" — "+e.name:"");
 const sourceLinks=sources=>'<ul>'+sources.map((url,i)=>'<li>'+link(url,"Source "+(i+1)+" · "+new URL(url).hostname.replace(/^www\./,""))+'</li>').join("")+'</ul><p class="muted">Sources checked '+esc(checked)+'. External guides may contain spoilers.</p>';
 function episodeControl(ep){return '<label class="watch"><input type="checkbox" data-episode-watch="'+esc(ep.id)+'" disabled> Watched<span class="sr-only">: '+esc(episodeLabel(ep))+'</span></label>';}
 function statusControl(e){return '<label class="tracking-status">Viewing status <select data-view-status="'+esc(e.id)+'" disabled><option value="">Not set</option><option value="planned">Planned</option><option value="watching">Watching</option><option value="paused">Paused</option><option value="dropped">Dropped</option></select></label><p class="muted" data-title-progress="'+esc(e.id)+'" aria-live="polite"></p>';}
