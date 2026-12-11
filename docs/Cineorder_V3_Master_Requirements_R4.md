@@ -153,6 +153,46 @@ New requirement/change template: ID | date | exact owner wording | approval stat
 
 ---
 
+
+## R4.9 — Staging verification checkpoint (2026-12-11)
+
+**State: PARTIAL — build/deployment correlation and representative live content checks passed; billing and complete HTTP/browser validation remain open.** This checkpoint supersedes earlier R4 statements that the latest build and deployment were unverified. It does not close Step 12.14-F2.1 or authorize production.
+
+### Pinned evidence
+
+- GitHub main inspected: `b09397fcd5c8fa960d14958f14624711a8c5fe45` (R4 documentation checkpoint). Master file blob `f951bb12d004c08a377eb4e9bfc422fcc2b6078b`. Cloudflare Workers Builds trigger confirms GitHub repository akilatheekshana/cineorder-v3, branch main, root /, build command npm test && npm run build, deploy command npm run deploy; successful build `ec6cee99-e60a-4fc6-85e9-87fc01f18ac7`, stopped 2026-12-11 16:39:34.294 UTC.
+- Build logs: 601 lines, API reports not truncated; Node 22.24.0, Bun 1.4.4, cf 1.0.0, Vite 8.0.0, Cloudflare Vite plugin 2.0.0. Full Node regression suite 90 tests, 90 passed, 0 failed/cancelled/skipped/todo, duration 2911.90538 ms. Build and deploy success. Bundle 731.36 kB / gzip 122.46 kB; Worker upload 714.22 KiB / gzip 121.08 KiB; startup 35 ms. These are build/runtime measurements, not real-user web performance. No new independent local test run; evidence is actual Cloudflare CI logs for the pinned commit.
+- Cloudflare deployed version `daec16d4-e77d-4262-992d-5d06ac5cd064` (version number 32); deployment `cfe80c23-e387-4a5e-bd9a-bf3c23494679`, created 2026-12-11 16:39:31.82291 UTC; 100% traffic. Exact version ID appears in the build log. Previous F2.1-A commit ce121dd also passed 90/90 and deployed successfully (build d0521324-d87f-43b3-81aa-ea3eda55b907, version 3a7c0c7b-e2a2-4341-8ade-6a1d5cce2862). A historical F1 build failed before the subsequent fix; latest verified build passed.
+- Actual Worker settings: cineorder-v3-staging, compatibility date 2026-12-09, usage_model standard (not proof of billing plan), workers.dev enabled, previews_enabled false, no custom domains returned for this service, script routes reported null, bindings empty, Logpush false, tail consumers empty. Source config also disables observability. No account changes made. Billing subscriptions GET returned HTTP 403, missing Billing Read/Write permission. Free subscription and current quota headroom cannot be certified; request only Billing Read or owner dashboard evidence if needed. No paid service activated; no production or DNS changes.
+- Catalogue reporting correction: 40 total guide/destination records including the external Marvel destination; **39 local guides**, 328 watchable entries, 83 seasons. V2 had 27 local guides plus external Marvel. Local guide growth is 12/27 = 44.44%, not 48.1%; the earlier R4 local-count wording is superseded. 910 episode IDs and all source-audit counts unchanged.
+
+### Representative live smoke tests
+
+Fresh retrieval requested (maxAge 0) using Firecrawl against the public staging URL; content and reported HTTP status checked, no forms submitted or storage modified. Standard web retrieval could not access routes; local curl DNS resolution failed; alternate batch fetch timed out. These failures are tool/environment limitations, not proof of staging downtime.
+
+| Route | Observed | Evidence |
+|---|---|---|
+| / | 200 | Development preview, 39 local universes, 328 entries, 83 seasons |
+| /health | 200 | JSON status ok, environment staging |
+| /guides/star-wars.html | 200 | Guide, 43 entries, release/chronology controls |
+| /title/avatar-2 | 200 | Avatar: The Way of Water, source-labelled metadata |
+| /episode/defenders-1-ep1 | 200 | Into the Ring, independent episode tracking control and source-labelled runtime |
+| /search?q=A%20New%20Hope | 200 | One exact matching title |
+| /data-vault | 200 | Export, merge/replace, recovery/reset descriptions; no data changed |
+| /robots.txt | 200 | User-agent: * and Disallow: / |
+| /missing-r4-checkpoint | 404 | Custom staging not-found page |
+| /favicon.svg | Partial | Retriever reported SVG MIME type but cannot process SVG; actual status/body not independently captured |
+| /favicon.ico | Partial | Retriever reported SVG MIME type, consistent with expected redirect; original status/Location not captured |
+
+All seven retrieved HTML routes (including 404) report robots meta noindex,nofollow. Live raw X-Robots-Tag, CSP, Cache-Control, HEAD/405 and exact favicon redirect not independently captured; these are supported by source and passing worker regression tests, not direct HTTP evidence. No interactive browser, physical-device, accessibility or real user progress mutation tests were performed. No external episode source verification in this checkpoint. Firecrawl reported credit consumption for health; no paid website service or plan change made; connector quota/billing not independently audited.
+
+### Next action and change control
+
+The editorial Step 12.14-F2.1-B can proceed independently of billing read access and remaining live header/favicon checks; final staging gate G and production acceptance remain open. Owner can provide a screenshot of Workers Free subscription/usage (redact sensitive details) or authorize Billing Read only. Preserve all prior R4/R3 text and stable IDs. This documentation-only evidence update may trigger the existing automated staging build; the pinned verified build/version above predates the documentation commit, and does not certify a later deployment. No production, DNS, old repository, paid product or runtime changes authorized or performed.
+
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
