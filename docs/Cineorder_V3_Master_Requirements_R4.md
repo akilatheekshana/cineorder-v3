@@ -349,6 +349,16 @@ B9: all 74 existing Rebels records reviewed; 72 updated with 59 short original e
 
 ---
 
+## R4.26 — Phase 03 / Step 12.15B.10 Jurassic metadata and exact remaining gaps
+
+B9 verified: commit `8c8757a26dcc4177fba60ab7b4b515ed422294a0`, build `7a1d82c2-5003-4fda-ab66-9abce67c3b92`, completed 2026-12-11T19:44:54.223Z; 116/116 tests passed, zero failed/skipped/cancelled, staging deployment version `69dc7112-332d-4b6d-b137-08c644dab5d2`, 140.33 KiB gzip, 61 ms startup. No independent browser acceptance.
+
+B10: audited all 910 existing episode records. Before update, 69 summaries, 117 runtimes and 150 dates absent (336 fields). Reviewed 88 Jurassic episodes; 73 updated with 29 short original Chaos Theory summaries, 27 Camp Cretaceous rounded individually listed durations and 70 missing dates. Camp dates matched between directly opened TVmaze and TheTVDB seasonal listings; Chaos dates sourced from TVmaze individual guide. TheTVDB repeated 24-minute listings explicitly identified as rounded source-specific values, not playback measurement; prior BBFC measurements and other populated fields unchanged. No special added, no title or identity renumbering. All 88 existing Jurassic episode records now expected to have summary/runtime/date. Overall expected coverage 870 summaries, 820 runtimes, 830 dates of 910. Seven newly retrieved active URLs, 333 active / 306 retrieved / 27 unresolved across existing 100 episodes. No raw HTTP status or commercial licensing approval, no API integration or imported media.
+
+Exact remaining-field snapshot `docs/PHASE03-EPISODE-GAPS-B10.json`: 40 summary, 90 runtime, 80 date gaps = 210 fields across 32 parent seasons. Reconstructed from existing source modules and sequential additive merges; new regression independently compares snapshot with live catalogue objects. Snapshot represents B10 only; later batches may reduce counts. Coverage is presence, not factual assurance or commercial rights. Historical Jurassic missing-date test retained on original batch; new selected date and label checked. Two new tests, 118 expected total. Full CI and deployment pending. Next: verify B10; prioritize remaining gaps with reliable evidence (no invented values, no treating scheduled future episodes as released), then description and continuity reviews. No production, DNS, old repo, paid services or progress storage changes; owner manual QA deferred. Phase 03 remains open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
