@@ -21,11 +21,11 @@ test("pilot metadata is source-labelled and missing fields remain explicit",()=>
  assert.match(renderRoute("/title/star-wars-5").html,/Pending editorial review/);
  assert.match(renderRoute("/title/star-wars-obi").html,/\/episode\/star-wars-obi-ep6/);
 });
-test("chronology and episode routes link correctly without creating watched IDs",()=>{
+test("chronology and episode routes preserve parent IDs and expose separate episode controls",()=>{
  const h=renderRoute("/guides/star-wars/clone-wars").html;assert.equal((h.match(/class="entry"/g)||[]).length,134);
- assert.match(h,/\/title\/star-wars-cw-film/);assert.match(h,/\/episode\/star-wars-cw2-ep16/);assert.doesNotMatch(h,/data-watch=/);
+ assert.match(h,/\/title\/star-wars-cw-film/);assert.match(h,/\/episode\/star-wars-cw2-ep16/);assert.match(h,/data-watch="star-wars-cw-film"/);assert.equal((h.match(/data-episode-watch=/g)||[]).length,133);
  assert.match(renderRoute("/guides/star-wars.html",{order:"chronological"}).html,/\/guides\/star-wars\/clone-wars/);
- for(const e of episodes){const r=renderRoute("/episode/"+e.id);assert.equal(r.status,200);assert.ok(r.html.includes('/title/'+e.parentId));assert.doesNotMatch(r.html,/data-watch=/);}
+ for(const e of episodes){const r=renderRoute("/episode/"+e.id);assert.equal(r.status,200);assert.ok(r.html.includes('/title/'+e.parentId));assert.doesNotMatch(r.html,/data-watch=/);assert.ok(r.html.includes('data-episode-watch="'+e.id+'"'));}
  assert.equal(renderRoute("/episode/star-wars-cw1-ep999").status,404);
 });
 test("new dynamic routes retain staging security and read-only methods",()=>{
@@ -49,10 +49,10 @@ test("all Clone Wars broadcast entries now have names and preserve original IDs 
  const h=renderRoute("/guides/star-wars/clone-wars").html;
  assert.match(h,/Cat and Mouse/);assert.match(h,/Victory and Death/);assert.match(h,/data-universe="star-wars"/);
 });
-test("Daredevil season one has 13 read-only episode references and named broadcast links",()=>{
+test("Daredevil season one has 13 separately trackable episode references and named broadcast links",()=>{
  const eps=episodesFor("defenders-1");assert.equal(eps.length,13);assert.equal(eps[0].name,"Into the Ring");assert.equal(eps[12].name,"Daredevil");
  const season=renderRoute("/title/defenders-1").html;assert.match(season,/data-watch="defenders-1"/);assert.match(season,/\/episode\/defenders-1-ep13/);
- for(const e of eps){const r=renderRoute("/episode/"+e.id);assert.equal(r.status,200);assert.ok(r.html.includes("/title/defenders-1"));assert.doesNotMatch(r.html,/data-watch=/);}
+ for(const e of eps){const r=renderRoute("/episode/"+e.id);assert.equal(r.status,200);assert.ok(r.html.includes("/title/defenders-1"));assert.doesNotMatch(r.html,/data-watch=/);assert.ok(r.html.includes('data-episode-watch="'+e.id+'"'));}
 });
 test("selected episode facts render with attribution and explicit missing fields",()=>{
  const clone=renderRoute("/episode/star-wars-cw2-ep16").html;assert.match(clone,/Cat and Mouse/);assert.match(clone,/cat-and-mouse-episode-guide/);
