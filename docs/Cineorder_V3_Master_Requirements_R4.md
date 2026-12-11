@@ -481,6 +481,14 @@ D5 reviewed three guides (14 existing films). Directly retrieved Entertainment W
 
 ---
 
+## R4.42 — Phase 03 / Step 12.15D.6 Avatar, Mummy and Narnia
+
+D5 verified: Cloudflare build 93790454-9d87-4aa5-9f15-cffabe342098 for e04d398376a7f1a3b8733a60f5adce79aa39e428; 144/144 passed, zero failed/skipped, staging version 82cc7738-d29d-497f-b3f7-6cfefc331a6c, 152.58 KiB gzip, 47 ms startup.
+
+D6 reviewed three existing guides (nine films) using 12 directly retrieved official sources: three 20th Century Studios Avatar film listings and Avatar.com continuation article; three Universal Mummy title listings and trilogy collection; two Disney Narnia film listings, 20th Century Studios Dawn Treader listing and D23 Prince Caspian reference. Added chronology evidence and scope notes; all three release and story sequences retained. Avatar future release schedules not reverified; Mummy scope clarified as the released 1999–2008 trilogy, without asserting future sequel canon; Narnia film order distinguished from book chronology. No precise fictional dates added to metadata. Existing catalogue IDs, episodes, 24 branch routes, progress schema and approved scope preserved. Three additional deterministic tests, 147 expected; CI and staging verification pending. D-series limited source-based review coverage 15/39, not a full canon certification. No media imported, commercial licensing claim, production, DNS or paid services. Manual browser QA remains deferred. Next: verify D6 and continue franchise continuity review.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

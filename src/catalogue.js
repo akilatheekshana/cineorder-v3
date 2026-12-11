@@ -1784,7 +1784,18 @@ export default [
         "year": 2029,
         "note": "Planned; dates may change."
       }
-    ]
+    ],
+    "chronNote": "Follow the three released films in sequence. The Way of Water takes place more than a decade after Avatar; Fire and Ash continues the Sully family's story after the second film. Future projects are outside this released-film route.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "The 20th Century Studios film listings establish the original Pandora adventure and the later family storyline. The official Avatar.com July 28, 2025 editorial explicitly identifies Fire and Ash as the third film and a continuation of The Way of Water. No exact fictional year for the sequels or future release schedule is established by this review.",
+      "sources": [
+        "https://www.20thcenturystudios.com/movies/avatar",
+        "https://www.20thcenturystudios.com/movies/avatar-the-way-of-water",
+        "https://www.20thcenturystudios.com/movies/avatar-fire-and-ash",
+        "https://www.avatar.com/news/explore-a-new-corner-of-pandora-in-the-first-avatar-fire-and-ash-trailer"
+      ]
+    }
   },
   {
     "id": "dune",
@@ -3095,7 +3106,7 @@ export default [
     "name": "The Mummy",
     "category": "Adventure",
     "tagline": "Ancient mysteries and the O’Connell family’s adventures.",
-    "scope": "The Brendan Fraser theatrical trilogy only. Earlier monster films, the 2017 reboot and Scorpion King spin-offs are excluded.",
+    "scope": "The released 1999–2008 Brendan Fraser theatrical trilogy only. Earlier monster films, the 2017 reboot, Scorpion King spin-offs and future projects are excluded.",
     "entries": [
       {
         "id": "the-mummy-1",
@@ -3124,12 +3135,22 @@ export default [
       1,
       2
     ],
-    "chronNote": "Follow the selected theatrical sequence in release order.",
+    "chronNote": "Watch the three O'Connell family adventures in release order. Ancient backstories do not determine the viewing sequence. This route covers the selected 1999–2008 trilogy, not every Mummy film.",
     "sources": [
       "https://www.universalpicturesathome.com/movies/the-mummy-1999",
       "https://www.universalpicturesathome.com/movies/the-mummy-returns",
       "https://www.universalpicturesathome.com/movies/the-mummy-tomb-of-the-dragon-emperor"
-    ]
+    ],
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Universal's official trilogy collection identifies these three films as one collection. The individual synopses follow Rick and Evelyn's first adventure, their later family adventure and the O'Connell family's encounters in China. This supports the selected narrative sequence. No precise fictional dates, spin-off placements or future sequel canon are certified.",
+      "sources": [
+        "https://www.universalpicturesathome.com/movies/the-mummy-1999",
+        "https://www.universalpicturesathome.com/movies/the-mummy-returns",
+        "https://www.universalpicturesathome.com/movies/the-mummy-tomb-of-the-dragon-emperor",
+        "https://www.universalpicturesathome.com/movies/the-mummy-trilogy"
+      ]
+    }
   },
   {
     "id": "narnia",
@@ -3165,12 +3186,22 @@ export default [
       1,
       2
     ],
-    "chronNote": "Follow the selected theatrical sequence in release order.",
+    "chronNote": "Follow the selected three films in release order. Prince Caspian follows the Pevensies' first visit, and The Voyage of the Dawn Treader follows Caspian's story. Time passes differently in Narnia; do not sort by book chronology.",
     "sources": [
       "https://movies.disney.com/the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe",
       "https://movies.disney.com/the-chronicles-of-narnia-prince-caspian",
       "https://family.20thcenturystudios.com/movies/the-chronicles-of-narnia-the-voyage-of-the-dawn-treader"
-    ]
+    ],
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Disney's D23 reference identifies Prince Caspian as the second film, with the children returning one Earth year after their earlier visit while 1,300 years have passed in Narnia. The 20th Century Studios listing describes Lucy and Edmund returning to join Caspian on the Dawn Treader. These sources support the existing film sequence, not an exhaustive chronology of the books or other adaptations.",
+      "sources": [
+        "https://movies.disney.com/the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe",
+        "https://movies.disney.com/the-chronicles-of-narnia-prince-caspian",
+        "https://family.20thcenturystudios.com/movies/the-chronicles-of-narnia-the-voyage-of-the-dawn-treader",
+        "https://d23.com/a-to-z/chronicles-of-narnia-the-prince-caspian-film/"
+      ]
+    }
   },
   {
     "id": "terminator",
