@@ -43,3 +43,6 @@ Discrepancy decisions: Monarch S1 Prime Video US-facing dates/runtimes remain so
 Date handling: Percy S2 and S3 E1–E6 now say reported US airdate (TVmaze guide, Disney+ schedule corroborates); Percy S3 E7–E8 remain announced Dec 11 schedule dates with no runtimes and availability unverified. Peacemaker S1 dates are reported US release dates from TV Guide, corroborated by HBO Max schedule. Monarch S1 Prime Video US-facing dates remain labelled against Apple TV Friday dates. The Liberator original broadcast date remains disputed and blank.
 
 Final catalogue coverage: 559/910 summaries, 367/910 runtimes, 346/910 dates. Active source ledger: 283 URLs; statuses {"retrieved":261,"limited_content":9,"indexed_direct_unavailable":12,"requested_no_result":1}. Unresolved: 22 URLs across 94 episodes; raw HTTP statuses remain unmeasured. No production/DNS/old repository/paid service changes.
+
+
+Final CI/staging verification is pending after test deduplication and the Percy Jackson availability-label wording correction. The first implementation build passed 97/97 tests and deployed to staging; the final gate will rerun the suite and independently check the resulting staging version.

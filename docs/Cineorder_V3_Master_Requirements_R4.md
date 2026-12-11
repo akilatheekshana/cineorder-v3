@@ -221,6 +221,18 @@ Pinned input: `b907336e8e2ed1de8b44feb8c8012a00ed07bb8f`. Next E: final catalogu
 
 ---
 
+## R4.13 — Step 12.14-F2.1-E final catalogue correction pass
+
+**Catalogue correction committed; final regression and staging verification pending.** Input catalogue: `d5bd5002c985ab39afa9a47c5da7ec5388526278`; catalogue commit: `c02d848a7759ebbf1f47aaafca699f23fc18de07`. Scope: all 910 episode records, 83 sequential season groups, 283 active source URLs. Exact source URL-to-episode-ID mapping comparison reports zero mismatches. All 910 IDs and sequence positions are preserved. Every populated runtime/date retains a source label and mapped source reference.
+
+Corrections: added five Peacemaker S1 runtimes (E3 39m, E4 47m, E5 42m, E7 39m from TV Guide US, E8 39m from Apple TV US); added Fast & Furious: Spy Racers S3 E4 date (26 Dec 2020); withheld unsupported Planet of the Apes animated S7 E1 runtime because the only exact-duration IAD entry remains unrecovered. Percy Jackson S2 and S3 E1–E6 dates are labelled reported US airdates; S3 E7–E8 remain announced schedule dates with availability and runtimes unverified. Peacemaker S1 dates are labelled US release dates from TV Guide, corroborated by HBO Max schedule.
+
+Regional/edition discrepancies remain explicit: Monarch S1 Prime Video US-facing dates/runtimes versus Apple TV/TVDB; Sonic Prime BBFC versus Apple/TVDB; Spy Racers Apple/TV Guide versus TVmaze; Peacemaker E7 Apple regional 37/39m and E8 Apple US 39m versus TV Guide 45m. The three D2 runtime-withholding restrictions remain unchanged. The Liberator date remains withheld. Raw HTTP statuses are not measured; 22 source URLs remain limited or directly unavailable across 94 mapped episodes. No production, DNS, old repository, progress schema or paid-service changes.
+
+Coverage after correction: 559 summaries, 367 runtimes, 346 dates. The first build passed 97/97 tests and deployed to staging; duplicate test declarations and the final schedule-label assertion are being cleaned up for the final run.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

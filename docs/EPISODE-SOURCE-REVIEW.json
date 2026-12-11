@@ -20,8 +20,8 @@
   },
   "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.",
   "reconciliation": {
-    "step": "12.14-F2.1-E (final catalogue claim/source review; CI pending)",
-    "catalogueCommit": "d5bd5002c985ab39afa9a47c5da7ec5388526278",
+    "step": "12.14-F2.1-E (catalogue changes committed; final regression/staging verification pending)",
+    "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
@@ -371,6 +371,17 @@
           "reason": "The Liberator's original broadcast date remains disputed; produced/broadcast records differ."
         }
       ]
+    },
+    "verification": {
+      "codeCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
+      "firstBuild": {
+        "id": "7fb34f73-0e40-4441-a11e-668d01e66a42",
+        "testsPassed": 97,
+        "testsTotal": 97,
+        "stagingVersion": "ea705859-ff86-44b8-a979-911fe4478fa9",
+        "trafficPercentage": 100
+      },
+      "finalBuildPending": true
     }
   },
   "rows": [
