@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 318,
+  "currentDistinctUrls": 326,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,28 +13,28 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 291,
+    "retrieved": 299,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.; 12.15B.8: 40 Resistance records reviewed; 34 original short summaries, 38 individually listed durations; two premiere runtimes withheld.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.; 12.15B.8: 40 Resistance records reviewed; 34 original short summaries, 38 individually listed durations; two premiere runtimes withheld.; 12.15B.9: Rebels 74 records reviewed, 72 updated with 59 original summaries, 72 source-specific runtimes and six reported Disney XD broadcast dates.",
   "reconciliation": {
-    "step": "12.15B.8 (Resistance summaries and individual durations; CI pending)",
+    "step": "12.15B.9 (Rebels metadata; CI pending)",
     "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 322,
+    "totalLedgerRecords": 330,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 61,
+    "newActiveUrls": 69,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 291,
+      "retrieved": 299,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -795,6 +795,50 @@
       ],
       "dateDiscrepancies": "TV Guide lists Oct 7 for Triple Dark and Fuel for Fire, TVmaze Oct 14 and 21; existing TVmaze-labelled dates preserved and flagged for review.",
       "limitations": "S1 single-story durations TV Guide; S2 individual Disney+ order TheTVDB; TV Guide 22-minute alternative for E1–17 explicitly labelled. No division of combined runtime; original brief descriptions based on existing TVmaze and newly inspected sources."
+    },
+    "phase03B9": {
+      "previous": {
+        "currentDistinctUrls": 318,
+        "currentStatus": {
+          "retrieved": 291,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 322
+      },
+      "episodesReviewed": 74,
+      "episodesUpdated": 72,
+      "added": {
+        "summaries": 59,
+        "runtimes": 72,
+        "dates": 6
+      },
+      "coverage": {
+        "summaries": 841,
+        "runtimes": 793,
+        "dates": 760
+      },
+      "newSourceUrls": [
+        "https://thetvdb.com/series/star-wars-rebels/seasons/official/1",
+        "https://www.tvguide.com/tvshows/star-wars-rebels/episodes-season-1/1000058984/",
+        "https://www.tvguide.com/tvshows/star-wars-rebels/episodes-season-2/1000058984/",
+        "https://thetvdb.com/series/star-wars-rebels/seasons/official/2",
+        "https://www.tvguide.com/tvshows/star-wars-rebels/episodes-season-3/1000058984/",
+        "https://thetvdb.com/series/star-wars-rebels/seasons/official/3",
+        "https://thetvdb.com/series/star-wars-rebels/seasons/official/4",
+        "https://www.tvguide.com/tvshows/star-wars-rebels/episodes-season-4/1000058984/"
+      ],
+      "remaining": [
+        "star-wars-reb1-ep1 runtime/date",
+        "star-wars-reb1-ep2 summary/runtime/date"
+      ],
+      "dateResolution": "S4 E1–6 reported Disney XD broadcast dates selected: TV Guide and TheTVDB agree Oct 16, 23, 30; TVmaze reports Oct 15, 22, 29. No earliest-release claim; old conflicting evidence retained.",
+      "runtimePolicy": "TheTVDB aired-order values selected where individual records align; TV Guide separate S2/S3 premiere parts and combined S4 finale selected, not inferred by splitting. S4 finale TV Guide 47 vs TheTVDB 25+25; TVmaze combined 60-minute slot. S1 combined premiere TV Guide 42, TVmaze 60; no separate duration assigned.",
+      "comparisonAttempts": [
+        "TheTVDB alternate order seasons 1–4 direct open inaccessible",
+        "Disney+ en-as direct open inaccessible; no split S1 premiere facts imported"
+      ]
     }
   },
   "rows": [
@@ -15158,6 +15202,502 @@
         ],
         "limitations": [
           "Edition-specific source listing, not verified playback duration. No raw HTTP status or commercial reuse approval; no API or media imported."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/star-wars-rebels/seasons/official/1",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 13,
+      "currentEpisodeIds": [
+        "star-wars-reb1-ep10",
+        "star-wars-reb1-ep11",
+        "star-wars-reb1-ep12",
+        "star-wars-reb1-ep13",
+        "star-wars-reb1-ep14",
+        "star-wars-reb1-ep15",
+        "star-wars-reb1-ep3",
+        "star-wars-reb1-ep4",
+        "star-wars-reb1-ep5",
+        "star-wars-reb1-ep6",
+        "star-wars-reb1-ep7",
+        "star-wars-reb1-ep8",
+        "star-wars-reb1-ep9"
+      ],
+      "review": {
+        "step": "12.15B.9",
+        "reviewed": "2026-12-12",
+        "method": "Direct public seasonal listing inspected; manually aligned by title and split/combined story identity",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-reb1-ep10",
+              "star-wars-reb1-ep11",
+              "star-wars-reb1-ep12",
+              "star-wars-reb1-ep13",
+              "star-wars-reb1-ep14",
+              "star-wars-reb1-ep15",
+              "star-wars-reb1-ep3",
+              "star-wars-reb1-ep4",
+              "star-wars-reb1-ep5",
+              "star-wars-reb1-ep6",
+              "star-wars-reb1-ep7",
+              "star-wars-reb1-ep8",
+              "star-wars-reb1-ep9"
+            ],
+            "observation": "Aired-order individual runtimes selected where titles align. Season 4 first six Disney XD dates agree with TV Guide; season 4 finale split into two 25-minute entries, not used as combined runtime."
+          }
+        ],
+        "limitations": [
+          "Source-specific listing, not verified playback duration. TV Guide and TheTVDB differ by one minute for selected episodes; labels distinguish discrepancies.",
+          "No raw HTTP status, commercial reuse approval, API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/star-wars-rebels/episodes-season-1/1000058984/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 13,
+      "currentEpisodeIds": [
+        "star-wars-reb1-ep10",
+        "star-wars-reb1-ep11",
+        "star-wars-reb1-ep12",
+        "star-wars-reb1-ep13",
+        "star-wars-reb1-ep14",
+        "star-wars-reb1-ep15",
+        "star-wars-reb1-ep3",
+        "star-wars-reb1-ep4",
+        "star-wars-reb1-ep5",
+        "star-wars-reb1-ep6",
+        "star-wars-reb1-ep7",
+        "star-wars-reb1-ep8",
+        "star-wars-reb1-ep9"
+      ],
+      "review": {
+        "step": "12.15B.9",
+        "reviewed": "2026-12-12",
+        "method": "Direct public seasonal listing inspected; manually aligned by title and split/combined story identity",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-reb1-ep10",
+              "star-wars-reb1-ep11",
+              "star-wars-reb1-ep12",
+              "star-wars-reb1-ep13",
+              "star-wars-reb1-ep14",
+              "star-wars-reb1-ep15",
+              "star-wars-reb1-ep3",
+              "star-wars-reb1-ep4",
+              "star-wars-reb1-ep5",
+              "star-wars-reb1-ep6",
+              "star-wars-reb1-ep7",
+              "star-wars-reb1-ep8",
+              "star-wars-reb1-ep9"
+            ],
+            "observation": "Individual title and story premise listings inspected. Alternate duration comparison, including separately listed S2/S3 premiere parts and the 47-minute S4 combined finale; S1 combined premiere excluded."
+          }
+        ],
+        "limitations": [
+          "Source-specific listing, not verified playback duration. TV Guide and TheTVDB differ by one minute for selected episodes; labels distinguish discrepancies.",
+          "No raw HTTP status, commercial reuse approval, API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/star-wars-rebels/episodes-season-2/1000058984/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 22,
+      "currentEpisodeIds": [
+        "star-wars-reb2-ep1",
+        "star-wars-reb2-ep10",
+        "star-wars-reb2-ep11",
+        "star-wars-reb2-ep12",
+        "star-wars-reb2-ep13",
+        "star-wars-reb2-ep14",
+        "star-wars-reb2-ep15",
+        "star-wars-reb2-ep16",
+        "star-wars-reb2-ep17",
+        "star-wars-reb2-ep18",
+        "star-wars-reb2-ep19",
+        "star-wars-reb2-ep2",
+        "star-wars-reb2-ep20",
+        "star-wars-reb2-ep21",
+        "star-wars-reb2-ep22",
+        "star-wars-reb2-ep3",
+        "star-wars-reb2-ep4",
+        "star-wars-reb2-ep5",
+        "star-wars-reb2-ep6",
+        "star-wars-reb2-ep7",
+        "star-wars-reb2-ep8",
+        "star-wars-reb2-ep9"
+      ],
+      "review": {
+        "step": "12.15B.9",
+        "reviewed": "2026-12-12",
+        "method": "Direct public seasonal listing inspected; manually aligned by title and split/combined story identity",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-reb2-ep1",
+              "star-wars-reb2-ep10",
+              "star-wars-reb2-ep11",
+              "star-wars-reb2-ep12",
+              "star-wars-reb2-ep13",
+              "star-wars-reb2-ep14",
+              "star-wars-reb2-ep15",
+              "star-wars-reb2-ep16",
+              "star-wars-reb2-ep17",
+              "star-wars-reb2-ep18",
+              "star-wars-reb2-ep19",
+              "star-wars-reb2-ep2",
+              "star-wars-reb2-ep20",
+              "star-wars-reb2-ep21",
+              "star-wars-reb2-ep22",
+              "star-wars-reb2-ep3",
+              "star-wars-reb2-ep4",
+              "star-wars-reb2-ep5",
+              "star-wars-reb2-ep6",
+              "star-wars-reb2-ep7",
+              "star-wars-reb2-ep8",
+              "star-wars-reb2-ep9"
+            ],
+            "observation": "Individual title and story premise listings inspected. Alternate duration comparison, including separately listed S2/S3 premiere parts and the 47-minute S4 combined finale; S1 combined premiere excluded."
+          }
+        ],
+        "limitations": [
+          "Source-specific listing, not verified playback duration. TV Guide and TheTVDB differ by one minute for selected episodes; labels distinguish discrepancies.",
+          "No raw HTTP status, commercial reuse approval, API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/star-wars-rebels/seasons/official/2",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 20,
+      "currentEpisodeIds": [
+        "star-wars-reb2-ep10",
+        "star-wars-reb2-ep11",
+        "star-wars-reb2-ep12",
+        "star-wars-reb2-ep13",
+        "star-wars-reb2-ep14",
+        "star-wars-reb2-ep15",
+        "star-wars-reb2-ep16",
+        "star-wars-reb2-ep17",
+        "star-wars-reb2-ep18",
+        "star-wars-reb2-ep19",
+        "star-wars-reb2-ep20",
+        "star-wars-reb2-ep21",
+        "star-wars-reb2-ep22",
+        "star-wars-reb2-ep3",
+        "star-wars-reb2-ep4",
+        "star-wars-reb2-ep5",
+        "star-wars-reb2-ep6",
+        "star-wars-reb2-ep7",
+        "star-wars-reb2-ep8",
+        "star-wars-reb2-ep9"
+      ],
+      "review": {
+        "step": "12.15B.9",
+        "reviewed": "2026-12-12",
+        "method": "Direct public seasonal listing inspected; manually aligned by title and split/combined story identity",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-reb2-ep10",
+              "star-wars-reb2-ep11",
+              "star-wars-reb2-ep12",
+              "star-wars-reb2-ep13",
+              "star-wars-reb2-ep14",
+              "star-wars-reb2-ep15",
+              "star-wars-reb2-ep16",
+              "star-wars-reb2-ep17",
+              "star-wars-reb2-ep18",
+              "star-wars-reb2-ep19",
+              "star-wars-reb2-ep20",
+              "star-wars-reb2-ep21",
+              "star-wars-reb2-ep22",
+              "star-wars-reb2-ep3",
+              "star-wars-reb2-ep4",
+              "star-wars-reb2-ep5",
+              "star-wars-reb2-ep6",
+              "star-wars-reb2-ep7",
+              "star-wars-reb2-ep8",
+              "star-wars-reb2-ep9"
+            ],
+            "observation": "Aired-order individual runtimes selected where titles align. Season 4 first six Disney XD dates agree with TV Guide; season 4 finale split into two 25-minute entries, not used as combined runtime."
+          }
+        ],
+        "limitations": [
+          "Source-specific listing, not verified playback duration. TV Guide and TheTVDB differ by one minute for selected episodes; labels distinguish discrepancies.",
+          "No raw HTTP status, commercial reuse approval, API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/star-wars-rebels/episodes-season-3/1000058984/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 22,
+      "currentEpisodeIds": [
+        "star-wars-reb3-ep1",
+        "star-wars-reb3-ep10",
+        "star-wars-reb3-ep11",
+        "star-wars-reb3-ep12",
+        "star-wars-reb3-ep13",
+        "star-wars-reb3-ep14",
+        "star-wars-reb3-ep15",
+        "star-wars-reb3-ep16",
+        "star-wars-reb3-ep17",
+        "star-wars-reb3-ep18",
+        "star-wars-reb3-ep19",
+        "star-wars-reb3-ep2",
+        "star-wars-reb3-ep20",
+        "star-wars-reb3-ep21",
+        "star-wars-reb3-ep22",
+        "star-wars-reb3-ep3",
+        "star-wars-reb3-ep4",
+        "star-wars-reb3-ep5",
+        "star-wars-reb3-ep6",
+        "star-wars-reb3-ep7",
+        "star-wars-reb3-ep8",
+        "star-wars-reb3-ep9"
+      ],
+      "review": {
+        "step": "12.15B.9",
+        "reviewed": "2026-12-12",
+        "method": "Direct public seasonal listing inspected; manually aligned by title and split/combined story identity",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-reb3-ep1",
+              "star-wars-reb3-ep10",
+              "star-wars-reb3-ep11",
+              "star-wars-reb3-ep12",
+              "star-wars-reb3-ep13",
+              "star-wars-reb3-ep14",
+              "star-wars-reb3-ep15",
+              "star-wars-reb3-ep16",
+              "star-wars-reb3-ep17",
+              "star-wars-reb3-ep18",
+              "star-wars-reb3-ep19",
+              "star-wars-reb3-ep2",
+              "star-wars-reb3-ep20",
+              "star-wars-reb3-ep21",
+              "star-wars-reb3-ep22",
+              "star-wars-reb3-ep3",
+              "star-wars-reb3-ep4",
+              "star-wars-reb3-ep5",
+              "star-wars-reb3-ep6",
+              "star-wars-reb3-ep7",
+              "star-wars-reb3-ep8",
+              "star-wars-reb3-ep9"
+            ],
+            "observation": "Individual title and story premise listings inspected. Alternate duration comparison, including separately listed S2/S3 premiere parts and the 47-minute S4 combined finale; S1 combined premiere excluded."
+          }
+        ],
+        "limitations": [
+          "Source-specific listing, not verified playback duration. TV Guide and TheTVDB differ by one minute for selected episodes; labels distinguish discrepancies.",
+          "No raw HTTP status, commercial reuse approval, API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/star-wars-rebels/seasons/official/3",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 20,
+      "currentEpisodeIds": [
+        "star-wars-reb3-ep10",
+        "star-wars-reb3-ep11",
+        "star-wars-reb3-ep12",
+        "star-wars-reb3-ep13",
+        "star-wars-reb3-ep14",
+        "star-wars-reb3-ep15",
+        "star-wars-reb3-ep16",
+        "star-wars-reb3-ep17",
+        "star-wars-reb3-ep18",
+        "star-wars-reb3-ep19",
+        "star-wars-reb3-ep20",
+        "star-wars-reb3-ep21",
+        "star-wars-reb3-ep22",
+        "star-wars-reb3-ep3",
+        "star-wars-reb3-ep4",
+        "star-wars-reb3-ep5",
+        "star-wars-reb3-ep6",
+        "star-wars-reb3-ep7",
+        "star-wars-reb3-ep8",
+        "star-wars-reb3-ep9"
+      ],
+      "review": {
+        "step": "12.15B.9",
+        "reviewed": "2026-12-12",
+        "method": "Direct public seasonal listing inspected; manually aligned by title and split/combined story identity",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-reb3-ep10",
+              "star-wars-reb3-ep11",
+              "star-wars-reb3-ep12",
+              "star-wars-reb3-ep13",
+              "star-wars-reb3-ep14",
+              "star-wars-reb3-ep15",
+              "star-wars-reb3-ep16",
+              "star-wars-reb3-ep17",
+              "star-wars-reb3-ep18",
+              "star-wars-reb3-ep19",
+              "star-wars-reb3-ep20",
+              "star-wars-reb3-ep21",
+              "star-wars-reb3-ep22",
+              "star-wars-reb3-ep3",
+              "star-wars-reb3-ep4",
+              "star-wars-reb3-ep5",
+              "star-wars-reb3-ep6",
+              "star-wars-reb3-ep7",
+              "star-wars-reb3-ep8",
+              "star-wars-reb3-ep9"
+            ],
+            "observation": "Aired-order individual runtimes selected where titles align. Season 4 first six Disney XD dates agree with TV Guide; season 4 finale split into two 25-minute entries, not used as combined runtime."
+          }
+        ],
+        "limitations": [
+          "Source-specific listing, not verified playback duration. TV Guide and TheTVDB differ by one minute for selected episodes; labels distinguish discrepancies.",
+          "No raw HTTP status, commercial reuse approval, API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/star-wars-rebels/seasons/official/4",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 15,
+      "currentEpisodeIds": [
+        "star-wars-reb4-ep1",
+        "star-wars-reb4-ep10",
+        "star-wars-reb4-ep11",
+        "star-wars-reb4-ep12",
+        "star-wars-reb4-ep13",
+        "star-wars-reb4-ep14",
+        "star-wars-reb4-ep15",
+        "star-wars-reb4-ep2",
+        "star-wars-reb4-ep3",
+        "star-wars-reb4-ep4",
+        "star-wars-reb4-ep5",
+        "star-wars-reb4-ep6",
+        "star-wars-reb4-ep7",
+        "star-wars-reb4-ep8",
+        "star-wars-reb4-ep9"
+      ],
+      "review": {
+        "step": "12.15B.9",
+        "reviewed": "2026-12-12",
+        "method": "Direct public seasonal listing inspected; manually aligned by title and split/combined story identity",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-reb4-ep1",
+              "star-wars-reb4-ep10",
+              "star-wars-reb4-ep11",
+              "star-wars-reb4-ep12",
+              "star-wars-reb4-ep13",
+              "star-wars-reb4-ep14",
+              "star-wars-reb4-ep15",
+              "star-wars-reb4-ep2",
+              "star-wars-reb4-ep3",
+              "star-wars-reb4-ep4",
+              "star-wars-reb4-ep5",
+              "star-wars-reb4-ep6",
+              "star-wars-reb4-ep7",
+              "star-wars-reb4-ep8",
+              "star-wars-reb4-ep9"
+            ],
+            "observation": "Aired-order individual runtimes selected where titles align. Season 4 first six Disney XD dates agree with TV Guide; season 4 finale split into two 25-minute entries, not used as combined runtime."
+          }
+        ],
+        "limitations": [
+          "Source-specific listing, not verified playback duration. TV Guide and TheTVDB differ by one minute for selected episodes; labels distinguish discrepancies.",
+          "No raw HTTP status, commercial reuse approval, API integration or imported media."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/star-wars-rebels/episodes-season-4/1000058984/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 15,
+      "currentEpisodeIds": [
+        "star-wars-reb4-ep1",
+        "star-wars-reb4-ep10",
+        "star-wars-reb4-ep11",
+        "star-wars-reb4-ep12",
+        "star-wars-reb4-ep13",
+        "star-wars-reb4-ep14",
+        "star-wars-reb4-ep15",
+        "star-wars-reb4-ep2",
+        "star-wars-reb4-ep3",
+        "star-wars-reb4-ep4",
+        "star-wars-reb4-ep5",
+        "star-wars-reb4-ep6",
+        "star-wars-reb4-ep7",
+        "star-wars-reb4-ep8",
+        "star-wars-reb4-ep9"
+      ],
+      "review": {
+        "step": "12.15B.9",
+        "reviewed": "2026-12-12",
+        "method": "Direct public seasonal listing inspected; manually aligned by title and split/combined story identity",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-reb4-ep1",
+              "star-wars-reb4-ep10",
+              "star-wars-reb4-ep11",
+              "star-wars-reb4-ep12",
+              "star-wars-reb4-ep13",
+              "star-wars-reb4-ep14",
+              "star-wars-reb4-ep15",
+              "star-wars-reb4-ep2",
+              "star-wars-reb4-ep3",
+              "star-wars-reb4-ep4",
+              "star-wars-reb4-ep5",
+              "star-wars-reb4-ep6",
+              "star-wars-reb4-ep7",
+              "star-wars-reb4-ep8",
+              "star-wars-reb4-ep9"
+            ],
+            "observation": "Individual title and story premise listings inspected. Alternate duration comparison, including separately listed S2/S3 premiere parts and the 47-minute S4 combined finale; S1 combined premiere excluded."
+          }
+        ],
+        "limitations": [
+          "Source-specific listing, not verified playback duration. TV Guide and TheTVDB differ by one minute for selected episodes; labels distinguish discrepancies.",
+          "No raw HTTP status, commercial reuse approval, API integration or imported media."
         ]
       }
     }
