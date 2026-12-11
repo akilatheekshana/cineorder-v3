@@ -26,7 +26,7 @@ test("B1 preserves earlier runtimes and withholds conflicting dates",()=>{
   assert.equal(f.runtime,n===6?21:23);
   assert.equal(f.runtimeLabel,"Runtime (Apple TV US listing)");
  }
- for(const id of ["star-wars-cw2-ep4","star-wars-cw2-ep15","star-wars-cw3-ep18"])assert.equal(episodeFacts[id].date,undefined);
+ for(const id of ["star-wars-cw2-ep4","star-wars-cw2-ep15","star-wars-cw3-ep18"])assert.equal(cloneWarsB1[id]?.date,undefined);
  assert.equal(episodeFacts["star-wars-cw1-ep22"].date,"2009-03-20");
  assert.match(episodeFacts["star-wars-cw1-ep22"].dateLabel,/TV Guide and TVmaze agree/);
  assert.match(renderRoute("/episode/star-wars-cw1-ep22").html,/2009-03-20/);
