@@ -307,6 +307,14 @@ B4 reviewed the remaining ten original Netflix Defenders seasons (122 episodes),
 
 ---
 
+## R4.21 — Phase 03 / Step 12.15B.5 Rebels and Resistance dates; B4 regression repair
+
+B4 build `2156422b-631c-48e7-851a-6a36dbc168ca` for `036a32a24d37445022d30778817d808586f0cd1c` stopped 2026-12-11T19:20:12.575Z, failed with 105/106 tests passing. Historical Defenders test expected Luke Cage S2 E1 runtime absent; B4 added 56 minutes. Test now requires 56 and TVmaze label, and preserves missing-runtime safeguard on S2 E3. All backup/merge assertions retained. B3 remains last verified successful deployment until new CI passes.
+
+B5: 114 existing Rebels and Resistance episode records across six seasons manually title-matched to directly opened TVmaze episode guides (two new source URLs). Added 106 source-specific reported air dates: Rebels 66/74, Resistance 40/40. Combined-story dates explicitly labelled as shared; no duration split, summaries or runtime additions. Withheld Rebels S1 E1–2 (TVmaze combined special 2014-09-29 versus Wikipedia episode list Disney Channel premiere 2014-10-03) and S4 E1–6 (TVmaze Oct 15/22/29 versus comparison Oct 16/23/30 2017); date discrepancies preserved in ledger, not treated as proven errors. Source dates are not necessarily earliest release, no availability claim or raw HTTP status. No episode ID, title, ordering, existing populated fact or progress schema changes. Expected totals 696 summaries, 606 runtimes, 718 dates of 910. Active sources 303, retrieved 276, unresolved 27 (same 100 episodes). Two new tests preserve exact numbering, dates and unknown durations; B4 historical test corrected. CI/deploy pending. No commercial reuse approval, API integration, imported media, production, DNS, old repo or paid service changes. Next: verify B5 repair, then continue missing metadata prioritizing distinct individual runtimes, original summaries and other Star Wars series. Manual screenshot/device QA deferred per owner. Phase 03 remains open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
