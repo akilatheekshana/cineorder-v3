@@ -267,6 +267,14 @@ Independent local curl /health failed DNS resolution. Web retrieval for /health,
 
 ---
 
+## R4.16 — Owner-directed continuation and catalogue coverage dashboard
+
+Owner instruction: “not again this boring way. after finalized i will help to with ss. untill please complete steps as before you did”. Manual owner screenshot and real-device acceptance checks are deferred to final QA; G remains PARTIAL, not certified. Owner Brave screenshot confirms /health returned {"status":"ok","environment":"staging"} after prior curl timeouts. It does not establish raw headers, exact Worker version, or all routes. Do not repeatedly request screenshots during implementation. Proceed with independent approved roadmap work; all rights, billing, factual evidence and production gates remain.
+
+Phase 03 / Step 12.15A: read-only /catalogue-coverage dashboard with per-universe and per-title drilldowns, per-episode field-presence markers, source reference counts, explicit missing fields, schedule-vs-verification caveats, external Marvel excluded and no invented runtime totals. Linked from universe directory and guide pages. Uses existing catalogue, editorial data and shared shell; no changes to metadata, stable IDs, progress schema, DNS, production, paid services or external repository. Three new deterministic tests cover totals, every guide/title drilldown, representative episode links, invalid parent, external destination, read-only methods and staging noindex. Code and tests prepared on isolated development branch; full staging CI and deployment confirmation pending. Next: verify build and continue source/field completeness and commercial rights register. Preserve all historical evidence and pending QA.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
