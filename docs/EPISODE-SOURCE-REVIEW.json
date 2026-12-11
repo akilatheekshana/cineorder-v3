@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 346,
+  "currentDistinctUrls": 349,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,28 +13,28 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 319,
+    "retrieved": 322,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.; 12.15B.8: 40 Resistance records reviewed; 34 original short summaries, 38 individually listed durations; two premiere runtimes withheld.; 12.15B.9: Rebels 74 records reviewed, 72 updated with 59 original summaries, 72 source-specific runtimes and six reported Disney XD broadcast dates.; 12.15B.10: Jurassic 88 numbered records reviewed, 73 updated, 126 added fields; global remaining-field inventory.; 12.15B.11: 86 records enriched with 98 previously missing fields; 13 directly opened references.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.; 12.15B.8: 40 Resistance records reviewed; 34 original short summaries, 38 individually listed durations; two premiere runtimes withheld.; 12.15B.9: Rebels 74 records reviewed, 72 updated with 59 original summaries, 72 source-specific runtimes and six reported Disney XD broadcast dates.; 12.15B.10: Jurassic 88 numbered records reviewed, 73 updated, 126 added fields; global remaining-field inventory.; 12.15B.11: 86 records enriched with 98 previously missing fields; 13 directly opened references.; 12.15B.12: 36 records updated with 38 missing fields; 3 new references and existing source mappings expanded.",
   "reconciliation": {
-    "step": "12.15B.11 (remaining selected metadata; CI pending)",
+    "step": "12.15B.12 (selected historical and animation evidence; CI pending)",
     "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 350,
+    "totalLedgerRecords": 353,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 89,
+    "newActiveUrls": 92,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 319,
+      "retrieved": 322,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -921,6 +921,38 @@
       "affectedParents": 19,
       "gapInventory": "docs/PHASE03-EPISODE-GAPS-B11.json",
       "limitations": "TheTVDB individually listed durations resolve 27 Defenders gaps, including the separately corroborated 60-minute Luke Cage entry. Alien: Earth TVmaze broadcast slots withheld. Other new facts source-labelled, not independent playback or rights verification."
+    },
+    "phase03B12": {
+      "previous": {
+        "currentDistinctUrls": 346,
+        "currentStatus": {
+          "retrieved": 319,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 350
+      },
+      "episodesUpdated": 36,
+      "added": {
+        "summaries": 18,
+        "runtimes": 10,
+        "dates": 10
+      },
+      "coverage": {
+        "summaries": 898,
+        "runtimes": 866,
+        "dates": 892
+      },
+      "newSourceUrls": [
+        "https://thetvdb.com/series/peacemaker-2021/allseasons/official",
+        "https://thetvdb.com/series/planet-of-the-apes/allseasons/official",
+        "https://epguides.com/ReturntothePlanetoftheApes/"
+      ],
+      "remainingFields": 74,
+      "affectedParents": 17,
+      "gapInventory": "docs/PHASE03-EPISODE-GAPS-B12.json",
+      "limitations": "Spy Racers TVmaze uniform 24-minute runtime values not used to resolve prior disputed duration gaps. Classic live-action Apes TV Guide 60-minute slots withheld; The Liberator date disputed, retained blank. Animated Apes TV Guide 24-minute title-matched values selected for 10 records, premiere previously disputed and two 30-minute slots withheld. Only Tunnel of Fear date matched between TV Guide and epguides; other disputed dates withheld. No DVD renumbering. epguides comparison limited to factual date, not copied guide."
     }
   },
   "rows": [
@@ -12520,6 +12552,10 @@
       ],
       "currentEpisodeIds": [
         "planet-classic-7-ep1",
+        "planet-classic-7-ep10",
+        "planet-classic-7-ep11",
+        "planet-classic-7-ep12",
+        "planet-classic-7-ep13",
         "planet-classic-7-ep2",
         "planet-classic-7-ep3",
         "planet-classic-7-ep4",
@@ -12527,12 +12563,25 @@
         "planet-classic-7-ep6",
         "planet-classic-7-ep7",
         "planet-classic-7-ep8",
-        "planet-classic-7-ep9",
-        "planet-classic-7-ep10",
-        "planet-classic-7-ep11",
-        "planet-classic-7-ep12",
-        "planet-classic-7-ep13"
-      ]
+        "planet-classic-7-ep9"
+      ],
+      "phase03B12Review": {
+        "step": "12.15B.12",
+        "reviewed": "2026-12-12",
+        "episodeIds": [
+          "planet-classic-7-ep10",
+          "planet-classic-7-ep12",
+          "planet-classic-7-ep13",
+          "planet-classic-7-ep2",
+          "planet-classic-7-ep3",
+          "planet-classic-7-ep4",
+          "planet-classic-7-ep5",
+          "planet-classic-7-ep6",
+          "planet-classic-7-ep7",
+          "planet-classic-7-ep8"
+        ],
+        "observation": "Directly reopened listing; title-matched supported missing facts. Uniform broadcast/slot durations and previously conflicting facts withheld."
+      }
     },
     {
       "url": "https://www.tvmaze.com/seasons/117373/fast-furious-spy-racers-season-3/episodeguide",
@@ -12680,7 +12729,7 @@
     {
       "url": "https://www.tvmaze.com/shows/42592/fast-furious-spy-racers/episodeguide",
       "baselineEpisodeCount": 3,
-      "currentEpisodeCount": 3,
+      "currentEpisodeCount": 19,
       "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
@@ -12690,6 +12739,22 @@
         "fast-and-furious-spy6-ep10"
       ],
       "currentEpisodeIds": [
+        "fast-and-furious-spy1-ep1",
+        "fast-and-furious-spy1-ep2",
+        "fast-and-furious-spy1-ep3",
+        "fast-and-furious-spy1-ep4",
+        "fast-and-furious-spy1-ep5",
+        "fast-and-furious-spy1-ep6",
+        "fast-and-furious-spy2-ep2",
+        "fast-and-furious-spy2-ep7",
+        "fast-and-furious-spy2-ep8",
+        "fast-and-furious-spy3-ep2",
+        "fast-and-furious-spy3-ep4",
+        "fast-and-furious-spy3-ep5",
+        "fast-and-furious-spy3-ep6",
+        "fast-and-furious-spy3-ep7",
+        "fast-and-furious-spy3-ep8",
+        "fast-and-furious-spy4-ep1",
         "fast-and-furious-spy5-ep3",
         "fast-and-furious-spy5-ep7",
         "fast-and-furious-spy6-ep10"
@@ -12703,6 +12768,29 @@
         "limitations": [
           "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
+      },
+      "phase03B12Review": {
+        "step": "12.15B.12",
+        "reviewed": "2026-12-12",
+        "episodeIds": [
+          "fast-and-furious-spy1-ep1",
+          "fast-and-furious-spy1-ep2",
+          "fast-and-furious-spy1-ep3",
+          "fast-and-furious-spy1-ep4",
+          "fast-and-furious-spy1-ep5",
+          "fast-and-furious-spy1-ep6",
+          "fast-and-furious-spy2-ep2",
+          "fast-and-furious-spy2-ep7",
+          "fast-and-furious-spy2-ep8",
+          "fast-and-furious-spy3-ep2",
+          "fast-and-furious-spy3-ep4",
+          "fast-and-furious-spy3-ep5",
+          "fast-and-furious-spy3-ep6",
+          "fast-and-furious-spy3-ep7",
+          "fast-and-furious-spy3-ep8",
+          "fast-and-furious-spy4-ep1"
+        ],
+        "observation": "Directly reopened listing; title-matched supported missing facts. Uniform broadcast/slot durations and previously conflicting facts withheld."
       }
     },
     {
@@ -16706,6 +16794,106 @@
         "limitations": [
           "No raw HTTP status or verified playback duration. Existing populated fields unchanged.",
           "Commercial reuse approval remains pending; no API integration or imported artwork."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/peacemaker-2021/allseasons/official",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 5,
+      "currentEpisodeIds": [
+        "dc-extended-universe-peace1-ep3",
+        "dc-extended-universe-peace1-ep4",
+        "dc-extended-universe-peace1-ep5",
+        "dc-extended-universe-peace1-ep7",
+        "dc-extended-universe-peace1-ep8"
+      ],
+      "review": {
+        "step": "12.15B.12",
+        "reviewed": "2026-12-12",
+        "method": "Direct public listing snapshot inspected; matched by title",
+        "observations": [
+          {
+            "episodeIds": [
+              "dc-extended-universe-peace1-ep3",
+              "dc-extended-universe-peace1-ep4",
+              "dc-extended-universe-peace1-ep5",
+              "dc-extended-universe-peace1-ep7",
+              "dc-extended-universe-peace1-ep8"
+            ],
+            "observation": "Original short editorial overviews grounded in individually listed story premises."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status, verified playback duration, commercial reuse approval, API integration or media import."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/planet-of-the-apes/allseasons/official",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 5,
+      "currentEpisodeIds": [
+        "planet-classic-6-ep2",
+        "planet-classic-6-ep3",
+        "planet-classic-6-ep4",
+        "planet-classic-6-ep5",
+        "planet-classic-6-ep6"
+      ],
+      "review": {
+        "step": "12.15B.12",
+        "reviewed": "2026-12-12",
+        "method": "Direct public listing snapshot inspected; matched by title",
+        "observations": [
+          {
+            "episodeIds": [
+              "planet-classic-6-ep2",
+              "planet-classic-6-ep3",
+              "planet-classic-6-ep4",
+              "planet-classic-6-ep5",
+              "planet-classic-6-ep6"
+            ],
+            "observation": "Original short editorial overviews grounded in individually listed story premises."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status, verified playback duration, commercial reuse approval, API integration or media import."
+        ]
+      }
+    },
+    {
+      "url": "https://epguides.com/ReturntothePlanetoftheApes/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "planet-classic-7-ep4"
+      ],
+      "review": {
+        "step": "12.15B.12",
+        "reviewed": "2026-12-12",
+        "method": "Direct public listing snapshot inspected; matched by title",
+        "observations": [
+          {
+            "episodeIds": [
+              "planet-classic-7-ep4"
+            ],
+            "observation": "Tunnel of Fear reported date agrees with TV Guide; other missing dates conflict, withheld. DVD sequence retained."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status, verified playback duration, commercial reuse approval, API integration or media import."
         ]
       }
     }
