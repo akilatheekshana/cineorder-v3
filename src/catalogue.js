@@ -875,7 +875,19 @@ export default [
         "https://www.hulu.com/guides/planet-of-the-apes"
       ]
     ],
-    "tip": "This is the modern reboot arc. The original 1968 films have their own separate guide."
+    "tip": "This is the modern reboot arc. The original 1968 films have their own separate guide.",
+    "chronNote": "Follow Caesar's three films in release order, then Kingdom, which takes place generations later. The original film series, television adaptations and 2001 remake are outside this modern guide.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Oxford Bibliographies identifies Rise, Dawn and War as the reboot trilogy. The studio's film descriptions establish Caesar's developing story and identify Kingdom as set generations after his era. The existing four-film sequence is retained. No exact fictional dates or future sequel placement are asserted.",
+      "sources": [
+        "https://academic.oup.com/reference/62339/reference-article-abstract/554207054",
+        "https://www.20thcenturystudios.com/movies/rise-of-the-planet-of-the-apes",
+        "https://www.20thcenturystudios.com/movies/dawn-of-the-planet-of-the-apes",
+        "https://www.20thcenturystudios.com/movies/war-for-the-planet-of-the-apes",
+        "https://www.20thcenturystudios.com/movies/kingdom-of-the-planet-of-the-apes"
+      ]
+    }
   },
   {
     "id": "john-wick",
@@ -2446,7 +2458,44 @@ export default [
       5,
       6
     ],
-    "chronNote": "Time travel and separate television continuity make release order the safest route."
+    "chronNote": "This comparison retains release order rather than claiming a single fictional timeline. Time travel complicates the original films, and the live-action and animated television series are best viewed in their own groups.",
+    "chronLabel": "Release-order comparison",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Oxford Bibliographies distinguishes the original five features, two television series, the 2001 remake and the later reboot trilogy. A contemporary DVD collection review and the animated series reference describe different characters and settings for the two television productions. These are editorial viewing groups, not a definitive ruling on the live-action series' relationship to the films. The 2001 remake remains outside both selected guides.",
+      "sources": [
+        "https://academic.oup.com/reference/62339/reference-article-abstract/554207054",
+        "https://www.dvdtalk.com/reviews/review/21200",
+        "https://en.wikipedia.org/wiki/Return_to_the_Planet_of_the_Apes"
+      ]
+    },
+    "routes": [
+      {
+        "mode": "route-classic-films",
+        "label": "Original five films — release order",
+        "ids": [
+          "planet-classic-1",
+          "planet-classic-2",
+          "planet-classic-3",
+          "planet-classic-4",
+          "planet-classic-5"
+        ]
+      },
+      {
+        "mode": "route-classic-live-tv",
+        "label": "1974 live-action television",
+        "ids": [
+          "planet-classic-6"
+        ]
+      },
+      {
+        "mode": "route-classic-animation",
+        "label": "1975 animated television",
+        "ids": [
+          "planet-classic-7"
+        ]
+      }
+    ]
   },
   {
     "id": "transformers",

@@ -457,6 +457,14 @@ D2 reviewed two existing guides (16 titles). Official Wizarding World articles s
 
 ---
 
+## R4.39 — Phase 03 / Step 12.15D.3 Planet of the Apes
+
+D2 verified: Cloudflare build f7cc4deb-bcf2-4c2f-93ba-6b187e43a389 for 7e3a07cef0a0af2aeae02d0b2921842a0db64897, 136/136 passed, zero failed/skipped, staging version 5295b6d9-edc9-4c9c-9206-a67a5529ae7c, 149.95 KiB gzip, 51 ms startup.
+
+D3 reviewed two existing Apes guides (11 title entries). Original five features, two television productions, 2001 remake and reboot trilogy distinguished by the directly opened Oxford Bibliographies extract. The four modern studio listings support the Caesar arc and Kingdom's later era. The 2006 DVD Talk collection review and animated-series reference support different television premises; no definitive canon claim for the 1974 series. Hulu guide indexed but direct retrieval redirected to Disney+ home; not used as direct evidence, retained historical source. Classic chronological mode renamed Release-order comparison with unchanged query key, sequence and progress. Added three editorial viewing routes (five classic films, 1974 live-action TV, 1975 animation). The modern sequence is unchanged, with sourced continuity explanation. No new fictional years or spoilers necessary, no changes to approved catalogue scope (2001 remake remains excluded), stable IDs, episodes or progress schema. Historical D2 count scoped to D2; two new tests, 138 expected, 22 dedicated branches. Five guides reviewed in D1–D3. CI/deploy pending; no manual browser acceptance, production, DNS, paid services or commercial licensing changes. Next: verify D3 and continue continuity audits.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

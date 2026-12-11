@@ -24,5 +24,5 @@ test("D2 Indiana Jones main-adventure order retains all IDs and exposes limited 
   assert.equal(page.status,200);assert.match(page.html,/Chronology evidence/);assert.match(page.html,/lucasfilm\.com/);assert.match(page.html,/not independently established/);
  }
  assert.equal(orderGuides.length,39);assert.equal(orderGuides.flatMap(g=>g.entries).length,328);
- assert.equal(orderGuides.reduce((n,g)=>n+(g.routes||[]).length,0),19);
+ assert.equal(orderGuides.reduce((n,g)=>n+(g.id==="planet-classic"?0:(g.routes||[]).length),0),19); // D2 checkpoint excludes D3 additions.
 });
