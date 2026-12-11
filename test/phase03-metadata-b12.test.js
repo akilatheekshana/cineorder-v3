@@ -1,3 +1,4 @@
+import {mixedB13} from "../src/editorial-12-15-b13.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -19,7 +20,7 @@ test("B12 fills supported facts without renumbering historical episode records",
 test("B12 exact inventory reconciles 74 remaining metadata gaps",()=>{
  const snapshot=JSON.parse(readFileSync(new URL("../docs/PHASE03-EPISODE-GAPS-B12.json",import.meta.url),"utf8"));
  const missing={summary:0,runtime:0,date:0},groups={};
- for(const e of episodes)for(const k of Object.keys(missing))if(!episodeFacts[e.id]?.[k]){missing[k]++;const g=groups[e.parentId]??={summary:[],runtime:[],date:[]};g[k].push(e.id);}
+ for(const e of episodes)for(const k of Object.keys(missing))if(!episodeFacts[e.id]?.[k]||mixedB13[e.id]?.[k]){missing[k]++;const g=groups[e.parentId]??={summary:[],runtime:[],date:[]};g[k].push(e.id);}
  for(const g of Object.values(groups))for(const k of Object.keys(g))g[k].sort();
  assert.equal(episodes.length,910);assert.deepEqual(missing,{summary:12,runtime:44,date:18});
  assert.deepEqual(missing,snapshot.missing);assert.deepEqual(groups,snapshot.groups);
