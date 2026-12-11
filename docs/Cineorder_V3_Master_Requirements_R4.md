@@ -425,6 +425,14 @@ C4 fills nine missing title overviews: Battle at Big Rock, Camp Cretaceous S3, C
 
 ---
 
+## R4.35 — Phase 03 / Step 12.15C.5 Defenders season summaries
+
+C4 verified: Cloudflare build 938299c2-9bc1-4b78-bc39-97c9007dce3d, commit 2580c2e42862efbd5f975bac7f280c0f4c09de50, 129/129 passed, zero failed/skipped, staging version ba022081-380d-4c17-b5be-3321092f2db3, 147.37 KiB gzip, 46 ms startup.
+
+C5 adds nine original, spoiler-aware Defenders season overviews: Jessica Jones S1–3, Daredevil S2–3, Punisher S1–2, Luke Cage S2, Iron Fist S2. Five directly opened Wikipedia series/season pages provided plot evidence, including season-specific premise or episode text. Official Marvel search returned mostly unrelated comics, so secondary references were selected; Disney+ original references retained. No verbatim synopsis imported; no independent primary-source corroboration, commercial rights approval or streaming availability claim. Preserve C4 snapshot and regression checks. New regression verifies all prior fields/sources, exact gap inventory and route rendering. Expected 322/328 title summaries (98.17%), six missing, 130 tests. C5 CI pending. Remaining: Penguin, Pacific Rim The Black S2, Planet of the Apes live-action and animated TV, Alien Earth, Predator Killer of Killers. Manual browser QA, commercial licensing, chronology and full factual review, 55 episode metadata exceptions remain open. No production, DNS, paid products or progress schema changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

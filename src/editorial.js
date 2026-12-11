@@ -73,4 +73,6 @@ import { titleSummaryC3 } from "./editorial-12-15-c3.js";
 export const titleDetailsThroughC2=fillMissingTitleSummaries(baseDetails,[titleSummaryC1,titleSummaryC2]);
 import { titleSummaryC4 } from "./editorial-12-15-c4.js";
 export const titleDetailsThroughC3=fillMissingTitleSummaries(titleDetailsThroughC2,[titleSummaryC3]);
-export const details=fillMissingTitleSummaries(titleDetailsThroughC3,[titleSummaryC4]);
+import { titleSummaryC5 } from "./editorial-12-15-c5.js";
+export const titleDetailsThroughC4=fillMissingTitleSummaries(titleDetailsThroughC3,[titleSummaryC4]);
+export const details=fillMissingTitleSummaries(titleDetailsThroughC4,[titleSummaryC5]);
