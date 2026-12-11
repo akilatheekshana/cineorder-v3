@@ -65,18 +65,18 @@ Baseline 83 season entries, 176 existing episode references. First tranche adds 
 | pacific-rim | pacific-rim-3 | Pacific Rim: The Black — Season 1 | 0 | 0 | Pending |
 | pacific-rim | pacific-rim-4 | Pacific Rim: The Black — Season 2 | 0 | 0 | Pending |
 | defenders | defenders-1 | Daredevil — Season 1 | 13 | 13 | Existing references; further verification pending |
-| defenders | defenders-2 | Jessica Jones — Season 1 | 0 | 0 | Pending |
-| defenders | defenders-3 | Daredevil — Season 2 | 0 | 0 | Pending |
-| defenders | defenders-4 | Luke Cage — Season 1 | 0 | 0 | Pending |
-| defenders | defenders-5 | Iron Fist — Season 1 | 0 | 0 | Pending |
-| defenders | defenders-6 | The Defenders | 0 | 0 | Pending |
-| defenders | defenders-7 | The Punisher — Season 1 | 0 | 0 | Pending |
-| defenders | defenders-8 | Jessica Jones — Season 2 | 0 | 0 | Pending |
-| defenders | defenders-9 | Luke Cage — Season 2 | 0 | 0 | Pending |
-| defenders | defenders-10 | Iron Fist — Season 2 | 0 | 0 | Pending |
-| defenders | defenders-11 | Daredevil — Season 3 | 0 | 0 | Pending |
-| defenders | defenders-12 | The Punisher — Season 2 | 0 | 0 | Pending |
-| defenders | defenders-13 | Jessica Jones — Season 3 | 0 | 0 | Pending |
+| defenders | defenders-2 | Jessica Jones — Season 1 | 0 | 13 | New complete numbered list (12.14-C) |
+| defenders | defenders-3 | Daredevil — Season 2 | 0 | 13 | New complete numbered list (12.14-C) |
+| defenders | defenders-4 | Luke Cage — Season 1 | 0 | 13 | New complete numbered list (12.14-C) |
+| defenders | defenders-5 | Iron Fist — Season 1 | 0 | 13 | New complete numbered list (12.14-C) |
+| defenders | defenders-6 | The Defenders | 0 | 8 | New complete numbered list (12.14-C) |
+| defenders | defenders-7 | The Punisher — Season 1 | 0 | 13 | New complete numbered list (12.14-C) |
+| defenders | defenders-8 | Jessica Jones — Season 2 | 0 | 13 | New complete numbered list (12.14-C) |
+| defenders | defenders-9 | Luke Cage — Season 2 | 0 | 13 | New complete numbered list (12.14-C) |
+| defenders | defenders-10 | Iron Fist — Season 2 | 0 | 10 | New complete numbered list (12.14-C) |
+| defenders | defenders-11 | Daredevil — Season 3 | 0 | 13 | New complete numbered list (12.14-C) |
+| defenders | defenders-12 | The Punisher — Season 2 | 0 | 13 | New complete numbered list (12.14-C) |
+| defenders | defenders-13 | Jessica Jones — Season 3 | 0 | 13 | New complete numbered list (12.14-C) |
 | planet-classic | planet-classic-6 | Planet of the Apes — Season 1 | 0 | 0 | Pending |
 | planet-classic | planet-classic-7 | Return to the Planet of the Apes | 0 | 0 | Pending |
 | alien | alien-8 | Alien: Earth — Season 1 | 0 | 0 | Pending |
@@ -88,7 +88,10 @@ Baseline 83 season entries, 176 existing episode references. First tranche adds 
 | sonic | sonic-prime-3 | Sonic Prime — Season 3 | 0 | 0 | Pending |
 | sonic | sonic-knuckles | Knuckles | 0 | 0 | Pending |
 
-Total: 34 of 83 seasons have references, 49 remain pending; 444 episode IDs. Exact air dates are source-labelled; Andor season 1 weekly dates are derived from Lucasfilm's announced three-episode premiere and weekly Wednesday schedule, confirmed by Disney's finale announcement. No availability claim. Runtimes are distributor listing values. No season total runtime, external artwork, paid API or dependency. No progress schema changes.
+Total: 46 of 83 seasons have references, 37 remain pending; 592 episode IDs. Exact air dates are source-labelled; Andor season 1 weekly dates are derived from Lucasfilm's announced three-episode premiere and weekly Wednesday schedule, confirmed by Disney's finale announcement. No availability claim. Runtimes are distributor listing values. No season total runtime, external artwork, paid API or dependency. No progress schema changes.
 
 ## 12.14-B
 All 30 existing Star Wars season entries now have episode references. Added 205 identities across 15 complete lists. Rebels and Resistance use Disney+ split-part numbering, with Rebels S4 finale a single listed item; no combined distributor runtimes copied onto individual parts. Bad Batch S2/S3 dates from official schedules; Acolyte and Maul dates derived from official premiere and weekly cadence, anthology dates from official full-season releases. Some dates and runtimes remain unknown. No claims of region-specific availability. Older episode references and titles untouched. Full metadata research and other franchises pending.
+
+## 12.14-C
+All 13 original Defenders Saga seasons now have individual references: 161 episodes in total. Added 148 for 12 formerly missing seasons. Disney+ English numbered lists checked for all six series; regional Singapore pages used for Daredevil and Luke Cage when generic pages redirected. Apple TV US/Canada/UK individual and season listings support selected durations and dates. Iron Fist S1 premiere individual listing (54 min) preferred over season card (56 min); other listing values labelled. Netflix expressly announced 13 episodes at Daredevil S2 premiere. No unverified exact dates propagated from other season premieres. No sequel/revival series added or merged. All previous identities preserved.
