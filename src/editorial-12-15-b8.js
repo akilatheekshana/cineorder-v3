@@ -23,7 +23,7 @@ export const resistanceB8={
     ]
   },
   "star-wars-res1-ep5": {
-    "summary": "Kaz investigates the motives behind an unexpected diplomatic visit.",
+    "summary": "Kaz investigates the First Order's unexpected arrival.",
     "runtime": 22,
     "runtimeLabel": "Runtime (TV Guide individual listing; edition not established)",
     "sources": [
@@ -102,7 +102,7 @@ export const resistanceB8={
     ]
   },
   "star-wars-res1-ep15": {
-    "summary": "Imperial-style security measures endanger Kaz's ally Synara.",
+    "summary": "The occupation threatens Synara's chance to escape.",
     "runtime": 22,
     "runtimeLabel": "Runtime (TV Guide individual listing; edition not established)",
     "sources": [
@@ -318,7 +318,7 @@ export const resistanceB8={
       "https://www.tvguide.com/tvshows/star-wars-resistance/episodes-season-2/1000676251/",
       "https://www.tvmaze.com/shows/36483/star-wars-resistance/episodeguide"
     ],
-    "summary": "A recruitment mission puts former companions on opposing sides."
+    "summary": "An escort mission places former companions on opposing sides."
   },
   "star-wars-res2-ep18": {
     "runtime": 26,
