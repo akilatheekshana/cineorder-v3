@@ -567,6 +567,18 @@ Owner asked to continue and complete. Treat E7 as final bounded engineering impl
 
 ---
 
+## R4.52 — Phase 01–03 closure audit and legacy route restoration
+
+E7 verified: Cloudflare build 34ca50c8-03ac-43ec-9f1d-54ddc9c01eaf for 2b7c0e15de5d95c23d22b0c5b408b0fc692405bc, 187/187 passed, zero failed/skipped, staging version ac2302c1-0231-4334-a37e-92e590b2750a, 158.27 KiB gzip, 128 ms startup. The 1707 in-process route checks passed.
+
+Owner requested completing first three phases, not production authorization or permission to invent facts. Phase 01 archive audit: both supplied V1/V2 ZIPs tested with CRC validation; hashes, file counts, exact V2 250 title IDs across 27 local guides and 35 HTML paths extracted from actual archive, stored in docs/V2-ARCHIVE-MIGRATION-FIXTURE.json. All 250 IDs found in same V3 guide. Archive integrity established, not byte-identical live production backup.
+
+External staging retrieval using TinyFish succeeded on six pages including health, homepage, coverage, Star Wars order, data vault and historical episode. Five V2 information URLs returned 404. Restored about, FAQ, viewing guide, privacy information and disclaimer routes and shared footer; privacy/terms expressly preview-only pending later legal review. No copied V2 outdated claims, new services or production changes. Three new tests cover 35 old routes, exact V2 watched/saved/order migration and theme/legacy preference storage non-mutation, and footer discoverability. Prior test fixture used current catalogue rather than exact V2 IDs; now independently anchored to V2 ZIP. Existing description visibility preference not used by V3 compact guides; retained key unchanged. 190 expected tests, CI pending. Evidence docs/PHASE01-03-EXTERNAL-SMOKE-R52.json. Real cross-browser/device interaction and production-origin migration remain open (Phase 12/13).
+
+Phase 03 acceptance: 39 guide-level reviews, 328 summaries, 2693/2730 episode facts; 37 withheld fields and 27 unresolved source URLs remain. External coverage retrieval also shows only 97/328 title runtimes and 116/328 exact title dates/schedules populated (sum of displayed per-guide counts; season runtime intentionally may be absent). Full title metadata, exact chronology and direct media links are not complete. No unconditional 100% claim; retain all CAT/ORD open items. Next verify new compatibility build and recheck restored routes; then address outstanding title-level metadata/acceptance before claiming all first three phases complete. Rights, final QA and launch gates remain separate. No paid services, production, DNS or old repo changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

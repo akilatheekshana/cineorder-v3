@@ -1,0 +1,53 @@
+{
+  "baseline": "2b7c0e15de5d95c23d22b0c5b408b0fc692405bc",
+  "method": "TinyFish read-only external content retrieval, ttl=0 (prefer fresh; cache may apply), not full browser/device interaction",
+  "success": [
+    {
+      "path": "/health",
+      "observed": "status ok; environment staging"
+    },
+    {
+      "path": "/",
+      "observed": "39 local universes, 328 entries, 83 seasons; robots noindex,nofollow"
+    },
+    {
+      "path": "/catalogue-coverage",
+      "observed": "37 unresolved fields across 32 episodes in nine season entries; robots noindex,nofollow"
+    },
+    {
+      "path": "/watch-orders/star-wars",
+      "observed": "Chronology evidence and known-runtime estimate"
+    },
+    {
+      "path": "/data-vault",
+      "observed": "Retrieved"
+    },
+    {
+      "path": "/episode/planet-classic-6-ep2",
+      "observed": "Retrieved"
+    }
+  ],
+  "failedBeforeRepair": [
+    {
+      "path": "/about.html",
+      "status": 404
+    },
+    {
+      "path": "/faq.html",
+      "status": 404
+    },
+    {
+      "path": "/how-to-watch.html",
+      "status": 404
+    },
+    {
+      "path": "/privacy.html",
+      "status": 404
+    },
+    {
+      "path": "/terms.html",
+      "status": 404
+    }
+  ],
+  "limitations": "External content retrieval, not raw headers or interaction test. Five legacy page fixes require new CI and external recheck. No production origin accessed."
+}
