@@ -449,6 +449,14 @@ D1 inspected all 39 local guides, 328 titles, 15 existing branch routes. No inva
 
 ---
 
+## R4.38 — Phase 03 / Step 12.15D.2 Wizarding World and Indiana Jones
+
+D1 verified: Cloudflare build ac43b97c-ec18-4bdc-832e-21c22bf34952 for 1db087815b611d26b03500d5f6c7326ccc175db5, 134/134 passed, zero failed/skipped, staging version 504858f9-db79-498e-b1be-1f87b2727543, 149.19 KiB gzip, 57 ms startup.
+
+D2 reviewed two existing guides (16 titles). Official Wizarding World articles support Fantastic Beasts preceding Harry Potter and identify the third film. Added two dedicated collection routes (8 Harry Potter and 3 Fantastic Beasts titles); these are groups within one world, not independent canons. The direct official film collection page yielded navigation only; used two accessible editorial articles for chronology and third-film evidence, retained existing collection order, did not certify precise story dates. Lucasfilm articles and production listings support Temple of Doom before Raiders, Last Crusade following the earlier adventures, Crystal Skull in the late 1950s and Dial in 1969. Exact Temple/Last Crusade main-adventure years not established by retrieved official pages; no new numeric year data. Added limited evidence panels, explicit main-adventure/flashback distinctions, same-world collection copy and two regression tests. No changes to inherited release/story sequences, title/episode IDs, scope or progress. 19 branch routes, 136 tests expected. CI pending; manual browser QA and commercial licensing remain open. No production, DNS or paid services. Next: verify D2 and audit further continuity groups.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

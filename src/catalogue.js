@@ -536,7 +536,41 @@ export default [
         "https://www.harrypotter.com/discover/films"
       ]
     ],
-    "tip": "Start with release order on a first watch. Use story order for revisiting the main timeline."
+    "tip": "Start with release order on a first watch. Use story order for revisiting the main timeline.",
+    "chronNote": "The Fantastic Beasts films follow Newt Scamander in an earlier era. The eight Harry Potter films form a later sequence. Release order remains the suggested first-watch route; the story route places the earlier trilogy first.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "The official Wizarding World editorial explains that Newt's 1920s adventures precede Harry Potter by decades and identifies The Secrets of Dumbledore as the third Fantastic Beasts film. The two collections are useful viewing groups within the same world, not separate canons. The existing within-series order is retained; exact story dates and flashbacks are not certified here.",
+      "sources": [
+        "https://www.harrypotter.com/news/what-we-know-about-fantastic-beasts-so-far",
+        "https://www.harrypotter.com/news/fantastic-beasts-secrets-of-dumbledore-to-be-released-globally-april-2022"
+      ]
+    },
+    "routes": [
+      {
+        "mode": "route-harry-potter",
+        "label": "Harry Potter — eight films",
+        "ids": [
+          "wizarding-world-1",
+          "wizarding-world-2",
+          "wizarding-world-3",
+          "wizarding-world-4",
+          "wizarding-world-5",
+          "wizarding-world-6",
+          "wizarding-world-7",
+          "wizarding-world-8"
+        ]
+      },
+      {
+        "mode": "route-fantastic-beasts",
+        "label": "Fantastic Beasts — three films",
+        "ids": [
+          "wizarding-world-9",
+          "wizarding-world-10",
+          "wizarding-world-11"
+        ]
+      }
+    ]
   },
   {
     "id": "middle-earth",
@@ -1793,7 +1827,19 @@ export default [
       2,
       3,
       4
-    ]
+    ],
+    "chronNote": "Follow the main adventures rather than sorting individual flashbacks: Temple of Doom before Raiders, then Last Crusade, Crystal Skull and Dial of Destiny. The television adventures remain outside this selected film guide.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Lucasfilm's retrospective places Temple of Doom before Raiders in Indy's character development, followed by Last Crusade. Its production listings locate Raiders in 1936, Crystal Skull in the late 1950s and Dial of Destiny in 1969. The existing main-adventure sequence is retained; exact years for Temple of Doom and Last Crusade are not independently established by these pages. Earlier prologues and the excluded television series are not used to reorder the films.",
+      "sources": [
+        "https://www.lucasfilm.com/news/real-indiana-jones-friendship-and-sacrifice/",
+        "https://www.lucasfilm.com/productions/raiders-of-the-lost-ark/",
+        "https://www.lucasfilm.com/news/indiana-jones-on-disney-plus/",
+        "https://www.lucasfilm.com/productions/indiana-jones-and-the-kingdom-of-the-crystal-skull/",
+        "https://www.lucasfilm.com/news/indiana-jones-and-the-dial-of-destiny-is-here/"
+      ]
+    }
   },
   {
     "id": "pirates",
