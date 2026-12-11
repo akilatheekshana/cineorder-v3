@@ -22,5 +22,5 @@ test("D3 modern Apes keeps Caesar and Kingdom in order with explicit scope",()=>
   assert.equal(page.status,200);assert.match(page.html,/generations later/);assert.match(page.html,/2001 remake/);assert.match(page.html,/20thcenturystudios\.com/);
  }
  assert.equal(orderGuides.length,39);assert.equal(orderGuides.flatMap(g=>g.entries).length,328);
- assert.equal(orderGuides.reduce((n,g)=>n+(g.routes||[]).length,0),22);
+ assert.equal(orderGuides.reduce((n,g)=>n+(g.id==="dc-extended-universe"?0:(g.routes||[]).length),0),22);
 });

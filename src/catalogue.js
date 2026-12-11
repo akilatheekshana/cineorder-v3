@@ -1304,7 +1304,67 @@ export default [
         "https://www.thewrap.com/dc-movies-in-order-how-to-watch/"
       ]
     ],
-    "tip": "Choose one Justice League cut for the core story; the other is optional. Peacemaker Season 1 follows The Suicide Squad."
+    "tip": "Choose one Justice League cut for the core story; the other is optional. Peacemaker Season 1 follows The Suicide Squad.",
+    "chronNote": "Approximate inherited story order, including both Justice League editions for comparison. Choose one of the dedicated single-cut routes to avoid counting both editions as successive story chapters. The newer DCU is separate.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "DC.com's Batman editorial groups the 2017 and 2021 Justice League films as versions within the DCEU viewing discussion; their studio listings describe the same team's formation. These editorial viewing routes let viewers choose one edition, not a claim that every later film follows the Snyder version. Remaining story placements are inherited and not independently verified by these sources.",
+      "sources": [
+        "https://www.dc.com/blog/2024/09/18/how-to-watch-batman-s-live-action-movies-in-order",
+        "https://www.dc.com/movies/justice-league-2017",
+        "https://www.dc.com/movies/zack-snyders-justice-league-2021",
+        "https://www.dc.com/blog/2025-08-21/everything-you-need-to-know-before-watching-peacemaker-season-two"
+      ]
+    },
+    "branchIntro": "Choose a Justice League edition. Each route contains the other selected DCEU entries in the inherited approximate story order; neither is an independently certified canon timeline.",
+    "routes": [
+      {
+        "mode": "route-theatrical-cut",
+        "label": "Story route — 2017 Justice League",
+        "note": "Uses the 2017 theatrical edition and omits the 2021 alternate cut; remaining placements are approximate.",
+        "ids": [
+          "dc-extended-universe-4",
+          "dc-extended-universe-9",
+          "dc-extended-universe-1",
+          "dc-extended-universe-2",
+          "dc-extended-universe-3",
+          "dc-extended-universe-5",
+          "dc-extended-universe-6",
+          "dc-extended-universe-7",
+          "dc-extended-universe-8",
+          "dc-extended-universe-10",
+          "dc-extended-universe-peace1",
+          "dc-extended-universe-11",
+          "dc-extended-universe-12",
+          "dc-extended-universe-13",
+          "dc-extended-universe-14",
+          "dc-extended-universe-15"
+        ]
+      },
+      {
+        "mode": "route-snyder-cut",
+        "label": "Story route — Snyder alternate cut",
+        "note": "Uses the 2021 alternate edition instead of the 2017 film. This is a viewing alternative, not a definitive canon claim; later-film compatibility is not certified.",
+        "ids": [
+          "dc-extended-universe-4",
+          "dc-extended-universe-9",
+          "dc-extended-universe-1",
+          "dc-extended-universe-2",
+          "dc-extended-universe-3",
+          "dc-extended-universe-snyder",
+          "dc-extended-universe-6",
+          "dc-extended-universe-7",
+          "dc-extended-universe-8",
+          "dc-extended-universe-10",
+          "dc-extended-universe-peace1",
+          "dc-extended-universe-11",
+          "dc-extended-universe-12",
+          "dc-extended-universe-13",
+          "dc-extended-universe-14",
+          "dc-extended-universe-15"
+        ]
+      }
+    ]
   },
   {
     "id": "jurassic",
@@ -1949,7 +2009,15 @@ export default [
       0,
       1,
       2
-    ]
+    ],
+    "chronNote": "Follow Nolan's three films in release order. This Batman continuity is separate from the DCEU, the new DCU and Matt Reeves' films.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "DC.com's Batman viewing editorial identifies the three films as a distinct trilogy and gives their sequence. The inherited film order is retained; flashbacks are not individually ordered. Other Batman adaptations remain outside this selected guide.",
+      "sources": [
+        "https://www.dc.com/blog/2024/09/18/how-to-watch-batman-s-live-action-movies-in-order"
+      ]
+    }
   },
   {
     "id": "the-batman",
@@ -1985,7 +2053,17 @@ export default [
     "chron": [
       0,
       1
-    ]
+    ],
+    "chronNote": "Watch The Batman before The Penguin. This crime saga is separate from Nolan's trilogy and the shared DCEU/DCU screen universes.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "DC's series listing identifies The Penguin as a continuation of Matt Reeves' film. DC's 2024 viewing editorial and 2023 interview with James Gunn and Peter Safran distinguish the saga from other Batman continuities. This review covers the two existing entries only; no future sequel release or placement is certified.",
+      "sources": [
+        "https://www.dc.com/blog/2024/09/18/how-to-watch-batman-s-live-action-movies-in-order",
+        "https://www.dc.com/tv/the-penguin-2024",
+        "https://www.dc.com/blog/2023/01/31/james-gunn-and-peter-safran-on-building-a-new-dc-universe"
+      ]
+    }
   },
   {
     "id": "dcu",
@@ -2062,7 +2140,16 @@ export default [
       4,
       5
     ],
-    "chronNote": "Release order is preferred; precise story placement for all releases is not established."
+    "chronNote": "Use release order for the selected new DCU titles. A precise fictional timeline is not established. The earlier DCEU remains separate; The Suicide Squad and Peacemaker Season 1 provide optional background.",
+    "chronLabel": "Release-order comparison",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "DC.com's August 2025 Peacemaker editorial reports that most first-season events carry forward, with differences involving superhero references and the finale cameo. It also identifies selected background from The Suicide Squad, Creature Commandos and Superman. This is a limited continuity bridge, not confirmation that the whole DCEU is canon in the new DCU. The inherited six-entry order remains a release-order comparison; individual release dates, later projects and story placements are not reverified here.",
+      "sources": [
+        "https://www.dc.com/blog/2025-08-21/everything-you-need-to-know-before-watching-peacemaker-season-two",
+        "https://www.dc.com/blog/2023/01/31/james-gunn-and-peter-safran-on-building-a-new-dc-universe"
+      ]
+    }
   },
   {
     "id": "pacific-rim",

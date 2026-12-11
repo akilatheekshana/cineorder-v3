@@ -465,6 +465,14 @@ D3 reviewed two existing Apes guides (11 title entries). Original five features,
 
 ---
 
+## R4.40 — Phase 03 / Step 12.15D.4 DC continuity and Justice League editions
+
+D3 verified: Cloudflare build 6631c46b-d854-4992-bbfb-49cc96934fbc for 8c8caf38e51ce6872e1db1733e5238b4e4bc89ff; 138/138 passed, zero failed/skipped, version 4030d617-c1c2-435c-a6cc-dc53cab5456b, 150.63 KiB gzip, 81 ms startup.
+
+D4 reviewed selected continuity relationships for four DC guides (28 existing title entries). Six distinct directly retrieved DC pages support Nolan trilogy order, Reeves film/series continuation, the distinction from the new DCU, two Justice League editions and limited Peacemaker carryover. DC.com viewing articles are editorial, not blanket studio canon certifications. Snyder-cut announcement direct open failed; both film listings and Batman editorial used instead. Added source panels and explicit limits; two single-edition DCEU routes each retain 16 of 17 selected entries, avoiding double counting alternate cuts, with remaining inherited approximate story placements unchanged. Generalized optional route note/intro presentation. DCU story mode labelled Release-order comparison, retaining query key and sequence. No reverified release dates or exact fictional timeline, no claim that later DCEU films follow Snyder cut or all legacy events are DCU canon. All inherited release/story orders, title IDs, episodes, scope and progress untouched. Historical D2/D3 counts scoped; three new tests, 141 expected, 24 branch routes. Nine guides have D-series source-based reviews (D4 is limited relationship audit, not full ordering certification). CI pending; commercial licensing, manual browser QA, further chronology and metadata audits remain open. No production, DNS, paid services or old repo changes. Next: verify D4, continue continuity audit.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
