@@ -557,6 +557,16 @@ E6 follow-up: static read-back identified missing `episodes` import for the aggr
 
 ---
 
+## R4.51 — Phase 03 / Step 12.15E.7 final engineering acceptance checkpoint
+
+E6 initial build 4e6d12a6-1488-48b1-b6bb-0af919c482e2 failed three tests (182/185) from missing episodes import; repaired build 80a778eb-711f-4706-8cd4-bcbc50821dab for 62eb224523c1e2261da19fc2f922895223edfd1b passed 185/185, zero failed/skipped, staging version 28d91d35-84bd-44d9-9efb-594d6c1a34dd, 158.27 KiB gzip, 47 ms startup.
+
+E7 creates final acceptance register docs/PHASE03-ACCEPTANCE-E7.json, reconciling all existing inventory, 2693/2730 episode metadata facts (98.64% field presence), 37 withheld fields across 32 episodes/nine season entries, 364 active episode-source URLs (337 retrieved, 27 unresolved affecting 100 episodes), 39 limited chronology reviews (D7 14 indexed-only, one mixed, nine retrieved-page category) and 24 branch routes. Preserves CAT/ORD outstanding requirements explicitly: no claim all detailed title metadata or direct links/availability are verified; no external Marvel integration or excluded-scope expansion. Two deterministic tests reconcile live imported catalogue/ledger and exercise 1707 distinct catalogue route GET requests via the in-process Worker, staging headers, progress controls, health, HEAD, rejection and 404. 187 expected; final E7 CI pending. Direct web retrieval of staging homepage, coverage and pending episode failed; container curl health could not resolve hostname (no HTTP status). Not proof of site downtime; independent external browser/device acceptance remains open.
+
+Owner asked to continue and complete. Treat E7 as final bounded engineering implementation checkpoint, not authorization to silently waive unresolved facts, source verification, scope, manual QA or rights. A/C/D implemented in their limited scopes; B has explicit evidence exceptions; E engineering audit concluded subject to CI. Full Phase 03 acceptance remains conditional on owner disposition of those open gates; preserve unknowns instead of fabricating or repeatedly searching indefinitely. Phase 04 commercial source/rights remains separate and can be prepared without production authorization. No new metadata, catalogue, progress schema, production, DNS, paid services or previous repository changes. Next: verify E7 CI and record explicit owner acceptance/deferral, then proceed to Phase 04 rights register.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

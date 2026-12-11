@@ -1,0 +1,130 @@
+{
+  "checkpoint": "12.15E.7",
+  "baseline": "62eb224523c1e2261da19fc2f922895223edfd1b",
+  "date": "2026-12-12",
+  "status": "implementation_final_checkpoint; acceptance_with_explicit_exceptions_not_yet_signed_off",
+  "scope": "39 local guides, one external Marvel destination (unmodified), 328 existing title entries, 910 episode identities; no expansion authorized",
+  "verifiedBuild": {
+    "id": "80a778eb-711f-4706-8cd4-bcbc50821dab",
+    "commit": "62eb224523c1e2261da19fc2f922895223edfd1b",
+    "version": "28d91d35-84bd-44d9-9efb-594d6c1a34dd",
+    "tests": 185,
+    "passed": 185,
+    "failed": 0,
+    "skipped": 0,
+    "gzipKiB": 158.27,
+    "startupMs": 47
+  },
+  "priorFailedBuild": {
+    "id": "4e6d12a6-1488-48b1-b6bb-0af919c482e2",
+    "tests": 185,
+    "passed": 182,
+    "failed": 3,
+    "reason": "Missing episodes import in aggregate coverage route; corrected and verified in subsequent build."
+  },
+  "counts": {
+    "localGuides": 39,
+    "externalGuides": 1,
+    "titles": 328,
+    "episodes": 910,
+    "episodeNames": 910,
+    "titleSummaries": 328,
+    "continuityReviews": 39,
+    "branches": 24,
+    "legacyRepeatedRemoved": 158,
+    "episodeFacts": {
+      "summary": 907,
+      "runtime": 887,
+      "date": 899,
+      "total": 2693,
+      "possible": 2730,
+      "withheld": 37
+    },
+    "affectedEpisodes": 32,
+    "affectedParents": 9,
+    "episodeSources": {
+      "active": 364,
+      "retrieved": 337,
+      "unresolved": 27,
+      "affectedEpisodes": 100
+    },
+    "d7EvidenceLevels": {
+      "page": 9,
+      "indexed": 14,
+      "mixed": 1
+    }
+  },
+  "gates": [
+    {
+      "id": "A",
+      "status": "implemented_staging_verified",
+      "scope": "Coverage dashboard, title/episode drilldowns and field presence caveats."
+    },
+    {
+      "id": "B",
+      "status": "implemented_with_open_evidence",
+      "scope": "2693/2730 fields populated; 37 exact exceptions disclosed. No invented facts."
+    },
+    {
+      "id": "C",
+      "status": "implemented_staging_verified",
+      "scope": "328 unique original title summaries present; 158 repeated legacy descriptions removed. Presence does not certify accuracy."
+    },
+    {
+      "id": "D",
+      "status": "implemented_with_open_evidence",
+      "scope": "39 limited source-linked reviews, 24 branch routes; inherited sequences and IDs preserved. 14 indexed-only and one mixed D7 reviews; exact canon unverified."
+    },
+    {
+      "id": "E",
+      "status": "implementation_final_checkpoint_ci_pending",
+      "scope": "Reconciled ledger, exact exception inventory, public explanations and in-process Worker route acceptance tests."
+    }
+  ],
+  "outstanding": [
+    {
+      "id": "F2.1-evidence",
+      "status": "open_owner_disposition_required",
+      "scope": "27 unresolved episode source URLs affecting 100 episode identities; 37 missing fields across 32 episodes in nine parents. Distinct scopes may overlap.",
+      "evidence": [
+        "docs/EPISODE-SOURCE-REVIEW.json",
+        "docs/PHASE03-EPISODE-EXCEPTIONS-E5.json"
+      ]
+    },
+    {
+      "id": "ORD-01/02",
+      "status": "partial_owner_disposition_required",
+      "scope": "Full chronology and canon certification not established; indexed-only and mixed evidence, overlapping events and separate adaptations remain open.",
+      "evidence": [
+        "docs/PHASE03-CONTINUITY-D7.json"
+      ]
+    },
+    {
+      "id": "CAT-01/02",
+      "status": "scope_frozen",
+      "scope": "External Marvel integration and excluded continuities/editions remain unapproved backlog; do not delete or assume coverage."
+    },
+    {
+      "id": "CAT-03/04/05/06",
+      "status": "partial",
+      "scope": "Title descriptions present; remaining detailed title fields, cast/crew/language/ratings/identifiers, verified direct trailer and IMDb links, release-status and regional facts not comprehensively certified. Carry forward into permitted editorial/source work; not silently marked done."
+    },
+    {
+      "id": "ORD-04",
+      "status": "partial",
+      "scope": "Known-runtime subtotal safeguards implemented; unknown title and episode durations mean full marathon totals cannot always be established."
+    },
+    {
+      "id": "F2.1-G",
+      "status": "external_smoke_blocked",
+      "scope": "Public web open attempted on homepage, coverage and pending episode; retrieval unavailable. Container curl health could not resolve hostname. This does not prove staging is down. CI deployment verified; no independent live HTTP/browser/device acceptance."
+    },
+    {
+      "id": "Phase04",
+      "status": "open",
+      "scope": "Commercial rights and permitted source/asset use require separate review; existing sources are not licenses."
+    }
+  ],
+  "decision": "Close the bounded Phase 03 engineering audit workstream after E7 CI; full Phase 03 acceptance requires explicit owner disposition of unresolved evidence and browser checks. Do not claim 100% factual verification. No production, DNS, paid services or previous repository changes.",
+  "next": "Verify E7 CI; obtain explicit acceptance of unresolved evidence/QA disposition before marking full Phase 03 accepted; prepare Phase 04 rights work without treating source availability as permission."
+}
