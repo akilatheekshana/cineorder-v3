@@ -4,3 +4,5 @@ Baseline 975115de14ccb70dfbd23056d8adedde048cd763. Owner-approved staging scope.
 Timeline rows are numbered, expose the existing title/episode watched controls, show the next known unwatched link, and can hide completed entries. Custom controls use title-specific accessible names; actual keyboard focus behavior needs real-browser validation.
 
 Preflight: all 58 test bodies (7 watch-order, 25 progress/client, 26 other regression) passed in an independent V8 harness using Node/HTTP and simulated DOM shims. No failures in these runs. Native build and real-browser validation remain pending.
+
+Build gate: GitHub Workers Builds succeeded for a51fde5ba0a1d2e543942e53776a5d691795fe50, build 2b4cdf16-701d-4152-910d-661956f96b0c, version acd7a22e-c71e-4bc1-b493-e1906068074b. Real browser and detailed editorial classification remain pending.

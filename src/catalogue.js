@@ -2759,6 +2759,71 @@ export default [
     ]
   },
   {
+    "id": "percy-jackson",
+    "name": "Percy Jackson",
+    "category": "Fantasy",
+    "tagline": "Enter a world of demigods, sea journeys and Olympus.",
+    "scope": "Two theatrical adaptations and three Disney+ seasons. The films and television adaptation are separate continuities; do not combine them into a single story timeline. Companion documentaries and podcasts are excluded.",
+    "entries": [
+      {
+        "id": "percy-jackson-film-1",
+        "title": "Percy Jackson & the Olympians: The Lightning Thief",
+        "year": 2010,
+        "kind": "Film",
+        "continuity": "film",
+        "desc": "A teenager discovers a divine parentage and sets off to recover a stolen weapon."
+      },
+      {
+        "id": "percy-jackson-film-2",
+        "title": "Percy Jackson: Sea of Monsters",
+        "year": 2013,
+        "kind": "Film",
+        "continuity": "film",
+        "desc": "Percy and his friends seek a relic that may protect their camp."
+      },
+      {
+        "id": "percy-jackson-s1",
+        "title": "Percy Jackson and the Olympians — Season 1",
+        "year": 2023,
+        "kind": "TV season",
+        "continuity": "tv",
+        "desc": "A new adaptation begins with Percy's first quest."
+      },
+      {
+        "id": "percy-jackson-s2",
+        "title": "Percy Jackson and the Olympians — Season 2",
+        "year": 2025,
+        "kind": "TV season",
+        "continuity": "tv",
+        "desc": "Percy returns to face a dangerous voyage."
+      },
+      {
+        "id": "percy-jackson-s3",
+        "title": "Percy Jackson and the Olympians — Season 3",
+        "year": 2026,
+        "kind": "TV season",
+        "continuity": "tv",
+        "desc": "The disappearance of a friend sets another quest in motion."
+      }
+    ],
+    "sources": [
+      "https://family.20thcenturystudios.com/movies/percy-jackson-and-the-olympians-the-lightning-thief",
+      "https://family.20thcenturystudios.com/movies/percy-jackson-sea-of-monsters",
+      "https://press.disneyplus.com/news/disney-plus-releases-official-trailer-percy-jackson-and-the-olympians",
+      "https://press.disneyplus.com/news/disney-plus-percy-jackson-and-the-olympians-trailer-and-key-art-announcement",
+      "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer",
+      "https://www.thewrap.com/percy-jackson-show-release-date-time-episodes-schedule/"
+    ],
+    "chron": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "chronNote": "Two separate adaptation sequences, films first and television second; not a shared timeline."
+  },
+  {
     "id": "marvel",
     "name": "Marvel Cinematic Universe",
     "category": "Superhero",

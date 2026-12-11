@@ -1,4 +1,5 @@
 import { cloneNames, daredevilNames, daredevilSource, expandedDetails, episodeFacts } from "./editorial-expansion.js";
+import {newDetails,percyEpisodes} from "./editorial-12-11.js";
 // Original editorial summaries and factual identifiers only. No imported artwork or third-party API.
 // Sources checked 2026-12-11; coverage is intentionally partial.
 export const checked="2026-12-11";
@@ -9,12 +10,13 @@ const sequence=[216,116,"film",301,303,101,102,103,104,105,106,107,108,109,110,1
 const cloneEpisode=code=>{const season=Math.floor(code/100),number=code%100,parentId="star-wars-cw"+season;return {id:parentId+"-ep"+number,parentId,season,number,label:"Episode "+number,name:cloneNames[season-1][number-1],source:cloneSource}};
 export const cloneChronology=sequence.map(code=>code==="film"?{id:"star-wars-cw-film",film:true}:cloneEpisode(code));
 const romans=["I","II","III","IV","V","VI"];
-export const episodes=[...cloneChronology.filter(e=>!e.film),...romans.map((r,i)=>({id:"star-wars-obi-ep"+(i+1),parentId:"star-wars-obi",season:1,number:i+1,label:"Part "+r,source:obiSource+"/part-"+r.toLowerCase()+"-guide"})),...daredevilNames.map((name,i)=>({id:"defenders-1-ep"+(i+1),parentId:"defenders-1",season:1,number:i+1,label:"Episode "+(i+1),name,source:daredevilSource}))];
+export const episodes=[...cloneChronology.filter(e=>!e.film),...romans.map((r,i)=>({id:"star-wars-obi-ep"+(i+1),parentId:"star-wars-obi",season:1,number:i+1,label:"Part "+r,source:obiSource+"/part-"+r.toLowerCase()+"-guide"})),...daredevilNames.map((name,i)=>({id:"defenders-1-ep"+(i+1),parentId:"defenders-1",season:1,number:i+1,label:"Episode "+(i+1),name,source:daredevilSource})),...percyEpisodes];
 export { episodeFacts };
 export const episodesFor=id=>episodes.filter(e=>e.parentId===id).sort((a,b)=>a.number-b.number);
 export const episodeById=id=>episodes.find(e=>e.id===id);
 export const details={
  ...expandedDetails,
+ ...newDetails,
  "star-wars-4":{date:"1999-05-19",dateLabel:"Original release date (official listing)",runtime:136,rating:"PG (US)",genres:["Action","Adventure","Fantasy","Science fiction"],director:"George Lucas",summary:"Two Jedi escort Naboo’s queen away from an invasion and meet a gifted boy on Tatooine whose future may reshape their order.",sources:[phantomSource,"https://www.starwars.com/news/star-wars-episode-i-the-phantom-menace-oral-history"]},
  "star-wars-obi":{date:"2022-05-27",dateLabel:"Series premiere (official listing)",rating:"TV-14 (US)",genres:["Action","Adventure","Science fiction"],director:"Deborah Chow",summary:"A Jedi living in hiding during Imperial rule is pulled back into danger when a mission forces him to confront his past.",sources:[obiSource]},
  ...Object.fromEntries(Array.from({length:7},(_,i)=>["star-wars-cw"+(i+1),{sources:[cloneSource]}])),

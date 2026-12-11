@@ -9,6 +9,7 @@ export function orderRows(g,mode){
  if(mode==="chronological")return g.chron.map(i=>row(g.entries[i]));
  if(mode==="recommended")return g.entries.filter(e=>e.kind!=="Alternate cut").map(row);
  if(mode==="films")return g.entries.filter(film).map(row);
+ if(mode==="television"&&g.id==="percy-jackson")return g.entries.filter(e=>e.continuity==="tv").map(row);
  return g.entries.map(row);
 }
 export function customRows(g){return g.entries.flatMap(e=>[row(e),...episodesFor(e.id).map(ep=>epRow(ep,e))]);}
