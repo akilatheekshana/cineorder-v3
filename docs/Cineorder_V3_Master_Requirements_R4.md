@@ -239,6 +239,12 @@ Continuation verification: cleanup build c9c111e531df3c2c8bcbb47380d110fe863ce6b
 
 ---
 
+## R4.13.2 — E tested deployment evidence
+
+**DONE-STAGING (CI and deployment evidence); PARTIAL (independent live-route verification).** Code/audit revision `c81769c7ae3eb7abe9c0f9dd8eacc44681b39e74`; Cloudflare build `d85ef306-f37f-4acf-8aa2-fde3fd0004cc`, stopped successfully at 2026-12-11T18:26:11.353Z. 95/95 distinct tests passed (0 failed/skipped/cancelled). The earlier 97 count included two duplicate test declarations; the failed cleanup build is retained as historical evidence. Worker version `315b0459-6211-4459-817a-91d306208add`, deployment `41afa70b-aafb-4061-89a8-8b72e197a5db`, 100% staging traffic, 123.90 KiB gzip, 56 ms startup. All 910 episode identities and 283 active source mappings remain intact; 559 summaries, 367 runtimes, 346 dates; 256 retrieved, 9 limited, 17 indexed-direct-unavailable, 1 no usable result; 27 unresolved URLs across 100 episodes. All historical appendices preserved. Cloudflare configuration, package manifest, catalogue, watch orders and progress source unchanged from D. Public GET checks for health, Peacemaker E3/E8, Return to the Planet of the Apes E1, Percy S3 E8 and Spy Racers S3 E4 failed to return usable content through web/TinyFish; local health curl failed DNS resolution. No site outage or HTTP status inferred. This is not independent verification of every summary or of playback/rights. No paid services, production, DNS or old repository changes. Next: F complete final regression gate, followed by G independent live staging validation; unresolved evidence and commercial licensing blockers carry forward. This record documents the verified code revision; a later documentation-only commit may trigger an identical staging build.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

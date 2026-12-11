@@ -20,7 +20,7 @@
   },
   "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.",
   "reconciliation": {
-    "step": "12.14-F2.1-E (catalogue changes committed; final regression/staging verification pending)",
+    "step": "12.14-F2.1-E (catalogue correction tested and staging deployment verified; independent public-route verification blocked)",
     "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
@@ -393,13 +393,49 @@
         "stagingVersion": "ea705859-ff86-44b8-a979-911fe4478fa9",
         "trafficPercentage": 100
       },
-      "finalBuildPending": true,
+      "finalBuildPending": false,
       "failedCleanup": {
         "commit": "c9c111e531df3c2c8bcbb47380d110fe863ce6b4",
         "build": "784e9e3f-6de7-4d33-973e-6d11def2d413",
         "passed": 85,
         "total": 87,
         "cause": "Two test files ended with an unterminated test declaration during deduplication."
+      },
+      "verifiedBuild": {
+        "commit": "c81769c7ae3eb7abe9c0f9dd8eacc44681b39e74",
+        "buildId": "d85ef306-f37f-4acf-8aa2-fde3fd0004cc",
+        "outcome": "success",
+        "completedUTC": "2026-12-11T18:26:11.353Z",
+        "tests": {
+          "total": 95,
+          "passed": 95,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "deploymentId": "41afa70b-aafb-4061-89a8-8b72e197a5db",
+        "workerVersion": "315b0459-6211-4459-817a-91d306208add",
+        "trafficPercent": 100,
+        "compressedUploadKiB": 123.9,
+        "startupMs": 56,
+        "liveRouteChecks": {
+          "status": "unverified_retrieval_blocked",
+          "paths": [
+            "/health",
+            "/episode/dc-extended-universe-peace1-ep3",
+            "/episode/dc-extended-universe-peace1-ep8",
+            "/episode/planet-classic-7-ep1",
+            "/episode/percy-jackson-s3-ep8",
+            "/episode/fast-and-furious-spy3-ep4"
+          ],
+          "methods": [
+            "web direct opening: unavailable",
+            "TinyFish individual GET extraction: timeout",
+            "local curl health: DNS resolution failed"
+          ],
+          "interpretation": "No live route content or HTTP status independently established; not evidence of a site outage."
+        },
+        "scope": "E code/audit verification; F/G final gates remain open; no production, DNS, progress schema, old repository or paid service change."
       }
     }
   },
