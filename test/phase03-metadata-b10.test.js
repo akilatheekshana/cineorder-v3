@@ -1,3 +1,4 @@
+import {mixedB12} from "../src/editorial-12-15-b12.js";
 import {mixedB11} from "../src/editorial-12-15-b11.js";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -22,7 +23,7 @@ test("B10 exact gap inventory reconciles every remaining field by stable episode
  const snapshot=JSON.parse(readFileSync(new URL("../docs/PHASE03-EPISODE-GAPS-B10.json",import.meta.url),"utf8"));
  assert.equal(snapshot.episodes,episodes.length);
  const missing={summary:0,runtime:0,date:0},groups={};
- for(const e of episodes)for(const k of Object.keys(missing))if(!episodeFacts[e.id]?.[k]||mixedB11[e.id]?.[k]){
+ for(const e of episodes)for(const k of Object.keys(missing))if(!episodeFacts[e.id]?.[k]||mixedB11[e.id]?.[k]||mixedB12[e.id]?.[k]){
   missing[k]++;const g=groups[e.parentId]??={summary:[],runtime:[],date:[]};g[k].push(e.id);
  }
  for(const g of Object.values(groups))for(const k of Object.keys(g))g[k].sort();
