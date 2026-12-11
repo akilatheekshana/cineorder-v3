@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import catalogue from "../src/catalogue.js";
-import {details,episodes,episodeFacts} from "../src/editorial.js";
+import {details,episodes,episodeFactsThroughB13 as episodeFacts} from "../src/editorial.js";
 import {renderRoute} from "../src/site.js";
 const load=p=>JSON.parse(readFileSync(new URL("../docs/"+p,import.meta.url),"utf8"));
 const audit=load("PHASE03-FINAL-AUDIT-E1.json");

@@ -3,7 +3,7 @@ import {mixedB12} from "../src/editorial-12-15-b12.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {episodes,episodesFor,episodeFacts} from "../src/editorial.js";
+import {episodes,episodesFor,episodeFactsThroughB13 as episodeFacts} from "../src/editorial.js";
 import {mixedB11} from "../src/editorial-12-15-b11.js";
 test("B11 fills only existing gaps with individual source evidence and preserves all 161 Defenders records",()=>{
  assert.equal(Object.keys(mixedB11).length,86);

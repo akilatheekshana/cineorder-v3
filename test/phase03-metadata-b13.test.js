@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {episodes,episodeFacts} from "../src/editorial.js";
+import {episodes,episodeFactsThroughB13 as episodeFacts} from "../src/editorial.js";
 import {mixedB13} from "../src/editorial-12-15-b13.js";
 test("B13 adds supported fields with explicit source distinctions",()=>{
  assert.equal(Object.keys(mixedB13).length,16);

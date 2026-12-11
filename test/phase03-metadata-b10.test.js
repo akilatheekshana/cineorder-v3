@@ -4,7 +4,7 @@ import {mixedB11} from "../src/editorial-12-15-b11.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {episodes,episodesFor,episodeFacts} from "../src/editorial.js";
+import {episodes,episodesFor,episodeFactsThroughB13 as episodeFacts} from "../src/editorial.js";
 import {jurassicB10} from "../src/editorial-12-15-b10.js";
 test("B10 completes existing Jurassic episode fields and preserves BBFC measurements",()=>{
  assert.equal(Object.keys(jurassicB10).length,73);

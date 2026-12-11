@@ -2,7 +2,7 @@ import {mixedB13} from "../src/editorial-12-15-b13.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {episodes,episodeFacts,episodesFor} from "../src/editorial.js";
+import {episodes,episodeFactsThroughB13 as episodeFacts,episodesFor} from "../src/editorial.js";
 import {mixedB12} from "../src/editorial-12-15-b12.js";
 test("B12 fills supported facts without renumbering historical episode records",()=>{
  assert.equal(Object.keys(mixedB12).length,36);

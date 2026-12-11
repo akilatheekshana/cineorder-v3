@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 356,
+  "currentDistinctUrls": 358,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,7 +13,7 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 329,
+    "retrieved": 331,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
@@ -25,16 +25,16 @@
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 360,
+    "totalLedgerRecords": 362,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 99,
+    "newActiveUrls": 101,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 329,
+      "retrieved": 331,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -990,6 +990,37 @@
       "gapInventory": "docs/PHASE03-EPISODE-GAPS-B13.json",
       "exceptionRegister": "docs/PHASE03-EPISODE-EXCEPTIONS-B13.json",
       "limitations": "Direct TV Guide, TheTVDB, TVmaze and Wikipedia snapshots; runtimes source-labelled and edition not established. Five Clone Wars dates selected from additional evidence; differing dates retained in ledger. Senate Murders US March 19, earlier Canada March 12 and UK March 13. Remaining exceptions inherited from documented reviews; not all sources freshly reopened. Commercial licensing and factual quality review pending."
+    },
+    "phase03E2": {
+      "previous": {
+        "currentDistinctUrls": 356,
+        "currentStatus": {
+          "retrieved": 329,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 360
+      },
+      "episodesUpdated": 6,
+      "added": {
+        "summaries": 6,
+        "runtimes": 4,
+        "dates": 0
+      },
+      "coverage": {
+        "summaries": 907,
+        "runtimes": 881,
+        "dates": 897
+      },
+      "newSourceUrls": [
+        "https://www.tvmaze.com/shows/84190/star-wars-maul-shadow-lord/episodeguide",
+        "https://www.tvguide.com/tvshows/star-wars-maul-shadow-lord/episodes-season-1/1060524931/"
+      ],
+      "remainingFields": 45,
+      "affectedParents": 10,
+      "gapInventory": "docs/PHASE03-EPISODE-GAPS-E2.json",
+      "exceptionRegister": "docs/PHASE03-EPISODE-EXCEPTIONS-E2.json"
     }
   },
   "rows": [
@@ -17173,6 +17204,82 @@
         ],
         "limitations": [
           "No raw HTTP status, verified playback or commercial reuse approval. No API or media imported. Dates are reported, not worldwide earliest-release claims."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/84190/star-wars-maul-shadow-lord/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 6,
+      "currentEpisodeIds": [
+        "star-wars-maul1-ep10",
+        "star-wars-maul1-ep4",
+        "star-wars-maul1-ep5",
+        "star-wars-maul1-ep7",
+        "star-wars-maul1-ep8",
+        "star-wars-maul1-ep9"
+      ],
+      "review": {
+        "step": "12.15E.2",
+        "reviewed": "2026-12-12",
+        "method": "Direct episode guide opened; episode numbers and names match existing records",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-maul1-ep10",
+              "star-wars-maul1-ep4",
+              "star-wars-maul1-ep5",
+              "star-wars-maul1-ep7",
+              "star-wars-maul1-ep8",
+              "star-wars-maul1-ep9"
+            ],
+            "observation": "Six short original summaries; episodes 7–10 listed at 23, 26, 23 and 24 minutes by both guides. Both may share a metadata supplier."
+          }
+        ],
+        "limitations": [
+          "No edition, playback, independent upstream provenance, raw HTTP status or commercial licensing claim."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/star-wars-maul-shadow-lord/episodes-season-1/1060524931/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 6,
+      "currentEpisodeIds": [
+        "star-wars-maul1-ep10",
+        "star-wars-maul1-ep4",
+        "star-wars-maul1-ep5",
+        "star-wars-maul1-ep7",
+        "star-wars-maul1-ep8",
+        "star-wars-maul1-ep9"
+      ],
+      "review": {
+        "step": "12.15E.2",
+        "reviewed": "2026-12-12",
+        "method": "Direct episode guide opened; episode numbers and names match existing records",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-maul1-ep10",
+              "star-wars-maul1-ep4",
+              "star-wars-maul1-ep5",
+              "star-wars-maul1-ep7",
+              "star-wars-maul1-ep8",
+              "star-wars-maul1-ep9"
+            ],
+            "observation": "Six short original summaries; episodes 7–10 listed at 23, 26, 23 and 24 minutes by both guides. Both may share a metadata supplier."
+          }
+        ],
+        "limitations": [
+          "No edition, playback, independent upstream provenance, raw HTTP status or commercial licensing claim."
         ]
       }
     }

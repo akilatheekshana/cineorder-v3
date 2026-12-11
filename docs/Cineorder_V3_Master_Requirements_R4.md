@@ -505,6 +505,14 @@ E1 removed exactly 158 repeated legacy desc fields (79 season tracking placehold
 
 ---
 
+## R4.45 — Phase 03 / Step 12.15E.2 Maul episode evidence recovery
+
+E1 verified: Cloudflare build fd805bb6-d40d-4c8a-bad7-5868de3bcaa3 for 8453988071c869fb97d252adc66ad5def8c26323; 175/175 passed, zero failed/skipped, staging version 50ada472-a91a-4606-84b2-1c57a61d17d7, 156.29 KiB gzip, 50 ms startup.
+
+E2 directly opened TVmaze and TV Guide Maul episode guides, matched existing episode numbers and names. Added six original short summaries (4,5,7–10) and four individual listing runtimes (7–10: 23,26,23,24 minutes), explicitly labelled; providers may share upstream data. No changes to existing dates, names, IDs or selected values. Two new retrieved active source mappings, expected 358 active/331 retrieved/27 unresolved. Historical B10–B13 and E1 snapshots scoped to facts through B13; active coverage tests updated. Expected 907 summaries, 881 runtimes, 897 dates of 910; 45 remaining fields across ten parents. New exact gap/exception snapshots. Alternative historical Apes episode-list direct opens were inaccessible, no changes there. No paid services, production, DNS, media import, licence or streaming availability claim. Two new tests, 177 expected; CI pending. Next verify E2 and continue source-specific exceptions. Manual QA, commercial licensing and full factual certification remain open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
