@@ -261,6 +261,12 @@ Independent local curl /health failed DNS resolution. Web retrieval for /health,
 
 ---
 
+## R4.15.1 — G owner-side HTTP smoke evidence
+
+**PARTIAL — intermittent HTTP success; connectivity diagnosis pending.** Owner-supplied PowerShell report `Cineorder-V3-Staging-Results.txt`, started 2026-12-11T18:50:05.3086467Z, confirms 1 PASS, 0 FAIL, 17 BLOCKED across 18 GET/HEAD cases at the staging workers.dev origin. The Peacemaker S1 E8 episode route returned HTTP 200 and passed the checker assertions for X-Robots-Tag, Cache-Control, CSP frame-ancestors, Content-Type and expected episode-watch marker. All other cases returned curl exit 28 (timeout), including health, homepage, assets and HEAD. The original script used 5-second connect and 12-second overall timeouts; the report does not identify DNS/TCP/TLS/server phase or establish the deployed version for each request. This is owner-side observed evidence, not an independently repeated browser test. No outage, code defect or specific network cause inferred. Zero FAIL excludes blocked tests; it does not mean 18/18 passed. Next: open /health in the owner's normal browser and report exact result; compare browser versus curl connectivity before repeating the route matrix with improved diagnostics. Real browser interaction, source coverage, rights and free-plan billing confirmation remain open. Only this documentation checkpoint is changed; no runtime, production, DNS, old repository, paid services or user progress changes. Documentation push may trigger existing automatic staging build.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
