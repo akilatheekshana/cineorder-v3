@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 306,
+  "currentDistinctUrls": 313,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,28 +13,28 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 279,
+    "retrieved": 286,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.",
   "reconciliation": {
-    "step": "12.15B.6 (selected Mandalorian, Andor and Bad Batch facts; CI pending)",
+    "step": "12.15B.7 (Bad Batch missing summaries and alternate duration evidence; CI pending)",
     "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 310,
+    "totalLedgerRecords": 317,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 49,
+    "newActiveUrls": 56,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 279,
+      "retrieved": 286,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -698,6 +698,50 @@
         "star-wars-bad2-ep14"
       ],
       "limitations": "TVmaze source-specific fields; eight repeated Bad Batch S2 30-minute durations withheld. Existing sourced values retained; other missing summaries not filled in this batch."
+    },
+    "phase03B7": {
+      "previous": {
+        "currentDistinctUrls": 306,
+        "currentStatus": {
+          "retrieved": 279,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 310
+      },
+      "episodesReviewed": 31,
+      "episodesUpdated": 26,
+      "added": {
+        "summaries": 24,
+        "runtimes": 8,
+        "dates": 0
+      },
+      "coverage": {
+        "summaries": 748,
+        "runtimes": 683,
+        "dates": 754
+      },
+      "newSourceUrls": [
+        "https://www.starwars.com/news/star-wars-the-bad-batch-season-2-episode-guides",
+        "https://www.tvguide.com/tvshows/star-wars-the-bad-batch/episodes-season-2/1000837201/",
+        "https://thetvdb.com/series/the-bad-batch/seasons/official/2",
+        "https://www.starwars.com/series/the-bad-batch/paths-unknown-episode-guide",
+        "https://www.starwars.com/series/the-bad-batch/a-different-approach-episode-guide",
+        "https://www.starwars.com/series/the-bad-batch/extraction-episode-guide",
+        "https://www.starwars.com/series/the-bad-batch/point-of-no-return-episode-guide"
+      ],
+      "resolvedPriorWithheldRuntimeIds": [
+        "star-wars-bad2-ep1",
+        "star-wars-bad2-ep2",
+        "star-wars-bad2-ep3",
+        "star-wars-bad2-ep4",
+        "star-wars-bad2-ep5",
+        "star-wars-bad2-ep6",
+        "star-wars-bad2-ep12",
+        "star-wars-bad2-ep14"
+      ],
+      "limitations": "Selected TV Guide durations for eight missing fields; five agree with TheTVDB and three differ. Earlier durations preserved. Disney+ source retrieved again; existing mapping unchanged. Apple episode opens unavailable."
     }
   },
   "rows": [
@@ -14567,6 +14611,256 @@
         "limitations": [
           "Single-source runtime and dates; edition not established. Bad Batch S2 repeated 30-minute listings withheld as potential placeholders. Andor S2 E9 60 minutes is a distinct individual listing, not uniform across season; Apple episode direct open unavailable, not corroborated.",
           "No raw HTTP status, playback or commercial reuse approval. No API integration, media or copied synopsis imported."
+        ]
+      }
+    },
+    {
+      "url": "https://www.starwars.com/news/star-wars-the-bad-batch-season-2-episode-guides",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 13,
+      "currentEpisodeIds": [
+        "star-wars-bad2-ep10",
+        "star-wars-bad2-ep11",
+        "star-wars-bad2-ep12",
+        "star-wars-bad2-ep14",
+        "star-wars-bad2-ep15",
+        "star-wars-bad2-ep16",
+        "star-wars-bad2-ep2",
+        "star-wars-bad2-ep3",
+        "star-wars-bad2-ep5",
+        "star-wars-bad2-ep6",
+        "star-wars-bad2-ep7",
+        "star-wars-bad2-ep8",
+        "star-wars-bad2-ep9"
+      ],
+      "review": {
+        "step": "12.15B.7",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; episode titles matched to existing IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-bad2-ep10",
+              "star-wars-bad2-ep11",
+              "star-wars-bad2-ep12",
+              "star-wars-bad2-ep14",
+              "star-wars-bad2-ep15",
+              "star-wars-bad2-ep16",
+              "star-wars-bad2-ep2",
+              "star-wars-bad2-ep3",
+              "star-wars-bad2-ep5",
+              "star-wars-bad2-ep6",
+              "star-wars-bad2-ep7",
+              "star-wars-bad2-ep8",
+              "star-wars-bad2-ep9"
+            ],
+            "observation": "Original short story overview grounded in official episode guide or official seasonal recap, cross-checked with Disney+ listing."
+          }
+        ],
+        "limitations": [
+          "Public source citation, not rights approval. No raw HTTP status, API integration, media import or playback availability verification."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/star-wars-the-bad-batch/episodes-season-2/1000837201/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "star-wars-bad2-ep1",
+        "star-wars-bad2-ep12",
+        "star-wars-bad2-ep14",
+        "star-wars-bad2-ep2",
+        "star-wars-bad2-ep3",
+        "star-wars-bad2-ep4",
+        "star-wars-bad2-ep5",
+        "star-wars-bad2-ep6"
+      ],
+      "review": {
+        "step": "12.15B.7",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; episode titles matched to existing IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-bad2-ep1",
+              "star-wars-bad2-ep12",
+              "star-wars-bad2-ep14",
+              "star-wars-bad2-ep2",
+              "star-wars-bad2-ep3",
+              "star-wars-bad2-ep4",
+              "star-wars-bad2-ep5",
+              "star-wars-bad2-ep6"
+            ],
+            "observation": "Season 2 individually reported duration comparison: TV Guide vs TheTVDB E1 23/22, E2 27/25, E3 29/28, E4 23/23, E5 27/27, E6 26/26, E12 29/29, E14 26/26. TV Guide selected; differences labelled; earlier B6 selected runtimes preserved."
+          }
+        ],
+        "limitations": [
+          "Public source citation, not rights approval. No raw HTTP status, API integration, media import or playback availability verification.",
+          "Apple TV E1 and E14 direct open failed; no Apple corroboration claimed. Edition not established."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/the-bad-batch/seasons/official/2",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "star-wars-bad2-ep1",
+        "star-wars-bad2-ep12",
+        "star-wars-bad2-ep14",
+        "star-wars-bad2-ep2",
+        "star-wars-bad2-ep3",
+        "star-wars-bad2-ep4",
+        "star-wars-bad2-ep5",
+        "star-wars-bad2-ep6"
+      ],
+      "review": {
+        "step": "12.15B.7",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; episode titles matched to existing IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-bad2-ep1",
+              "star-wars-bad2-ep12",
+              "star-wars-bad2-ep14",
+              "star-wars-bad2-ep2",
+              "star-wars-bad2-ep3",
+              "star-wars-bad2-ep4",
+              "star-wars-bad2-ep5",
+              "star-wars-bad2-ep6"
+            ],
+            "observation": "Season 2 individually reported duration comparison: TV Guide vs TheTVDB E1 23/22, E2 27/25, E3 29/28, E4 23/23, E5 27/27, E6 26/26, E12 29/29, E14 26/26. TV Guide selected; differences labelled; earlier B6 selected runtimes preserved."
+          }
+        ],
+        "limitations": [
+          "Public source citation, not rights approval. No raw HTTP status, API integration, media import or playback availability verification.",
+          "Apple TV E1 and E14 direct open failed; no Apple corroboration claimed. Edition not established."
+        ]
+      }
+    },
+    {
+      "url": "https://www.starwars.com/series/the-bad-batch/paths-unknown-episode-guide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "star-wars-bad3-ep2"
+      ],
+      "review": {
+        "step": "12.15B.7",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; episode titles matched to existing IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-bad3-ep2"
+            ],
+            "observation": "Original short story overview grounded in official episode guide or official seasonal recap, cross-checked with Disney+ listing."
+          }
+        ],
+        "limitations": [
+          "Public source citation, not rights approval. No raw HTTP status, API integration, media import or playback availability verification."
+        ]
+      }
+    },
+    {
+      "url": "https://www.starwars.com/series/the-bad-batch/a-different-approach-episode-guide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "star-wars-bad3-ep4"
+      ],
+      "review": {
+        "step": "12.15B.7",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; episode titles matched to existing IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-bad3-ep4"
+            ],
+            "observation": "Original short story overview grounded in official episode guide or official seasonal recap, cross-checked with Disney+ listing."
+          }
+        ],
+        "limitations": [
+          "Public source citation, not rights approval. No raw HTTP status, API integration, media import or playback availability verification."
+        ]
+      }
+    },
+    {
+      "url": "https://www.starwars.com/series/the-bad-batch/extraction-episode-guide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "star-wars-bad3-ep7"
+      ],
+      "review": {
+        "step": "12.15B.7",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; episode titles matched to existing IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-bad3-ep7"
+            ],
+            "observation": "Original short story overview grounded in official episode guide or official seasonal recap, cross-checked with Disney+ listing."
+          }
+        ],
+        "limitations": [
+          "Public source citation, not rights approval. No raw HTTP status, API integration, media import or playback availability verification."
+        ]
+      }
+    },
+    {
+      "url": "https://www.starwars.com/series/the-bad-batch/point-of-no-return-episode-guide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "star-wars-bad3-ep11"
+      ],
+      "review": {
+        "step": "12.15B.7",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; episode titles matched to existing IDs",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-bad3-ep11"
+            ],
+            "observation": "Original short story overview grounded in official episode guide or official seasonal recap, cross-checked with Disney+ listing."
+          }
+        ],
+        "limitations": [
+          "Public source citation, not rights approval. No raw HTTP status, API integration, media import or playback availability verification."
         ]
       }
     }
