@@ -464,7 +464,7 @@ export const episodeFactUpdates={
   },
   "percy-jackson-s3-ep8": {
     "date": "2026-12-11",
-    "dateLabel": "Announced Disney+ two-episode weekly schedule (TVmaze lists date; availability not independently verified)",
+    "dateLabel": "Announced Disney+ two-episode weekly schedule (TVmaze lists date; availability not verified)",
     "sources": [
       "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer",
       "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",

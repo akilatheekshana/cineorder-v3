@@ -13,12 +13,12 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 261,
+    "retrieved": 256,
     "limited_content": 9,
-    "indexed_direct_unavailable": 12,
+    "indexed_direct_unavailable": 17,
     "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.",
   "reconciliation": {
     "step": "12.14-F2.1-E (catalogue changes committed; final regression/staging verification pending)",
     "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
@@ -34,9 +34,9 @@
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 261,
+      "retrieved": 256,
       "limited_content": 10,
-      "indexed_direct_unavailable": 12,
+      "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "requested_no_result": 1
@@ -45,15 +45,15 @@
     "mappingScope": "Exact episode IDs, deduplicated per URL, derived from episode.source, episode.scheduleSource and merged episodeFacts[episode.id].sources using the pinned baseline and catalogue commits. Retired rows have no current episode IDs.",
     "unresolved": {
       "definition": "Active URLs with status other than retrieved; retrieved pages are not claim-level fact certification.",
-      "urlCount": 22,
-      "uniqueEpisodeCount": 94,
-      "priorityUrlCount": 22,
-      "priorityUniqueEpisodeCount": 94,
+      "urlCount": 27,
+      "uniqueEpisodeCount": 100,
+      "priorityUrlCount": 27,
+      "priorityUniqueEpisodeCount": 100,
       "priorityDefinition": "Unreviewed, missing retrieval results, direct unavailability and any limited content; indexed-only sources are a separate follow-up.",
       "byStatus": {
         "indexed_direct_unavailable": {
-          "urlCount": 12,
-          "uniqueEpisodeCount": 45
+          "urlCount": 17,
+          "uniqueEpisodeCount": 59
         },
         "limited_content": {
           "urlCount": 9,
@@ -96,7 +96,13 @@
         "defenders-1-ep5",
         "defenders-1-ep6",
         "fast-and-furious-spy3-ep1",
+        "fast-and-furious-spy3-ep2",
+        "fast-and-furious-spy3-ep3",
         "fast-and-furious-spy3-ep4",
+        "fast-and-furious-spy3-ep5",
+        "fast-and-furious-spy3-ep6",
+        "fast-and-furious-spy3-ep7",
+        "fast-and-furious-spy3-ep8",
         "fast-and-furious-spy6-ep4",
         "monsterverse-monarch1-ep1",
         "monsterverse-monarch1-ep10",
@@ -174,7 +180,7 @@
       "rawHttpStatusValuesAllNull": true,
       "productionDnsAndOldReposUntouched": true
     },
-    "catalogueCommitNote": "Pinned input; D adds five dates/runtimes, two summaries and three official sources; conflicting Spy Racers runtime candidates remain audit-only; expands TVmaze Monarch mapping.",
+    "catalogueCommitNote": "E catalogue implementation c02d848; continuation repairs test syntax and separates indexed results from directly retrieved content. No identity, runtime or date values changed in this continuation.",
     "appleReview": {
       "targetAppleUrls": 111,
       "distinctEpisodes": 197,
@@ -240,8 +246,8 @@
         "dates": 346
       },
       "factProvenance": "Every populated runtime/date has a source label and at least one mapped episode source; platform/edition discrepancies are listed below.",
-      "unresolvedUrlCount": 22,
-      "unresolvedEpisodeCount": 94,
+      "unresolvedUrlCount": 27,
+      "unresolvedEpisodeCount": 100,
       "corrections": [
         {
           "episodeId": "planet-classic-7-ep1",
@@ -259,11 +265,11 @@
         },
         {
           "episodes": [
-            "dc-extended-universe-peace1-ep1",
-            "dc-extended-universe-peace1-ep2",
             "dc-extended-universe-peace1-ep3",
             "dc-extended-universe-peace1-ep4",
-            "dc-extended-universe-peace1-ep5"
+            "dc-extended-universe-peace1-ep5",
+            "dc-extended-universe-peace1-ep7",
+            "dc-extended-universe-peace1-ep8"
           ],
           "field": "runtime",
           "action": "added",
@@ -281,12 +287,12 @@
         {
           "series": "Monarch: Legacy of Monsters S1",
           "field": "dates",
-          "decision": "Keep Prime Video US-facing dates with explicit label; TheTVDB Apple TV order is one calendar day later on weekly dates, matching Apple's official Friday announcement. Do not assert why dates differ."
+          "decision": "Keep Prime Video US-facing dates; TheTVDB Absolute Order attributes dates to Apple TV, including Nov 22 episode 3. No timezone or release cause asserted."
         },
         {
           "series": "Monarch: Legacy of Monsters S1",
           "field": "runtimes",
-          "decision": "Keep Prime Video values; TheTVDB Apple TV values are 1–3 minutes shorter. No verified cut/edition cause."
+          "decision": "Retain Prime Video values; TheTVDB Absolute Order lists differing runtimes. No verified edition cause."
         },
         {
           "series": "Sonic Prime S2 E8 — Ghost of a Chance",
@@ -301,7 +307,7 @@
         {
           "series": "Fast & Furious: Spy Racers S3 E1/E4",
           "field": "runtime",
-          "decision": "Keep Apple US 23m; TV Guide 23m; TVmaze 24m."
+          "decision": "Keep indexed Apple US 23m; indexed TVmaze 24m; opened TV Guide confirms episode dates, not runtimes."
         },
         {
           "series": "Fast & Furious: Spy Racers S6 E4",
@@ -370,7 +376,13 @@
           "field": "date",
           "reason": "The Liberator's original broadcast date remains disputed; produced/broadcast records differ."
         }
-      ]
+      ],
+      "sourceRecheck": {
+        "directPageSnapshots": 8,
+        "indexedDirectUnavailable": 5,
+        "scope": "13 E additions; exact URL checks; historical D dispositions unchanged",
+        "rawHttpMeasured": false
+      }
     },
     "verification": {
       "codeCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
@@ -381,7 +393,14 @@
         "stagingVersion": "ea705859-ff86-44b8-a979-911fe4478fa9",
         "trafficPercentage": 100
       },
-      "finalBuildPending": true
+      "finalBuildPending": true,
+      "failedCleanup": {
+        "commit": "c9c111e531df3c2c8bcbb47380d110fe863ce6b4",
+        "build": "784e9e3f-6de7-4d33-973e-6d11def2d413",
+        "passed": 85,
+        "total": 87,
+        "cause": "Two test files ended with an unterminated test declaration during deduplication."
+      }
     }
   },
   "rows": [
@@ -1359,7 +1378,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Direct public page snapshot opened and relevant episode content inspected",
         "observations": [
           {
             "episodeIds": [
@@ -1374,12 +1393,13 @@
               "monsterverse-monarch1-ep9",
               "monsterverse-monarch1-ep10"
             ],
-            "observation": "TheTVDB Apple TV order lists all ten S1 titles, dates Nov 17 2023–Jan 12 2024 and runtimes 49,46,42,41,50,49,47,42,44,44 minutes; Prime Video US-facing dates/runtimes differ."
+            "observation": "TheTVDB Absolute Order, Apple TV network attribution lists all ten S1 titles, dates Nov 17 2023–Jan 12 2024 and runtimes 49,46,42,41,50,49,47,42,44,44 minutes; Prime Video US-facing dates/runtimes differ."
           }
         ],
         "limitations": [
           "No raw HTTP status asserted.",
-          "Secondary comparison; do not infer a different cut or cause."
+          "Secondary comparison; do not infer a different cut or cause.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },
@@ -1404,7 +1424,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Direct public page snapshot opened and relevant episode content inspected",
         "observations": [
           {
             "episodeIds": [
@@ -1422,7 +1442,8 @@
         ],
         "limitations": [
           "No raw HTTP status asserted.",
-          "Secondary comparison; catalogue retains BBFC edition-specific runtimes."
+          "Secondary comparison; catalogue retains BBFC edition-specific runtimes.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },
@@ -1457,7 +1478,7 @@
     {
       "url": "https://tv.apple.com/au/episode/stop-dragon-my-heart-around/umc.cmc.qrrhjeisfdzjptjj7so22hxe?showId=umc.cmc.29be4iil4rn1ov8vrdxhh4375",
       "scope": "active",
-      "status": "retrieved",
+      "status": "indexed_direct_unavailable",
       "httpStatus": null,
       "baselineEpisodeCount": 0,
       "baselineEpisodeIds": [],
@@ -1468,7 +1489,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Exact URL indexed public result; direct opening failed in verification rerun",
         "observations": [
           {
             "episodeIds": [
@@ -1479,7 +1500,8 @@
         ],
         "limitations": [
           "No raw HTTP status asserted.",
-          "Regional listing difference; not treated as US runtime."
+          "Regional listing difference; not treated as US runtime.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },
@@ -2398,7 +2420,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Direct public page snapshot opened and relevant episode content inspected",
         "observations": [
           {
             "episodeIds": [
@@ -2408,7 +2430,8 @@
           }
         ],
         "limitations": [
-          "No raw HTTP status asserted."
+          "No raw HTTP status asserted.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },
@@ -3858,7 +3881,7 @@
     {
       "url": "https://tv.apple.com/us/episode/its-cow-or-never/umc.cmc.1bsz82nn3un281y6na9jxm1xs?showId=umc.cmc.29be4iil4rn1ov8vrdxhh4375",
       "scope": "active",
-      "status": "retrieved",
+      "status": "indexed_direct_unavailable",
       "httpStatus": null,
       "baselineEpisodeCount": 0,
       "baselineEpisodeIds": [],
@@ -3869,7 +3892,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Exact URL indexed public result; direct opening failed in verification rerun",
         "observations": [
           {
             "episodeIds": [
@@ -3880,7 +3903,8 @@
         ],
         "limitations": [
           "No raw HTTP status asserted.",
-          "Keep source-specific Apple US duration; no common-cut explanation established."
+          "Keep source-specific Apple US duration; no common-cut explanation established.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },
@@ -5128,7 +5152,7 @@
             "episodeIds": [
               "fast-and-furious-spy3-ep1"
             ],
-            "observation": "Apple TV US indexed content confirms Dec 26 2020 and 23m; TV Guide 23m, TVmaze 24m."
+            "observation": "Apple TV US indexed content confirms Dec 26 2020 and 23m; TV Guide corroborates the date; TVmaze 24m."
           }
         ],
         "limitations": [
@@ -5220,7 +5244,7 @@
             "episodeIds": [
               "fast-and-furious-spy3-ep4"
             ],
-            "observation": "Apple TV US indexed content confirms Dec 26 2020 and 23m; TV Guide 23m, TVmaze 24m."
+            "observation": "Apple TV US indexed content confirms Dec 26 2020 and 23m; TV Guide corroborates the date; TVmaze 24m."
           }
         ],
         "limitations": [
@@ -6071,7 +6095,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Direct public page snapshot opened and relevant episode content inspected",
         "observations": [
           {
             "episodeIds": [
@@ -6086,7 +6110,8 @@
           }
         ],
         "limitations": [
-          "No raw HTTP status asserted."
+          "No raw HTTP status asserted.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },
@@ -6311,7 +6336,7 @@
     {
       "url": "https://tv.apple.com/us/show/lanterns/umc.cmc.13oon2dqireb1lhg9h97cudjj",
       "scope": "active",
-      "status": "retrieved",
+      "status": "indexed_direct_unavailable",
       "httpStatus": null,
       "baselineEpisodeCount": 0,
       "baselineEpisodeIds": [],
@@ -6327,7 +6352,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Exact URL indexed public result; direct opening failed in verification rerun",
         "observations": [
           {
             "episodeIds": [
@@ -6343,7 +6368,8 @@
         ],
         "limitations": [
           "No raw HTTP status asserted.",
-          "Episodes 7–8 have separate individual Apple listings; this row maps only episodes 1–6."
+          "Episodes 7–8 have separate individual Apple listings; this row maps only episodes 1–6.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },
@@ -6438,7 +6464,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Direct public page snapshot opened and relevant episode content inspected",
         "observations": [
           {
             "episodeIds": [
@@ -6454,7 +6480,8 @@
         ],
         "limitations": [
           "No raw HTTP status asserted.",
-          "Only episodes 1–6 are used for runtime claims."
+          "Only episodes 1–6 are used for runtime claims.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },
@@ -11707,7 +11734,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Direct public page snapshot opened and relevant episode content inspected",
         "observations": [
           {
             "episodeIds": [
@@ -11720,11 +11747,12 @@
               "fast-and-furious-spy3-ep7",
               "fast-and-furious-spy3-ep8"
             ],
-            "observation": "TV Guide US season guide lists all eight S3 titles and Dec 26 2020 airdate; indexed guide gives 23-minute durations."
+            "observation": "Opened TV Guide lists all eight S3 titles and Dec 26 2020 dates. The extracted episode entries do not display individual durations."
           }
         ],
         "limitations": [
-          "No raw HTTP status asserted."
+          "No raw HTTP status asserted.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },
@@ -11832,7 +11860,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Direct public page snapshot opened and relevant episode content inspected",
         "observations": [
           {
             "episodeIds": [
@@ -11848,7 +11876,8 @@
           }
         ],
         "limitations": [
-          "No raw HTTP status asserted."
+          "No raw HTTP status asserted.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },
@@ -11873,7 +11902,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Direct public page snapshot opened and relevant episode content inspected",
         "observations": [
           {
             "episodeIds": [
@@ -11891,7 +11920,8 @@
         ],
         "limitations": [
           "No raw HTTP status asserted.",
-          "Secondary guide; Apple US listing values retained where explicitly labelled."
+          "Secondary guide; Apple US listing values retained where explicitly labelled.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },
@@ -11987,7 +12017,7 @@
     {
       "url": "https://www.tvmaze.com/seasons/117373/fast-furious-spy-racers-season-3/episodeguide",
       "scope": "active",
-      "status": "retrieved",
+      "status": "indexed_direct_unavailable",
       "httpStatus": null,
       "baselineEpisodeCount": 0,
       "baselineEpisodeIds": [],
@@ -12005,7 +12035,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Exact URL indexed public result; direct opening failed in verification rerun",
         "observations": [
           {
             "episodeIds": [
@@ -12023,14 +12053,15 @@
         ],
         "limitations": [
           "No raw HTTP status asserted.",
-          "Secondary comparison only; keep Apple TV US 23-minute values where individually attributed."
+          "Secondary comparison only; keep Apple TV US 23-minute values where individually attributed.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },
     {
       "url": "https://www.tvmaze.com/seasons/188988/percy-jackson-and-the-olympians-season-3/episodeguide",
       "scope": "active",
-      "status": "retrieved",
+      "status": "indexed_direct_unavailable",
       "httpStatus": null,
       "baselineEpisodeCount": 0,
       "baselineEpisodeIds": [],
@@ -12048,7 +12079,7 @@
       "review": {
         "step": "12.14-F2.1-E",
         "reviewed": "2026-12-11",
-        "method": "direct or indexed public episode-guide content",
+        "method": "Exact URL indexed public result; direct opening failed in verification rerun",
         "observations": [
           {
             "episodeIds": [
@@ -12062,13 +12093,17 @@
             "observation": "TVmaze Season 3 guide lists episode titles, US air dates and runtimes: 40,45,47,46,46,40 minutes."
           },
           {
-            "episodeIds": [],
-            "observation": "TVmaze lists episodes 7–8 and Dec 11 dates, but no runtimes; page shows waiting for more votes."
+            "episodeIds": [
+              "percy-jackson-s3-ep7",
+              "percy-jackson-s3-ep8"
+            ],
+            "observation": "Indexed guide lists Dec 11 finale schedule; no verified runtime or playback. Do not treat the listing as confirmation of release."
           }
         ],
         "limitations": [
           "No raw HTTP status asserted.",
-          "Secondary guide, not proof of Disney+ playback availability; final two runtimes remain blank."
+          "Secondary guide, not proof of Disney+ playback availability; final two runtimes remain blank.",
+          "Status verified on rerun; not raw live HTTP or playback evidence."
         ]
       }
     },

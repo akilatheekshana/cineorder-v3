@@ -46,3 +46,8 @@ Final catalogue coverage: 559/910 summaries, 367/910 runtimes, 346/910 dates. Ac
 
 
 Final CI/staging verification is pending after test deduplication and the Percy Jackson availability-label wording correction. The first implementation build passed 97/97 tests and deployed to staging; the final gate will rerun the suite and independently check the resulting staging version.
+
+
+### E verification correction
+
+Continuation verification: cleanup build c9c111e531df3c2c8bcbb47380d110fe863ce6b4 failed (85 passed, two test-file syntax failures); restored both complete previously passing files and removed duplicate whole test declarations. Both Percy finale labels retain availability not verified. Exact recheck of the 13 E additions: eight relevant directly opened snapshots; five exact indexed matches whose direct opening failed. These five are indexed_direct_unavailable, not retrieved. Revised active ledger: {"retrieved":256,"limited_content":9,"indexed_direct_unavailable":17,"requested_no_result":1}, 27 unresolved URLs across 100 episodes. The Spy Racers TV Guide S3 snapshot supports dates/titles, not individual durations; retain indexed Apple/TVmaze comparison. Corrected the Peacemaker E3/E4/E5/E7/E8 audit ID list and Percy E7/E8 observation mapping. No runtime/date values or identity changes in this continuation. Full regression/build verification pending.

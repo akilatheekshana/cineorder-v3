@@ -233,6 +233,12 @@ Coverage after correction: 559 summaries, 367 runtimes, 346 dates. The first bui
 
 ---
 
+## R4.13.1 — E verification correction
+
+Continuation verification: cleanup build c9c111e531df3c2c8bcbb47380d110fe863ce6b4 failed (85 passed, two test-file syntax failures); restored both complete previously passing files and removed duplicate whole test declarations. Both Percy finale labels retain availability not verified. Exact recheck of the 13 E additions: eight relevant directly opened snapshots; five exact indexed matches whose direct opening failed. These five are indexed_direct_unavailable, not retrieved. Revised active ledger: {"retrieved":256,"limited_content":9,"indexed_direct_unavailable":17,"requested_no_result":1}, 27 unresolved URLs across 100 episodes. The Spy Racers TV Guide S3 snapshot supports dates/titles, not individual durations; retain indexed Apple/TVmaze comparison. Corrected the Peacemaker E3/E4/E5/E7/E8 audit ID list and Percy E7/E8 observation mapping. No runtime/date values or identity changes in this continuation. Full regression/build verification pending.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
