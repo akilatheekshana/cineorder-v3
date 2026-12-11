@@ -1,0 +1,19 @@
+// Original editorial summaries and factual identifiers only. No imported artwork or third-party API.
+// Sources checked 2026-12-11; coverage is intentionally partial.
+export const checked="2026-12-11";
+export const cloneSource="https://www.starwars.com/news/star-wars-the-clone-wars-chronological-episodeorder";
+const obiSource="https://www.starwars.com/series/obi-wan-kenobi";
+const phantomSource="https://www.starwars.com/films/star-wars-episode-i-the-phantom-menace";
+const sequence=[216,116,"film",301,303,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,117,118,119,120,121,201,202,203,217,218,219,204,205,206,207,208,209,210,211,212,213,214,220,221,222,305,306,307,302,304,308,122,309,310,311,215,312,313,314,315,316,317,318,319,320,321,322,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,502,503,504,505,506,507,508,509,510,511,512,513,501,514,515,516,517,518,519,520,601,602,603,604,605,606,607,608,609,610,611,612,613,705,706,707,708,701,702,703,704,709,710,711,712];
+const cloneEpisode=code=>{const season=Math.floor(code/100),number=code%100,parentId="star-wars-cw"+season;return {id:parentId+"-ep"+number,parentId,season,number,label:"Episode "+number,source:cloneSource}};
+export const cloneChronology=sequence.map(code=>code==="film"?{id:"star-wars-cw-film",film:true}:cloneEpisode(code));
+const romans=["I","II","III","IV","V","VI"];
+export const episodes=[...cloneChronology.filter(e=>!e.film),...romans.map((r,i)=>({id:"star-wars-obi-ep"+(i+1),parentId:"star-wars-obi",season:1,number:i+1,label:"Part "+r,source:obiSource+"/part-"+r.toLowerCase()+"-guide"}))];
+export const episodesFor=id=>episodes.filter(e=>e.parentId===id).sort((a,b)=>a.number-b.number);
+export const episodeById=id=>episodes.find(e=>e.id===id);
+export const details={
+ "star-wars-4":{date:"1999-05-19",dateLabel:"Original release date (official listing)",runtime:136,rating:"PG (US)",genres:["Action","Adventure","Fantasy","Science fiction"],director:"George Lucas",summary:"Two Jedi escort Naboo’s queen away from an invasion and meet a gifted boy on Tatooine whose future may reshape their order.",sources:[phantomSource,"https://www.starwars.com/news/star-wars-episode-i-the-phantom-menace-oral-history"]},
+ "star-wars-obi":{date:"2022-05-27",dateLabel:"Series premiere (official listing)",rating:"TV-14 (US)",genres:["Action","Adventure","Science fiction"],director:"Deborah Chow",summary:"A Jedi living in hiding during Imperial rule is pulled back into danger when a mission forces him to confront his past.",sources:[obiSource]},
+ ...Object.fromEntries(Array.from({length:7},(_,i)=>["star-wars-cw"+(i+1),{sources:[cloneSource]}])),
+ "star-wars-cw-film":{sources:[cloneSource]}
+};
