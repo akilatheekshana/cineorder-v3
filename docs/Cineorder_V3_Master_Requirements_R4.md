@@ -1,0 +1,1168 @@
+# Cineorder.Top V3 — Living Master Requirements, Audit & Progress Register
+
+**Revision:** R4 | **Checkpoint date:** 2026-12-11 | **Status:** Staging development; NOT approved for production  
+**Owner:** Cineorder.Top | **Additional operating budget:** $0 within lawful free tiers; existing domain renewal excluded  
+**Evidence cutoff:** GitHub main commit `ce121dd73f49f9fbfe047d5091579560f8fd32bd` (before this documentation-only checkpoint).
+
+## R4.0 — Authority, continuity and use
+
+R4 is the single active planning reference. It consists of this current checkpoint and the complete, unchanged R3 register below, including its verbatim R1, R2, original V2 audit/conversation and exact brand instruction appendices. All R3 requirements, requirement IDs, preparation items, acceptance criteria and historical decisions carry forward unless explicitly superseded by this checkpoint or a later explicit owner decision. Where an older progress count, status, next action or estimate conflicts with R4, use R4. Historical proposals are not automatically authorized. The older R3 end marker is preserved for archival fidelity, not as a competing instruction. R1's physical HTML cap and free non-commercial TMDB proposal remain superseded. No requirement has been deleted or silently deferred.
+
+Source precedence: latest explicit owner decision > earlier owner decision > agreed requirement > assistant proposal. Evidence is not authorization. Keep the original identifiers OWN, CAT, ORD, UX, USR, SRC, TECH and OPS and the 21 preparation items. Read this register and inspect the actual repository/staging state before every change. Update the evidence, blockers and next action after each completed milestone. Never include passwords, OTPs, recovery codes or private API credentials.
+
+Evidence labels: **VERIFIED-REPO** = directly read from the pinned GitHub revision or verified by repository read-back; **DONE-STAGING** = evidenced by a successful staging build/test or direct staging check for the stated scope; **PARTIAL** = incomplete coverage; **OPEN** = not evidenced complete; **BLOCKED** = unresolved dependency; **OPTIONAL** = proposed but not committed to release scope; **SUPERSEDED** = historical, no longer active. A passing test suite is not proof of complete product functionality or factual accuracy.
+
+## R4.1 — Non-negotiable owner constraints
+
+OWN-01–10 remain active: exact upper-left brand **Cineorder.Top** on every page; commercial intent with future revenue; zero additional operating cost within legal free quotas; no artificial HTML-file cap; rich information for every included movie, series, season and individual episode; immersive world-specific design for every universe with shared accessible controls; protect existing V2, stable IDs and all user progress/preferences; isolated V3 staging until explicit production approval; step-by-step owner-guided work and a living register; maximum achievable quality across content, UX, engineering, search, personalization, SEO and operations. No production, DNS, old repository, paid product, billing-dependent feature or paid upgrade changes without explicit owner approval. Do not infer permission from a staging branch called production by Cloudflare. Do not fabricate unavailable metadata or use unlicensed media. New ideas remain recorded even if not yet selected for release.
+
+## R4.2 — Latest repository evidence and milestone history
+
+Repository: `akilatheekshana/cineorder-v3`, branch `main` (V3 staging). Pinned evidence: [ce121dd](https://github.com/akilatheekshana/cineorder-v3/commit/ce121dd73f49f9fbfe047d5091579560f8fd32bd). Direct GitHub inspection of `src/catalogue.js`, `docs/EPISODE-METADATA-AUDIT.md`, `docs/EPISODE-SOURCE-REVIEW.json` and the repository tree confirms the checkpoint below. The R2 master already in the repo is retained. R3 was supplied separately by the owner and is embedded intact below. V1/V2 source archives and earlier production audit remain historical baselines.
+
+| Metric | V2 historical baseline | R4 repository checkpoint | Evidence/status |
+|---|---:|---:|---|
+| Local universe guides | 27 (plus external Marvel destination) | 40 | VERIFIED-REPO; +13, +48.1% |
+| Watchable entries | 250 | 328 | VERIFIED-REPO; +78, +31.2% |
+| TV / animated season entries | 76 | 83 | VERIFIED-REPO: 40 TV + 43 animated |
+| Individual episode records | 0 | 910 | VERIFIED-REPO audit; all IDs unique |
+| Other entry types | — | 217 films, 24 animated films, 1 alternate cut, 3 shorts | VERIFIED-REPO; sum with seasons = 328 |
+| Episode names populated | — | 910/910 | Recorded in metadata audit; not independent factual certification |
+| Episode summaries populated | — | 555/910 (355 missing) | Recorded in metadata audit; 61.0% |
+| Episode runtimes populated | — | 353/910 (557 missing) | Recorded in metadata audit; 38.8% |
+| Episode date facts populated | — | 327/910 (583 missing) | Recorded in metadata audit; 35.9%; includes announced schedules |
+
+Historical milestones remain in R3 section 2.2: Dec 7 V2 audit; Dec 9 staging-only authorization; Dec 11 early 27/27 universe enrichment, 31/250 metadata and 152 episode routes; advanced backup/recovery testing; favicon fix; historical successful 64/64 test build at 13:16 UTC, Worker version `891c34c1-c6a9-4491-979f-58d3b868dbd3`. That log predates the latest checkpoint and does not establish the currently deployed commit. Current Worker configuration targets `cineorder-v3-staging` with workers.dev enabled and no production route in the inspected config. Staging URL: https://cineorder-v3-staging.cineorder-top.workers.dev/ . No new full Node.js suite or live browser/staging smoke test was performed for R4. GitHub Actions listed no runs in the preceding review; Cloudflare Workers Builds are a separate system. Do not claim latest build or deploy success until independently correlated. R3 build metrics remain historical only.
+
+Core code and historical staging tests evidence local-first progress, reversible independent episode tracking, safe merge/replace/reset/recovery, stable legacy ID migration, custom order editing, source-aware runtime totals, fuzzy search/filter/pagination, selected release and chronology routes, reusable SSR templates, responsive shared navigation, distinct original decorative art, exact branding and favicon. These are tested or implemented scopes, not complete acceptance of every guide, device, browser or feature. Cloud accounts/sync, licensed authentic media, comprehensive SEO and operational launch readiness remain open. R3 section 2.4 retains the exact historical regression evidence.
+
+## R4.3 — Current step: 12.14-F2.1-A closed (audit scope only)
+
+Commit `ce121dd73f49f9fbfe047d5091579560f8fd32bd`, message: Reconcile episode source audit and unresolved episode mappings (12.14-F2.1-A). Only `docs/EPISODE-SOURCE-REVIEW.json` changed; read-back blob `c29cffa5606582838884638ab6cbde004341ca02`. Baseline `a3f5aadbce3b1691d2a422c35ed7081fad7c26a4`; compared catalogue `f671cbb054ff37f982e4ec0ed6ab507fb3c935f1`. Offline reconstruction checked exact source references from episode source, scheduleSource and merged fact sources, 910 unique episode identities and unchanged parent/season/number sequence, every URL count, no missing/duplicate rows and unchanged recorded evidence statuses. Committed audit read-back verified. No application data or runtime code changes; no external fact verification, live HTTP tests or full regression execution for A. This closes the reconciliation only, not F2.1 or 12.14.
+
+| Status | Active URLs | Unique affected episode IDs within status | Retired URLs |
+|---|---:|---:|---:|
+| retrieved | 91 | — | 0 |
+| not_reviewed | 142 | 303 | 1 |
+| requested_no_result | 19 | 44 | 0 |
+| indexed_direct_unavailable | 3 | 23 | 0 |
+| direct_unavailable | 5 | 43 | 2 |
+| indexed_only | 5 | 20 | 0 |
+| limited_content | 0 | 0 | 1 |
+| Total | 265 | — | 4 |
+
+Total ledger records 269; historical baseline 261 active distinct URLs, eight new active URLs and four retired. 174 unresolved active URLs affect 339 distinct episodes; the 169 priority URLs (excluding indexed-only) affect 337 distinct episodes. Episode counts overlap across statuses. Retrieval coverage = 91/265 = 34.34%, NOT fact accuracy. The four retired URLs, including the Mandalorian navigation-only highlights snapshot, are retained as archival evidence and do not belong in the active summary. Earlier apparent counting discrepancy was a scope distinction, not a lost source. All stored HTTP statuses remain null (not measured); inaccessible snapshots do not establish 404/410. The ledger holds exact baseline/current episode IDs for every row and the full unresolved ID set; use it as the machine-readable queue rather than duplicate it here.
+
+### Remaining F2.1 substeps (B–G)
+
+| Step | Deliverable and acceptance gate | State |
+|---|---|---|
+| A | Reconcile complete inventory and IDs; commit/read back audit without content changes | VERIFIED-REPO complete |
+| B | Review unresolved Apple TV URLs, actual episode title/number, content, runtime/date and regional/edition differences; record evidence per claim; flag inaccessible URLs | Next editorial substep |
+| C | Review official studio/network/streaming sources (Disney, Star Wars, Netflix, Warner/HBO, Paramount and others); prioritize official corroboration and distinguish schedules from availability | OPEN |
+| D | Recover missing retrieval and inaccessible sources; verify relevant alternatives, track superseded links, preserve evidence and explicitly mark unresolved limitations | OPEN |
+| E | Correct unsupported fields and fill verified missing facts, preserve every ID/parent/number and approved scope; original summaries only; label uncertainty or leave field absent | OPEN |
+| F | Run full regression suite, inventory/metadata audits, identity comparison and deterministic tests; resolve failures | OPEN |
+| G | Confirm committed revision, actual Cloudflare staging build/version and direct HTTP/browser smoke tests; no production release | OPEN |
+
+During B–E: use bounded batches, verify actual content not just snippets/status codes, avoid duplicate research, use licensed sources and record exact URL, field, regional context, checked date, retrieval outcome and conflicting evidence. Keep retrieved versus fact-verified distinct. Never mark a missing result verified or invent live HTTP. If a source cannot be resolved, preserve an explicit limitation and obtain scope acceptance rather than loop indefinitely. Close F2.1 only with a reconciled evidence ledger and completed F/G validation, or documented owner-approved deferral; do not automatically begin 12.15.
+
+## R4.4 — Proposed 14-phase roadmap and release gates
+
+This planning sequence is proposed, not a replacement for existing requirement IDs or a commitment to a fixed number of future turns. Dependencies may run in parallel. Preserve every R3 backlog item; optional features can be deferred only transparently. Freeze additions to the currently approved catalogue scope until existing coverage is audited, unless the owner approves a specific change. Existing Sonic entries are present; phase-by-phase animation/live-action completeness remains a scope decision, not a claim of completion.
+
+| Phase | Status | Acceptance/deliverable and R3 traceability |
+|---|---|---|
+| 01 Foundation | Established | Business model, constraints, GitHub/staging, versioned requirements and recoverable V2 backup (OWN; TECH-01/04) |
+| 02 Core platform | Substantial; final QA open | Shared SSR routes, local-first tracking, robust migration/backup, custom orders, search, accessibility safeguards (USR-01/04, ORD-03, SRC-01, TECH-01/03/04) |
+| 03 Catalogue and chronology | IN PROGRESS | Finish F2.1; source/field completeness dashboard per universe/title/episode, resolve generic descriptions, verify all included orders and explicit scope/exclusions; retain unknowns, stable IDs, direct links (CAT-01–06, ORD-01/02/04) |
+| 04 Commercial sources and media rights | BLOCKED/PARTIAL | Approved commercial source/asset license register, attribution, caching and redistribution rules; authentic assets only where permitted; lawful original fallback and owner-approved limits (UX-02, OPS-06, CAT-04/05) |
+| 05 Cinematic UX | PARTIAL | Every approved universe has distinct visual identity beyond recoloring; responsive grid/list, interactive timeline/relationship map, spoiler controls, motion/contrast/keyboard checks, logo and social artwork approval (UX-01–06) |
+| 06 Database and administration | OPEN | Compare free architectures and quotas; owner approval, versioned canonical catalogue, secure admin/update pipeline, audit logs, backups, caching and rollback (TECH-01/02) |
+| 07 Accounts and sync | OPEN/BLOCKED | Secure approved auth and profile design, local-first guest mode, opt-in synchronization, conflict handling, cross-device tests, deletion/export, privacy and server-side authorization (USR-01/05) |
+| 08 Personalization | PARTIAL | All agreed watch statuses, recent history, stats/hours, achievements, collections, recommendations, opt-in sharing and privacy (USR-02/03, UX-04, SRC-02) |
+| 09 Releases and editorial | PARTIAL/OPEN | Verified calendar/statuses, direct trailer/title links, source rechecks, original articles/editor profiles, corrections, feedback and optional notifications/newsletter (CAT-05–07, OPS-03/05) |
+| 10 SEO | PARTIAL/OPEN | Preserve/map legacy 35 URLs, unique canonical/social metadata, sitemap/lastmod, appropriate Movie/TVSeries/TVEpisode/BreadcrumbList JSON-LD, staging noindex, production Search Console only with approval (OPS-01/02/04) |
+| 11 Security and operations | PARTIAL/OPEN | Security headers/CSP, safe methods, permissions, rate limits, quota monitoring, privacy/terms/support/takedown, analytics, documented incident/rollback plan; optional PWA/offline, multilingual/community assessed separately (TECH-03–05, OPS-03–06) |
+| 12 Final QA | OPEN | Regression, real browser/device and accessibility matrix, performance, data migration fixtures, editorial coverage, rights and cost audit; validate actual staging version (all IDs, R3 section 7) |
+| 13 Production release | NOT AUTHORIZED | Final scope and signoff, immutable backup, tested migration/rollback, owner approval before production/DNS changes; verify approved release after deployment (OWN-07/08) |
+| 14 Revenue and ongoing improvement | FUTURE | Owner-approved ad/affiliate or other model, licensing/consent review, ongoing update workflow, quotas and issue response (OPS-04–06) |
+
+## R4.5 — Quality assessment (planning estimate, NOT percentage of tasks done)
+
+R3's historical proposed estimate was 63/100; V2's separate historical subjective audit was 55/100. The previous R4 planning review proposed the following revised scores, not measured benchmarks or owner-approved release thresholds. Catalogue growth and evidence reconciliation support a modest directional increase; the full remaining workload is unknown until scope, rights and backend decisions are made.
+
+| Domain | Maximum | Proposed current score |
+|---|---:|---:|
+| Infrastructure and reliability | 15 | 13 |
+| Local tracking and backups | 15 | 12 |
+| Watch orders and chronology | 15 | 11 |
+| Catalogue and factual verification | 15 | 10 |
+| Visual design and accessibility | 10 | 8 |
+| Search and discovery | 10 | 8 |
+| SEO and indexing | 7 | 3 |
+| Accounts and synchronization | 5 | 0 |
+| Commercial/launch readiness | 8 | 2 |
+| Total | 100 | 67 |
+
+67/100 is a subjective planning quality score with substantial uncertainty, not 67% of implementation complete; do not extrapolate remaining time or costs from it. 100 means evidence for every agreed release gate, not unlimited global catalogue coverage or zero future defects. The previous 64/64 tests are historical test results only.
+
+## R4.6 — Preparation register and owner responsibilities
+
+The original 21 items remain fully traceable in R3 section 4. Current planning counts: 5 established, 6 partial, 10 open/conditional; not all require a new account or owner action now.
+
+| # | Status | Next action / responsibility |
+|---|---|---|
+| 01 Cloudflare/domain | PARTIAL | Read-only verify actual free plan, staging isolation and production baseline; owner confirms recovery/access |
+| 02 GitHub | Established | Owner maintains recovery/access; connector working for V3 repo |
+| 03 Private V3 repository | Established | Use version control and pinned checkpoints; never alter old repos |
+| 04 Commercial metadata | OPEN/BLOCKED | Research lawful free providers; owner approves any licensing choices |
+| 05 Backend/Supabase | OPEN | Compare options and limits before owner creates/connects a free project |
+| 06 Google sign-in | CONDITIONAL | Owner authorizes secure OAuth setup only if selected |
+| 07 Turnstile | CONDITIONAL | Evaluate free bot protection for approved forms/auth |
+| 08 Search Console | OPEN | Owner authorizes production property/indexing at release stage |
+| 09 Web Analytics | OPEN | Evaluate privacy-conscious free analytics and obtain approval |
+| 10 Contact email | OPEN | Owner provides/approves a public support and copyright contact |
+| 11 Logo and design | PARTIAL | Assistant creates proposals; owner approves final logo and themes |
+| 12 Brand name | Established | Exact Cineorder.Top text confirmed |
+| 13 Business model | Established | Commercial intent confirmed; monetization method still open |
+| 14 Marvel integration | OPEN | Owner decides merge versus separate link; provide Marvel source only if merging, plan cross-origin progress migration |
+| 15 Catalogue/canon scope | PARTIAL | Owner approves universe, continuity, specials, editions and exclusions; research-backed classifications |
+| 16 V2 source backup | PARTIAL | Owner supplies newer live source if existing archives are stale; verify immutable recovery copy |
+| 17 Progress protection | PARTIAL | Historical local migration tests exist; validate live-origin migration before launch |
+| 18 Staging environment | Established | Historical successful deployment; latest deployed version requires recheck |
+| 19 Plugins | PARTIAL | GitHub works; verify Cloudflare/browser permissions as needed; additional connectors only if useful |
+| 20 API rights and quotas | OPEN/BLOCKED | Check actual selected product, data and media terms, free limits and billing safeguards |
+| 21 Final scope approval | OPEN | Owner approves release scope and acceptance criteria; final production approval separate |
+
+Owner involvement: public contact email, recovery access and approved connections; Marvel decision/source if merged; latest V2 backup if newer; catalogue/canon and final release scope; design/logo approval; backend/OAuth approval and setup when selected; monetization decision later; real laptop/phone testing and explicit production signoff. Owner may offer commercially cleared authentic media sources but need not collect thousands of posters, icons or data manually. Assistant responsibilities: research and cite facts, original summaries, code, open-source icons/fonts with licenses, design proposals/original assets, diagrams, database and API architecture, tests, SEO/security, GitHub and authorized staging work. Never require paid plugins or request private secrets in chat. Prefer least privilege; do not use broad permissions simply because available.
+
+## R4.7 — Commercial licensing and zero-cost constraints
+
+No comprehensive $0 authentic poster/backdrop/episode-thumbnail provider is confirmed. Free access, a public link or a successful retrieval is not commercial reuse permission. Research Wikidata (CC0 structured data candidate), TVmaze (CC BY-SA candidate with attribution/share-alike implications), Wikimedia Commons (individual license checks), official studio references (facts, no automatic reproduction rights), permitted official trailer embeds, and original Cineorder editorial data. TMDB's free non-commercial access remains excluded from commercial integration absent appropriate permission at approved cost. IMDb/ratings/provider availability and other restricted data require specific permissions; no invented values, copied descriptions, unauthorized scraping or unapproved rehosting. Distinguish research citations from redistribution. Verify current terms and quotas before activation; R3's historical numbers are not a current guarantee. License register must include source URL, rights holder, license/version, checked date, allowed commercial use, redistribution/caching/attribution rules, field or asset, limitations and decision. If lawful coverage is incomplete, show honest missing fields and original decorative fallbacks; only owner may accept a release scope deferral. Keep $0 target, no billing activation or paid upgrade; domain renewal excluded. Monitor actual Workers and chosen backend quotas, define headroom and safe degradation. No free service is unlimited or guaranteed forever.
+
+## R4.8 — Acceptance, change control and next checkpoint
+
+All R3 section 7 acceptance criteria remain mandatory for agreed scope. Release gates: 1) data identity/parent/order integrity, original accurate source-linked content, explicit exclusions, uncertainty and region/edition labels; 2) lawful assets/data with license and attribution records; 3) local and approved cloud progress safety, migration and backup recovery; 4) accessible responsive UI and real-device tests; 5) search, runtime and release correctness; 6) SEO, security, privacy, support, monitoring, free quotas and operational rollback; 7) full regression, exact staging build/version and direct smoke-test evidence; 8) owner acceptance of any explicit deferrals and separate production authorization. No phase is complete just because code exists or an individual tool is connected.
+
+Immediate next action after this R4 checkpoint: read-only correlate latest GitHub main with actual Cloudflare staging build, version, test results and HTTP/browser smoke checks (home, health, favicon, representative universe/title/episode/search/backup and unknown route; verify staging noindex and configuration). Then continue 12.14-F2.1-B through G. No new production actions. Keep milestone history and source ledger current; if access prevents verification, record the blocker and ask only for the necessary owner action. Avoid unbounded catalogue growth and increasingly nested substeps without acceptance gates.
+
+Change log: R1 Dec 7 initial commercial/$0/immersive/detail vision and temporary HTML cap; R2 Dec 7 cap withdrawn; Dec 9 staging-only authorization; R3 Dec 11 consolidated original source audit, 21 preparation items, historical build and acceptance criteria; R4 Dec 11 incorporates latest verified 40-guide/328-entry/910-episode catalogue, F2.1-A audit, proposed 67/100 score, 14-phase roadmap, owner dependencies and next checkpoint. R4 documentation commit itself is not evidence of deployment. This update does not authorize a new feature, production change, billing or account connection.
+
+New requirement/change template: ID | date | exact owner wording | approval state | priority | dependency | acceptance criteria | repository/test/staging evidence | production approval | next action. Preserve all prior decisions and record supersession explicitly.
+
+---
+
+# Preserved R3 register and historical appendices (verbatim)
+
+The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
+
+# Cineorder.Top V3 — Living Master Requirements, Audit & Progress Register
+
+**Revision:** R3 | **Updated:** 2026-12-11 | **Status:** V3 staging development, not approved for production  
+**Owner:** Cineorder.Top | **Budget:** $0 additional operating cost within lawful free tiers (existing domain renewal excluded)  
+**Purpose:** The single active planning reference for every future Cineorder upgrade. Preserve all source requirements, track actual implementation, prevent regressions and never silently drop a requested feature.
+
+## 0. How to use this document
+
+- R3 supersedes R1 and R2 as the active requirements register. The historical documents and original audit/conversation are reproduced in the appendices for completeness; they are not additional active instructions when superseded here.
+- Source precedence: latest explicit owner decision > earlier owner decision > agreed requirements > assistant recommendations. A test or deployment log is evidence of implementation, not a new owner instruction.
+- Status definitions: **DONE-STAGING** = evidenced in staging or its successful build/tests; **PARTIAL** = implemented only for some scope or tests; **OPEN** = not evidenced complete; **BLOCKED** = depends on an unresolved permission/resource; **OPTIONAL** = previously proposed, not committed to final scope; **SUPERSEDED** = historical instruction no longer active. Do not mark a feature complete merely because code was written or a tool is available.
+- Keep every new idea in the register with ID, date, owner approval state, acceptance criteria, dependencies, implementation/test evidence and next action. Never delete earlier decisions without a change record. Do not store passwords, OTPs, recovery codes or secret API credentials in this file.
+- Work in small owner-guided steps. Before any real changes, read this register and check the latest approved scope and actual repository/deployment state. After each step, update status and evidence. Preserve previous release and a recovery path.
+
+## 1. Active owner decisions and hard constraints
+
+| ID | Requirement | Status |
+|---|---|---|
+| OWN-01 | The exact upper-left brand name on every page is **Cineorder.Top**. | Confirmed; staging brand tested |
+| OWN-02 | Commercial website, intended to earn income after it reaches a good quality level. Monetization method not yet chosen. | Confirmed |
+| OWN-03 | $0 additional operating cost; use only genuinely free and commercially permissible services within quota. Existing domain renewal separate. Do not enable paid products, paid upgrades or billing-dependent features without explicit owner approval. | Confirmed |
+| OWN-04 | No artificial 74/75 physical HTML file cap. The original cap was withdrawn in R2; follow actual Cloudflare limits and use efficient reusable templates. | Confirmed; supersedes R1 |
+| OWN-05 | Rich, comprehensive information about each covered movie, TV series, season and individual episode. | Confirmed; partial |
+| OWN-06 | Give **every** universe its own immersive world-specific feeling, not just a recolored common page. Retain a coherent accessible site shell and tracking controls. | Confirmed; partial |
+| OWN-07 | Keep the live V2 website available; protect existing viewing history, watchlists, orders, IDs and preferences. | Confirmed |
+| OWN-08 | V3 work is staging-only until owner explicitly approves production. Do not modify production, DNS, old repositories or enable paid services. | Confirmed Dec 9; ongoing |
+| OWN-09 | Guide preparation and development one step at a time; owner can add ideas at any time. Maintain a living master file and do not lose older shortcomings or preparation tasks. | Confirmed |
+| OWN-10 | Aim for the highest achievable quality across content, UI, technical reliability, search, personalization, SEO and operations, not a cosmetic upgrade alone. | Confirmed objective |
+
+Cloudflare limits recorded in R2 (not freshly verified here): Pages Free 20,000 total deployed files per site, 25 MiB per asset, 500 builds/month, 100 projects/account. The current staging deployment is Workers, so apply the limits of the actual selected product, not Pages limits indiscriminately. Check official quotas before deploying or changing architecture. Reference: https://developers.cloudflare.com/pages/platform/limits/
+
+## 2. Evidence and current milestone (2026-12-11)
+
+### 2.1 Sources and limitations
+
+- `Cineorder-v2.0 (3).zip`: version 2 source baseline previously audited; `Cineorder-v1.0.zip`: older migration reference. The historical audit below is not a fresh inspection of the production website.
+- `Pasted text.txt`: complete available V2 audit, initial V3 preparation proposal, user decisions and roadmap. Last sentence is truncated in the supplied source.
+- `Cineorder_V3_Master_Requirements(1).md`: R1; `Cineorder_V3_Master_Requirements_R2.md`: R2, authoritative removal of HTML cap; `pasted.txt`: exact brand wording.
+- Recovered prior project conversation records dated Dec 9–11: staging-only authorization, private GitHub repository, milestone/backup reports. These are historical reports, not a new direct account inspection.
+- `cineorder-v3-staging.production.ea3fbc2f-3898-47fb-a073-6504bdb8b8ec.build.log`: retrieved from Library and read in full; 446 lines, timestamp 2026-12-11 13:15–13:16 UTC. Strongest available staging build evidence and newer than the earlier favicon-pending report. No live browser smoke test or fresh repository/settings inspection was performed in this document-writing task.
+- The word `production` in the log filename and Vite build mode does not authorize public production deployment. The logged Worker name and URL explicitly identify staging.
+
+### 2.2 Milestone timeline
+
+| Date | Event/evidence | Status |
+|---|---|---|
+| Dec 7 | V2 audit: 35 pages, 28 franchise destinations (27 local + external Marvel), 250 watchable entries, 76 TV seasons; 55/100 subjective baseline. | Historical |
+| Dec 7 | Commercial model, detailed title/episode data, themed universes, initial 74-file cap then withdrawn in R2; exact brand. | Confirmed |
+| Dec 9 | Staging only; production, DNS, old repositories and paid services prohibited from changes. | Active constraint |
+| Dec 11 earlier | Private GitHub `cineorder-v3`; reported commit `aba8e246` with 27/27 universe enrichment, 31/250 title metadata, 152 episode routes and 13 Daredevil episodes; 35/35 tests passed in that build. | Historical intermediate snapshot |
+| Dec 11 earlier | Step 12.7.9.7: reported commit `a4629f9`; manual backup verification 9 watched, 1 saved, 2 orders, valid JSON and recovery available. Staging traffic 100%, no extra bindings, Logpush disabled; no production/DNS changes reported. | Historical intermediate snapshot |
+| Dec 11 earlier | `/favicon.ico` 404 identified; local gold icon, route/fallback and regression test prepared; deployment then pending. | Superseded by later build evidence |
+| Dec 11 13:16 UTC | Later build: 64/64 tests passed, Vite build and staging deploy succeeded, including favicon regression. | DONE-STAGING; live HTTP recheck still desirable |
+
+### 2.3 Latest verified build facts
+
+- Staging URL: https://cineorder-v3-staging.cineorder-top.workers.dev
+- Worker: `cineorder-v3-staging`; version ID `891c34c1-c6a9-4491-979f-58d3b868dbd3`.
+- Node.js 22.24.0; Bun 1.4.4; Vite 8.0.0; `@cloudflare/vite-plugin` 2.0.0; `cf` 1.0.0. Build `npm test && npm run build`; deploy `npm run deploy` (`cf deploy --prebuilt`). These describe the logged staging implementation, not a mandate to use these versions forever.
+- Tests: 64 passed, 0 failed, 0 cancelled, 0 skipped, 0 todo. 17 modules transformed. Bundle 228.74 kB (gzip 55.49 kB); Worker upload 223.38 KiB (gzip 54.31 KiB); startup 24 ms. These are build/runtime figures, not measured end-user performance.
+- Exact latest Git commit is not identified by this build log. Do not assume the earlier `a4629f9` is the deployed commit. Verify it from GitHub/Cloudflare when continuing.
+
+### 2.4 Implemented staging scope evidenced by regression tests
+
+| Area | Evidence in latest log (test numbers) | Scope/status |
+|---|---|---|
+| Local progress and migration | 1–7, 14–15, 29–44, 54–57: preservation of legacy data until explicit mutation, separate reversible episode tracking, advanced export/merge/reset/recovery, unknown ID/field retention, invalid/corrupt backup handling, stale preview and quota failure safeguards, legacy fixtures, cross-tab refresh, custom route recovery. | DONE-STAGING for tested scope; cross-device cloud sync and all real-world browser migration not proven |
+| Catalogue continuity and expansion | 8–9, 15–18, 20–25, 27–28, 61–62: preserved IDs; Percy film/TV adaptations distinct, 3 TV seasons and 24 episode references; Clone Wars 133 episodes plus film official order, names and stable IDs; Daredevil S1 13 separate references; all existing local universes enriched; 255 baseline IDs preserved plus 20 new source-linked titles in a later test batch. | PARTIAL: comprehensive coverage not finished; counts are test scopes, not a fresh full catalogue count |
+| Design and identity | 10–13, 58, 64: distinct decorative cinematic artwork for all local universes, shared responsive CSS and controls, 3:1 interactive border contrast on both theme surfaces, exact brand, favicon and fallback. | PARTIAL: original decorative artwork is not verified authentic film imagery; full world-specific design and accessibility/device audit remain |
+| Watch orders | 16, 18, 25, 51–57: official Clone Wars episode order, Terminator/Ghostbusters branch routes, 33 studio release/story orders preserve inherited IDs/sequences, custom route builder with labels/progress/recovery, unknown runtime excluded from totals, no unjustified canon claims. | PARTIAL: inherited sequences are not proof of factual accuracy of all orders |
+| Search and discovery | 26, 45–50: local personalization excludes completed/paused titles, all guides/titles/episodes indexed without duplicate IDs, exact/alias relevance, bounded typo matching, multiword episode search, filters and sourced people search, pagination and hostile input escaping. | DONE-STAGING for tested functions; full alternate titles, people data, trends/history, Marvel local indexing remain open |
+| Infrastructure and safety | 19, 58–64: staging protections, health, unknown paths/write methods rejected, inherited routes/legacy pages/local search/robots/assets, local favicon. | DONE-STAGING for tested functions; production SEO/security/monitoring and owner approval still open |
+
+### 2.5 Current situation and estimated quality score
+
+This is a **proposed weighted planning assessment**, not a measured percentage of completed tasks, not a live audit, and not a promise of perfect software. The baseline V2 score of 55/100 came from a different subjective rubric. The new estimate scores staging against the complete V3 vision, so the difference is directional rather than a mathematically exact improvement.
+
+| Domain | Maximum | Estimated points | Reason |
+|---|---:|---:|---|
+| Infrastructure, reliability and regression testing | 15 | 13 | Isolated deployment and strong automated regression coverage; full security and performance/operations validation pending. |
+| Local tracking, backups and UX tools | 15 | 12 | Safe progress, episode tracking, custom routes and recovery tested; wider real-world testing and features pending. |
+| Watch orders and chronology | 15 | 10 | Selected official/branch orders and many inherited routes; every order not editorially verified. |
+| Catalogue breadth, detail and factual verification | 15 | 7 | Meaningful enrichment and episode expansion, but comprehensive fields and universe scope remain incomplete. |
+| Visual design and accessibility | 10 | 8 | Distinct artwork and responsive shell; authentic licensed media, deep universe-specific themes and complete accessibility audit remain. |
+| Search and discovery | 10 | 8 | Relevant fuzzy search, pagination, filters and personalization tested; incomplete source fields and external catalogue. |
+| Production SEO and indexing | 7 | 3 | Route foundations and robots tests; structured metadata, indexability and full production audit not established. |
+| User accounts and cloud synchronization | 5 | 0 | No evidence of complete deployed account/cloud sync feature. |
+| Commercial licensing, operations and launch readiness | 8 | 2 | Commercial intent and staging isolation confirmed; image/data permissions, support, analytics, admin/update workflows and launch approval remain. |
+| **TOTAL** | **100** | **63** | **About 63/100, with uncertainty; functional staging platform, not commercially complete.** |
+
+Suggested uncertainty band: 55–70/100 depending on how much weight is placed on licensed media, catalogue depth, and untested real-world quality. Production V2 remains the previously audited 55/100 baseline until separately re-audited. Passing 64/64 tests is 100% of that test suite only, not 100% of the project. A score of 100 means all agreed scope and release gates have evidence, not infinite worldwide catalogue coverage or zero possible future bugs.
+
+## 3. Historical V2 baseline and outstanding audit traceability
+
+The audit in Appendix A preserves all 12 original sections, priorities, exact counts, limitations and examples. The following register maps all of those shortcomings into active requirements; anything not evidenced remains open. Priority labels are recommendations, not new owner decisions.
+
+### 3.1 Catalogue and editorial (CAT)
+
+- [ ] CAT-01 Expand beyond the 27 local guides and external Marvel destination. Decide Marvel integration versus separate site, including its own origin and progress migration. Do not modify the separate site without authorization. **OPEN**.
+- [ ] CAT-02 Support every included continuity's films, TV, seasons, episodes, animation, specials, crossovers and editions; disclose deliberate exclusions. **PARTIAL**. Specifically revisit Indiana Jones television; X-Men TV spin-offs; Alien/Predator crossover films; Defenders later MCU continuations; Transformers separate continuities. Preserve separate Percy adaptations. For Sonic or other new universes, consider phase-by-phase animation/live-action release orders as a candidate (not a confirmed site inclusion).
+- [ ] CAT-03 Replace all generic/incorrect descriptions with original, spoiler-aware descriptions. V2 had 156/250 generic descriptions (79 season + 77 chapter; 62.4%); 94 other descriptions. Verify progress on every entry, especially animation incorrectly described as seasons. **PARTIAL**.
+- [ ] CAT-04 Detailed individual movie, TV series, season and episode routes; synopsis, exact dates/region where verified, language, genres, duration, age ratings/region, cast/crew, identifiers, credits, alternate titles, trailer, editions, post-credit guidance, source/last-verified date, explicit missing fields. **PARTIAL** (routes and selected metadata evidenced).
+- [ ] CAT-05 IMDb direct title links and official direct trailer links when verified; replace generic IMDb/YouTube search links (250 each at baseline); distinguish external search fallback. Ratings must be licensed and correctly labelled; streaming availability by country only from permitted reliable sources. **OPEN/PARTIAL**.
+- [ ] CAT-06 Exact release dates rather than only year, upcoming/released/delayed/unknown state, release radar/calendar, sources, scheduled rechecks and last-verified dates; distinguish region, platform and event type. **OPEN/PARTIAL**.
+- [ ] CAT-07 Original editorial articles/news, author/editorial profiles, sources, corrections policy and transparent inclusion/canon policy. No fabricated facts or claims. **OPEN**.
+
+### 3.2 Watch orders and runtime (ORD)
+
+- [ ] ORD-01 Verify every inherited release and chronological order; resolve approximate placements, cite trustworthy references (12 baseline guides lacked supporting editorial references; examples X-Men, Indiana Jones, Transformers, Alien, Predator, Matrix). Separate different timelines; explain each placement and uncertainty. **PARTIAL**.
+- [ ] ORD-02 Canon/non-canon, essential/optional, alternate cuts, recommended order, timeline-specific and cross-universe orders; use clear definitions and do not imply official status for editorial routes. **PARTIAL**.
+- [ ] ORD-03 Custom orders, reorder/remove title-specific accessible controls, preserve IDs and preferences, export/merge/reset/recovery. **DONE-STAGING tested**, final cross-device validation open.
+- [ ] ORD-04 Accurate total marathon/runtime estimates; distinguish known subtotal from full total, exclude unknowns and double-counted season/episode rows; provide viewing duration where reliable. **PARTIAL**.
+
+### 3.3 UI/UX and discovery (UX)
+
+- [ ] UX-01 Distinct, immersive design for every universe; centralized theme engine for palette, typography, decorations, animations, visual effects, timeline styling and original/licensed artwork; common layout controls and accessible fallback. **PARTIAL**.
+- [ ] UX-02 Authentic movie posters, episode thumbnails, actor photos and cinematic backgrounds only when commercially cleared. Original artwork fallback clearly decorative, responsive images, sizes, lazy loading and missing image fallbacks. **BLOCKED** for comprehensive authentic assets.
+- [ ] UX-03 Individual title views, poster grid, compact list, interactive visual universe maps and graphical title connections; explore continuities interactively; spoiler controls. **PARTIAL** for details; map/grid completeness open.
+- [ ] UX-04 Homepage featured upcoming releases, discovery, local personalized suggestions, continue-watching by recent activity (not catalogue order), useful empty states. **PARTIAL**.
+- [ ] UX-05 Mobile layout prioritizes timeline instead of long preceding sidebar; responsive desktop/tablet/mobile layouts, keyboard access, focus, meaningful labels, contrast, reduced motion, no intrusive effects. **PARTIAL**, automated evidence not full audit.
+- [ ] UX-06 Brand name, approved logo, favicon, original design system, dark/light themes, title/universe-specific sharing art. **PARTIAL**, exact brand and favicon tested; logo approval and full social asset coverage open.
+
+### 3.4 Progress, accounts and personalization (USR)
+
+- [ ] USR-01 Preserve local-first guest functionality; optional registration, sign-in, personal profiles, cross-device sync and conflict handling after approved secure backend. **PARTIAL/BLOCKED** for cloud.
+- [ ] USR-02 Watched/watching/planned/paused/dropped; season and episode-level separate reversible progress, viewing history, hours watched, statistics, activity charts, achievements. **PARTIAL**.
+- [ ] USR-03 Watchlists, personal collections, custom routes, optional opt-in shareable lists/public profiles, privacy controls. **PARTIAL**.
+- [ ] USR-04 Safe versioned backup/import/export (merge and replace), clear previews and reset warnings, data recovery/undo, no silent overwrite on corrupt/null data, write failure feedback, cross-tab updates without reload, stable legacy ID migration. **DONE-STAGING for tests**, production-origin migration remains gated.
+- [ ] USR-05 Account data export/deletion, permissions, abuse prevention, server-side validation, no public visibility by default, no credentials exposed. **OPEN** for account system.
+
+### 3.5 Search (SRC)
+
+- [ ] SRC-01 Typo-tolerant fuzzy search, exact and relevance ranking, year/type filters, actor/director search on sourced fields, alternate titles/aliases, pagination beyond first 40, all local guide/title/episode coverage. **DONE-STAGING for implemented search functions**, data completeness partial.
+- [ ] SRC-02 Optional search history and trending suggestions with privacy controls; local Marvel search only if integration approved. **OPEN/OPTIONAL**.
+
+### 3.6 Architecture and V2 code defects (TECH)
+
+- [ ] TECH-01 Single canonical catalogue model; remove JS/HTML duplicate content; reusable server-rendered or static-generated indexable routes, stable IDs and scalable data updates, no artificial file cap. **PARTIAL**: dynamic SSR/route tests evidenced; full duplication audit open.
+- [ ] TECH-02 Database/auth decision and admin dashboard, update pipelines, versioned migrations, audit logs and backups. Avoid loading whole catalogue on every page; static/cached delivery when practical; monitor actual free quotas. **OPEN/PARTIAL**.
+- [ ] TECH-03 Fix `v2.js` null/corruption handling, incorrect storage success, cross-tab reload, relevance sorting, inefficient reordering on filter/check changes, catalogue-order resume, animation descriptions, outdated V1 privacy metadata, unlabeled universe search. **PARTIAL**: storage, relevance, cross-tab and discovery tests exist; specific remaining items require targeted verification.
+- [ ] TECH-04 Automated regression, documented build/deploy, staging and rollback; custom 404, security headers and CSP, safe methods, bot/rate limit protection, observability. **PARTIAL**: 64 tests and staging deploy evidenced; full operational validation open.
+- [ ] TECH-05 PWA manifest, service worker and safe offline mode where useful; avoid stale or unsafe user data. **OPTIONAL/OPEN**.
+
+### 3.7 SEO and operations (OPS)
+
+- [ ] OPS-01 Preserve V2's 35 canonical URLs, sitemap and robots.txt; map legacy URLs to new routes/redirects, generate indexable detail pages, correct canonical and social metadata. Staging must remain non-indexable; production behavior separately verified. **PARTIAL**.
+- [ ] OPS-02 Appropriate JSON-LD Movie/TVSeries/TVEpisode/BreadcrumbList, sitemaps with accurate modification dates, original descriptions, title-specific social images (25/35 pages used Star Wars artwork in V2), verified dates and authors. **OPEN/PARTIAL**.
+- [ ] OPS-03 Contact page/email, feedback, error reporting, privacy policy, terms/disclaimer, source credits, copyright/takedown and correction processes. Preserve existing legal pages and correct V1 references. **OPEN/PARTIAL**.
+- [ ] OPS-04 Search Console, privacy-conscious free analytics, quota monitoring and operational incident/rollback plan. **OPEN**.
+- [ ] OPS-05 Optional newsletter, release notifications, multilingual features and moderated community features. Keep backlog even if deferred for free-tier capacity. **OPTIONAL/OPEN**.
+- [ ] OPS-06 Monetization approval and commercial licence register for every metadata source, image, font, icon, trailer and other asset; consent/privacy and ad/affiliate policy review before revenue features. **BLOCKED/PARTIAL**.
+
+## 4. Full preparation checklist (21 original items, updated statuses)
+
+This retains the original 21-item structure. A check means the named preparation item has evidence; partial work is explicitly distinguished. The original proposals are revised for the owner's commercial model.
+
+| # | Preparation item | Current status / next action |
+|---|---|---|
+| 01 | Cloudflare Free account and Cineorder domain | PARTIAL: staging Worker deployed; verify production/domain config and plan read-only, without changes. |
+| 02 | GitHub account | DONE for repo existence per prior report; confirm owner/recovery access and permissions if needed. |
+| 03 | Private source repository | DONE-STAGING: `cineorder-v3` reported private; verify branch/latest commit and rollback baseline. Never alter old repos. |
+| 04 | Movie metadata/API access | OPEN/BLOCKED: original TMDB account proposal superseded; choose lawful commercial data sources before depending on them. |
+| 05 | Supabase Free project | OPEN: candidate only; decide whether needed, confirm quotas, no paid setup. |
+| 06 | Google sign-in | OPEN/OPTIONAL: OAuth credentials only if auth plan approved. |
+| 07 | Cloudflare Turnstile | OPEN/OPTIONAL: add where appropriate for forms/auth and after approval. |
+| 08 | Google Search Console | OPEN: production only when authorized; no staging indexing. |
+| 09 | Cloudflare Web Analytics | OPEN: evaluate free/privacy-respecting integration. |
+| 10 | Public contact email | OPEN: owner to provide/approve. |
+| 11 | Approve official logo/redesign | PARTIAL: favicon exists and tested; final brand assets need approval. |
+| 12 | Brand name and identity | DONE for exact name; visual identity/theme approvals ongoing. |
+| 13 | Decide commercial/non-commercial | DONE: commercial, future revenue. |
+| 14 | Marvel website integration | OPEN: choose merge/link strategy; source and cross-origin progress migration if approved. |
+| 15 | Catalogue inclusion/canon rules | PARTIAL: selected branch and episode work; comprehensive policy approval pending. |
+| 16 | Preserve V2 source backup | PARTIAL: V1 and V2 archives available; confirm latest production baseline and immutable recoverable copy. |
+| 17 | Preserve existing watch progress | PARTIAL: strong tested migration/recovery; production migration not approved or verified. |
+| 18 | Separate V3 testing environment | DONE-STAGING: isolated Workers URL, deployment succeeded. |
+| 19 | Required development plugin connections | PARTIAL: GitHub/Cloudflare workflow evidenced; check permissions and other integrations only as needed. |
+| 20 | API permissions and free-tier limits | OPEN/BLOCKED: commercial data/image license checks, actual usage and quotas. |
+| 21 | Final V3 feature scope | OPEN: living requirements exist; final release scope/acceptance gates not owner-approved. |
+
+Preparation is no longer merely at the original GitHub step: staging development is underway. Some account and legal preparation tasks remain unfinished. Do not artificially restart completed work or open all candidate accounts at once.
+
+## 5. Resources, services, APIs and responsibility
+
+### 5.1 Commercial-first source strategy
+
+| Candidate/source | Intended use | Rule/status |
+|---|---|---|
+| Original Cineorder editorial database | Watch orders, continuity classification, original summaries, curated relationships | Primary original value; cite evidence and track uncertainty. |
+| Wikidata | Structured factual data and external IDs | CC0 candidate, verify field quality; separate image rights. |
+| TVmaze | TV shows, episode/season facts, air dates | Public API without key per original plan; CC BY-SA conditions including attribution/share-alike; verify current terms and compatible data use. |
+| Wikimedia Commons | Images when suitable | Evaluate individual image license/attribution, commercial and trademark/personality restrictions as applicable. |
+| Official studio/network announcements | Release dates, canon and timeline evidence | Research/reference; no automatic right to reproduce artwork or copied descriptions. |
+| Official YouTube trailer embeds | Verified trailers | Follow platform/embedding terms; do not download or rehost without permission. |
+| TMDB | Rich movie/TV metadata, posters, backdrops, trailers, cast, ratings, runtimes, releases, episodes, synopses, translations, collections, watch providers | Original free non-commercial proposal SUPERSEDED. Do not use for the commercial site absent explicit suitable permission/license at acceptable cost. |
+| IMDb / other rating or provider services | External identifiers, ratings, streaming info | Direct links where appropriate; API/data redistribution/commercial rights require verification. No unauthorized scraping or fake values. |
+| GitHub Free | Private source repo, versioning, CI, backups | Current staging workflow reported; verify current free quotas. |
+| Cloudflare Free Pages/Workers | Hosting/CDN, staging, backend where needed, caching/security/analytics | Current staging Workers stack; monitor limits, avoid billing. |
+| Supabase Free | Potential auth, database, cloud watch progress | Candidate, not approved/deployed in evidence; verify commercial suitability and current limits first. |
+| Google Cloud/Sign-in & Search Console | OAuth and SEO | Candidates; owner-controlled setup, credentials protected. |
+| Turnstile | Bot/form protection | Free candidate; use after design/owner approval. |
+
+No single reliable API supplies every correct chronological watch order; editorial research and references are required. The main unresolved resource is a comprehensive, commercially permitted authentic poster/backdrop provider at zero additional cost. Use original/licensed decorative fallbacks rather than assume that a publicly viewable image is commercially reusable. Maintain a licence register with source URL, rights holder, license version, date checked, permitted usage/redistribution/caching, attribution, restrictions and affected assets/fields.
+
+### 5.2 What the owner needs to supply or approve
+
+- Owner-controlled email and recovery access; approve relevant service connections rather than share passwords, OTPs or keys.
+- Latest production source if newer than uploaded V2; approved Marvel source if merging; approved official logo/brand assets if preserving them.
+- Commercial direction confirmed; choose exact monetization method later, public support email, catalog inclusion/canon policy, design/theme approvals and final release scope.
+- Real-device testing/feedback and final production approval. The developer/assistant can prepare code, original design, research, documentation, tests and staging deployment only with available tools/permissions.
+
+### 5.3 Assets and division of work
+
+- Developer/assistant: open-source icons and freely commercially licensed fonts, original logo/favicon proposals, loading/animated UI elements, universe relationship diagrams, decorative and sharing artwork, accessible design system and responsive assets. Verify licensing and owner approval.
+- Licensed data integration (not manual mass downloads): authentic posters, cinematic backdrops, actor pictures and episode thumbnails where commercial rights permit. Keep responsive/lazy loading and graceful fallbacks. Owner need not manually collect thousands of images.
+- Use owner-provided assets only when they have appropriate commercial usage rights; keep provenance.
+
+### 5.4 Plugins and connections
+
+Essential as needed: GitHub (source), Cloudflare (infra), browser (actual functional testing), Supabase (only if chosen for auth/data). Useful: Context7 (current docs), Figma (design), Firecrawl (research), optional Adobe/Canva (assets), Ahrefs/OpenSEO (SEO). Availability does not prove connection or account permissions. Do not buy subscriptions or paid plugins as part of this $0 plan. Use the minimum necessary integration for each step.
+
+### 5.5 Budget and free-tier safeguards
+
+Target monthly additional cost $0 for eligible free hosting, GitHub, permitted metadata, chosen auth/db, icons, fonts, search console, analytics, sign-in and bot protection. Existing domain renewal excluded. Earlier plan listed Workers Free 100,000 requests/day and Supabase Free 500 MB DB, 50,000 auth MAU, possible inactivity pause; these are historical planning values, not refreshed current quotas or a guarantee. Cloudflare static asset rules differ by product. No unlimited/forever-free guarantee. Before activating any candidate, verify terms, request/build/database/bandwidth limits, email/auth limits, inactivity rules and billing settings; define quota headroom and safe degradation. Never enable paid features automatically.
+
+## 6. Universe theme direction (owner idea, illustrative concepts)
+
+| Universe | Proposed visual direction (not final asset approval) |
+|---|---|
+| Wizarding World | Magical light, parchment, ancient architecture, elegant typography, gold accents. |
+| Percy Jackson | Greek architecture, ocean blue, mythological symbols, lightning. |
+| Middle-earth | Ancient maps, forest greens, bronze, epic medieval landscape. |
+| Star Wars | Galactic environment, futuristic interface, starfields, luminous accents. |
+| The Matrix | Digital rain, monochrome green, cyberpunk and terminal-inspired elements. |
+| MonsterVerse | Massive scale, scientific radar, atmospheric environments. |
+| Every other universe | Individual research and theme palette/type/imagery/icon/motion/timeline treatment; not merely the same page recolored. |
+
+Shared accessible navigation, tracking behavior and typography hierarchy are non-negotiable. Respect contrast and reduced-motion preferences; use original/licensed artwork, not assumed franchise rights. The staging regression confirms distinct decorative artwork for all current local universes, not final owner approval of all designs.
+
+## 7. Architecture and release acceptance (proposed implementation criteria)
+
+- Current evidence: Vite/Cloudflare Workers SSR staging, local-first client progress, dynamic routes, version-controlled catalogue and automated test pipeline. Final database/auth and production architecture remain open.
+- Reuse templates for universe, movie, series, season and episode routes; stable unique IDs separate from display slugs. Possible paths from initial plan: `/universe/wizarding-world`, `/universe/middle-earth`, `/movie/interstellar`, `/movie/harry-potter-2001`, `/series/percy-jackson`, `/series/percy-jackson/season/1`, `/series/percy-jackson/season/1/episode/3`. These examples are illustrative, not asserted live route paths. Preserve existing paths and implement safe redirects after inventory.
+- Catalogue validation: no duplicate IDs, broken parent relationships, missing references without explicit status, impossible release dates, unsupported canon claims, or double-counting of film/season/episode runtime. Store data provenance and date of verification; explicitly label disputed and incomplete fields.
+- Progress validation: V1/V2 fixture round trips; migration never silently overwrites; merge/replace previews, explicit reset scope, recovery snapshots, corrupt/null/storage-quota failure safeguards, cross-tab repaint and no accidental episode/season double mutation. Test on separate origin and explain that localStorage is origin-bound. Cloud sync, if approved, requires secure conflict/deletion/export handling and RLS/equivalent permissions.
+- UI QA: keyboard navigation, labels for every reorder/remove control, contrast, focus, reduced motion, mobile timeline order, desktop/tablet/mobile layout, real-browser and device tests, no blocking errors. Preserve guest tracking and theme toggles.
+- SEO: staging noindex protections preserved; production canonical and sitemap/robots/JSON-LD verified only when authorized; unique descriptions/social metadata; no fabricated ratings. Validate redirects and existing links.
+- Security: secrets server-side, least privilege, dependency review, security headers/CSP, safe methods, rate limits and form protection where applicable; no unintended external writes or paid binding. Verify actual deployment configuration, logs, error handling and quota headroom.
+- Commercial/legal: only approved source assets/data, attribution, takedown/contact, privacy/terms, consent where needed, ads/affiliate approval separately. Missing data is shown transparently, never fabricated.
+- Release gate: document test run and version, smoke-test approved staging, validate editorial coverage and outstanding blockers, obtain owner acceptance, prepare backup and rollback plan; **do not deploy to production or modify DNS/old repos without explicit owner approval**.
+
+## 8. Roadmap and next action
+
+Original 14-step preparation roadmap is preserved in Appendix A. The current execution order below is a proposed continuation, not a new binding owner instruction.
+
+| Phase | State | Next deliverables |
+|---|---|---|
+| Business model and initial requirements | Established | Keep living register and decision log current. |
+| GitHub and separate Cloudflare staging | Established with reported repo and verified log | Record exact latest commit, build/version and immutable V2 baseline; no production/DNS changes. |
+| Legacy data protection and core staging functions | Substantial staging work, ongoing validation | Confirm latest staging smoke results including favicon, document migration/recovery evidence and known limitations. |
+| Editorial and catalogue expansion | In progress | Publish coverage metrics per universe/title/episode; fix missing information, verify dates and all orders, separate continuities, replace remaining generic descriptions, expand approved universes. |
+| Media licensing and immersive design | Partially implemented / rights blocker | Identify lawful commercial sources, improve original theme assets and verify attribution. |
+| Account/auth/backend and sync | Pending decision | Evaluate candidate services and capacity; implement only approved free architecture. |
+| SEO, legal, security and operations | Pending/partial | Complete admin/update flows, testing, source rights, support and indexing readiness. |
+| Final acceptance and release | Not approved | Owner review, remaining blockers resolved or explicitly deferred, migration/rollback plan and explicit production authorization. |
+| Monetization and ongoing improvement | Future | Separate approval and licence/consent review; maintain $0 target. |
+
+**Recommended immediate next step:** record the successful 64-test staging build as the latest milestone, verify its exact Git commit and `/favicon.ico` live staging response with no changes, then continue the incomplete editorial/coverage and commercial media work. Do not redo the earlier GitHub account question, or treat the full project as completed because the build passed.
+
+## 9. Decisions still required / blockers
+
+- Comprehensive free commercial authentic posters/backdrops and rich metadata: not confirmed. TMDB non-commercial access is not an approved solution. Source terms, attribution and coverage need verification.
+- Final backend/auth and cross-device sync architecture, actual quota and email limits, ownership and account recovery.
+- Marvel integration strategy, cross-origin migration, exact inclusion/canon rules, design/logo approval, monetization method, final V3 feature scope and release criteria approval.
+- Full editorial validation, source-linked fields, episode completeness, real-browser/device testing, SEO and production security/operations readiness.
+- Latest staging build log confirms tests and deploy, but exact commit, live favicon HTTP result and complete manual test matrix need correlation. No fresh live-site or account inspection in this document task.
+- Score and phase order are assistant estimates/proposals, not owner-confirmed measurements. A full commercial catalogue at zero cost may require clearly limited coverage rather than unavailable or unlicensed assets.
+
+## 10. Change history and ongoing idea intake
+
+| Revision | Change |
+|---|---|
+| R1 (Dec 7) | Initial master: commercial, $0, immersive themes, detailed catalogue, 74-file cap. |
+| R2 (Dec 7) | Owner withdrew HTML cap; actual hosting quotas apply. Exact Cineorder.Top wording retained. |
+| Dec 9 authorization | Staging-only scope; no production, DNS, old repository or paid-service changes. |
+| R3 (Dec 11) | Consolidated original audit, 21 preparation items, all earlier proposals, R1/R2 decisions, recovered milestone history and latest 64-test successful staging build. Added traceable statuses, proposed 100-point planning assessment and acceptance criteria. |
+
+New requirement template: `ID | date | owner wording | confirmed/proposed | priority | dependency | acceptance criteria | staging evidence | production approval | next action`. Add new owner ideas without dropping historic ones. Do not reapply superseded constraints.
+
+## Appendix A — Original V2 audit and V3 preparation conversation (verbatim available source)
+
+Historical text follows. It contains old proposals (including TMDB free non-commercial usage, the temporary HTML cap, the original GitHub step and earlier memory limitations). These are preserved for completeness, not reactivated. The last sentence is truncated in the supplied file.
+
+````text
+Cineorder.top V2.0 — Shortcomings Audit
+I reviewed your latest uploaded Cineorder-v2.0 (3).zip, not version 1.0.
+
+Version 2.0 has expanded significantly, but there are still shortcomings preventing Cineorder from becoming a comprehensive, professional movie-universe platform.
+Website pages35
+Franchise destinations28
+Watchable entries250
+TV seasons76
+1. Major content shortcomings
+Shortcoming	Priority
+Only 27 locally hosted franchise guides	High
+Marvel is a separate external website	High
+No individual movie information pages	High
+No individual episode tracking	High
+Incomplete coverage of connected universes	High
+No essential vs. optional viewing classification	High
+No detailed canon and non-canon classification	High
+No alternative or customized watch orders	Medium
+No comprehensive upcoming-release calendar	High
+No movie runtime or total marathon duration	Medium
+No cast, director or rating information	Medium
+No country-specific streaming availability	Medium
+Generic movie descriptions
+This is a confirmed content problem in V2.0. I counted the descriptions inside assets/data.js.
+Quality of title descriptions
+62.4%
+of entries use one of two generic descriptions
+Track this season as one viewing entry.
+79
+Track this chapter of the franchise.
+77
+Other descriptions
+94
+156 of the 250 entries use these repetitive descriptions. They provide almost no meaningful information about the actual movies or series.
+2. Watch-order accuracy and reliability
+Shortcoming	Priority
+Release dates stored only as years, not exact dates	High
+Chronological orders are sometimes approximate	Critical
+Separate timelines combined into a single order	High
+No individual timeline placement explanations	High
+Upcoming and released titles lack a consistent status system	Critical
+No last-verified date for each guide	High
+No automatic release-status updates	High
+Alternate cuts lack a proper optional viewing system	Medium
+12 franchise guides have no supporting editorial references in the source data, including X-Men, Indiana Jones, Transformers, Alien, Predator and The Matrix.
+
+Examples of incomplete coverage within the selected scopes:
+- Indiana Jones: Television productions excluded.
+- X-Men: Television spin-offs excluded.
+- Alien and Predator: Crossover movies excluded.
+- Defenders Saga: Later MCU continuations separated from the guide.
+- Transformers: Different continuities combined into one approximate chronology.
+These exclusions are generally disclosed, but they limit Cineorder's usefulness as a complete universe reference.
+3. UI and visual design shortcomings
+Shortcoming	Priority
+All 250 title covers are abstract illustrations rather than authentic posters	High
+No authentic cinematic background images across the main interface	High
+Repetitive franchise page layouts	Medium
+No interactive visual universe maps	High
+No graphical connections between movies	High
+No dedicated movie detail interface	High
+No compact list or poster-grid viewing options	Medium
+No featured upcoming-release section on the homepage	Medium
+No personalized recommendations	Medium
+No interactive franchise exploration system	Medium
+Mobile guide layout places lengthy sidebar information before the timeline	Medium
+The website needs a stronger visual identity that distinguishes it from an ordinary movie-list website.
+4. Watchlist and user system shortcomings
+User accounts
+
+No registration, login or personal profiles.
+Cloud synchronization
+
+Progress cannot automatically sync between phones and computers.
+Data protection
+
+Clearing browser storage can erase viewing history.
+Watch status
+
+Only watched and unwatched; no watching, planned, paused or dropped status.
+Episode tracking
+
+Entire television seasons must be marked as watched together.
+Viewing statistics
+
+No hours watched, viewing history, achievements or activity charts.
+Custom collections
+
+Users cannot create personalized movie lists.
+Shared watchlists
+
+No public profiles or shareable collections.
+Backup management
+
+Importing a backup replaces existing progress rather than merging it.
+5. Search engine shortcomings
+The existing search works, but it is relatively basic.
+- No typo-tolerant fuzzy search.
+- No intelligent relevance ranking.
+- No advanced release-year filters.
+- No actor or director search.
+- No search history.
+- No trending search suggestions.
+- No comprehensive alternate movie-title database.
+- Results are limited to the first 40 matches, without pagination.
+- Marvel titles are not searchable through Cineorder's local catalogue.
+6. Confirmed code-level problems
+These are specific issues identified in the V2.0 implementation, rather than simply missing features.
+Problem	Potential consequence
+v2.js does not safely handle a stored JSON value of null	Script execution failure
+Storage-write failures are not consistently reflected in the success messages	Users may believe progress was saved when it was not
+Watch progress changes trigger full-page reloads in other tabs	Interrupts browsing and filtering
+Search results lack relevance sorting	Exact matches can be buried beneath broader results
+Entire timeline is reordered during filter and checkbox changes	Unnecessary DOM operations
+Homepage resume section uses catalogue order rather than recent activity	Most recently watched universes may not appear first
+Some animated films have season-specific placeholder descriptions	Incorrect descriptions
+Privacy metadata still references version 1	Outdated search and social descriptions
+Universe-directory search input has no proper accessible label	Screen-reader usability issue
+7. SEO shortcomings
+Pages with structured data0 / 35
+Pages using Star Wars social artwork25 / 35
+Shortcoming	Priority
+No JSON-LD structured data	High
+No Movie or TVSeries schema	High
+No individual title URLs for Google indexing	High
+No structured breadcrumb data	Medium
+No sitemap modification dates	Medium
+Repetitive, low-information descriptions	High
+Incorrect franchise social-sharing artwork on numerous pages	High
+No editorial author profiles	Medium
+No content verification timestamps	High
+No original articles or movie news section	Medium
+However, all 35 pages already have canonical URLs, and the website includes a sitemap and robots.txt file. These should be preserved.
+8. Movie media and information shortcomings
+Feature	Current implementation
+Movie posters	Abstract SVG illustrations
+Movie details	IMDb search links
+Trailers	Mostly YouTube search links
+Movie banners	Decorative SVG artwork
+IMDb ratings	Not available
+Movie runtimes	Not available
+Official synopses	Not available
+Streaming availability	Not available
+Cast and crew	Not available
+Age ratings	Not available
+Post-credit scene information	Not available
+Theatrical vs. extended editions	Very limited
+There are 250 IMDb links and 250 generated YouTube trailer-search links. Direct, verified title-specific links would provide a much better experience.
+9. Technical architecture shortcomings
+Shortcoming	Priority
+Movie data duplicated between JavaScript and HTML	Critical
+No single-source page generation system	High
+No database	High for future expansion
+No administrative dashboard	High
+No automated catalogue update pipeline	High
+No versioned data migration system beyond the retained V1 format	Medium
+No automated regression test suite included	High
+Entire catalogue JavaScript loaded across all pages	Medium
+No documented deployment automation	Medium
+No custom 404 page	Low
+No PWA manifest	Medium
+No service worker or offline mode	Medium
+No deployment security-header configuration included	High
+The duplicated content architecture is particularly important. Currently, adding a title may require modifying the data file, guide HTML, chronological index, statistics and other related content manually.
+
+This will become increasingly difficult when the catalogue grows from 250 to thousands of titles.
+10. Missing professional website features
+Feature	Availability
+Contact page	Missing
+Error-reporting system	Missing
+User feedback system	Missing
+Newsletter	Missing
+Release notifications	Missing
+Community features	Missing
+Multilingual support	Missing
+Visitor analytics	Missing
+Accessibility audit	Incomplete
+Privacy policy	Available
+Terms and disclaimer	Available
+Dark and light themes	Available
+Local progress backup	Available
+11. Overall V2.0 evaluation
+These are my subjective scores based on the source-code audit, not automated benchmark results.
+Core watch-order functionality
+8/10
+Responsive design
+7.5/10
+Visual design
+6/10
+Performance architecture
+7.5/10
+Content coverage
+5/10
+Search functionality
+5.5/10
+Content reliability
+5/10
+SEO
+5/10
+User experience
+6/10
+User personalization
+3/10
+Scalability
+4/10
+Professional platform features
+3.5/10
+Overall assessment5.5 / 10
+Functional foundation, but not yet a comprehensive cinematic platform.
+12. Recommended V3.0 upgrade priorities
+Priority	Upgrade
+01	Verify and correct every existing watch order
+02	Build a centralized, scalable movie database
+03	Add authentic, appropriately licensed posters and cinematic backgrounds
+04	Create individual movie, series and episode pages
+05	Expand franchise and universe coverage
+06	Add user accounts and cloud-synchronized progress
+07	Introduce interactive universe timelines
+08	Upgrade the search and filtering engine
+09	Build a comprehensive upcoming-release system
+10	Improve SEO and structured data
+11	Introduce an administrative dashboard
+12	Add automated testing and deployment checks
+My recommendation: V3.0 should not simply add more franchises or change the colors. It should transform Cineorder from a static watch-order reference into a complete cinematic universe discovery, tracking and information platform.
+
+Audit limitations: I inspected the uploaded V2.0 source files, catalogue data, HTML, CSS and JavaScript. I did not independently test the live deployment, verify every external link, perform physical-device testing or confirm every movie's release date and chronological placement. The identified missing features and code-level findings are based on the uploaded version.
+
+yes i know. it had more shortcomings. i just need provide my websites to users with maximum level allover things. and i know you cannot make all things alone. so tell me what things. what socures you need. i can provide that things what you need. images or API (but 100% free API only. i have not more money) or Icons. i think icons you can get. if cannot tell me. i just cannot remeber everything. so tell me before make V3. what things i need to prepare. account changes or plugins addings or before i said socursers or anything tell me. what i need to prepare. give as a list and after guid me one step per time. so after we can ready for V3
+Worked for 33s
+Cineorder V3.0 — Complete Preparation Plan
+Before building V3.0, I want us to prepare the proper foundation instead of repeatedly upgrading a limited architecture.
+
+Our goal should be to make Cineorder.top a professional, comprehensive cinematic universe discovery, information and watch-tracking platform, while keeping additional development and operating costs at $0 within free-service limits.
+
+You don't need to collect thousands of movie posters, manually find icons or learn backend development. I can handle much of that. What I need from you is account access through approved connections, certain resources, permissions and a few important decisions.
+1. Master preparation checklist
+V3 readiness tracker
+0/21
+Essential accounts
+[ ] Confirm Cloudflare Free account and Cineorder domain
+[ ] Create or prepare GitHub account
+[ ] Create private Cineorder source-code repository
+[ ] Create TMDB account and obtain API access
+[ ] Prepare Supabase Free project for user accounts
+Additional integrations
+[ ] Configure Google sign-in credentials
+[ ] Configure Cloudflare Turnstile
+[ ] Set up Google Search Console
+[ ] Configure free Cloudflare Web Analytics
+[ ] Prepare a public contact email address
+Brand and content
+[ ] Approve official Cineorder logo or redesign
+[ ] Confirm brand name and identity
+[ ] Decide commercial or non-commercial operation
+[ ] Decide Marvel website integration strategy
+[ ] Approve catalogue inclusion and canon rules
+Development and safety
+[ ] Preserve V2.0 source backup
+[ ] Preserve existing users' watch progress
+[ ] Create separate V3 testing environment
+[ ] Configure required development plugins
+[ ] Review API permissions and free-tier limits
+[ ] Approve final V3 feature scope
+You can tick off items as we complete them. Some optional integrations may be removed depending on our final architecture.
+2. Accounts and services you need to prepare
+01. Cloudflare
+Free plan
+Hosting, security, CDN, backend API, caching and visitor analytics.
+
+You already use Cloudflare, so we can retain your existing infrastructure.
+
+Cloudflare dashboard
+02. GitHub
+Free plan
+Secure source-code storage, version history, backups, automated testing and deployment.
+
+GitHub Free supports private repositories. GitHub Docs
+
+
+Create an account
+03. TMDB — The Movie Database
+Free for non-commercial use
+Our primary source for movie information, posters, banners, ratings, cast and trailers.
+
+You need to register for API access. Commercial usage requires separate licensing. The Movie Database (TMDB)
+
+
+Create an account
+04. Supabase
+Free plan
+User accounts, authentication, cloud watchlists, preferences, viewing history and database management.
+
+The current free plan includes 500 MB of database storage and 50,000 monthly active users for authentication, subject to other resource limits. Supabase Docs
+
+
+Create an account
+05. Google
+For Google account login, Search Console and website indexing.
+
+Your existing Google account should be sufficient.
+
+Google Cloud Console
+
+Google Search Console
+3. Free APIs and data sources
+You do not need to register for dozens of APIs. We should use a small number of reliable sources.
+API or source	Purpose	Cost
+TMDB API	Movies, TV series, posters, banners, ratings, trailers	Free non-commercial
+TVmaze API	Episodes, seasons, air dates and television information	Free, with licence conditions
+Wikidata	Supplementary factual information and identifiers	Free
+Supabase API	User accounts and saved progress	Free tier
+Cloudflare Workers	Secure Cineorder backend API	Free tier
+Cloudflare Turnstile	Bot and form protection	Free
+Official studio sources	Canon, timelines and release announcements	Free research
+YouTube embeds	Official movie trailers	Free
+TVmaze does not require an API key for its public API, but its data is subject to CC BY-SA licensing. TVmaze
+
+What TMDB can provide
+Posters
+Backdrops
+Trailers
+Cast and crew
+Ratings
+Runtimes
+Release dates
+TV episodes
+Synopses
+Translations
+Collections
+Watch providers
+However, there is no single reliable API that provides every cinematic universe's correct chronological watch order. We must build and verify that information ourselves. That will be Cineorder's most valuable original content.
+4. Images and design resources
+Resource	Who will handle it?
+Thousands of movie posters	TMDB integration
+Cinematic movie backgrounds	TMDB integration
+TV episode thumbnails	API integration
+Actor photographs	API integration
+Website icons	Me — open-source icon libraries
+Website fonts	Me — freely licensed fonts
+Cineorder logo	Me, with your approval
+Favicon	Me
+Animated interface elements	Me
+Universe relationship diagrams	Me
+Loading animations	Me
+Original decorative artwork	Me
+Social-sharing artwork	Me
+Brand identity and design system	Me, with your approval
+You only need to provide original brand assets if you already have something that you specifically want to preserve.
+
+Do not manually download thousands of posters. We'll use an approved image-source integration and implement responsive image sizes, lazy loading and fallback artwork. We also need to comply with image usage rights.
+5. ChatGPT plugins to prepare
+You don't need every available plugin. More plugins will not necessarily produce a better website.
+Plugin	Purpose	Importance
+GitHub	Source-code management	Essential
+Cloudflare	Hosting and infrastructure	Essential
+Supabase	Database and authentication	Essential
+Browser	Testing actual website functionality	Essential
+Context7	Accurate programming documentation	Useful
+Figma	Professional interface design	Useful
+Firecrawl	Research and content verification	Useful
+Adobe	Image editing and assets	Optional
+Canva	Promotional graphics	Optional
+Ahrefs	SEO research	Optional
+OpenSEO	SEO auditing	Optional
+Several of these tools are already available in our environment. We will verify their actual account connections and permissions when required.
+
+You don't need to purchase another ChatGPT subscription or paid plugin for this preparation plan.
+6. Proposed V3.0 technical architecture
+Proposed architecture, subject to final account and licensing checks.
+We should retain fast static pages wherever possible and use backend services only for functions that genuinely require them.
+7. Estimated additional operating costs
+Service	Monthly cost
+Cloudflare hosting	$0
+GitHub	$0
+Supabase	$0
+TMDB (non-commercial)	$0
+TVmaze	$0
+Icon libraries	$0
+Fonts	$0
+Search Console	$0
+Website analytics	$0
+Google sign-in	$0
+Turnstile	$0
+Target additional total	$0
+There are some important limitations.
+- Cloudflare Workers Free currently allows 100,000 Worker requests per day; ordinary Pages static-asset requests are free and unlimited. 
+  Cloudflare Workers docs+1
+- Supabase Free has database and bandwidth limits, and projects may pause after a week of low activity. 
+  Supabase Docs
+- Your existing domain renewal cost is not included.
+- No free service guarantees unlimited capacity forever.
+We will avoid paid plans, unnecessary billing activation and automatic paid upgrades.
+8. Things I need you to provide personally
+Requirement	Reason
+Owner-controlled email account	Account registrations and recovery
+Approval of necessary account connections	Development and integration
+Latest production source if newer than V2.0	Prevent losing existing changes
+Marvel website source code if merging it	Unified catalogue and progress migration
+Existing official logo, if you want to retain it	Brand continuity
+Monetization decision	API licensing
+Public contact email	Support and legal pages
+Design approvals	Final visual direction
+Testing on your real devices	Real-world compatibility
+Final deployment approval	Protect the live website
+Never send me your passwords, OTP codes, recovery codes or private API secrets in chat. I'll guide you to configure sensitive credentials directly in the relevant service's secure settings.
+Preparation — Step 1
+We will complete the preparation one step at a time. Don't create all those accounts yet.
+
+Our first decision affects the entire movie-data and image architecture.
+Will Cineorder.top generate income?
+A. Completely non-commercial
+No advertisements, paid features or revenue.
+B. Free now, monetization in the future
+Build the audience first, potentially earn money later.
+C. Commercial website
+Advertisements, affiliate links, premium features or other revenue.
+D. Not decided yet
+Keep future options open.
+Confirm and continue to Step 2
+I'm starting with this decision because TMDB's free non-commercial licence could determine whether we can use it as our main data and image provider.
+
+Nothing has been changed on your live website or external accounts yet. Supabase, Cloudflare and TMDB are proposed choices, not irreversible commitments.
+
+Once our preparation is complete, we can begin building V3.0 on a separate testing environment without disrupting V2.0 or unnecessarily losing existing users' watch progress.
+
+yes. this is commercial site. after came this site good level. i start soon to try earn money. and if we can provide more information about every movie and tv series and episode thats good. but no more make as 100 of html pages. cloudflare free service only had 100 pages. so just wee need keep it always undre 75. and i have ideas more. every univers pages if had thats univers own feeling UI. it is good. like a wizarding worlds. percyjacksons world. middle earth... i mean all of thats. so i will suggest more ideas if i remeber. so always update your memory you before said all of shortcomings, now message said steps, and this message ideas and futre message ideas. because then we can make site without missing anything. so lets get started
+Cineorder.Top V3.0 — Project officially started
+Your new ideas change the direction of V3.0 considerably. We're not just building a movie watch-order website. We're building a commercial cinematic universe platform with its own identity, detailed entertainment database and immersive user experience.
+1. Newly confirmed requirements
+Requirement	Decision
+Website name	Cineorder.Top
+Business model	Commercial, with future monetization
+Additional operating budget	$0
+Physical HTML files	Maximum 74
+Movie information	Comprehensive
+TV series information	Comprehensive
+Individual episode information	Supported
+Universe designs	Individually themed
+Existing user progress	Must be preserved
+Existing website	Remains online during development
+Development process	Step by step
+Future ideas	Added to the master project requirements
+2. Important correction about Cloudflare
+I checked the official Cloudflare documentation.
+Free Pages project limit100
+Separate website projects per account
+Free file limit20,000
+Files per Pages site
+Cloudflare's limit of 100 Pages projects does not mean 100 HTML pages per website. Cloudflare Pages docs+1
+
+
+Nevertheless, I will retain your requirement to stay below 75 physical HTML files. We should use reusable dynamic page templates rather than manually maintaining thousands of HTML files.
+
+For example:
+URL	Template
+/universe/wizarding-world	Universe
+/universe/middle-earth	Universe
+/movie/interstellar	Movie
+/movie/harry-potter-2001	Movie
+/series/percy-jackson	TV series
+/series/percy-jackson/season/1	Season
+/series/percy-jackson/season/1/episode/3	Episode
+This architecture can support thousands of unique, SEO-friendly URLs without requiring thousands of separate physical HTML files.
+3. Individual universe identities
+I particularly like your idea of giving every universe its own atmosphere. We should make this a major V3 feature, while retaining consistent navigation and tracking functionality.
+Wizarding World
+
+Magical lighting, parchment textures, ancient architecture, elegant typography and gold accents.
+Percy Jackson
+
+Ancient Greek architecture, ocean-blue colors, mythological symbols and lightning effects.
+Middle-earth
+
+Ancient maps, forest greens, bronze accents and epic medieval landscapes.
+Star Wars
+
+Galactic environments, futuristic interfaces, starfields and luminous accents.
+The Matrix
+
+Digital rain, monochrome green, cyberpunk effects and terminal-inspired elements.
+MonsterVerse
+
+Massive-scale environments, scientific radar interfaces and atmospheric destruction.
+These are visual inspirations, not final website assets. We'll create original or appropriately licensed themed artwork rather than assume existing franchise artwork is free for commercial use.
+
+Each universe can have its own color palette, typography, animations, background, visual effects, timeline appearance and decorative icons. A centralized theme engine will control these without duplicating the entire website's code.
+4. Commercial API strategy
+Because you confirmed that Cineorder will generate income, we cannot simply use TMDB's free non-commercial API as previously proposed. TMDB requires commercial licensing for commercial projects. developer.themoviedb.org
+
+
+Our revised options are:
+Source	Commercial suitability
+Wikidata	Free CC0 structured data
+TVmaze	Free under CC BY-SA conditions
+Original Cineorder database	Fully under your control for original content
+Official YouTube trailer embeds	Subject to YouTube's terms
+Wikimedia Commons	Depends on each image's licence
+TMDB	Requires commercial permission
+Official studio material	Requires appropriate usage rights
+Wikidata and TVmaze will be useful starting points for structured movie and television information. Wikidata+2
+
+
+Authentic movie posters and backdrops are our biggest unresolved resource requirement. Free access to an image does not necessarily provide commercial usage rights. We need a legally appropriate source before adopting a permanent poster system.
+5. Permanent project requirements document
+I have created a master document containing:
+- All previously identified V2.0 shortcomings.
+- The complete V3 preparation checklist.
+- Your newly confirmed requirements.
+- Commercial licensing requirements.
+- Individual universe design concepts.
+- Technical architecture and scalability requirements.
+- User accounts, tracking, security, SEO and accessibility requirements.
+- Unresolved decisions and future development tasks.
+Cineorder V3 — Master Requirements
+Revision 1 · Living development documentDownload master requirements⁠
+Important: I attempted to save your requirements to memory, but memory writing is unavailable in this conversation. I recommend adding this document to our Cineorder project files. We can use it as our authoritative checklist and update it whenever you introduce new ideas. You can also start a new conversation to request memory saving again.
+6. Preparation roadmap
+1. Business model — Completed
+   
+   Commercial website.
+2. GitHub account and repository — Current step
+3. Cloudflare configuration
+4. Commercially permitted APIs and data sources
+5. Posters, backgrounds and image licensing
+6. Database and backend setup
+7. User authentication
+8. Security and privacy configuration
+9. SEO and analytics setup
+10. Required plugin connections
+11. Brand identity and universe design system
+12. Final feature requirements
+13. Development environment and V2 backup
+14. V3 development begins
+Step 2 — GitHub
+GitHub Free
+Source-code management, development history, backups and automated deployment.
+github.com
+GitHub will allow us to maintain V2 and develop V3 separately, track every change and restore earlier versions if something goes wrong.
+Do you already have a GitHub account?
+Yes, I already have an account.
+No, I need to create one.
+Yes, and I have already connected GitHub to ChatGPT.
+Continue
+We'll complete this step before moving to Cloudflare. No live website changes have bee
+````
+
+
+## Appendix B — Original Revision 1 (superseded historical reference)
+
+````text
+# Cineorder.Top V3.0 — Living Master Requirements
+Updated: 2026-12-07 | Status: preparation | Revision 1
+
+This document consolidates the V2 audit, V3 preparation plan, and owner requirements discussed to date. It is a planning baseline, not a claim that all features are implemented. Update this document with new ideas, decisions, tests and scope changes. Keep it in the project and later in source control.
+
+## Owner-confirmed constraints
+- Exact brand name in upper-left: Cineorder.Top.
+- Commercial platform intended to monetize once quality improves.
+- Target $0 additional operating cost within free quotas; no paid upgrades without explicit owner approval. Existing domain renewal is separate.
+- Always fewer than 75 physical HTML files (74 maximum). Cloudflare Pages Free actually supports 20,000 files per site and 100 projects per account; the 74-file cap is an owner design constraint.
+- Rich information for every covered movie, TV series, season and episode. Use reusable templates and route-based detail views rather than duplicated files.
+- Each universe should evoke its own world through a unique theme: Wizarding World, Percy Jackson, Middle-earth and all others. Maintain a shared accessible UI shell and original/licensed assets.
+- Preparation and implementation guidance one step at a time. Incorporate future owner ideas.
+- Preserve live V2 availability and existing browser watch progress; stage, test and obtain approval before production deployment.
+
+## Preparation checklist
+- [x] Decide commercial/non-commercial model: commercial.
+- [ ] Confirm owner-controlled GitHub account; private repository; V2 baseline and branch/rollback strategy.
+- [ ] Confirm Cloudflare account, domain, current deployment, free limits and staging plan; avoid enabling paid products.
+- [ ] Inventory V2 URLs, stable IDs, localStorage formats and backup/export behavior; migration tests.
+- [ ] Confirm source archive is latest production version; obtain Marvel source if integration approved.
+- [ ] Decide Marvel integration versus separate website; account for cross-origin progress migration.
+- [ ] Evaluate commercially permitted metadata sources, coverage, attribution, data caching/redistribution conditions, and image rights. TMDB developer API is non-commercial; do not rely on it for this business without permission. Wikidata CC0 and TVmaze CC BY-SA data are candidates. Image rights are separate.
+- [ ] Select backend/database/authentication approach (Supabase Free candidate); confirm capacity and limits.
+- [ ] Configure owner-authorized account connections as needed: GitHub, Cloudflare, Supabase, browser/testing; optional Context7, Figma, Firecrawl, SEO tools, Adobe/Canva.
+- [ ] Configure Google OAuth if selected, search console, analytics, Turnstile, contact email, secure secrets and recovery.
+- [ ] Approve logo, design system, universe themes, font/icon licensing, asset provenance, catalogue and canon inclusion policies.
+- [ ] Prioritize scope and acceptance criteria; no production changes until approved.
+
+## Product backlog (from V2 audit and new ideas)
+### Catalogue, accuracy and editorial
+- Expand franchise coverage; evaluate local Marvel integration; support live action, animation, crossovers, specials and alternate cuts with clear scope.
+- Stable unique title/season/episode IDs, exact release dates where verified, release status, release calendar, automatic update pipeline and last-verified dates.
+- Verified release, chronological, timeline-specific and recommended orders; classify canon/non-canon, optional/essential and disputed placements; explain chronology and cite trustworthy sources.
+- Replace repetitive/incorrect placeholder descriptions with original, spoiler-aware meaningful descriptions. Track source provenance and uncertainty.
+- Movie/series/season/episode details: original synopsis, runtime, air dates, cast/crew, genres, language, age ratings, trailers, editions, post-credit guidance, identifiers and appropriate licensed ratings/availability data where feasible. Do not invent missing facts.
+- Direct verified external title/trailer links rather than generic search links; country-specific streaming availability only if a permitted reliable source exists.
+### Experience and design
+- Individually themed universe experiences with shared navigation, typography rules, accessible contrast, reduced-motion preferences, responsive behavior and consistent interaction patterns.
+- Theme engine rather than duplicated layouts; movie/series/episode views, poster/grid/list modes, visual timeline and universe relationship diagrams; spoiler controls.
+- Original or properly licensed artwork, responsive images, lazy loading, fallbacks, social-sharing graphics per title/universe, logo/favicon.
+- Homepage discovery, continue-watching sorted by recent activity, upcoming releases, personalized suggestions where feasible.
+- Advanced search: exact/relevance ranking, fuzzy spelling, aliases, actor/director and year/type filters, pagination or accessible load-more, local catalogue coverage, optional search history.
+- Mobile-first layouts, screen-reader labels, keyboard navigation, accessible focus, no intrusive animations.
+### User tracking
+- Guest local-first tracking; optional owner-approved accounts and cross-device synchronization.
+- Watched, watching, planned, paused/dropped; episode-level tracking; progress, runtime/marathon estimates, viewing history and statistics.
+- Custom collections, shareable lists/public profiles only with opt-in and privacy controls; recommendations and achievements where feasible.
+- Safe merge/import/export, backups, robust storage errors and null/corrupted data handling, cross-tab updates without disruptive reload, stable migration from V1/V2.
+- Clear privacy controls, account deletion/export, security policies, rate limits and server-side validation.
+### Technical architecture and QA
+- Single canonical catalogue and data model; eliminate HTML/JS data duplication. Reusable server-rendered or equivalent indexable routes, fewer than 75 physical HTML files.
+- Static delivery where possible; backend only when necessary; cache within permitted source terms; avoid loading entire catalogue on every page. Database/auth candidate: Supabase Free; Cloudflare Pages/Workers as appropriate. Final stack not yet selected.
+- Admin catalogue management, update workflows, audit logs, scheduled checks within free limits, backups, version-controlled migrations, CI/regression tests, staging and rollback.
+- Correct storage failure feedback, filter/checkbox rendering efficiency, search ordering, cross-tab sync, accessibility labels, stale privacy metadata, mistaken animation descriptions.
+- Security headers/CSP, safe auth, row-level permissions as applicable, no exposed private secrets, bot protection, abuse handling, custom 404, observability; optional PWA/offline mode.
+- Test real browsers/devices, performance/Core Web Vitals, accessibility, link integrity, chronology/data consistency, progress migration and free quota consumption.
+### SEO, operations and commercial readiness
+- Preserve existing indexed URLs or redirect carefully; canonical URLs, sitemaps, robots, appropriate JSON-LD Movie/TVSeries/TVEpisode/BreadcrumbList, accurate title-specific social metadata; indexable detail routes.
+- Author/editorial attribution, corrections policy, verified dates, original guides; no fabricated ratings or structured data.
+- Contact, feedback, error reports, privacy/terms, source credits and copyright/takedown process; analytics and Search Console; optional newsletter, release notifications, multilingual/community features only if sustainable and moderated.
+- Commercial licence register for data, images, fonts, icons, trailers; evaluate monetization policies, privacy/consent and advertising only after approval.
+
+## Open decisions / blockers
+- No confirmed free comprehensive commercial movie poster/backdrop provider; separately verify rights and use original or licensed fallback artwork.
+- Full commercial metadata coverage not guaranteed at zero cost; supplement open data with original verified research and clearly label missing fields.
+- Free service quotas and terms may change; no unlimited capacity or forever-free promise.
+- GitHub, Cloudflare, Supabase and other account connections not yet verified; no live changes authorized or made in this preparation step.
+- Marvel integration, exact stack, monetization method, design assets, implementation phases and final scope not yet approved.
+- Memory write unavailable in this conversation; this document is a portable source of truth, not a guarantee of cross-chat memory.
+
+## Next step
+Step 2: Confirm whether owner has a GitHub account. If not, register free at https://github.com/signup. Then create a private repository and preserve the V2 baseline before V3 changes. Never share passwords, OTPs, recovery codes, or private API credentials in chat.
+
+````
+
+
+## Appendix C — Original Revision 2 (historical reference; cap removal remains active)
+
+````text
+# Cineorder.Top V3.0 — Living Master Requirements
+Updated: 2026-12-07 | Status: preparation | Revision 2
+
+This document consolidates the V2 audit, V3 preparation plan, and owner requirements discussed to date. It is a planning baseline, not a claim that all features are implemented. Update this document with new ideas, decisions, tests and scope changes. Keep it in the project and later in source control.
+
+## Owner-confirmed constraints
+- Exact brand name in upper-left: Cineorder.Top.
+- Commercial platform intended to monetize once quality improves.
+- Target $0 additional operating cost within free quotas; no paid upgrades without explicit owner approval. Existing domain renewal is separate.
+- No artificial HTML page cap. Owner withdrew the previous 74-file maximum. Stay within actual Cloudflare Free quotas; Pages allows 20,000 total deployed files per site (including HTML, scripts, images and other assets), 25 MiB per asset, 500 builds per month and 100 projects per account. Verify quotas for the selected hosting architecture before deployment. Official reference: https://developers.cloudflare.com/pages/platform/limits/
+- Rich information for every covered movie, TV series, season and episode. Use reusable templates and route-based detail views rather than duplicated files.
+- Each universe should evoke its own world through a unique theme: Wizarding World, Percy Jackson, Middle-earth and all others. Maintain a shared accessible UI shell and original/licensed assets.
+- Preparation and implementation guidance one step at a time. Incorporate future owner ideas.
+- Preserve live V2 availability and existing browser watch progress; stage, test and obtain approval before production deployment.
+
+## Preparation checklist
+- [x] Decide commercial/non-commercial model: commercial.
+- [ ] Confirm owner-controlled GitHub account; private repository; V2 baseline and branch/rollback strategy.
+- [ ] Confirm Cloudflare account, domain, current deployment, free limits and staging plan; avoid enabling paid products.
+- [ ] Inventory V2 URLs, stable IDs, localStorage formats and backup/export behavior; migration tests.
+- [ ] Confirm source archive is latest production version; obtain Marvel source if integration approved.
+- [ ] Decide Marvel integration versus separate website; account for cross-origin progress migration.
+- [ ] Evaluate commercially permitted metadata sources, coverage, attribution, data caching/redistribution conditions, and image rights. TMDB developer API is non-commercial; do not rely on it for this business without permission. Wikidata CC0 and TVmaze CC BY-SA data are candidates. Image rights are separate.
+- [ ] Select backend/database/authentication approach (Supabase Free candidate); confirm capacity and limits.
+- [ ] Configure owner-authorized account connections as needed: GitHub, Cloudflare, Supabase, browser/testing; optional Context7, Figma, Firecrawl, SEO tools, Adobe/Canva.
+- [ ] Configure Google OAuth if selected, search console, analytics, Turnstile, contact email, secure secrets and recovery.
+- [ ] Approve logo, design system, universe themes, font/icon licensing, asset provenance, catalogue and canon inclusion policies.
+- [ ] Prioritize scope and acceptance criteria; no production changes until approved.
+
+## Product backlog (from V2 audit and new ideas)
+### Catalogue, accuracy and editorial
+- Expand franchise coverage; evaluate local Marvel integration; support live action, animation, crossovers, specials and alternate cuts with clear scope.
+- Stable unique title/season/episode IDs, exact release dates where verified, release status, release calendar, automatic update pipeline and last-verified dates.
+- Verified release, chronological, timeline-specific and recommended orders; classify canon/non-canon, optional/essential and disputed placements; explain chronology and cite trustworthy sources.
+- Replace repetitive/incorrect placeholder descriptions with original, spoiler-aware meaningful descriptions. Track source provenance and uncertainty.
+- Movie/series/season/episode details: original synopsis, runtime, air dates, cast/crew, genres, language, age ratings, trailers, editions, post-credit guidance, identifiers and appropriate licensed ratings/availability data where feasible. Do not invent missing facts.
+- Direct verified external title/trailer links rather than generic search links; country-specific streaming availability only if a permitted reliable source exists.
+### Experience and design
+- Individually themed universe experiences with shared navigation, typography rules, accessible contrast, reduced-motion preferences, responsive behavior and consistent interaction patterns.
+- Theme engine rather than duplicated layouts; movie/series/episode views, poster/grid/list modes, visual timeline and universe relationship diagrams; spoiler controls.
+- Original or properly licensed artwork, responsive images, lazy loading, fallbacks, social-sharing graphics per title/universe, logo/favicon.
+- Homepage discovery, continue-watching sorted by recent activity, upcoming releases, personalized suggestions where feasible.
+- Advanced search: exact/relevance ranking, fuzzy spelling, aliases, actor/director and year/type filters, pagination or accessible load-more, local catalogue coverage, optional search history.
+- Mobile-first layouts, screen-reader labels, keyboard navigation, accessible focus, no intrusive animations.
+### User tracking
+- Guest local-first tracking; optional owner-approved accounts and cross-device synchronization.
+- Watched, watching, planned, paused/dropped; episode-level tracking; progress, runtime/marathon estimates, viewing history and statistics.
+- Custom collections, shareable lists/public profiles only with opt-in and privacy controls; recommendations and achievements where feasible.
+- Safe merge/import/export, backups, robust storage errors and null/corrupted data handling, cross-tab updates without disruptive reload, stable migration from V1/V2.
+- Clear privacy controls, account deletion/export, security policies, rate limits and server-side validation.
+### Technical architecture and QA
+- Single canonical catalogue and data model; eliminate HTML/JS data duplication. Reusable server-rendered or static-generated indexable routes as appropriate; no artificial HTML file cap. Monitor total deployed files and backend usage, and preserve free-tier headroom.
+- Static delivery where possible; backend only when necessary; cache within permitted source terms; avoid loading entire catalogue on every page. Database/auth candidate: Supabase Free; Cloudflare Pages/Workers as appropriate. Final stack not yet selected.
+- Admin catalogue management, update workflows, audit logs, scheduled checks within free limits, backups, version-controlled migrations, CI/regression tests, staging and rollback.
+- Correct storage failure feedback, filter/checkbox rendering efficiency, search ordering, cross-tab sync, accessibility labels, stale privacy metadata, mistaken animation descriptions.
+- Security headers/CSP, safe auth, row-level permissions as applicable, no exposed private secrets, bot protection, abuse handling, custom 404, observability; optional PWA/offline mode.
+- Test real browsers/devices, performance/Core Web Vitals, accessibility, link integrity, chronology/data consistency, progress migration and free quota consumption.
+### SEO, operations and commercial readiness
+- Preserve existing indexed URLs or redirect carefully; canonical URLs, sitemaps, robots, appropriate JSON-LD Movie/TVSeries/TVEpisode/BreadcrumbList, accurate title-specific social metadata; indexable detail routes.
+- Author/editorial attribution, corrections policy, verified dates, original guides; no fabricated ratings or structured data.
+- Contact, feedback, error reports, privacy/terms, source credits and copyright/takedown process; analytics and Search Console; optional newsletter, release notifications, multilingual/community features only if sustainable and moderated.
+- Commercial licence register for data, images, fonts, icons, trailers; evaluate monetization policies, privacy/consent and advertising only after approval.
+
+## Open decisions / blockers
+- No confirmed free comprehensive commercial movie poster/backdrop provider; separately verify rights and use original or licensed fallback artwork.
+- Full commercial metadata coverage not guaranteed at zero cost; supplement open data with original verified research and clearly label missing fields.
+- Free service quotas and terms may change; no unlimited capacity or forever-free promise.
+- GitHub, Cloudflare, Supabase and other account connections not yet verified; no live changes authorized or made in this preparation step.
+- Marvel integration, exact stack, monetization method, design assets, implementation phases and final scope not yet approved.
+- Memory write unavailable in this conversation; this document is a portable source of truth, not a guarantee of cross-chat memory.
+
+## Next step
+Step 2: Confirm whether owner has a GitHub account. If not, register free at https://github.com/signup. Then create a private repository and preserve the V2 baseline before V3 changes. Never share passwords, OTPs, recovery codes, or private API credentials in chat.
+
+````
+
+
+## Appendix D — Exact owner brand instruction (verbatim)
+
+````text
+page left top website name always create as a "Cineorder.Top" this is full of name
+````
+
+---
+End of R3. Use Sections 0–10 as the active register.
