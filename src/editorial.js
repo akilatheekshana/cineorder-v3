@@ -60,9 +60,13 @@ const baseDetails={
 
 };
 
-// C1 fills only missing title summaries; never replaces existing facts or IDs.
+// Title enrichment is additive: preserve selected facts, existing summaries and source links.
 import { titleSummaryC1 } from "./editorial-12-15-c1.js";
-export const details=Object.fromEntries(Object.entries(baseDetails).map(([id,f])=>{
- const addition=titleSummaryC1[id];
- return [id,addition&&!f.summary?{...f,summary:addition.summary,sources:[...new Set([...(f.sources||[]),addition.source])]}:f];
-}));
+import { titleSummaryC2 } from "./editorial-12-15-c2.js";
+export function fillMissingTitleSummaries(base,batches){
+ return batches.reduce((current,batch)=>Object.fromEntries(Object.entries(current).map(([id,f])=>{
+  const addition=batch[id];
+  return [id,addition&&!f.summary?{...f,summary:addition.summary,sources:[...new Set([...(f.sources||[]),...(addition.sources||[addition.source])])]}:f];
+ })),base);
+}
+export const details=fillMissingTitleSummaries(baseDetails,[titleSummaryC1,titleSummaryC2]);

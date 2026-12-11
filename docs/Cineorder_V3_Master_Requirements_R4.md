@@ -401,6 +401,14 @@ Cloudflare build a36dae70-06f9-4d47-b3b3-5c82f71ccc8c for e39e3dbd96d9a798dfd952
 
 ---
 
+## R4.32 — Phase 03 / Step 12.15C.2 Star Wars season summaries
+
+C1 repair verified: build d19a7982-59ce-4bed-af2c-a4dadefbc44c, commit e899e8be057dd8f9c3b3c166c7ee14f95de6561e, 125/125 tests passed, 0 failed/skipped, deployed staging version 0442a724-e5fd-48db-a3c7-f502a6074331, 145.17 KiB gzip, 51 ms startup. No manual browser acceptance.
+
+C2 fills six previously missing Star Wars season overviews (Rebels S4, Resistance S2, Clone Wars S7, Bad Batch S2–3, Andor S2), with original spoiler-aware prose based on seven directly retrieved official Lucasfilm source pages. Generalized the additive title-summary merge; existing summaries, IDs, source links and other facts remain unchanged. Adjusted the historical Step 12.12-B test from object reference identity to preserved field equality and original source inclusion. Two new tests validate exact missing-title inventory, render routes and additive merge behavior. Expected 296/328 title summaries (90.24%), 32 missing, 127 tests. Inventory docs/PHASE03-TITLE-SUMMARY-GAPS-C2.json is a proposed exact checkpoint subject to CI. The 55 missing episode fields remain unchanged; no full factual or commercial licensing audit completed. No production changes, new API dependencies, imported imagery or paid products. C2 CI/deployment pending. Next: C3 remaining title descriptions after build verification.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
