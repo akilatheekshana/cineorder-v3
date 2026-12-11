@@ -1,3 +1,4 @@
+import { animatedEpisodes, animatedEpisodeFacts } from "./editorial-12-14-d.js";
 import { defendersEpisodes, defendersEpisodeFacts } from "./editorial-12-14-c.js";
 import { starWarsEpisodes, starWarsEpisodeFacts } from "./editorial-12-14-b.js";
 import { newEpisodes, newEpisodeFacts } from "./editorial-12-14-a.js";
@@ -19,8 +20,8 @@ const sequence=[216,116,"film",301,303,101,102,103,104,105,106,107,108,109,110,1
 const cloneEpisode=code=>{const season=Math.floor(code/100),number=code%100,parentId="star-wars-cw"+season;return {id:parentId+"-ep"+number,parentId,season,number,label:"Episode "+number,name:cloneNames[season-1][number-1],source:cloneSource}};
 export const cloneChronology=sequence.map(code=>code==="film"?{id:"star-wars-cw-film",film:true}:cloneEpisode(code));
 const romans=["I","II","III","IV","V","VI"];
-export const episodes=[...cloneChronology.filter(e=>!e.film),...romans.map((r,i)=>({id:"star-wars-obi-ep"+(i+1),parentId:"star-wars-obi",season:1,number:i+1,label:"Part "+r,source:obiSource+"/part-"+r.toLowerCase()+"-guide"})),...daredevilNames.map((name,i)=>({id:"defenders-1-ep"+(i+1),parentId:"defenders-1",season:1,number:i+1,label:"Episode "+(i+1),name,source:daredevilSource})),...percyEpisodes,...newEpisodes,...starWarsEpisodes,...defendersEpisodes];
-export const episodeFacts={...existingEpisodeFacts,...newEpisodeFacts,...starWarsEpisodeFacts,...defendersEpisodeFacts};
+export const episodes=[...cloneChronology.filter(e=>!e.film),...romans.map((r,i)=>({id:"star-wars-obi-ep"+(i+1),parentId:"star-wars-obi",season:1,number:i+1,label:"Part "+r,source:obiSource+"/part-"+r.toLowerCase()+"-guide"})),...daredevilNames.map((name,i)=>({id:"defenders-1-ep"+(i+1),parentId:"defenders-1",season:1,number:i+1,label:"Episode "+(i+1),name,source:daredevilSource})),...percyEpisodes,...newEpisodes,...starWarsEpisodes,...defendersEpisodes,...animatedEpisodes];
+export const episodeFacts={...existingEpisodeFacts,...newEpisodeFacts,...starWarsEpisodeFacts,...defendersEpisodeFacts,...animatedEpisodeFacts};
 export const episodesFor=id=>episodes.filter(e=>e.parentId===id).sort((a,b)=>a.number-b.number);
 export const episodeById=id=>episodes.find(e=>e.id===id);
 export const details={

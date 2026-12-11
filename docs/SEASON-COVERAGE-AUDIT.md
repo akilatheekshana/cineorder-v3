@@ -37,33 +37,33 @@ Baseline 83 season entries, 176 existing episode references. First tranche adds 
 | middle-earth | middle-earth-rings1 | The Lord of the Rings: The Rings of Power — Season 1 | 0 | 0 | Pending |
 | middle-earth | middle-earth-rings2 | The Lord of the Rings: The Rings of Power — Season 2 | 0 | 0 | Pending |
 | middle-earth | middle-earth-rings3 | The Lord of the Rings: The Rings of Power — Season 3 | 0 | 0 | Pending |
-| monsterverse | monsterverse-skull | Skull Island — Season 1 | 0 | 0 | Pending |
+| monsterverse | monsterverse-skull | Skull Island — Season 1 | 0 | 8 | New complete numbered list (12.14-D) |
 | monsterverse | monsterverse-monarch1 | Monarch: Legacy of Monsters — Season 1 | 0 | 0 | Pending |
 | monsterverse | monsterverse-monarch2 | Monarch: Legacy of Monsters — Season 2 | 0 | 0 | Pending |
 | john-wick | john-wick-continental | The Continental: From the World of John Wick | 0 | 0 | Pending |
 | dc-extended-universe | dc-extended-universe-peace1 | Peacemaker — Season 1 | 0 | 0 | Pending |
-| jurassic | jurassic-camp1 | Jurassic World: Camp Cretaceous — Season 1 | 0 | 0 | Pending |
-| jurassic | jurassic-camp2 | Jurassic World: Camp Cretaceous — Season 2 | 0 | 0 | Pending |
-| jurassic | jurassic-camp3 | Jurassic World: Camp Cretaceous — Season 3 | 0 | 0 | Pending |
-| jurassic | jurassic-camp4 | Jurassic World: Camp Cretaceous — Season 4 | 0 | 0 | Pending |
-| jurassic | jurassic-camp5 | Jurassic World: Camp Cretaceous — Season 5 | 0 | 0 | Pending |
-| jurassic | jurassic-chaos1 | Jurassic World: Chaos Theory — Season 1 | 0 | 0 | Pending |
-| jurassic | jurassic-chaos2 | Jurassic World: Chaos Theory — Season 2 | 0 | 0 | Pending |
-| jurassic | jurassic-chaos3 | Jurassic World: Chaos Theory — Season 3 | 0 | 0 | Pending |
-| jurassic | jurassic-chaos4 | Jurassic World: Chaos Theory — Season 4 | 0 | 0 | Pending |
-| fast-and-furious | fast-and-furious-spy1 | Fast & Furious: Spy Racers — Season 1 | 0 | 0 | Pending |
-| fast-and-furious | fast-and-furious-spy2 | Fast & Furious: Spy Racers — Season 2 | 0 | 0 | Pending |
-| fast-and-furious | fast-and-furious-spy3 | Fast & Furious: Spy Racers — Season 3 | 0 | 0 | Pending |
-| fast-and-furious | fast-and-furious-spy4 | Fast & Furious: Spy Racers — Season 4 | 0 | 0 | Pending |
+| jurassic | jurassic-camp1 | Jurassic World: Camp Cretaceous — Season 1 | 0 | 8 | New complete numbered list (12.14-D) |
+| jurassic | jurassic-camp2 | Jurassic World: Camp Cretaceous — Season 2 | 0 | 8 | New complete numbered list (12.14-D) |
+| jurassic | jurassic-camp3 | Jurassic World: Camp Cretaceous — Season 3 | 0 | 10 | New complete numbered list (12.14-D) |
+| jurassic | jurassic-camp4 | Jurassic World: Camp Cretaceous — Season 4 | 0 | 11 | New complete numbered list (12.14-D) |
+| jurassic | jurassic-camp5 | Jurassic World: Camp Cretaceous — Season 5 | 0 | 12 | New complete numbered list (12.14-D) |
+| jurassic | jurassic-chaos1 | Jurassic World: Chaos Theory — Season 1 | 0 | 10 | New complete numbered list (12.14-D) |
+| jurassic | jurassic-chaos2 | Jurassic World: Chaos Theory — Season 2 | 0 | 10 | New complete numbered list (12.14-D) |
+| jurassic | jurassic-chaos3 | Jurassic World: Chaos Theory — Season 3 | 0 | 10 | New complete numbered list (12.14-D) |
+| jurassic | jurassic-chaos4 | Jurassic World: Chaos Theory — Season 4 | 0 | 9 | New complete numbered list (12.14-D) |
+| fast-and-furious | fast-and-furious-spy1 | Fast & Furious: Spy Racers — Season 1 | 0 | 8 | New complete numbered list (12.14-D) |
+| fast-and-furious | fast-and-furious-spy2 | Fast & Furious: Spy Racers — Season 2 | 0 | 8 | New complete numbered list (12.14-D) |
+| fast-and-furious | fast-and-furious-spy3 | Fast & Furious: Spy Racers — Season 3 | 0 | 8 | New complete numbered list (12.14-D) |
+| fast-and-furious | fast-and-furious-spy4 | Fast & Furious: Spy Racers — Season 4 | 0 | 8 | New complete numbered list (12.14-D) |
 | fast-and-furious | fast-and-furious-spy5 | Fast & Furious: Spy Racers — Season 5 | 0 | 0 | Pending |
 | fast-and-furious | fast-and-furious-spy6 | Fast & Furious: Spy Racers — Season 6 | 0 | 0 | Pending |
 | dune | dune-3 | Dune: Prophecy — Season 1 | 0 | 0 | Pending |
 | the-batman | the-batman-2 | The Penguin — Season 1 | 0 | 0 | Pending |
-| dcu | dcu-1 | Creature Commandos — Season 1 | 0 | 0 | Pending |
+| dcu | dcu-1 | Creature Commandos — Season 1 | 0 | 7 | New complete numbered list (12.14-D) |
 | dcu | dcu-3 | Peacemaker — Season 2 | 0 | 0 | Pending |
 | dcu | dcu-5 | Lanterns — Season 1 | 0 | 0 | Pending |
-| pacific-rim | pacific-rim-3 | Pacific Rim: The Black — Season 1 | 0 | 0 | Pending |
-| pacific-rim | pacific-rim-4 | Pacific Rim: The Black — Season 2 | 0 | 0 | Pending |
+| pacific-rim | pacific-rim-3 | Pacific Rim: The Black — Season 1 | 0 | 7 | New complete numbered list (12.14-D) |
+| pacific-rim | pacific-rim-4 | Pacific Rim: The Black — Season 2 | 0 | 7 | New complete numbered list (12.14-D) |
 | defenders | defenders-1 | Daredevil — Season 1 | 13 | 13 | Existing references; further verification pending |
 | defenders | defenders-2 | Jessica Jones — Season 1 | 0 | 13 | New complete numbered list (12.14-C) |
 | defenders | defenders-3 | Daredevil — Season 2 | 0 | 13 | New complete numbered list (12.14-C) |
@@ -83,15 +83,18 @@ Baseline 83 season entries, 176 existing episode references. First tranche adds 
 | percy-jackson | percy-jackson-s1 | Percy Jackson and the Olympians — Season 1 | 8 | 8 | Existing references; further verification pending |
 | percy-jackson | percy-jackson-s2 | Percy Jackson and the Olympians — Season 2 | 8 | 8 | Existing references; further verification pending |
 | percy-jackson | percy-jackson-s3 | Percy Jackson and the Olympians — Season 3 | 8 | 8 | Existing references; further verification pending |
-| sonic | sonic-prime-1 | Sonic Prime — Season 1 | 0 | 0 | Pending |
-| sonic | sonic-prime-2 | Sonic Prime — Season 2 | 0 | 0 | Pending |
-| sonic | sonic-prime-3 | Sonic Prime — Season 3 | 0 | 0 | Pending |
+| sonic | sonic-prime-1 | Sonic Prime — Season 1 | 0 | 8 | New complete numbered list (12.14-D) |
+| sonic | sonic-prime-2 | Sonic Prime — Season 2 | 0 | 8 | New complete numbered list (12.14-D) |
+| sonic | sonic-prime-3 | Sonic Prime — Season 3 | 0 | 7 | New complete numbered list (12.14-D) |
 | sonic | sonic-knuckles | Knuckles | 0 | 0 | Pending |
 
-Total: 46 of 83 seasons have references, 37 remain pending; 592 episode IDs. Exact air dates are source-labelled; Andor season 1 weekly dates are derived from Lucasfilm's announced three-episode premiere and weekly Wednesday schedule, confirmed by Disney's finale announcement. No availability claim. Runtimes are distributor listing values. No season total runtime, external artwork, paid API or dependency. No progress schema changes.
+Total: 66 of 83 seasons have references, 17 remain pending; 764 episode IDs. Exact air dates are source-labelled; Andor season 1 weekly dates are derived from Lucasfilm's announced three-episode premiere and weekly Wednesday schedule, confirmed by Disney's finale announcement. No availability claim. Runtimes are distributor listing values. No season total runtime, external artwork, paid API or dependency. No progress schema changes.
 
 ## 12.14-B
 All 30 existing Star Wars season entries now have episode references. Added 205 identities across 15 complete lists. Rebels and Resistance use Disney+ split-part numbering, with Rebels S4 finale a single listed item; no combined distributor runtimes copied onto individual parts. Bad Batch S2/S3 dates from official schedules; Acolyte and Maul dates derived from official premiere and weekly cadence, anthology dates from official full-season releases. Some dates and runtimes remain unknown. No claims of region-specific availability. Older episode references and titles untouched. Full metadata research and other franchises pending.
 
 ## 12.14-C
 All 13 original Defenders Saga seasons now have individual references: 161 episodes in total. Added 148 for 12 formerly missing seasons. Disney+ English numbered lists checked for all six series; regional Singapore pages used for Daredevil and Luke Cage when generic pages redirected. Apple TV US/Canada/UK individual and season listings support selected durations and dates. Iron Fist S1 premiere individual listing (54 min) preferred over season card (56 min); other listing values labelled. Netflix expressly announced 13 episodes at Daredevil S2 premiere. No unverified exact dates propagated from other season premieres. No sequel/revival series added or merged. All previous identities preserved.
+
+## 12.14-D — animation first tranche
+20 complete numbered seasons added (172 episodes). All five Camp Cretaceous, four Chaos Theory, first four Spy Racers, three Sonic Prime, Skull Island, both Pacific Rim: The Black, Creature Commandos. Official studio/distributor listings, including Amblin, Netflix, Apple TV and HBO pressroom; BBFC classified Netflix submissions support later Chaos Theory and Sonic Prime durations, rounded to whole minutes with exact measured duration in label. Classification date is NOT a release date. No blanket dates inferred where evidence is insufficient. Spy Racers S5/S6 and Return to the Planet of the Apes remain pending: not every episode identity could be confirmed from primary sources. Spy Racers S5 has conflicting Apple dates; Mikros Animation confirms all eight released August 13, 2021. No fabricated entries or fan-source substitution. Later Chaos Theory summaries pending. All previous episode identities preserved.
