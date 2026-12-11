@@ -60,7 +60,6 @@ export default [
         "title": "Star Wars: The Clone Wars",
         "year": 2008,
         "kind": "Animated film",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-cw-film.svg"
       },
       {
@@ -68,7 +67,6 @@ export default [
         "title": "The Clone Wars — Season 1",
         "year": 2008,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-cw1.svg"
       },
       {
@@ -76,7 +74,6 @@ export default [
         "title": "The Clone Wars — Season 2",
         "year": 2009,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-cw2.svg"
       },
       {
@@ -84,7 +81,6 @@ export default [
         "title": "The Clone Wars — Season 3",
         "year": 2010,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-cw3.svg"
       },
       {
@@ -92,7 +88,6 @@ export default [
         "title": "The Clone Wars — Season 4",
         "year": 2011,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-cw4.svg"
       },
       {
@@ -100,7 +95,6 @@ export default [
         "title": "The Clone Wars — Season 5",
         "year": 2012,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-cw5.svg"
       },
       {
@@ -108,7 +102,6 @@ export default [
         "title": "The Clone Wars — Season 6",
         "year": 2014,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-cw6.svg"
       },
       {
@@ -116,7 +109,6 @@ export default [
         "title": "Star Wars Rebels — Season 1",
         "year": 2014,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-reb1.svg"
       },
       {
@@ -124,7 +116,6 @@ export default [
         "title": "Star Wars Rebels — Season 2",
         "year": 2015,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-reb2.svg"
       },
       {
@@ -140,7 +131,6 @@ export default [
         "title": "Star Wars Rebels — Season 3",
         "year": 2016,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-reb3.svg"
       },
       {
@@ -156,7 +146,6 @@ export default [
         "title": "Star Wars Rebels — Season 4",
         "year": 2017,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-reb4.svg"
       },
       {
@@ -180,7 +169,6 @@ export default [
         "title": "Star Wars Resistance — Season 1",
         "year": 2018,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-res1.svg"
       },
       {
@@ -188,7 +176,6 @@ export default [
         "title": "Star Wars Resistance — Season 2",
         "year": 2019,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-res2.svg"
       },
       {
@@ -196,7 +183,6 @@ export default [
         "title": "The Mandalorian — Season 1",
         "year": 2019,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-mando1.svg"
       },
       {
@@ -212,7 +198,6 @@ export default [
         "title": "The Clone Wars — Season 7",
         "year": 2020,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-cw7.svg"
       },
       {
@@ -220,7 +205,6 @@ export default [
         "title": "The Mandalorian — Season 2",
         "year": 2020,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-mando2.svg"
       },
       {
@@ -228,7 +212,6 @@ export default [
         "title": "The Bad Batch — Season 1",
         "year": 2021,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-bad1.svg"
       },
       {
@@ -236,7 +219,6 @@ export default [
         "title": "The Book of Boba Fett",
         "year": 2021,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-boba.svg"
       },
       {
@@ -244,7 +226,6 @@ export default [
         "title": "Obi-Wan Kenobi",
         "year": 2022,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-obi.svg"
       },
       {
@@ -252,7 +233,6 @@ export default [
         "title": "Andor — Season 1",
         "year": 2022,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-andor1.svg"
       },
       {
@@ -260,7 +240,6 @@ export default [
         "title": "Tales of the Jedi",
         "year": 2022,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-tales-jedi.svg"
       },
       {
@@ -268,7 +247,6 @@ export default [
         "title": "The Bad Batch — Season 2",
         "year": 2023,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-bad2.svg"
       },
       {
@@ -276,7 +254,6 @@ export default [
         "title": "The Mandalorian — Season 3",
         "year": 2023,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-mando3.svg"
       },
       {
@@ -284,7 +261,6 @@ export default [
         "title": "Ahsoka — Season 1",
         "year": 2023,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-ahsoka1.svg"
       },
       {
@@ -292,7 +268,6 @@ export default [
         "title": "The Bad Batch — Season 3",
         "year": 2024,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-bad3.svg"
       },
       {
@@ -300,7 +275,6 @@ export default [
         "title": "Tales of the Empire",
         "year": 2024,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-tales-empire.svg"
       },
       {
@@ -308,7 +282,6 @@ export default [
         "title": "The Acolyte",
         "year": 2024,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-acolyte.svg"
       },
       {
@@ -316,7 +289,6 @@ export default [
         "title": "Skeleton Crew",
         "year": 2024,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-skeleton.svg"
       },
       {
@@ -324,7 +296,6 @@ export default [
         "title": "Andor — Season 2",
         "year": 2025,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-andor2.svg"
       },
       {
@@ -332,7 +303,6 @@ export default [
         "title": "Tales of the Underworld",
         "year": 2025,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-tales-underworld.svg"
       },
       {
@@ -340,7 +310,6 @@ export default [
         "title": "Maul – Shadow Lord — Season 1",
         "year": 2026,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/star-wars-maul1.svg"
       },
       {
@@ -348,7 +317,6 @@ export default [
         "title": "The Mandalorian and Grogu",
         "year": 2026,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/star-wars-grogu.svg"
       }
     ],
@@ -651,7 +619,6 @@ export default [
         "title": "The Lord of the Rings: The Rings of Power — Season 2",
         "year": 2024,
         "kind": "TV season",
-        "desc": "Separate adaptation continuity.",
         "cover": "covers/middle-earth-rings2.svg"
       },
       {
@@ -659,7 +626,6 @@ export default [
         "title": "The Lord of the Rings: The War of the Rohirrim",
         "year": 2024,
         "kind": "Animated film",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/middle-earth-rohirrim.svg"
       },
       {
@@ -667,7 +633,6 @@ export default [
         "title": "The Lord of the Rings: The Rings of Power — Season 3",
         "year": 2026,
         "kind": "TV season",
-        "desc": "Separate adaptation continuity.",
         "cover": "covers/middle-earth-rings3.svg"
       }
     ],
@@ -773,7 +738,6 @@ export default [
         "title": "Skull Island — Season 1",
         "year": 2023,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/monsterverse-skull.svg"
       },
       {
@@ -781,7 +745,6 @@ export default [
         "title": "Monarch: Legacy of Monsters — Season 1",
         "year": 2023,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/monsterverse-monarch1.svg"
       },
       {
@@ -797,7 +760,6 @@ export default [
         "title": "Monarch: Legacy of Monsters — Season 2",
         "year": 2026,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/monsterverse-monarch2.svg"
       }
     ],
@@ -1286,7 +1248,6 @@ export default [
         "title": "Peacemaker — Season 1",
         "year": 2022,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/dc-extended-universe-peace1.svg"
       },
       {
@@ -1473,7 +1434,6 @@ export default [
         "title": "Battle at Big Rock",
         "year": 2019,
         "kind": "Short",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/jurassic-battle.svg"
       },
       {
@@ -1481,7 +1441,6 @@ export default [
         "title": "Jurassic World: Camp Cretaceous — Season 1",
         "year": 2020,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/jurassic-camp1.svg"
       },
       {
@@ -1489,7 +1448,6 @@ export default [
         "title": "Jurassic World: Camp Cretaceous — Season 2",
         "year": 2021,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/jurassic-camp2.svg"
       },
       {
@@ -1497,7 +1455,6 @@ export default [
         "title": "Jurassic World: Camp Cretaceous — Season 3",
         "year": 2021,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/jurassic-camp3.svg"
       },
       {
@@ -1505,7 +1462,6 @@ export default [
         "title": "Jurassic World: Camp Cretaceous — Season 4",
         "year": 2021,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/jurassic-camp4.svg"
       },
       {
@@ -1521,7 +1477,6 @@ export default [
         "title": "Jurassic World: Camp Cretaceous — Season 5",
         "year": 2022,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/jurassic-camp5.svg"
       },
       {
@@ -1529,7 +1484,6 @@ export default [
         "title": "Jurassic World: Chaos Theory — Season 1",
         "year": 2024,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/jurassic-chaos1.svg"
       },
       {
@@ -1537,7 +1491,6 @@ export default [
         "title": "Jurassic World: Chaos Theory — Season 2",
         "year": 2024,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/jurassic-chaos2.svg"
       },
       {
@@ -1545,7 +1498,6 @@ export default [
         "title": "Jurassic World: Chaos Theory — Season 3",
         "year": 2025,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/jurassic-chaos3.svg"
       },
       {
@@ -1561,7 +1513,6 @@ export default [
         "title": "Jurassic World: Chaos Theory — Season 4",
         "year": 2025,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/jurassic-chaos4.svg"
       }
     ],
@@ -1631,7 +1582,6 @@ export default [
         "title": "The Turbo Charged Prelude for 2 Fast 2 Furious",
         "year": 2003,
         "kind": "Short",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/fast-and-furious-turbo.svg"
       },
       {
@@ -1663,7 +1613,6 @@ export default [
         "title": "Los Bandoleros",
         "year": 2009,
         "kind": "Short",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/fast-and-furious-bandoleros.svg"
       },
       {
@@ -1711,7 +1660,6 @@ export default [
         "title": "Fast & Furious: Spy Racers — Season 1",
         "year": 2019,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/fast-and-furious-spy1.svg"
       },
       {
@@ -1719,7 +1667,6 @@ export default [
         "title": "Fast & Furious: Spy Racers — Season 2",
         "year": 2020,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/fast-and-furious-spy2.svg"
       },
       {
@@ -1727,7 +1674,6 @@ export default [
         "title": "Fast & Furious: Spy Racers — Season 3",
         "year": 2020,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/fast-and-furious-spy3.svg"
       },
       {
@@ -1735,7 +1681,6 @@ export default [
         "title": "Fast & Furious: Spy Racers — Season 4",
         "year": 2021,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/fast-and-furious-spy4.svg"
       },
       {
@@ -1751,7 +1696,6 @@ export default [
         "title": "Fast & Furious: Spy Racers — Season 5",
         "year": 2021,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/fast-and-furious-spy5.svg"
       },
       {
@@ -1759,7 +1703,6 @@ export default [
         "title": "Fast & Furious: Spy Racers — Season 6",
         "year": 2021,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/fast-and-furious-spy6.svg"
       },
       {
@@ -1823,7 +1766,6 @@ export default [
         "title": "Avatar",
         "year": 2009,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/avatar-1.svg"
       },
       {
@@ -1831,7 +1773,6 @@ export default [
         "title": "Avatar: The Way of Water",
         "year": 2022,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/avatar-2.svg"
       },
       {
@@ -1839,7 +1780,6 @@ export default [
         "title": "Avatar: Fire and Ash",
         "year": 2025,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/avatar-3.svg"
       }
     ],
@@ -1886,7 +1826,6 @@ export default [
         "title": "Dune",
         "year": 2021,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/dune-1.svg"
       },
       {
@@ -1894,7 +1833,6 @@ export default [
         "title": "Dune: Part Two",
         "year": 2024,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/dune-2.svg"
       },
       {
@@ -1902,7 +1840,6 @@ export default [
         "title": "Dune: Prophecy — Season 1",
         "year": 2024,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/dune-3.svg"
       }
     ],
@@ -1953,7 +1890,6 @@ export default [
         "title": "Raiders of the Lost Ark",
         "year": 1981,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/indiana-jones-1.svg"
       },
       {
@@ -1961,7 +1897,6 @@ export default [
         "title": "Indiana Jones and the Temple of Doom",
         "year": 1984,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/indiana-jones-2.svg"
       },
       {
@@ -1969,7 +1904,6 @@ export default [
         "title": "Indiana Jones and the Last Crusade",
         "year": 1989,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/indiana-jones-3.svg"
       },
       {
@@ -1977,7 +1911,6 @@ export default [
         "title": "Indiana Jones and the Kingdom of the Crystal Skull",
         "year": 2008,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/indiana-jones-4.svg"
       },
       {
@@ -1985,7 +1918,6 @@ export default [
         "title": "Indiana Jones and the Dial of Destiny",
         "year": 2023,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/indiana-jones-5.svg"
       }
     ],
@@ -2023,7 +1955,6 @@ export default [
         "title": "The Curse of the Black Pearl",
         "year": 2003,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/pirates-1.svg"
       },
       {
@@ -2031,7 +1962,6 @@ export default [
         "title": "Dead Man’s Chest",
         "year": 2006,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/pirates-2.svg"
       },
       {
@@ -2039,7 +1969,6 @@ export default [
         "title": "At World’s End",
         "year": 2007,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/pirates-3.svg"
       },
       {
@@ -2047,7 +1976,6 @@ export default [
         "title": "On Stranger Tides",
         "year": 2011,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/pirates-4.svg"
       },
       {
@@ -2055,7 +1983,6 @@ export default [
         "title": "Dead Men Tell No Tales",
         "year": 2017,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/pirates-5.svg"
       }
     ],
@@ -2091,7 +2018,6 @@ export default [
         "title": "Batman Begins",
         "year": 2005,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/dark-knight-1.svg"
       },
       {
@@ -2099,7 +2025,6 @@ export default [
         "title": "The Dark Knight",
         "year": 2008,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/dark-knight-2.svg"
       },
       {
@@ -2107,7 +2032,6 @@ export default [
         "title": "The Dark Knight Rises",
         "year": 2012,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/dark-knight-3.svg"
       }
     ],
@@ -2139,7 +2063,6 @@ export default [
         "title": "The Batman",
         "year": 2022,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/the-batman-1.svg"
       },
       {
@@ -2147,7 +2070,6 @@ export default [
         "title": "The Penguin — Season 1",
         "year": 2024,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/the-batman-2.svg"
       }
     ],
@@ -2185,7 +2107,6 @@ export default [
         "title": "Creature Commandos — Season 1",
         "year": 2024,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/dcu-1.svg"
       },
       {
@@ -2193,7 +2114,6 @@ export default [
         "title": "Superman",
         "year": 2025,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/dcu-2.svg"
       },
       {
@@ -2201,7 +2121,6 @@ export default [
         "title": "Peacemaker — Season 2",
         "year": 2025,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/dcu-3.svg"
       },
       {
@@ -2209,7 +2128,6 @@ export default [
         "title": "Supergirl",
         "year": 2026,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/dcu-4.svg"
       },
       {
@@ -2217,7 +2135,6 @@ export default [
         "title": "Lanterns — Season 1",
         "year": 2026,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/dcu-5.svg"
       },
       {
@@ -2225,7 +2142,6 @@ export default [
         "title": "Clayface",
         "year": 2026,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/dcu-6.svg"
       }
     ],
@@ -2271,7 +2187,6 @@ export default [
         "title": "Pacific Rim",
         "year": 2013,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/pacific-rim-1.svg"
       },
       {
@@ -2279,7 +2194,6 @@ export default [
         "title": "Pacific Rim: Uprising",
         "year": 2018,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/pacific-rim-2.svg"
       },
       {
@@ -2287,7 +2201,6 @@ export default [
         "title": "Pacific Rim: The Black — Season 1",
         "year": 2021,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/pacific-rim-3.svg"
       },
       {
@@ -2295,7 +2208,6 @@ export default [
         "title": "Pacific Rim: The Black — Season 2",
         "year": 2022,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/pacific-rim-4.svg"
       }
     ],
@@ -2332,7 +2244,6 @@ export default [
         "title": "X-Men",
         "year": 2000,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-1.svg"
       },
       {
@@ -2340,7 +2251,6 @@ export default [
         "title": "X2",
         "year": 2003,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-2.svg"
       },
       {
@@ -2348,7 +2258,6 @@ export default [
         "title": "X-Men: The Last Stand",
         "year": 2006,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-3.svg"
       },
       {
@@ -2356,7 +2265,6 @@ export default [
         "title": "X-Men Origins: Wolverine",
         "year": 2009,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-4.svg"
       },
       {
@@ -2364,7 +2272,6 @@ export default [
         "title": "X-Men: First Class",
         "year": 2011,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-5.svg"
       },
       {
@@ -2372,7 +2279,6 @@ export default [
         "title": "The Wolverine",
         "year": 2013,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-6.svg"
       },
       {
@@ -2380,7 +2286,6 @@ export default [
         "title": "X-Men: Days of Future Past",
         "year": 2014,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-7.svg"
       },
       {
@@ -2388,7 +2293,6 @@ export default [
         "title": "Deadpool",
         "year": 2016,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-8.svg"
       },
       {
@@ -2396,7 +2300,6 @@ export default [
         "title": "X-Men: Apocalypse",
         "year": 2016,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-9.svg"
       },
       {
@@ -2404,7 +2307,6 @@ export default [
         "title": "Logan",
         "year": 2017,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-10.svg"
       },
       {
@@ -2412,7 +2314,6 @@ export default [
         "title": "Deadpool 2",
         "year": 2018,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-11.svg"
       },
       {
@@ -2420,7 +2321,6 @@ export default [
         "title": "Dark Phoenix",
         "year": 2019,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-12.svg"
       },
       {
@@ -2428,7 +2328,6 @@ export default [
         "title": "The New Mutants",
         "year": 2020,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-13.svg"
       },
       {
@@ -2436,7 +2335,6 @@ export default [
         "title": "Deadpool & Wolverine",
         "year": 2024,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/x-men-14.svg"
       }
     ],
@@ -2482,7 +2380,6 @@ export default [
         "title": "Daredevil — Season 1",
         "year": 2015,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-1.svg"
       },
       {
@@ -2490,7 +2387,6 @@ export default [
         "title": "Jessica Jones — Season 1",
         "year": 2015,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-2.svg"
       },
       {
@@ -2498,7 +2394,6 @@ export default [
         "title": "Daredevil — Season 2",
         "year": 2016,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-3.svg"
       },
       {
@@ -2506,7 +2401,6 @@ export default [
         "title": "Luke Cage — Season 1",
         "year": 2016,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-4.svg"
       },
       {
@@ -2514,7 +2408,6 @@ export default [
         "title": "Iron Fist — Season 1",
         "year": 2017,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-5.svg"
       },
       {
@@ -2522,7 +2415,6 @@ export default [
         "title": "The Defenders",
         "year": 2017,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-6.svg"
       },
       {
@@ -2530,7 +2422,6 @@ export default [
         "title": "The Punisher — Season 1",
         "year": 2017,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-7.svg"
       },
       {
@@ -2538,7 +2429,6 @@ export default [
         "title": "Jessica Jones — Season 2",
         "year": 2018,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-8.svg"
       },
       {
@@ -2546,7 +2436,6 @@ export default [
         "title": "Luke Cage — Season 2",
         "year": 2018,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-9.svg"
       },
       {
@@ -2554,7 +2443,6 @@ export default [
         "title": "Iron Fist — Season 2",
         "year": 2018,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-10.svg"
       },
       {
@@ -2562,7 +2450,6 @@ export default [
         "title": "Daredevil — Season 3",
         "year": 2018,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-11.svg"
       },
       {
@@ -2570,7 +2457,6 @@ export default [
         "title": "The Punisher — Season 2",
         "year": 2019,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-12.svg"
       },
       {
@@ -2578,7 +2464,6 @@ export default [
         "title": "Jessica Jones — Season 3",
         "year": 2019,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/defenders-13.svg"
       }
     ],
@@ -2622,7 +2507,6 @@ export default [
         "title": "Planet of the Apes",
         "year": 1968,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/planet-classic-1.svg"
       },
       {
@@ -2630,7 +2514,6 @@ export default [
         "title": "Beneath the Planet of the Apes",
         "year": 1970,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/planet-classic-2.svg"
       },
       {
@@ -2638,7 +2521,6 @@ export default [
         "title": "Escape from the Planet of the Apes",
         "year": 1971,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/planet-classic-3.svg"
       },
       {
@@ -2646,7 +2528,6 @@ export default [
         "title": "Conquest of the Planet of the Apes",
         "year": 1972,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/planet-classic-4.svg"
       },
       {
@@ -2654,7 +2535,6 @@ export default [
         "title": "Battle for the Planet of the Apes",
         "year": 1973,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/planet-classic-5.svg"
       },
       {
@@ -2662,7 +2542,6 @@ export default [
         "title": "Planet of the Apes — Season 1",
         "year": 1974,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/planet-classic-6.svg"
       },
       {
@@ -2670,7 +2549,6 @@ export default [
         "title": "Return to the Planet of the Apes",
         "year": 1975,
         "kind": "Animated season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/planet-classic-7.svg"
       }
     ],
@@ -2736,7 +2614,6 @@ export default [
         "title": "Transformers",
         "year": 2007,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/transformers-1.svg"
       },
       {
@@ -2744,7 +2621,6 @@ export default [
         "title": "Transformers: Revenge of the Fallen",
         "year": 2009,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/transformers-2.svg"
       },
       {
@@ -2752,7 +2628,6 @@ export default [
         "title": "Transformers: Dark of the Moon",
         "year": 2011,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/transformers-3.svg"
       },
       {
@@ -2760,7 +2635,6 @@ export default [
         "title": "Transformers: Age of Extinction",
         "year": 2014,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/transformers-4.svg"
       },
       {
@@ -2768,7 +2642,6 @@ export default [
         "title": "Transformers: The Last Knight",
         "year": 2017,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/transformers-5.svg"
       },
       {
@@ -2776,7 +2649,6 @@ export default [
         "title": "Bumblebee",
         "year": 2018,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/transformers-6.svg"
       },
       {
@@ -2784,7 +2656,6 @@ export default [
         "title": "Transformers: Rise of the Beasts",
         "year": 2023,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/transformers-7.svg"
       }
     ],
@@ -2823,7 +2694,6 @@ export default [
         "title": "Alien",
         "year": 1979,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/alien-1.svg"
       },
       {
@@ -2831,7 +2701,6 @@ export default [
         "title": "Aliens",
         "year": 1986,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/alien-2.svg"
       },
       {
@@ -2839,7 +2708,6 @@ export default [
         "title": "Alien 3",
         "year": 1992,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/alien-3.svg"
       },
       {
@@ -2847,7 +2715,6 @@ export default [
         "title": "Alien Resurrection",
         "year": 1997,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/alien-4.svg"
       },
       {
@@ -2855,7 +2722,6 @@ export default [
         "title": "Prometheus",
         "year": 2012,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/alien-5.svg"
       },
       {
@@ -2863,7 +2729,6 @@ export default [
         "title": "Alien: Covenant",
         "year": 2017,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/alien-6.svg"
       },
       {
@@ -2871,7 +2736,6 @@ export default [
         "title": "Alien: Romulus",
         "year": 2024,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/alien-7.svg"
       },
       {
@@ -2879,7 +2743,6 @@ export default [
         "title": "Alien: Earth — Season 1",
         "year": 2025,
         "kind": "TV season",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/alien-8.svg"
       }
     ],
@@ -2919,7 +2782,6 @@ export default [
         "title": "Predator",
         "year": 1987,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/predator-1.svg"
       },
       {
@@ -2927,7 +2789,6 @@ export default [
         "title": "Predator 2",
         "year": 1990,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/predator-2.svg"
       },
       {
@@ -2935,7 +2796,6 @@ export default [
         "title": "Predators",
         "year": 2010,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/predator-3.svg"
       },
       {
@@ -2943,7 +2803,6 @@ export default [
         "title": "The Predator",
         "year": 2018,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/predator-4.svg"
       },
       {
@@ -2951,7 +2810,6 @@ export default [
         "title": "Prey",
         "year": 2022,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/predator-5.svg"
       },
       {
@@ -2959,7 +2817,6 @@ export default [
         "title": "Predator: Killer of Killers",
         "year": 2025,
         "kind": "Animated film",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/predator-6.svg"
       },
       {
@@ -2967,7 +2824,6 @@ export default [
         "title": "Predator: Badlands",
         "year": 2025,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/predator-7.svg"
       }
     ],
@@ -3006,7 +2862,6 @@ export default [
         "title": "The Conjuring",
         "year": 2013,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/conjuring-1.svg"
       },
       {
@@ -3014,7 +2869,6 @@ export default [
         "title": "Annabelle",
         "year": 2014,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/conjuring-2.svg"
       },
       {
@@ -3022,7 +2876,6 @@ export default [
         "title": "The Conjuring 2",
         "year": 2016,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/conjuring-3.svg"
       },
       {
@@ -3030,7 +2883,6 @@ export default [
         "title": "Annabelle: Creation",
         "year": 2017,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/conjuring-4.svg"
       },
       {
@@ -3038,7 +2890,6 @@ export default [
         "title": "The Nun",
         "year": 2018,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/conjuring-5.svg"
       },
       {
@@ -3046,7 +2897,6 @@ export default [
         "title": "Annabelle Comes Home",
         "year": 2019,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/conjuring-6.svg"
       },
       {
@@ -3054,7 +2904,6 @@ export default [
         "title": "The Conjuring: The Devil Made Me Do It",
         "year": 2021,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/conjuring-7.svg"
       },
       {
@@ -3062,7 +2911,6 @@ export default [
         "title": "The Nun II",
         "year": 2023,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/conjuring-8.svg"
       },
       {
@@ -3070,7 +2918,6 @@ export default [
         "title": "The Conjuring: Last Rites",
         "year": 2025,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/conjuring-9.svg"
       }
     ],
@@ -3110,7 +2957,6 @@ export default [
         "title": "The Matrix",
         "year": 1999,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/matrix-1.svg"
       },
       {
@@ -3118,7 +2964,6 @@ export default [
         "title": "The Matrix Reloaded",
         "year": 2003,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/matrix-2.svg"
       },
       {
@@ -3126,7 +2971,6 @@ export default [
         "title": "The Animatrix",
         "year": 2003,
         "kind": "Animated film",
-        "desc": "Track this season as one viewing entry.",
         "cover": "covers/matrix-3.svg"
       },
       {
@@ -3134,7 +2978,6 @@ export default [
         "title": "The Matrix Revolutions",
         "year": 2003,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/matrix-4.svg"
       },
       {
@@ -3142,7 +2985,6 @@ export default [
         "title": "The Matrix Resurrections",
         "year": 2021,
         "kind": "Film",
-        "desc": "Track this chapter of the franchise.",
         "cover": "covers/matrix-5.svg"
       }
     ],

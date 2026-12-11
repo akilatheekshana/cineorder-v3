@@ -497,6 +497,14 @@ Owner requested continuing until 100%. Interpreted as guide-level limited contin
 
 ---
 
+## R4.44 — Phase 03 / Step 12.15E.1 final structural audit and legacy cleanup
+
+D7 verified: Cloudflare build c5b4fff8-3352-4fd2-aeba-661ecaa979b6 for df6361d8a0f9cc9605eb148d02e4768a59f648ee; 172/172 passed, zero failed/skipped, staging version a468eb74-7288-43ba-8a3f-7af3f1b20df5, 156.53 KiB gzip, 45 ms startup. 39/39 local guides carry limited continuity reviews. This is not full canon certification.
+
+E1 removed exactly 158 repeated legacy desc fields (79 season tracking placeholders, 77 franchise tracking placeholders, two repeated adaptation notes); archived exact removed text and IDs in docs/PHASE03-LEGACY-DESCRIPTIONS-E1.json. All other catalogue entry properties are byte-for-byte equal after JSON parsing; all existing title summaries remain canonical in editorial.js. Retained 170 unique historical descriptions. Inspected site, search, watch-orders, worker, foundation client and selected expansion/search/worker tests: no desc consumers found. Full repository dependency scan exceeded connector call cap; no exhaustive dependency claim. New audit register docs/PHASE03-FINAL-AUDIT-E1.json reconciles prior coverage and open quality gates; three new regression tests check removal, exact 55-field exception inventory and all guide/title/episode route rendering (175 expected). CI pending. No new external facts, media, services, catalogue scope, IDs, chronology, storage, production or DNS changes. Phase 03 not closed: remaining 55 episode exceptions, 27 historical unresolved episode source URLs, 14 indexed-only and one mixed D7 reviews, exact chronology and commercial rights/manual browser checks remain open. Next: verify E1 then assess outstanding evidence and release-gate disposition.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

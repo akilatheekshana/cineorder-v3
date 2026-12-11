@@ -1,0 +1,638 @@
+{
+  "baseline": "df6361d8a0f9cc9605eb148d02e4768a59f648ee",
+  "policy": "Archive removed repeated legacy fields; use canonical editorial title summaries",
+  "removed": [
+    {
+      "id": "star-wars-cw-film",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-cw1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-cw2",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-cw3",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-cw4",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-cw5",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-cw6",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-reb1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-reb2",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-reb3",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-reb4",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-res1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-res2",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-mando1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-cw7",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-mando2",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-bad1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-boba",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-obi",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-andor1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-tales-jedi",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-bad2",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-mando3",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-ahsoka1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-bad3",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-tales-empire",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-acolyte",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-skeleton",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-andor2",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-tales-underworld",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-maul1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "star-wars-grogu",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "middle-earth-rings2",
+      "desc": "Separate adaptation continuity."
+    },
+    {
+      "id": "middle-earth-rohirrim",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "middle-earth-rings3",
+      "desc": "Separate adaptation continuity."
+    },
+    {
+      "id": "monsterverse-skull",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "monsterverse-monarch1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "monsterverse-monarch2",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "dc-extended-universe-peace1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "jurassic-battle",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "jurassic-camp1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "jurassic-camp2",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "jurassic-camp3",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "jurassic-camp4",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "jurassic-camp5",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "jurassic-chaos1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "jurassic-chaos2",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "jurassic-chaos3",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "jurassic-chaos4",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "fast-and-furious-turbo",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "fast-and-furious-bandoleros",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "fast-and-furious-spy1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "fast-and-furious-spy2",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "fast-and-furious-spy3",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "fast-and-furious-spy4",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "fast-and-furious-spy5",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "fast-and-furious-spy6",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "avatar-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "avatar-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "avatar-3",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "dune-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "dune-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "dune-3",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "indiana-jones-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "indiana-jones-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "indiana-jones-3",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "indiana-jones-4",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "indiana-jones-5",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "pirates-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "pirates-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "pirates-3",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "pirates-4",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "pirates-5",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "dark-knight-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "dark-knight-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "dark-knight-3",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "the-batman-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "the-batman-2",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "dcu-1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "dcu-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "dcu-3",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "dcu-4",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "dcu-5",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "dcu-6",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "pacific-rim-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "pacific-rim-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "pacific-rim-3",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "pacific-rim-4",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "x-men-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-3",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-4",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-5",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-6",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-7",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-8",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-9",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-10",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-11",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-12",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-13",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "x-men-14",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "defenders-1",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "defenders-2",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "defenders-3",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "defenders-4",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "defenders-5",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "defenders-6",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "defenders-7",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "defenders-8",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "defenders-9",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "defenders-10",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "defenders-11",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "defenders-12",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "defenders-13",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "planet-classic-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "planet-classic-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "planet-classic-3",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "planet-classic-4",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "planet-classic-5",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "planet-classic-6",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "planet-classic-7",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "transformers-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "transformers-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "transformers-3",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "transformers-4",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "transformers-5",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "transformers-6",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "transformers-7",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "alien-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "alien-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "alien-3",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "alien-4",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "alien-5",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "alien-6",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "alien-7",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "alien-8",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "predator-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "predator-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "predator-3",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "predator-4",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "predator-5",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "predator-6",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "predator-7",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "conjuring-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "conjuring-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "conjuring-3",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "conjuring-4",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "conjuring-5",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "conjuring-6",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "conjuring-7",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "conjuring-8",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "conjuring-9",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "matrix-1",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "matrix-2",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "matrix-3",
+      "desc": "Track this season as one viewing entry."
+    },
+    {
+      "id": "matrix-4",
+      "desc": "Track this chapter of the franchise."
+    },
+    {
+      "id": "matrix-5",
+      "desc": "Track this chapter of the franchise."
+    }
+  ]
+}

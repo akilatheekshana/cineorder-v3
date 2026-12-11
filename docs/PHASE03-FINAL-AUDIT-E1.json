@@ -1,0 +1,55 @@
+{
+  "checkpoint": "12.15E.1",
+  "baseline": "df6361d8a0f9cc9605eb148d02e4768a59f648ee",
+  "scope": "Structural and field-presence audit; not independent fact verification or commercial approval",
+  "verifiedPriorBuild": {
+    "id": "c5b4fff8-3352-4fd2-aeba-661ecaa979b6",
+    "version": "a468eb74-7288-43ba-8a3f-7af3f1b20df5",
+    "tests": 172,
+    "passed": 172,
+    "failed": 0,
+    "skipped": 0
+  },
+  "expected": {
+    "localGuides": 39,
+    "externalGuides": 1,
+    "titles": 328,
+    "episodes": 910,
+    "titleSummaries": 328,
+    "continuityNotes": 39,
+    "episodeNames": 910,
+    "episodeSummaries": 901,
+    "episodeRuntimes": 877,
+    "episodeDates": 897,
+    "legacyRepeatedRemoved": 158,
+    "remainingLegacyDescriptions": 170,
+    "remainingEpisodeFields": 55,
+    "branchRoutes": 24
+  },
+  "open": [
+    {
+      "id": "E-source",
+      "scope": "14 indexed-only and 1 mixed D7 reviews; 27 unresolved episode source URLs from historical ledger; fresh claim/source review incomplete"
+    },
+    {
+      "id": "E-facts",
+      "scope": "55 withheld episode fields; no unsupported completion"
+    },
+    {
+      "id": "E-order",
+      "scope": "Exact overlapping timelines, anthology placement, adaptation canon and release-status checks remain limited"
+    },
+    {
+      "id": "E-legacy",
+      "scope": "170 unique historical description fields remain, canonical title summaries are the presentation source"
+    },
+    {
+      "id": "E-rights",
+      "scope": "Commercial data/media licensing unresolved"
+    },
+    {
+      "id": "E-browser",
+      "scope": "Independent manual browser/device acceptance deferred"
+    }
+  ]
+}
