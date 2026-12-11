@@ -543,6 +543,16 @@ E5 directly retrieved Lucasfilm's October 2024 anniversary retrospective and Sep
 
 ---
 
+## R4.50 — Phase 03 / Step 12.15E.6 transparent exceptions and acceptance readiness
+
+E5 verified: Cloudflare build 8b21295a-054b-4f40-b712-c42b1288dc7a for 652cf037131d715e96f60cd354ac1b6c7aee6086; 183/183 passed, zero failed/skipped, staging version db6bc004-84f2-4e00-81f6-9050e6805bf9, 157.26 KiB gzip, 61 ms startup.
+
+Owner requested phase percentage and continuation. Phase 03 has no approved numeric weighting; ~95% is an explicitly subjective implementation estimate, not a measured completion or acceptance score. A/C/D implemented in limited scope; B field presence 2693/2730 (98.64%), E final audit open. F2.1 unresolved source/review and deferred manual browser acceptance still require disposition.
+
+E6 direct research reopened TVmaze Spy Racers (uniform 24 minutes), TV Guide S5 (uniform 23 minutes), TheTVDB series list (no duration) and attempted direct opening of indexed Rebels Part 2 and Percy Jackson S3 sources. Direct opens for latter failed. Detailed exact URL and retrieval outcomes in docs/PHASE03-EVIDENCE-E6.json. No new metadata or active source mappings accepted; 37 missing fields across nine parents, 364 active references / 337 retrieved / 27 unresolved retained. New public pending-field explanations on affected episode pages and per-season coverage drilldown; scoped exception counts and links on catalogue and guide dashboards. Current field presence filters stale exceptions. No unsupported values, catalogue ID, chronology, progress schema, paid service, production or DNS changes. Two new deterministic tests, 185 expected; CI pending. Next verify E6, prepare final acceptance decisions with explicit unresolved facts/source and canon limitations, avoid indefinite retries; owner-approved deferral required to close outstanding scope. Commercial rights remain Phase 04 gate.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

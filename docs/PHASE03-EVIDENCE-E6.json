@@ -1,0 +1,60 @@
+{
+  "checkpoint": "12.15E.6",
+  "baseline": "652cf037131d715e96f60cd354ac1b6c7aee6086",
+  "checked": "2026-12-12",
+  "reviewScope": "Bounded review of non-historical remaining gaps; no new facts accepted",
+  "sources": [
+    {
+      "url": "https://www.tvmaze.com/shows/42592/fast-furious-spy-racers/episodeguide",
+      "status": "retrieved",
+      "finding": "Uniform 24-minute listings; does not resolve existing edition conflicts."
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-5/1030779421/",
+      "status": "retrieved",
+      "finding": "Uniform 23-minute S5 listings; conflicting with TVmaze and existing selected runtimes."
+    },
+    {
+      "url": "https://thetvdb.com/series/fast-furious-spy-racers/allseasons/official",
+      "status": "retrieved",
+      "finding": "Episode list lacks individual duration evidence."
+    },
+    {
+      "url": "https://www.thetvdb.com/series/star-wars-rebels/episodes/7460334",
+      "status": "indexed_direct_unavailable",
+      "finding": "Split story indexed, direct page unavailable."
+    },
+    {
+      "url": "https://www.screend.co/media/percy-jackson-and-the-olympians-804e46e4/season/3",
+      "status": "indexed_direct_unavailable",
+      "finding": "Indexed evidence only; direct content unavailable in this review. No new facts accepted."
+    },
+    {
+      "url": "https://letstalkin.com/en/series/percy-jackson-and-the-olympians-103540/season/3",
+      "status": "indexed_direct_unavailable",
+      "finding": "Indexed evidence only; direct content unavailable in this review. No new facts accepted."
+    },
+    {
+      "url": "https://www.tvinsider.com/1302414/percy-jackson-season-3-longer-episodes-exclusive/",
+      "status": "indexed_direct_unavailable",
+      "finding": "Indexed evidence only; direct content unavailable in this review. No new facts accepted."
+    },
+    {
+      "url": "https://decider.com/2026/12/11/percy-jackson-season-3-ending-explained-does-the-show-deviate-from-the-book/",
+      "status": "indexed_direct_unavailable",
+      "finding": "Indexed evidence only; direct content unavailable in this review. No new facts accepted."
+    },
+    {
+      "url": "https://www.tvmaze.com/seasons/188988/percy-jackson-and-the-olympians-season-3/episodeguide",
+      "status": "indexed_direct_unavailable",
+      "finding": "Indexed evidence only; direct content unavailable in this review. No new facts accepted."
+    }
+  ],
+  "remaining": {
+    "summary": 3,
+    "runtime": 23,
+    "date": 11,
+    "total": 37
+  },
+  "decision": "Retain exact E5 exception register; render transparent reasons publicly. No false source retrieval or field population claims. Owner acceptance needed for deferral of unresolved facts and final gate closure."
+}
