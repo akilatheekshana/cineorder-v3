@@ -1,3 +1,4 @@
+import { defendersB4 } from "./editorial-12-15-b4.js";
 import { daredevilB3 } from "./editorial-12-15-b3.js";
 import { cloneWarsB2 } from "./editorial-12-15-b2.js";
 import { cloneWarsB1 } from "./editorial-12-15-b1.js";
@@ -29,7 +30,7 @@ const romans=["I","II","III","IV","V","VI"];
 export const episodes=[...cloneChronology.filter(e=>!e.film),...romans.map((r,i)=>({id:"star-wars-obi-ep"+(i+1),parentId:"star-wars-obi",season:1,number:i+1,label:"Part "+r,source:obiSource+"/part-"+r.toLowerCase()+"-guide"})),...daredevilNames.map((name,i)=>({id:"defenders-1-ep"+(i+1),parentId:"defenders-1",season:1,number:i+1,label:"Episode "+(i+1),name,source:daredevilSource})),...percyEpisodes,...newEpisodes,...starWarsEpisodes,...defendersEpisodes,...animatedEpisodes,...finalAnimatedEpisodes,...televisionEpisodes].map(e=>episodeIdentityUpdates[e.id]?{...e,...episodeIdentityUpdates[e.id]}:e);
 const priorEpisodeFacts=mergeEpisodeFacts({...existingEpisodeFacts,...newEpisodeFacts,...starWarsEpisodeFacts,...defendersEpisodeFacts,...animatedEpisodeFacts,...finalAnimatedEpisodeFacts,...televisionEpisodeFacts},episodeFactUpdates,episodeFactRemovals);
 // Only fill missing fields; retain earlier selected values and all source references.
-export const episodeFacts=mergeEpisodeFacts(priorEpisodeFacts,Object.fromEntries(Object.entries({...cloneWarsB1,...cloneWarsB2,...daredevilB3}).map(([id,f])=>[id,Object.fromEntries(Object.entries(f).filter(([k])=>k==="sources"||priorEpisodeFacts[id]?.[k]===undefined))])));
+export const episodeFacts=mergeEpisodeFacts(priorEpisodeFacts,Object.fromEntries(Object.entries({...cloneWarsB1,...cloneWarsB2,...daredevilB3,...defendersB4}).map(([id,f])=>[id,Object.fromEntries(Object.entries(f).filter(([k])=>k==="sources"||priorEpisodeFacts[id]?.[k]===undefined))])));
 export const episodesFor=id=>episodes.filter(e=>e.parentId===id).sort((a,b)=>a.number-b.number);
 export const episodeById=id=>episodes.find(e=>e.id===id);
 export const details={
