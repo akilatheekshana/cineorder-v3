@@ -419,7 +419,18 @@ export default [
         "https://www.starwars.com/series/star-wars-maul-shadow-lord"
       ]
     ],
-    "tip": "Watch The Book of Boba Fett between The Mandalorian Seasons 2 and 3 in story order. Season-level chronology is approximate, especially The Clone Wars and Rebels/Andor."
+    "tip": "Watch The Book of Boba Fett between The Mandalorian Seasons 2 and 3 in story order. Season-level chronology is approximate, especially The Clone Wars and Rebels/Andor.",
+    "chronLabel": "Approximate era route",
+    "chronNote": "Lucasfilm publishes a broad movie and series order, but the catalogue groups individual seasons and multi-era anthologies. The existing route is a suggested era comparison, not an exact episode timeline. Use the separate official Clone Wars episode chronology. Exact anthology and overlapping season placements remain open.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Lucasfilm publishes a broad movie and series order, but the catalogue groups individual seasons and multi-era anthologies. The existing route is a suggested era comparison, not an exact episode timeline. Use the separate official Clone Wars episode chronology. Exact anthology and overlapping season placements remain open.",
+      "sources": [
+        "https://www.starwars.com/news/star-wars-movies-and-series-guide",
+        "https://www.starwars.com/eras"
+      ],
+      "evidenceLevel": "page"
+    }
   },
   {
     "id": "wizarding-world",
@@ -821,7 +832,18 @@ export default [
         "year": 2027,
         "note": "Announced; release subject to change."
       }
-    ]
+    ],
+    "chronLabel": "Approximate main-story order",
+    "chronNote": "Apple identifies the main modern events of Monarch seasons 1 and 2 as 2015 and 2017, with earlier flashbacks. This supports placing both after the 2014 Godzilla story. Legendary's Skull Island series reference supports inclusion; its precise relationship to the films and other placements are not independently established here.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Apple identifies the main modern events of Monarch seasons 1 and 2 as 2015 and 2017, with earlier flashbacks. This supports placing both after the 2014 Godzilla story. Legendary's Skull Island series reference supports inclusion; its precise relationship to the films and other placements are not independently established here.",
+      "sources": [
+        "https://tv.apple.com/us/info/monarch-legacy-of-monsters",
+        "https://www.legendary.com/netflix-unveils-premiere-date-and-voice-cast-for-skull-island/"
+      ],
+      "evidenceLevel": "page"
+    }
   },
   {
     "id": "planet-of-the-apes",
@@ -963,7 +985,18 @@ export default [
         "https://www.regmovies.com/movie-news/everything-to-know-before-seeing-ballerina"
       ]
     ],
-    "tip": "Ballerina primarily takes place during/after Chapter 3 and before Chapter 4."
+    "tip": "Ballerina primarily takes place during/after Chapter 3 and before Chapter 4.",
+    "chronLabel": "Suggested story order",
+    "chronNote": "Peacock describes The Continental as a 1970s prequel and Regal places Ballerina between Chapters 3 and 4. The inherited route reflects these relationships. The spin-off may overlap Chapter 3; exact scene-level chronology is not certified.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Peacock describes The Continental as a 1970s prequel and Regal places Ballerina between Chapters 3 and 4. The inherited route reflects these relationships. The spin-off may overlap Chapter 3; exact scene-level chronology is not certified.",
+      "sources": [
+        "https://www.peacocktv.com/blog/your-guide-to-the-john-wick-universe",
+        "https://www.regmovies.com/movie-news/everything-to-know-before-seeing-ballerina"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "mission-impossible",
@@ -1053,7 +1086,19 @@ export default [
         "https://www.paramount.com/movies/mission-impossible-the-final-reckoning"
       ]
     ],
-    "tip": "Start with release order on a first watch. Use story order for revisiting the main timeline."
+    "tip": "Start with release order on a first watch. Use story order for revisiting the main timeline.",
+    "chronLabel": "Narrative sequence",
+    "chronNote": "Paramount's franchise guide lists eight Ethan Hunt films in release sequence, with the final two forming the concluding pair in the selected catalogue. Use that narrative sequence rather than ordering flashbacks. Exact fictional dates and the original television series are outside this review.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Paramount's franchise guide lists eight Ethan Hunt films in release sequence, with the final two forming the concluding pair in the selected catalogue. Use that narrative sequence rather than ordering flashbacks. Exact fictional dates and the original television series are outside this review.",
+      "sources": [
+        "https://www.paramountplus.com/sneak-peak/mission-impossible-movies-to-stream/",
+        "https://www.paramount.com/movies/mission-impossible-dead-reckoning",
+        "https://www.paramount.com/movies/mission-impossible-the-final-reckoning"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "hunger-games",
@@ -1129,7 +1174,17 @@ export default [
         "https://investors.lionsgate.com/news-events/news/news-details/2024/LIONSGATE-TO-ADAPT-SUZANNE-COLLINSS-NEWLY-ANNOUNCED-HUNGER-GAMES-NOVEL-SUNRISE-ON-THE-REAPING-INTO-MAJOR-MOTION-PICTURE/"
       ]
     ],
-    "tip": "The Ballad of Songbirds & Snakes and Sunrise on the Reaping are prequels; release order preserves the original arc."
+    "tip": "The Ballad of Songbirds & Snakes and Sunrise on the Reaping are prequels; release order preserves the original arc.",
+    "chronLabel": "Main-story order",
+    "chronNote": "Peacock's franchise editorial places the two prequels at the 10th and 50th Games, before Katniss's story. The existing prequel-first route is retained. This is not a fresh release-status check or a chronology of every flashback.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Peacock's franchise editorial places the two prequels at the 10th and 50th Games, before Katniss's story. The existing prequel-first route is retained. This is not a fresh release-status check or a chronology of every flashback.",
+      "sources": [
+        "https://www.peacocktv.com/blog/how-to-watch-hunger-games-movies-in-order"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "dc-extended-universe",
@@ -1543,7 +1598,18 @@ export default [
         "https://www.netflix.com/title/81009646"
       ]
     ],
-    "tip": "Camp Cretaceous begins around Jurassic World; Chaos Theory bridges the later films. Release order avoids most spoilers."
+    "tip": "Camp Cretaceous begins around Jurassic World; Chaos Theory bridges the later films. Release order avoids most spoilers.",
+    "chronLabel": "Approximate overlapping stories",
+    "chronNote": "Netflix identifies Chaos Theory as a sequel to Camp Cretaceous, six years later. The showrunner reports that the fourth Chaos Theory season overlaps Dominion. The inherited grouped route cannot represent simultaneous events; it is a viewing suggestion, not a claim that all of season 4 occurs before Dominion. Exact season/film interleaving remains open.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Netflix identifies Chaos Theory as a sequel to Camp Cretaceous, six years later. The showrunner reports that the fourth Chaos Theory season overlaps Dominion. The inherited grouped route cannot represent simultaneous events; it is a viewing suggestion, not a claim that all of season 4 occurs before Dominion. Exact season/film interleaving remains open.",
+      "sources": [
+        "https://media.netflix.com/en/only-on-netflix/81557031",
+        "https://www.comingsoon.net/tv/news/2043728-jurassic-world-chaos-theory-canon-timeline-explained/xwp_curated_content"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "fast-and-furious",
@@ -1732,7 +1798,17 @@ export default [
         "https://www.peacocktv.com/blog/where-to-watch-the-fast-and-furious-movies-in-order"
       ]
     ],
-    "tip": "Tokyo Drift takes place after Fast & Furious 6, despite releasing earlier. Los Bandoleros is a prequel to the fourth film."
+    "tip": "Tokyo Drift takes place after Fast & Furious 6, despite releasing earlier. Los Bandoleros is a prequel to the fourth film.",
+    "chronLabel": "Approximate story order",
+    "chronNote": "Peacock's indexed editorial places the fourth through sixth main films before Tokyo Drift. Direct access to that editorial redirected to a regional restriction page. Shorts, Hobbs & Shaw and Spy Racers placements are inherited; animation is a companion viewing group, not a verified exact insertion in the film timeline.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Peacock's indexed editorial places the fourth through sixth main films before Tokyo Drift. Direct access to that editorial redirected to a regional restriction page. Shorts, Hobbs & Shaw and Spy Racers placements are inherited; animation is a companion viewing group, not a verified exact insertion in the film timeline.",
+      "sources": [
+        "https://www.peacocktv.com/blog/where-to-watch-the-fast-and-furious-movies-in-order"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "avatar",
@@ -1852,7 +1928,17 @@ export default [
         "year": null,
         "note": "Announced; check HBO for date."
       }
-    ]
+    ],
+    "chronLabel": "Story-era order",
+    "chronNote": "HBO's production announcement places Prophecy roughly ten millennia before Paul's rise. The two selected Villeneuve films follow in numbered order. The inherited route is retained; excluded adaptations and future seasons are not placed.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "HBO's production announcement places Prophecy roughly ten millennia before Paul's rise. The two selected Villeneuve films follow in numbered order. The inherited route is retained; excluded adaptations and future seasons are not placed.",
+      "sources": [
+        "https://press.wbd.com/us/media-release/max-original-drama-series-dune-prophecy-debuts-fall"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "indiana-jones",
@@ -1980,7 +2066,17 @@ export default [
       2,
       3,
       4
-    ]
+    ],
+    "chronLabel": "Narrative sequence",
+    "chronNote": "Rotten Tomatoes' franchise editorial lists the five selected films in the same release and broad story order. The sequence is retained; prologues and earlier events within individual films do not change this viewing suggestion. Future films are excluded.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Rotten Tomatoes' franchise editorial lists the five selected films in the same release and broad story order. The sequence is retained; prologues and earlier events within individual films do not change this viewing suggestion. Future films are excluded.",
+      "sources": [
+        "https://editorial.rottentomatoes.com/guide/pirates-of-the-caribbean-movies-in-order/"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "dark-knight",
@@ -2209,7 +2305,19 @@ export default [
       1,
       2,
       3
-    ]
+    ],
+    "chronLabel": "Suggested viewing sequence",
+    "chronNote": "Universal's press release places Uprising ten years after the original film. Netflix describes The Black as an animated Jaeger and Kaiju story with two seasons. The precise placement of that series relative to Uprising is not established by these references; its inherited position is an editorial viewing choice.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Universal's press release places Uprising ten years after the original film. Netflix describes The Black as an animated Jaeger and Kaiju story with two seasons. The precise placement of that series relative to Uprising is not established by these references; its inherited position is an editorial viewing choice.",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/from-universal-pictures-home-entertainment-pacific-rim-uprising-300632567.html",
+        "https://media.netflix.com/en/only-on-netflix/81002003",
+        "https://www.netflix.com/title/81002003"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "x-men",
@@ -2349,7 +2457,17 @@ export default [
       9,
       13
     ],
-    "chronNote": "Approximate branch-based viewing route, not a single canon timeline."
+    "chronNote": "Radio Times and Tom's Guide describe divergent histories following Days of Future Past. Deadpool & Wolverine crosses universes. The inherited era sequence is not one canonical timeline; release order is preferred for first viewing. Exact placements of Logan, Deadpool and The New Mutants remain open.",
+    "chronLabel": "Approximate branch comparison",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Radio Times and Tom's Guide describe divergent histories following Days of Future Past. Deadpool & Wolverine crosses universes. The inherited era sequence is not one canonical timeline; release order is preferred for first viewing. Exact placements of Logan, Deadpool and The New Mutants remain open.",
+      "sources": [
+        "https://www.radiotimes.com/tv/sci-fi/x-men-movies-order/",
+        "https://www.tomsguide.com/news/x-men-movies-in-order"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "defenders",
@@ -2479,7 +2597,17 @@ export default [
       10,
       11,
       12
-    ]
+    ],
+    "chronLabel": "Season viewing sequence",
+    "chronNote": "Disney Latino's published guide lists the original Netflix-era seasons in a viewing order consistent with the inherited sequence. This is season-level guidance rather than exact concurrent episode placement. Later MCU continuations remain on the separate Marvel site.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Disney Latino's published guide lists the original Netflix-era seasons in a viewing order consistent with the inherited sequence. This is season-level guidance rather than exact concurrent episode placement. Later MCU continuations remain on the separate Marvel site.",
+      "sources": [
+        "https://www.disneylatino.com/novedades/en-que-orden-ver-daredevil-y-la-saga-the-defenders-en-disney-plus"
+      ],
+      "evidenceLevel": "page"
+    }
   },
   {
     "id": "planet-classic",
@@ -2670,7 +2798,17 @@ export default [
       3,
       4
     ],
-    "chronNote": "Era-based order across separate continuities, not a single canon timeline."
+    "chronNote": "Paramount's indexed franchise editorial distinguishes Bay's five films and the later productions. Other viewing editorials distinguish Bumblebee and Rise of the Beasts as a newer branch with earlier settings. This does not establish a unified Bay/reboot continuity. Direct access to the Paramount editorial was unavailable; exact canon is open.",
+    "chronLabel": "Story-era comparison",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Paramount's indexed franchise editorial distinguishes Bay's five films and the later productions. Other viewing editorials distinguish Bumblebee and Rise of the Beasts as a newer branch with earlier settings. This does not establish a unified Bay/reboot continuity. Direct access to the Paramount editorial was unavailable; exact canon is open.",
+      "sources": [
+        "https://www.paramountplus.com/sneak-peak/where-to-watch-transformers-movies/",
+        "https://parade.com/movies/how-to-watch-transformers-movie-in-order"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "alien",
@@ -2755,7 +2893,18 @@ export default [
       1,
       2,
       3
-    ]
+    ],
+    "chronLabel": "Main-story order",
+    "chronNote": "Rotten Tomatoes' timeline places Prometheus and Covenant before Alien: Earth, then Alien, Romulus, Aliens, Alien 3 and Resurrection. This matches the inherited route for the selected eight entries. Alien versus Predator crossovers remain excluded; no universal crossover canon is asserted.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Rotten Tomatoes' timeline places Prometheus and Covenant before Alien: Earth, then Alien, Romulus, Aliens, Alien 3 and Resurrection. This matches the inherited route for the selected eight entries. Alien versus Predator crossovers remain excluded; no universal crossover canon is asserted.",
+      "sources": [
+        "https://editorial.rottentomatoes.com/guide/alien-movies-in-order/",
+        "https://www.disneyplus.com/explore/articles/watch-the-alien-saga-in-order"
+      ],
+      "evidenceLevel": "page"
+    }
   },
   {
     "id": "predator",
@@ -2831,7 +2980,18 @@ export default [
       2,
       3,
       6
-    ]
+    ],
+    "chronLabel": "Approximate story-era order",
+    "chronNote": "GamesRadar places Badlands in a future era and the studio identifies Killer of Killers as an anthology. Its stories span distinct historical periods, so its placement first is an editorial grouping, not a claim all its events precede Prey. Alien crossovers remain excluded.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "GamesRadar places Badlands in a future era and the studio identifies Killer of Killers as an anthology. Its stories span distinct historical periods, so its placement first is an editorial grouping, not a claim all its events precede Prey. Alien crossovers remain excluded.",
+      "sources": [
+        "https://www.gamesradar.com/entertainment/predator-movies-in-order/",
+        "https://www.20thcenturystudios.com/movies/predator-killer-of-killers"
+      ],
+      "evidenceLevel": "page"
+    }
   },
   {
     "id": "conjuring",
@@ -2925,7 +3085,17 @@ export default [
       2,
       6,
       8
-    ]
+    ],
+    "chronLabel": "Approximate main-case order",
+    "chronNote": "Radio Times lists the principal cases from The Nun to Last Rites, while acknowledging multiple periods within individual movies and disputed inclusion of La Llorona. The inherited nine-entry route matches the listed order after excluding that film. Exact dates and flashbacks remain outside this review.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Radio Times lists the principal cases from The Nun to Last Rites, while acknowledging multiple periods within individual movies and disputed inclusion of La Llorona. The inherited nine-entry route matches the listed order after excluding that film. Exact dates and flashbacks remain outside this review.",
+      "sources": [
+        "https://www.radiotimes.com/movies/what-order-you-should-watch-the-conjuring-and-annabelle-movies/"
+      ],
+      "evidenceLevel": "page"
+    }
   },
   {
     "id": "matrix",
@@ -2983,7 +3153,17 @@ export default [
       1,
       3,
       4
-    ]
+    ],
+    "chronLabel": "Suggested narrative order",
+    "chronNote": "Radio Times identifies Reloaded and Revolutions as consecutive chapters and explains that The Animatrix contains stories from multiple periods. Keeping the anthology between the first two films is a viewing suggestion; not every short occurs in that interval. Individual short placement and games remain outside this review.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Radio Times identifies Reloaded and Revolutions as consecutive chapters and explains that The Animatrix contains stories from multiple periods. Keeping the anthology between the first two films is a viewing suggestion; not every short occurs in that interval. Individual short placement and games remain outside this review.",
+      "sources": [
+        "https://www.radiotimes.com/movies/matrix-movies-order-chronological-release/"
+      ],
+      "evidenceLevel": "page"
+    }
   },
   {
     "id": "percy-jackson",
@@ -3048,7 +3228,17 @@ export default [
       3,
       4
     ],
-    "chronNote": "Two separate adaptation sequences, films first and television second; not a shared timeline."
+    "chronNote": "Disney's production announcements identify seasons 2 and 3 as adaptations of the second and third novels. The film and television groups are retained separately; the combined sequence is not a single story chronology. Season 3 trailer direct access was unavailable; no new release or episode status is inferred.",
+    "chronLabel": "Adaptation comparison",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Disney's production announcements identify seasons 2 and 3 as adaptations of the second and third novels. The film and television groups are retained separately; the combined sequence is not a single story chronology. Season 3 trailer direct access was unavailable; no new release or episode status is inferred.",
+      "sources": [
+        "https://press.disneyplus.com/news/disney-plus-percy-jackson-and-the-olympians-season-two-announcement",
+        "https://press.disneyplus.com/news/percy-jackson-s3-premieres-nov-20-disney-plus-sdcc"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "back-to-the-future",
@@ -3611,7 +3801,7 @@ export default [
       23,
       24
     ],
-    "chronNote": "Release order is the safe default; the Craig films start with Bond earning his 00 status. The earlier films are not treated as one precisely dated timeline.",
+    "chronNote": "The official 007 film archive supports the selected feature-film collection and identifies the Craig films. Casino Royale introduces Craig's Bond. The pre-Craig collection is a release-order group, not a precisely dated single timeline. The existing two viewing groups remain intact.",
     "sources": [
       "https://www.007.com/the-films/",
       "https://www.007.com/the-2024-advent-calendar-is-unveiled/",
@@ -3643,7 +3833,8 @@ export default [
           "james-bond-18",
           "james-bond-19",
           "james-bond-20"
-        ]
+        ],
+        "note": "Selected Bond film collection in release order; no single precise timeline is asserted."
       },
       {
         "mode": "route-craig",
@@ -3654,9 +3845,20 @@ export default [
           "james-bond-23",
           "james-bond-24",
           "james-bond-25"
-        ]
+        ],
+        "note": "Selected Bond film collection in release order; no single precise timeline is asserted."
       }
-    ]
+    ],
+    "chronLabel": "Release-order comparison",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "The official 007 film archive supports the selected feature-film collection and identifies the Craig films. Casino Royale introduces Craig's Bond. The pre-Craig collection is a release-order group, not a precisely dated single timeline. The existing two viewing groups remain intact.",
+      "sources": [
+        "https://www.007.com/the-films/",
+        "https://www.007.com/the-films/casino-royale"
+      ],
+      "evidenceLevel": "page"
+    }
   },
   {
     "id": "sonic",
@@ -3724,7 +3926,7 @@ export default [
       5,
       6
     ],
-    "chronNote": "The overall list is release order across adaptations, not one shared chronology. Paramount explicitly places Knuckles between films 2 and 3.",
+    "chronNote": "Paramount's Knuckles production material explicitly places the series between the second and third live-action films. Netflix lists Sonic Prime as its animated series. The existing adaptation groups remain separate viewing options, not a claim about a single game and screen canon. Earlier animation and games remain excluded.",
     "sources": [
       "https://www.paramountplus.com/sneak-peak/how-to-watch-all-the-sonic-the-hedgehog-movies-in-order/",
       "https://www.paramountpressexpress.com/paramount-plus/shows/knuckles",
@@ -3741,7 +3943,8 @@ export default [
           "sonic-film-2",
           "sonic-knuckles",
           "sonic-film-3"
-        ]
+        ],
+        "note": "Selected adaptation route, not a unified screen/game chronology."
       },
       {
         "mode": "route-prime",
@@ -3750,9 +3953,20 @@ export default [
           "sonic-prime-1",
           "sonic-prime-2",
           "sonic-prime-3"
-        ]
+        ],
+        "note": "Selected adaptation route, not a unified screen/game chronology."
       }
-    ]
+    ],
+    "chronLabel": "Adaptation comparison",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Paramount's Knuckles production material explicitly places the series between the second and third live-action films. Netflix lists Sonic Prime as its animated series. The existing adaptation groups remain separate viewing options, not a claim about a single game and screen canon. Earlier animation and games remain excluded.",
+      "sources": [
+        "https://www.paramountpressexpress.com/paramount-plus/shows/knuckles/about/",
+        "https://www.netflix.com/title/81294811"
+      ],
+      "evidenceLevel": "mixed"
+    }
   },
   {
     "id": "shrek",
@@ -3812,7 +4026,7 @@ export default [
       4,
       5
     ],
-    "chronNote": "Release order is shown rather than asserting an exact shared story chronology. Puss in Boots is a spin-off, not a separate canon.",
+    "chronNote": "DreamWorks identifies The Last Wish as an adventure in the Shrek world. The main films and Puss in Boots are viewing collections, not distinct canons. The inherited combined release sequence does not establish the exact fictional placement of both spin-offs.",
     "sources": [
       "https://www.dreamworks.com/shrek",
       "https://www.dreamworks.com/movies/puss-in-boots-the-last-wish"
@@ -3827,7 +4041,8 @@ export default [
           "shrek-2",
           "shrek-3",
           "shrek-4"
-        ]
+        ],
+        "note": "Selected viewing collection within the Shrek world; not a separate canon."
       },
       {
         "mode": "route-puss",
@@ -3835,9 +4050,20 @@ export default [
         "ids": [
           "shrek-puss-1",
           "shrek-puss-2"
-        ]
+        ],
+        "note": "Selected viewing collection within the Shrek world; not a separate canon."
       }
-    ]
+    ],
+    "chronLabel": "Release-order comparison",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "DreamWorks identifies The Last Wish as an adventure in the Shrek world. The main films and Puss in Boots are viewing collections, not distinct canons. The inherited combined release sequence does not establish the exact fictional placement of both spin-offs.",
+      "sources": [
+        "https://www.dreamworks.com/shrek",
+        "https://www.dreamworks.com/movies/puss-in-boots-the-last-wish"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "how-to-train-your-dragon",
@@ -3881,7 +4107,7 @@ export default [
       2,
       3
     ],
-    "chronNote": "Animated trilogy and live-action reimagining are separate viewing routes, not successive story chapters.",
+    "chronNote": "DreamWorks describes the 2025 live-action film as a reimagining of the first animated film, not a sequel to the animated trilogy. The two viewing groups are retained; television series, specials and future films remain excluded.",
     "sources": [
       "https://www.dreamworks.com/how-to-train-your-dragon",
       "https://www.universalpicturesathome.com/press-release/how-to-train-your-dragon-2025-press-release"
@@ -3895,16 +4121,28 @@ export default [
           "how-to-train-your-dragon-animated-1",
           "how-to-train-your-dragon-animated-2",
           "how-to-train-your-dragon-animated-3"
-        ]
+        ],
+        "note": "Selected adaptation route; the other adaptation is not a required chapter."
       },
       {
         "mode": "route-live-action",
         "label": "Live-action adaptation",
         "ids": [
           "how-to-train-your-dragon-live-1"
-        ]
+        ],
+        "note": "Selected adaptation route; the other adaptation is not a required chapter."
       }
-    ]
+    ],
+    "chronLabel": "Adaptation comparison",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "DreamWorks describes the 2025 live-action film as a reimagining of the first animated film, not a sequel to the animated trilogy. The two viewing groups are retained; television series, specials and future films remain excluded.",
+      "sources": [
+        "https://www.dreamworks.com/how-to-train-your-dragon",
+        "https://www.universalpicturesathome.com/press-release/how-to-train-your-dragon-2025-press-release"
+      ],
+      "evidenceLevel": "page"
+    }
   },
   {
     "id": "kung-fu-panda",
@@ -3948,11 +4186,21 @@ export default [
       2,
       3
     ],
-    "chronNote": "The numbered feature films follow their release sequence; no television placements are asserted.",
+    "chronNote": "DreamWorks lists the four numbered films in its franchise and film catalogue. The selected film sequence is retained; the placement of television stories and shorts is not reviewed.",
     "sources": [
       "https://www.dreamworks.com/kung-fu-panda"
     ],
-    "verifiedScope": true
+    "verifiedScope": true,
+    "chronLabel": "Narrative sequence",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "DreamWorks lists the four numbered films in its franchise and film catalogue. The selected film sequence is retained; the placement of television stories and shorts is not reviewed.",
+      "sources": [
+        "https://www.dreamworks.com/movies",
+        "https://www.dreamworks.com/movies/kung-fu-panda-4"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "despicable-me",
@@ -4020,7 +4268,7 @@ export default [
       3,
       5
     ],
-    "chronNote": "Main Gru films follow release sequence. The Minions stories have earlier settings; the separate spin-off route is a release order, not a claim of a single continuous canon.",
+    "chronNote": "Illumination describes Minions & Monsters in early Hollywood with a different Minion group, Minions in the 1960s, and Rise of Gru in the 1970s. These broad eras support the inherited comparison; the separate Minions route remains release order. A single precise chronology for every Minion is not established.",
     "sources": [
       "https://www.illumination.com/",
       "https://www.universalpicturesathome.com/movies/minions-3-movie-collection",
@@ -4036,7 +4284,8 @@ export default [
           "despicable-me-2",
           "despicable-me-3",
           "despicable-me-4"
-        ]
+        ],
+        "note": "Selected film collection in release order; not a claim about exact story placement."
       },
       {
         "mode": "route-minions",
@@ -4045,9 +4294,21 @@ export default [
           "despicable-me-minions-1",
           "despicable-me-minions-2",
           "despicable-me-minions-3"
-        ]
+        ],
+        "note": "Selected film collection in release order; not a claim about exact story placement."
       }
-    ]
+    ],
+    "chronLabel": "Approximate story-era order",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Illumination describes Minions & Monsters in early Hollywood with a different Minion group, Minions in the 1960s, and Rise of Gru in the 1970s. These broad eras support the inherited comparison; the separate Minions route remains release order. A single precise chronology for every Minion is not established.",
+      "sources": [
+        "https://www.illumination.com/movie/minions-monsters/",
+        "https://www.illumination.com/movie/minions/",
+        "https://stage.illumination.com/movie/minions-the-rise-of-gru/"
+      ],
+      "evidenceLevel": "indexed"
+    }
   },
   {
     "id": "marvel",

@@ -489,6 +489,14 @@ D6 reviewed three existing guides (nine films) using 12 directly retrieved offic
 
 ---
 
+## R4.43 — Phase 03 / Step 12.15D.7 broad continuity review coverage
+
+D6 verified: Cloudflare build 65c3f8dc-8385-4283-b9d8-259660dd516d, commit b0205c95633683cab03b32a935b913ffe5bbb33c, 147/147 passed, zero failed/skipped, version c6b0fd41-4389-4647-b76e-7057feff88e9, 153.27 KiB gzip, 72 ms startup.
+
+Owner requested continuing until 100%. Interpreted as guide-level limited continuity review coverage, not entire V3 or full canon certification. D7 reviewed the remaining 24 local guides using retrieved public pages and indexed source excerpts (distinguished in the machine-readable manifest docs/PHASE03-CONTINUITY-D7.json and visible evidence panels). Direct Peacock Fast & Furious redirected to regional restriction, Paramount Transformers direct open failed, and Percy Jackson season 3 trailer direct open failed. Indexed evidence is not full page verification. Added scope-appropriate order labels, explicit overlap/anthology/branch caveats and specific notes for existing routes, preserving every inherited release/story permutation, 24 branch IDs/sequences, 328 title IDs, 910 episode IDs and progress schema. No new scope or media. The manifest includes unresolved claims; no exact chronology or all-source verification asserted. 39/39 guides expected to carry source-linked review notes, 25 new deterministic tests, 172 expected. CI pending. Next: verify D7 deployment, then Phase 03 12.15E final catalogue audit; review remaining source and factual exceptions rather than mark all canon verified. Manual browser QA, commercial licensing, 55 episode metadata exceptions and legacy placeholders remain open. No production, DNS, paid service or old repo changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
