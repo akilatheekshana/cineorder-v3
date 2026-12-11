@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 291,
+  "currentDistinctUrls": 296,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,28 +13,28 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 264,
+    "retrieved": 269,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.",
   "reconciliation": {
-    "step": "12.15B.2 (Clone Wars S4–7 additive facts; CI pending)",
+    "step": "12.15B.3 (Daredevil S1–3 additive facts; CI pending)",
     "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 295,
+    "totalLedgerRecords": 300,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 34,
+    "newActiveUrls": 39,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 264,
+      "retrieved": 269,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -528,6 +528,53 @@
       ],
       "expandedExistingSource": "https://www.tvmaze.com/shows/563/star-wars-the-clone-wars/episodes",
       "priorReview": "catalogueReview and phase03B1 are historical snapshots"
+    },
+    "phase03B3": {
+      "previous": {
+        "currentDistinctUrls": 291,
+        "currentStatus": {
+          "retrieved": 264,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 295
+      },
+      "episodesReviewed": 39,
+      "added": {
+        "summaries": 13,
+        "runtimes": 31,
+        "dates": 25
+      },
+      "coverage": {
+        "summaries": 696,
+        "runtimes": 525,
+        "dates": 499
+      },
+      "newSourceUrls": [
+        "https://www.tvguide.com/tvshows/daredevil/episodes-season-1/1030544409/",
+        "https://www.tvguide.com/tvshows/daredevil/episodes-season-2/1030544409/",
+        "https://www.tvguide.com/tvshows/daredevil/episodes-season-3/1030544409/",
+        "https://www.tvmaze.com/shows/1369/marvels-daredevil/episodeguide",
+        "https://thetvdb.com/series/marvels-daredevil/seasons/official/1"
+      ],
+      "preservedRuntimeIds": [
+        "defenders-1-ep1",
+        "defenders-1-ep2",
+        "defenders-1-ep3",
+        "defenders-1-ep4",
+        "defenders-1-ep5",
+        "defenders-1-ep6",
+        "defenders-3-ep1",
+        "defenders-11-ep1"
+      ],
+      "runtimeDiscrepancies": [
+        "S1 TVmaze uniformly lists 60 minutes; not used as individual content duration.",
+        "S1 E9–13 TheTVDB one minute shorter than TV Guide.",
+        "S2 E10 TV Guide 52 vs TVmaze 60; E13 58 vs 57; source-labelled TV Guide retained.",
+        "Prior Apple/Disney selected values remain unchanged where already present."
+      ],
+      "priorReview": "Earlier phase03 snapshots retained"
     }
   },
   "rows": [
@@ -13200,6 +13247,323 @@
         "limitations": [
           "No raw HTTP status or playback availability measured.",
           "Listed runtime edition not independently established; no media or source synopsis reproduced."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/daredevil/episodes-season-1/1030544409/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 13,
+      "currentEpisodeIds": [
+        "defenders-1-ep1",
+        "defenders-1-ep10",
+        "defenders-1-ep11",
+        "defenders-1-ep12",
+        "defenders-1-ep13",
+        "defenders-1-ep2",
+        "defenders-1-ep3",
+        "defenders-1-ep4",
+        "defenders-1-ep5",
+        "defenders-1-ep6",
+        "defenders-1-ep7",
+        "defenders-1-ep8",
+        "defenders-1-ep9"
+      ],
+      "review": {
+        "step": "12.15B.3",
+        "reviewed": "2026-12-12",
+        "method": "Opened public numbered episode listing; inspected dates and individually reported durations",
+        "observations": [
+          {
+            "episodeIds": [
+              "defenders-1-ep1",
+              "defenders-1-ep10",
+              "defenders-1-ep11",
+              "defenders-1-ep12",
+              "defenders-1-ep13",
+              "defenders-1-ep2",
+              "defenders-1-ep3",
+              "defenders-1-ep4",
+              "defenders-1-ep5",
+              "defenders-1-ep6",
+              "defenders-1-ep7",
+              "defenders-1-ep8",
+              "defenders-1-ep9"
+            ],
+            "observation": "All 13 numbered entries directly inspected. Preserve populated earlier source-labelled fields; use individually listed TV Guide duration for missing runtime only."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or playback availability measured.",
+          "Source-specific duration, not an established edition; no media or copied synopsis imported. Commercial rights review remains open."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/daredevil/episodes-season-2/1030544409/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 13,
+      "currentEpisodeIds": [
+        "defenders-3-ep1",
+        "defenders-3-ep10",
+        "defenders-3-ep11",
+        "defenders-3-ep12",
+        "defenders-3-ep13",
+        "defenders-3-ep2",
+        "defenders-3-ep3",
+        "defenders-3-ep4",
+        "defenders-3-ep5",
+        "defenders-3-ep6",
+        "defenders-3-ep7",
+        "defenders-3-ep8",
+        "defenders-3-ep9"
+      ],
+      "review": {
+        "step": "12.15B.3",
+        "reviewed": "2026-12-12",
+        "method": "Opened public numbered episode listing; inspected dates and individually reported durations",
+        "observations": [
+          {
+            "episodeIds": [
+              "defenders-3-ep1",
+              "defenders-3-ep10",
+              "defenders-3-ep11",
+              "defenders-3-ep12",
+              "defenders-3-ep13",
+              "defenders-3-ep2",
+              "defenders-3-ep3",
+              "defenders-3-ep4",
+              "defenders-3-ep5",
+              "defenders-3-ep6",
+              "defenders-3-ep7",
+              "defenders-3-ep8",
+              "defenders-3-ep9"
+            ],
+            "observation": "All 13 numbered entries directly inspected. Preserve populated earlier source-labelled fields; use individually listed TV Guide duration for missing runtime only."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or playback availability measured.",
+          "Source-specific duration, not an established edition; no media or copied synopsis imported. Commercial rights review remains open."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/daredevil/episodes-season-3/1030544409/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 13,
+      "currentEpisodeIds": [
+        "defenders-11-ep1",
+        "defenders-11-ep10",
+        "defenders-11-ep11",
+        "defenders-11-ep12",
+        "defenders-11-ep13",
+        "defenders-11-ep2",
+        "defenders-11-ep3",
+        "defenders-11-ep4",
+        "defenders-11-ep5",
+        "defenders-11-ep6",
+        "defenders-11-ep7",
+        "defenders-11-ep8",
+        "defenders-11-ep9"
+      ],
+      "review": {
+        "step": "12.15B.3",
+        "reviewed": "2026-12-12",
+        "method": "Opened public numbered episode listing; inspected dates and individually reported durations",
+        "observations": [
+          {
+            "episodeIds": [
+              "defenders-11-ep1",
+              "defenders-11-ep10",
+              "defenders-11-ep11",
+              "defenders-11-ep12",
+              "defenders-11-ep13",
+              "defenders-11-ep2",
+              "defenders-11-ep3",
+              "defenders-11-ep4",
+              "defenders-11-ep5",
+              "defenders-11-ep6",
+              "defenders-11-ep7",
+              "defenders-11-ep8",
+              "defenders-11-ep9"
+            ],
+            "observation": "All 13 numbered entries directly inspected. Preserve populated earlier source-labelled fields; use individually listed TV Guide duration for missing runtime only."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or playback availability measured.",
+          "Source-specific duration, not an established edition; no media or copied synopsis imported. Commercial rights review remains open."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/1369/marvels-daredevil/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 39,
+      "currentEpisodeIds": [
+        "defenders-1-ep1",
+        "defenders-1-ep10",
+        "defenders-1-ep11",
+        "defenders-1-ep12",
+        "defenders-1-ep13",
+        "defenders-1-ep2",
+        "defenders-1-ep3",
+        "defenders-1-ep4",
+        "defenders-1-ep5",
+        "defenders-1-ep6",
+        "defenders-1-ep7",
+        "defenders-1-ep8",
+        "defenders-1-ep9",
+        "defenders-11-ep1",
+        "defenders-11-ep10",
+        "defenders-11-ep11",
+        "defenders-11-ep12",
+        "defenders-11-ep13",
+        "defenders-11-ep2",
+        "defenders-11-ep3",
+        "defenders-11-ep4",
+        "defenders-11-ep5",
+        "defenders-11-ep6",
+        "defenders-11-ep7",
+        "defenders-11-ep8",
+        "defenders-11-ep9",
+        "defenders-3-ep1",
+        "defenders-3-ep10",
+        "defenders-3-ep11",
+        "defenders-3-ep12",
+        "defenders-3-ep13",
+        "defenders-3-ep2",
+        "defenders-3-ep3",
+        "defenders-3-ep4",
+        "defenders-3-ep5",
+        "defenders-3-ep6",
+        "defenders-3-ep7",
+        "defenders-3-ep8",
+        "defenders-3-ep9"
+      ],
+      "review": {
+        "step": "12.15B.3",
+        "reviewed": "2026-12-12",
+        "method": "Opened public numbered episode listing; inspected dates and individually reported durations",
+        "observations": [
+          {
+            "episodeIds": [
+              "defenders-1-ep1",
+              "defenders-1-ep10",
+              "defenders-1-ep11",
+              "defenders-1-ep12",
+              "defenders-1-ep13",
+              "defenders-1-ep2",
+              "defenders-1-ep3",
+              "defenders-1-ep4",
+              "defenders-1-ep5",
+              "defenders-1-ep6",
+              "defenders-1-ep7",
+              "defenders-1-ep8",
+              "defenders-1-ep9",
+              "defenders-11-ep1",
+              "defenders-11-ep10",
+              "defenders-11-ep11",
+              "defenders-11-ep12",
+              "defenders-11-ep13",
+              "defenders-11-ep2",
+              "defenders-11-ep3",
+              "defenders-11-ep4",
+              "defenders-11-ep5",
+              "defenders-11-ep6",
+              "defenders-11-ep7",
+              "defenders-11-ep8",
+              "defenders-11-ep9",
+              "defenders-3-ep1",
+              "defenders-3-ep10",
+              "defenders-3-ep11",
+              "defenders-3-ep12",
+              "defenders-3-ep13",
+              "defenders-3-ep2",
+              "defenders-3-ep3",
+              "defenders-3-ep4",
+              "defenders-3-ep5",
+              "defenders-3-ep6",
+              "defenders-3-ep7",
+              "defenders-3-ep8",
+              "defenders-3-ep9"
+            ],
+            "observation": "All 39 dated entries corroborated. Season 1 uses 60-minute values across all episodes; those durations were not imported. S2 E10/E13 differ from TV Guide."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or playback availability measured.",
+          "Source-specific duration, not an established edition; no media or copied synopsis imported. Commercial rights review remains open."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/marvels-daredevil/seasons/official/1",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 13,
+      "currentEpisodeIds": [
+        "defenders-1-ep1",
+        "defenders-1-ep10",
+        "defenders-1-ep11",
+        "defenders-1-ep12",
+        "defenders-1-ep13",
+        "defenders-1-ep2",
+        "defenders-1-ep3",
+        "defenders-1-ep4",
+        "defenders-1-ep5",
+        "defenders-1-ep6",
+        "defenders-1-ep7",
+        "defenders-1-ep8",
+        "defenders-1-ep9"
+      ],
+      "review": {
+        "step": "12.15B.3",
+        "reviewed": "2026-12-12",
+        "method": "Opened public numbered episode listing; inspected dates and individually reported durations",
+        "observations": [
+          {
+            "episodeIds": [
+              "defenders-1-ep1",
+              "defenders-1-ep10",
+              "defenders-1-ep11",
+              "defenders-1-ep12",
+              "defenders-1-ep13",
+              "defenders-1-ep2",
+              "defenders-1-ep3",
+              "defenders-1-ep4",
+              "defenders-1-ep5",
+              "defenders-1-ep6",
+              "defenders-1-ep7",
+              "defenders-1-ep8",
+              "defenders-1-ep9"
+            ],
+            "observation": "S1 all 13 dates corroborated; E9–13 differ by one minute from TV Guide."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status or playback availability measured.",
+          "Source-specific duration, not an established edition; no media or copied synopsis imported. Commercial rights review remains open."
         ]
       }
     }
