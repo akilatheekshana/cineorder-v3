@@ -1,0 +1,23 @@
+{
+  "checkpoint": "12.15C.4",
+  "total": 328,
+  "present": 313,
+  "missing": 15,
+  "missingIds": [
+    "the-batman-2",
+    "pacific-rim-4",
+    "defenders-2",
+    "defenders-3",
+    "defenders-7",
+    "defenders-8",
+    "defenders-9",
+    "defenders-10",
+    "defenders-11",
+    "defenders-12",
+    "defenders-13",
+    "planet-classic-6",
+    "planet-classic-7",
+    "alien-8",
+    "predator-6"
+  ]
+}

@@ -417,6 +417,14 @@ C3 adds eight missing movie summaries using directly retrieved title-specific ev
 
 ---
 
+## R4.34 — Phase 03 / Step 12.15C.4 Jurassic and Spy Racers summaries
+
+C3 verified: Cloudflare build 0334b1cd-03c2-4d8a-b1cc-e35a0cdd6ebc, commit 8fd78640b144aba0649d9054b3798120d56fa355, 128/128 passed, zero failed/skipped, staging version 9478852e-e1ec-4779-9d8a-7c5b1c793689, 146.57 KiB gzip, 94 ms startup.
+
+C4 fills nine missing title overviews: Battle at Big Rock, Camp Cretaceous S3, Chaos Theory S2–4, Spy Racers S2,3,5,6. Independently written short summaries based on directly retrieved Amblin, Jurassic Outpost Encyclopedia, TheTVDB and Rotten Tomatoes title/season or episode pages. Some alternative URLs were inaccessible; TheTVDB non-www retrieved page has incomplete S4 records, so S4 uses Rotten Tomatoes episode evidence. No third-party text or artwork imported, no license or streaming availability claim. Preserve C3 historical gap assertions via C3 snapshot. New regression verifies all previous fields and sources and current exact gap inventory. Expected 313/328 overviews (95.43%), 15 missing, 129 tests. C4 CI pending. Manual browser QA, commercial licensing and 55 episode exceptions remain open. No production, DNS, paid services or progress schema changes. Next C5: Defenders seasons.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

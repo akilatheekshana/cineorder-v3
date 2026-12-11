@@ -71,4 +71,6 @@ export function fillMissingTitleSummaries(base,batches){
 }
 import { titleSummaryC3 } from "./editorial-12-15-c3.js";
 export const titleDetailsThroughC2=fillMissingTitleSummaries(baseDetails,[titleSummaryC1,titleSummaryC2]);
-export const details=fillMissingTitleSummaries(titleDetailsThroughC2,[titleSummaryC3]);
+import { titleSummaryC4 } from "./editorial-12-15-c4.js";
+export const titleDetailsThroughC3=fillMissingTitleSummaries(titleDetailsThroughC2,[titleSummaryC3]);
+export const details=fillMissingTitleSummaries(titleDetailsThroughC3,[titleSummaryC4]);
