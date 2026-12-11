@@ -409,6 +409,14 @@ C2 fills six previously missing Star Wars season overviews (Rebels S4, Resistanc
 
 ---
 
+## R4.33 — Phase 03 / Step 12.15C.3 DC and Mission: Impossible summaries
+
+C2 verified: Cloudflare build f012998f-58b7-4552-86ef-f5d000b18103 for 3af07ae0109e3e566ff6f35dd07323012a23459e, 127/127 passed, zero failed/skipped, staging version 5d7976ab-efc3-40f4-9406-10ca08f715d0, 145.76 KiB gzip, 44 ms startup.
+
+C3 adds eight missing movie summaries using directly retrieved title-specific evidence: Radio Times (Final Reckoning; Apple/Paramount listing only provided tagline), Apple TV (Batman v Superman, Aquaman and the Lost Kingdom), Seven Bucks Productions (Shazam!, Black Adam), DC (The Suicide Squad, Supergirl), official Warner Bros. Clayface synopsis. Several direct DC/WBD links were inaccessible; original links retained but alternative evidence added. No copied promotional descriptions, no streaming availability assertion or release date change. Kept C2 historical gap test scoped to the actual C2 merge; current C3 regression verifies all prior fields, sources, 328 title IDs, 910 episodes, route rendering and exact remaining gaps. Expected 304/328 summaries (92.68%), 24 missing, 128 tests. C3 build pending. Manual browser QA, full factual audit, commercial rights review and 55 episode exceptions remain open. Next: Jurassic and Spy Racers descriptions. No production, DNS, paid product or progress schema changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

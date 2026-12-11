@@ -69,4 +69,6 @@ export function fillMissingTitleSummaries(base,batches){
   return [id,addition&&!f.summary?{...f,summary:addition.summary,sources:[...new Set([...(f.sources||[]),...(addition.sources||[addition.source])])]}:f];
  })),base);
 }
-export const details=fillMissingTitleSummaries(baseDetails,[titleSummaryC1,titleSummaryC2]);
+import { titleSummaryC3 } from "./editorial-12-15-c3.js";
+export const titleDetailsThroughC2=fillMissingTitleSummaries(baseDetails,[titleSummaryC1,titleSummaryC2]);
+export const details=fillMissingTitleSummaries(titleDetailsThroughC2,[titleSummaryC3]);
