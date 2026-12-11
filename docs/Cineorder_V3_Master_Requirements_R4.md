@@ -211,6 +211,16 @@ Pinned input: `b5741b61bab2e95466c809f1efe8f10bcf6d9bf5`. Next D: recover unreso
 
 ---
 
+## R4.12 — 12.14-F2.1-D recovery checkpoint
+
+C evidence: commit b907336e8e2ed1de8b44feb8c8012a00ed07bb8f, build a2071a1f-d761-422e-aa51-b3bd23bc6a50, 92/92 passed, version bd4958f7-7afa-4994-9136-d93d83717823 at 100% staging traffic; health and four changed pages independently checked. Supersedes C pending-CI wording.
+
+**PARTIAL — 49/49 original unresolved active URLs attempted; 27 now retrieved; 22 still limited or unavailable.** Target scope 180 unique episodes. Three direct official corroboration sources added (Apple Monarch S1 launch, Lucasfilm Tales of the Underworld announcement, HBO August Lanterns schedule); TVmaze Monarch list additionally mapped to S1 ten episodes. Historical links retained; recovered alternatives explicitly linked in ledger, not claimed to repair unreachable original URLs. Five missing Apple US listing dates and runtimes added (Spy Racers S1E7, S2E1/E3/E4/E5). Three missing Spy Racers runtimes labelled TV Guide 23 min, TVmaze 24 min; existing Apple values retained. Two original Planet of the Apes summaries added. The Liberator's disputed broadcast date remains withheld; 60 min TV Guide slots and 407 min Peacemaker classification with extras are not programme content durations. Monarch US-facing date and 52m earlier listing retained versus 51m alternate; Apple's announced Friday schedule and TVmaze third episode Nov 22 distinguish planned/observed regional listings. Sonic Prime BBFC edition-specific durations retained. Percy S3 official announcement directly retrieved; final two runtimes and playback remain unverified; stale TVmaze direct snapshot distinguished from current indexed content. No IDs, chronology, progress schemas, approved restrictions or release dates already populated changed. Coverage expected: 559 summaries, 366 runtimes, 345 dates of 910. Ledger: 270 active, 248 retrieved, 22 unresolved across 94 episodes. All remaining gaps explicitly recorded; inaccessible does not mean permanently dead. Tests and staging check follow commit. No production, DNS, old repository or paid service changes.
+
+Pinned input: `b907336e8e2ed1de8b44feb8c8012a00ed07bb8f`. Next E: final catalogue correction and explicit open-field review. Remaining evidence gaps carry forward. No requirement removed.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

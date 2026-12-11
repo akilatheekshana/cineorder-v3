@@ -592,8 +592,11 @@ export const episodeFactUpdates={
   "fast-and-furious-spy5-ep3": {
     "dateLabel": "Season release (Mikros Animation; existing release evidence)",
     "sources": [
-      "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/"
-    ]
+      "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/",
+      "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-5/1030779421/"
+    ],
+    "runtime": 23,
+    "runtimeLabel": "Runtime (TV Guide listing; TVmaze lists 24 min)"
   },
   "fast-and-furious-spy5-ep4": {
     "dateLabel": "Season release (Mikros Animation; existing release evidence)",
@@ -616,8 +619,11 @@ export const episodeFactUpdates={
   "fast-and-furious-spy5-ep7": {
     "dateLabel": "Season release (Mikros Animation; existing release evidence)",
     "sources": [
-      "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/"
-    ]
+      "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/",
+      "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-5/1030779421/"
+    ],
+    "runtime": 23,
+    "runtimeLabel": "Runtime (TV Guide listing; TVmaze lists 24 min)"
   },
   "fast-and-furious-spy5-ep8": {
     "dateLabel": "Season release (Mikros Animation; existing release evidence)",
@@ -684,6 +690,200 @@ export const episodeFactUpdates={
   "sonic-prime-3-ep7": {
     "sources": [
       "https://www.netflix.com/tudum/articles/sonic-prime-season-3-release-date-photos"
+    ]
+  },
+  "fast-and-furious-spy2-ep3": {
+    "date": "2020-10-09",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "runtime": 21,
+    "runtimeLabel": "Runtime (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/bem-vindo-ao-rio/umc.cmc.18eg20mhbadzh2sayvdvf6jr7?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "fast-and-furious-spy2-ep4": {
+    "date": "2020-10-09",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "runtime": 21,
+    "runtimeLabel": "Runtime (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/combustion/umc.cmc.3kvkcjva3qp5ouh5wb3ws6e8g?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "fast-and-furious-spy2-ep5": {
+    "date": "2020-10-09",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "runtime": 21,
+    "runtimeLabel": "Runtime (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/driving-blind/umc.cmc.6ckqjcpi099l4assnfrplh4sn?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "fast-and-furious-spy2-ep1": {
+    "date": "2020-10-09",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "runtime": 21,
+    "runtimeLabel": "Runtime (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/escape-from-la/umc.cmc.576nxtxac14p1a1cj5sfmgbsy?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "fast-and-furious-spy1-ep7": {
+    "date": "2019-12-26",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "runtime": 23,
+    "runtimeLabel": "Runtime (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/ignition/umc.cmc.3p73umndvz2duumlqc9tm1gyx?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "fast-and-furious-spy6-ep10": {
+    "runtime": 23,
+    "runtimeLabel": "Runtime (TV Guide listing; TVmaze lists 24 min)",
+    "sources": [
+      "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-6/1030779421/"
+    ]
+  },
+  "planet-classic-6-ep7": {
+    "summary": "An injury forces Galen to seek a surgeon willing to use forbidden human medical knowledge.",
+    "sources": [
+      "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+    ]
+  },
+  "planet-classic-6-ep10": {
+    "summary": "Burke's captors consider using him in an experiment intended to alter his mind.",
+    "sources": [
+      "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+    ]
+  },
+  "monsterverse-monarch1-ep1": {
+    "sources": [
+      "https://www.apple.com/tv-pr/news/2023/09/apples-highly-anticipated-monarch-legacy-of-monsters-unveils-monstrous-teaser-trailer-and-sets-global-premiere-for-friday-november-17/",
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+    ]
+  },
+  "monsterverse-monarch1-ep2": {
+    "sources": [
+      "https://www.apple.com/tv-pr/news/2023/09/apples-highly-anticipated-monarch-legacy-of-monsters-unveils-monstrous-teaser-trailer-and-sets-global-premiere-for-friday-november-17/",
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+    ]
+  },
+  "monsterverse-monarch1-ep3": {
+    "sources": [
+      "https://www.apple.com/tv-pr/news/2023/09/apples-highly-anticipated-monarch-legacy-of-monsters-unveils-monstrous-teaser-trailer-and-sets-global-premiere-for-friday-november-17/",
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+    ]
+  },
+  "monsterverse-monarch1-ep4": {
+    "sources": [
+      "https://www.apple.com/tv-pr/news/2023/09/apples-highly-anticipated-monarch-legacy-of-monsters-unveils-monstrous-teaser-trailer-and-sets-global-premiere-for-friday-november-17/",
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+    ]
+  },
+  "monsterverse-monarch1-ep5": {
+    "sources": [
+      "https://www.apple.com/tv-pr/news/2023/09/apples-highly-anticipated-monarch-legacy-of-monsters-unveils-monstrous-teaser-trailer-and-sets-global-premiere-for-friday-november-17/",
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+    ]
+  },
+  "monsterverse-monarch1-ep6": {
+    "sources": [
+      "https://www.apple.com/tv-pr/news/2023/09/apples-highly-anticipated-monarch-legacy-of-monsters-unveils-monstrous-teaser-trailer-and-sets-global-premiere-for-friday-november-17/",
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+    ]
+  },
+  "monsterverse-monarch1-ep7": {
+    "sources": [
+      "https://www.apple.com/tv-pr/news/2023/09/apples-highly-anticipated-monarch-legacy-of-monsters-unveils-monstrous-teaser-trailer-and-sets-global-premiere-for-friday-november-17/",
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+    ]
+  },
+  "monsterverse-monarch1-ep8": {
+    "sources": [
+      "https://www.apple.com/tv-pr/news/2023/09/apples-highly-anticipated-monarch-legacy-of-monsters-unveils-monstrous-teaser-trailer-and-sets-global-premiere-for-friday-november-17/",
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+    ]
+  },
+  "monsterverse-monarch1-ep9": {
+    "sources": [
+      "https://www.apple.com/tv-pr/news/2023/09/apples-highly-anticipated-monarch-legacy-of-monsters-unveils-monstrous-teaser-trailer-and-sets-global-premiere-for-friday-november-17/",
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+    ]
+  },
+  "monsterverse-monarch1-ep10": {
+    "sources": [
+      "https://www.apple.com/tv-pr/news/2023/09/apples-highly-anticipated-monarch-legacy-of-monsters-unveils-monstrous-teaser-trailer-and-sets-global-premiere-for-friday-november-17/",
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+    ]
+  },
+  "star-wars-tales-underworld-ep1": {
+    "sources": [
+      "https://www.starwars.com/news/tales-of-the-underworld-announce"
+    ]
+  },
+  "star-wars-tales-underworld-ep2": {
+    "sources": [
+      "https://www.starwars.com/news/tales-of-the-underworld-announce"
+    ]
+  },
+  "star-wars-tales-underworld-ep3": {
+    "sources": [
+      "https://www.starwars.com/news/tales-of-the-underworld-announce"
+    ]
+  },
+  "star-wars-tales-underworld-ep4": {
+    "sources": [
+      "https://www.starwars.com/news/tales-of-the-underworld-announce"
+    ]
+  },
+  "star-wars-tales-underworld-ep5": {
+    "sources": [
+      "https://www.starwars.com/news/tales-of-the-underworld-announce"
+    ]
+  },
+  "star-wars-tales-underworld-ep6": {
+    "sources": [
+      "https://www.starwars.com/news/tales-of-the-underworld-announce"
+    ]
+  },
+  "dcu-5-ep1": {
+    "sources": [
+      "https://press.wbd.com/us/media-release/whats-new-hbo-max-august-1"
+    ]
+  },
+  "dcu-5-ep2": {
+    "sources": [
+      "https://press.wbd.com/us/media-release/whats-new-hbo-max-august-1"
+    ]
+  },
+  "dcu-5-ep3": {
+    "sources": [
+      "https://press.wbd.com/us/media-release/whats-new-hbo-max-august-1"
+    ]
+  },
+  "dcu-5-ep4": {
+    "sources": [
+      "https://press.wbd.com/us/media-release/whats-new-hbo-max-august-1"
+    ]
+  },
+  "dcu-5-ep5": {
+    "sources": [
+      "https://press.wbd.com/us/media-release/whats-new-hbo-max-august-1"
+    ]
+  },
+  "dcu-5-ep6": {
+    "sources": [
+      "https://press.wbd.com/us/media-release/whats-new-hbo-max-august-1"
+    ]
+  },
+  "dcu-5-ep7": {
+    "sources": [
+      "https://press.wbd.com/us/media-release/whats-new-hbo-max-august-1"
+    ]
+  },
+  "dcu-5-ep8": {
+    "sources": [
+      "https://press.wbd.com/us/media-release/whats-new-hbo-max-august-1"
     ]
   }
 };

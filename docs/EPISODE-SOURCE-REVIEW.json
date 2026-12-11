@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 267,
+  "currentDistinctUrls": 270,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,65 +13,55 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 218,
-    "indexed_direct_unavailable": 21,
-    "limited_content": 6,
-    "not_reviewed": 18,
-    "direct_unavailable": 3,
-    "indexed_only": 1
+    "retrieved": 248,
+    "limited_content": 9,
+    "indexed_direct_unavailable": 12,
+    "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.",
   "reconciliation": {
-    "step": "12.14-F2.1-C (partial: official attempts complete; recovery pending)",
-    "catalogueCommit": "b5741b61bab2e95466c809f1efe8f10bcf6d9bf5",
+    "step": "12.14-F2.1-D (partial: all original targets attempted; unresolved evidence retained)",
+    "catalogueCommit": "b907336e8e2ed1de8b44feb8c8012a00ed07bb8f",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 271,
+    "totalLedgerRecords": 274,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 10,
+    "newActiveUrls": 13,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 218,
-      "indexed_direct_unavailable": 21,
-      "limited_content": 7,
-      "not_reviewed": 19,
-      "direct_unavailable": 5,
-      "indexed_only": 1
+      "retrieved": 248,
+      "limited_content": 10,
+      "indexed_direct_unavailable": 12,
+      "direct_unavailable": 2,
+      "not_reviewed": 1,
+      "requested_no_result": 1
     },
     "summaryScope": "baselineStatus is the historical disposition snapshot; currentStatus counts active URLs only; retiredStatus counts only sources no longer referenced; allRecordStatus counts the latest disposition of every ledger row.",
     "mappingScope": "Exact episode IDs, deduplicated per URL, derived from episode.source, episode.scheduleSource and merged episodeFacts[episode.id].sources using the pinned baseline and catalogue commits. Retired rows have no current episode IDs.",
     "unresolved": {
       "definition": "Active URLs with status other than retrieved; retrieved pages are not claim-level fact certification.",
-      "urlCount": 49,
-      "uniqueEpisodeCount": 180,
-      "priorityUrlCount": 48,
-      "priorityUniqueEpisodeCount": 180,
+      "urlCount": 22,
+      "uniqueEpisodeCount": 94,
+      "priorityUrlCount": 22,
+      "priorityUniqueEpisodeCount": 94,
       "priorityDefinition": "Unreviewed, missing retrieval results, direct unavailability and any limited content; indexed-only sources are a separate follow-up.",
       "byStatus": {
-        "direct_unavailable": {
-          "urlCount": 3,
-          "uniqueEpisodeCount": 41
-        },
         "indexed_direct_unavailable": {
-          "urlCount": 21,
-          "uniqueEpisodeCount": 38
-        },
-        "indexed_only": {
-          "urlCount": 1,
-          "uniqueEpisodeCount": 8
+          "urlCount": 12,
+          "uniqueEpisodeCount": 45
         },
         "limited_content": {
-          "urlCount": 6,
-          "uniqueEpisodeCount": 40
+          "urlCount": 9,
+          "uniqueEpisodeCount": 56
         },
-        "not_reviewed": {
-          "urlCount": 18,
-          "uniqueEpisodeCount": 96
+        "requested_no_result": {
+          "urlCount": 1,
+          "uniqueEpisodeCount": 1
         }
       },
       "episodeIds": [
@@ -91,14 +81,6 @@
         "dc-extended-universe-peace1-ep6",
         "dc-extended-universe-peace1-ep7",
         "dc-extended-universe-peace1-ep8",
-        "dcu-3-ep1",
-        "dcu-3-ep2",
-        "dcu-3-ep3",
-        "dcu-3-ep4",
-        "dcu-3-ep5",
-        "dcu-3-ep6",
-        "dcu-3-ep7",
-        "dcu-3-ep8",
         "dcu-5-ep1",
         "dcu-5-ep2",
         "dcu-5-ep3",
@@ -108,52 +90,14 @@
         "dcu-5-ep7",
         "dcu-5-ep8",
         "defenders-1-ep1",
-        "defenders-1-ep10",
-        "defenders-1-ep11",
-        "defenders-1-ep12",
-        "defenders-1-ep13",
         "defenders-1-ep2",
         "defenders-1-ep3",
         "defenders-1-ep4",
         "defenders-1-ep5",
         "defenders-1-ep6",
-        "defenders-1-ep7",
-        "defenders-1-ep8",
-        "defenders-1-ep9",
-        "dune-3-ep1",
-        "dune-3-ep2",
-        "dune-3-ep3",
-        "dune-3-ep4",
-        "dune-3-ep5",
-        "dune-3-ep6",
-        "fast-and-furious-spy1-ep7",
-        "fast-and-furious-spy2-ep1",
-        "fast-and-furious-spy2-ep3",
-        "fast-and-furious-spy2-ep4",
-        "fast-and-furious-spy2-ep5",
         "fast-and-furious-spy3-ep1",
         "fast-and-furious-spy3-ep4",
-        "fast-and-furious-spy5-ep1",
-        "fast-and-furious-spy5-ep2",
-        "fast-and-furious-spy5-ep3",
-        "fast-and-furious-spy5-ep4",
-        "fast-and-furious-spy5-ep5",
-        "fast-and-furious-spy5-ep6",
-        "fast-and-furious-spy5-ep7",
-        "fast-and-furious-spy5-ep8",
-        "fast-and-furious-spy6-ep1",
-        "fast-and-furious-spy6-ep10",
-        "fast-and-furious-spy6-ep11",
-        "fast-and-furious-spy6-ep12",
-        "fast-and-furious-spy6-ep2",
-        "fast-and-furious-spy6-ep3",
         "fast-and-furious-spy6-ep4",
-        "fast-and-furious-spy6-ep5",
-        "fast-and-furious-spy6-ep6",
-        "fast-and-furious-spy6-ep7",
-        "fast-and-furious-spy6-ep8",
-        "fast-and-furious-spy6-ep9",
-        "jurassic-camp5-ep12",
         "monsterverse-monarch1-ep1",
         "monsterverse-monarch1-ep10",
         "monsterverse-monarch1-ep2",
@@ -174,18 +118,8 @@
         "monsterverse-monarch2-ep7",
         "monsterverse-monarch2-ep8",
         "monsterverse-monarch2-ep9",
-        "pacific-rim-4-ep1",
         "pacific-rim-4-ep2",
-        "pacific-rim-4-ep5",
         "pacific-rim-4-ep7",
-        "percy-jackson-s1-ep1",
-        "percy-jackson-s1-ep2",
-        "percy-jackson-s1-ep3",
-        "percy-jackson-s1-ep4",
-        "percy-jackson-s1-ep5",
-        "percy-jackson-s1-ep6",
-        "percy-jackson-s1-ep7",
-        "percy-jackson-s1-ep8",
         "percy-jackson-s3-ep1",
         "percy-jackson-s3-ep2",
         "percy-jackson-s3-ep3",
@@ -195,32 +129,10 @@
         "percy-jackson-s3-ep7",
         "percy-jackson-s3-ep8",
         "planet-classic-6-ep1",
-        "planet-classic-6-ep10",
-        "planet-classic-6-ep11",
-        "planet-classic-6-ep12",
-        "planet-classic-6-ep13",
-        "planet-classic-6-ep14",
         "planet-classic-6-ep2",
         "planet-classic-6-ep3",
         "planet-classic-6-ep4",
-        "planet-classic-6-ep5",
-        "planet-classic-6-ep6",
-        "planet-classic-6-ep7",
-        "planet-classic-6-ep8",
-        "planet-classic-6-ep9",
         "planet-classic-7-ep1",
-        "planet-classic-7-ep10",
-        "planet-classic-7-ep11",
-        "planet-classic-7-ep12",
-        "planet-classic-7-ep13",
-        "planet-classic-7-ep2",
-        "planet-classic-7-ep3",
-        "planet-classic-7-ep4",
-        "planet-classic-7-ep5",
-        "planet-classic-7-ep6",
-        "planet-classic-7-ep7",
-        "planet-classic-7-ep8",
-        "planet-classic-7-ep9",
         "sonic-knuckles-ep1",
         "sonic-knuckles-ep2",
         "sonic-knuckles-ep3",
@@ -246,24 +158,16 @@
         "star-wars-tales-underworld-ep3",
         "star-wars-tales-underworld-ep4",
         "star-wars-tales-underworld-ep5",
-        "star-wars-tales-underworld-ep6",
-        "the-batman-2-ep1",
-        "the-batman-2-ep2",
-        "the-batman-2-ep3",
-        "the-batman-2-ep4",
-        "the-batman-2-ep5",
-        "the-batman-2-ep6",
-        "the-batman-2-ep7",
-        "the-batman-2-ep8"
+        "star-wars-tales-underworld-ep6"
       ]
     },
     "validation": {
-      "method": "Existing source mapping retained; checked affected IDs against prior ledger and added canonical link to seven mapped IDs; CI verifies full catalogue IDs and counts.",
-      "allExistingUrlCountsMatched": true,
+      "method": "Targeted mapping checks and identity patch unchanged; full source union, identity, coverage and render assertions in CI.",
+      "allExistingUrlCountsMatched": false,
       "allExistingEpisodeIdsPreserved": true,
       "externalStatusUnchanged": false
     },
-    "catalogueCommitNote": "Pinned input; patch adds two summaries, two runtimes and one canonical URL, preserving earlier mappings.",
+    "catalogueCommitNote": "Pinned input; D adds source-labelled fields and three official sources, expands existing TVmaze Monarch mapping to S1.",
     "appleReview": {
       "targetAppleUrls": 111,
       "distinctEpisodes": 197,
@@ -287,6 +191,23 @@
       "summariesAdded": 2,
       "runtimesAdded": 2,
       "datesAdded": 0
+    },
+    "recoveryReview": {
+      "targetUrls": 49,
+      "distinctEpisodes": 180,
+      "originalRetrieved": 27,
+      "originalRemaining": 22,
+      "newOfficialUrls": 3,
+      "runtimesAdded": 8,
+      "datesAdded": 5,
+      "summariesAdded": 2,
+      "activeAppleRemaining": 12,
+      "remainingByStatus": {
+        "limited_content": 9,
+        "indexed_direct_unavailable": 12,
+        "requested_no_result": 1
+      },
+      "unresolvedEpisodes": 94
     }
   },
   "rows": [
@@ -706,7 +627,7 @@
       "url": "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "indexed_direct_unavailable",
+      "status": "retrieved",
       "note": "Official November 2 trailer search excerpt confirms two episodes on November 20 and two weekly; direct result not returned.",
       "httpStatus": null,
       "scope": "active",
@@ -753,6 +674,16 @@
         "limitations": [
           "Does not establish playback or individual titles/runtimes. Existing scheduled/availability restrictions remain.",
           "No raw HTTP status independently captured."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "alternate direct exact URL",
+        "observation": "Disney+ Nov 2, 2026 announcement: two episodes Nov 20, then two weekly; confirms announced schedule, not actual playback or individual runtimes.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
       }
     },
@@ -1020,7 +951,7 @@
       "url": "https://press.wbd.com/us/brands/hbo-max/media-releases",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "indexed_direct_unavailable",
+      "status": "limited_content",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -1066,6 +997,19 @@
         "limitations": [
           "Indexed content only; not full episode listings. Keep original US schedule labels.",
           "No raw HTTP status independently captured."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "alternate direct exact index; indexed earlier entry",
+        "observation": "Current index contains recent December releases rather than the mapped Lanterns schedule; earlier indexed entry identifies Aug 16 and weekly episodes. Specific HBO August announcement retrieved separately.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://press.wbd.com/us/media-release/whats-new-hbo-max-august-1"
         ]
       }
     },
@@ -1119,6 +1063,48 @@
         "limitations": [
           "Premiere and count, not every episode date/runtime.",
           "No raw HTTP status independently captured."
+        ]
+      }
+    },
+    {
+      "url": "https://press.wbd.com/us/media-release/whats-new-hbo-max-august-1",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 8,
+      "currentEpisodeIds": [
+        "dcu-5-ep1",
+        "dcu-5-ep2",
+        "dcu-5-ep3",
+        "dcu-5-ep4",
+        "dcu-5-ep5",
+        "dcu-5-ep6",
+        "dcu-5-ep7",
+        "dcu-5-ep8"
+      ],
+      "review": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "method": "direct official public content",
+        "observations": [
+          {
+            "episodeIds": [
+              "dcu-5-ep1",
+              "dcu-5-ep2",
+              "dcu-5-ep3",
+              "dcu-5-ep4",
+              "dcu-5-ep5",
+              "dcu-5-ep6",
+              "dcu-5-ep7",
+              "dcu-5-ep8"
+            ],
+            "observation": "Official August 2026 programming release confirms eight episodes, Aug 16 launch, weekly rollout."
+          }
+        ],
+        "limitations": [
+          "Schedule announcement only; no individual runtime, playback or media rights claim."
         ]
       }
     },
@@ -2000,6 +1986,16 @@
         "limitations": [
           "Insufficient direct episode list; indexed snippets not field certification."
         ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "limited_content",
+        "method": "alternate direct exact",
+        "observation": "Ahsoka NZ show page confirms identity, but no individual list. 54m header is not all episode runtimes.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
       }
     },
     {
@@ -2469,7 +2465,7 @@
       "url": "https://tv.apple.com/us/episode/bem-vindo-ao-rio/umc.cmc.18eg20mhbadzh2sayvdvf6jr7?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "indexed_direct_unavailable",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -2488,13 +2484,23 @@
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
         ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "alternate direct exact",
+        "observation": "Spy Racers S2E3 Bem-Vindo ao Rio; Oct 9 2020; 21m; episode-specific premise.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
       }
     },
     {
       "url": "https://tv.apple.com/us/episode/boy/umc.cmc.2qy5jbaaefs8dbqcan2qj8yuf?showId=umc.cmc.3eizxzyns1h4202wjx60zj06j",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "indexed_direct_unavailable",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -2512,6 +2518,16 @@
         "observations": [],
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "alternate direct exact",
+        "observation": "Pacific Rim: The Black S2E1 Boy; episode-specific premise. Date and runtime not exposed by this extraction; retain earlier labels.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
       }
     },
@@ -2563,7 +2579,7 @@
       "url": "https://tv.apple.com/us/episode/combustion/umc.cmc.3kvkcjva3qp5ouh5wb3ws6e8g?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "indexed_direct_unavailable",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -2581,6 +2597,16 @@
         "observations": [],
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "alternate direct exact",
+        "observation": "Spy Racers S2E4 Combustion; Oct 9 2020; 21m; episode-specific premise.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
       }
     },
@@ -2935,7 +2961,7 @@
       "url": "https://tv.apple.com/us/episode/driving-blind/umc.cmc.6ckqjcpi099l4assnfrplh4sn?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "indexed_direct_unavailable",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -2953,6 +2979,16 @@
         "observations": [],
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "alternate direct exact",
+        "observation": "Spy Racers S2E5 Driving Blind; Oct 9 2020; 21m; episode-specific premise.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
       }
     },
@@ -3004,7 +3040,7 @@
       "url": "https://tv.apple.com/us/episode/escape-from-la/umc.cmc.576nxtxac14p1a1cj5sfmgbsy?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "indexed_direct_unavailable",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -3022,6 +3058,16 @@
         "observations": [],
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "alternate direct exact",
+        "observation": "Spy Racers S2E1 Escape From L.A.; Oct 9 2020; 21m; episode-specific premise.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
       }
     },
@@ -3073,7 +3119,7 @@
       "url": "https://tv.apple.com/us/episode/ex-machina/umc.cmc.2f1og1hmhvu24i7q4e8jr55ft?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "indexed_direct_unavailable",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -3091,6 +3137,16 @@
         "observations": [],
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "alternate direct exact",
+        "observation": "Spy Racers S5E6 Ex Machina; Aug 13 2021; 21m; matches retained date and runtime.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
       }
     },
@@ -3161,6 +3217,16 @@
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
         ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "exact direct retry failed; exact indexed title",
+        "observation": "Pacific Rim: The Black S2E7 Final Approach identity indexed. No reliable new duration/date adopted.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
       }
     },
     {
@@ -3185,6 +3251,16 @@
         "observations": [],
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "exact direct retry failed; exact indexed content",
+        "observation": "Sonic Prime S3E7 From the Top US indexed listing shows Jan 11 2024 and 19m. Retain BBFC classified submission 25m 8s, rounded 25; no assumption of same cut.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
       }
     },
@@ -3255,6 +3331,19 @@
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
         ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "exact direct retry failed; exact indexed content",
+        "observation": "Spy Racers S6E4 Fun on the Autobahn US listing indexed Dec 17 2021, 21m. TV Guide 23m/TVmaze 24m listing discrepancies do not override labelled value.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-6/1030779421/"
+        ]
       }
     },
     {
@@ -3279,6 +3368,16 @@
         "observations": [],
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "exact direct retry failed; exact indexed content",
+        "observation": "Sonic Prime S2E8 Ghost of a Chance identity and plot indexed; retain existing BBFC runtime and labelled date.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
       }
     },
@@ -3374,7 +3473,7 @@
       "url": "https://tv.apple.com/us/episode/ignition/umc.cmc.3p73umndvz2duumlqc9tm1gyx?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "indexed_direct_unavailable",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -3392,6 +3491,16 @@
         "observations": [],
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "individual exact retry",
+        "observation": "Spy Racers S1E7 Ignition; Dec 26 2019; 23m; episode-specific premise.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
       }
     },
@@ -3443,7 +3552,7 @@
       "url": "https://tv.apple.com/us/episode/mind-body-soul/umc.cmc.2m81i2ice75me51zgw7h3gxkh?showId=umc.cmc.3eizxzyns1h4202wjx60zj06j",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "indexed_direct_unavailable",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -3461,6 +3570,16 @@
         "observations": [],
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "individual exact retry",
+        "observation": "Pacific Rim: The Black S2E5 Mind, Body, Soul; episode premise confirms rescue attempt and resistance to the High Priestess; no new date/runtime displayed.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
       }
     },
@@ -4609,6 +4728,17 @@
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
         ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "exact retry failed; exact indexed content",
+        "observation": "Spy Racers S3E1 The Giant Haboob indexed Dec 26 2020, 23m; generic show premise is not episode synopsis evidence.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": []
       }
     },
     {
@@ -4675,6 +4805,16 @@
         "observations": [],
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "exact retry failed; exact indexed title",
+        "observation": "Spy Racers S3E4 The Hunt identity; no new runtime/date adopted from title alone.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
       }
     },
@@ -4869,13 +5009,23 @@
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
         ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "exact retry failed; exact indexed title",
+        "observation": "Pacific Rim: The Black S2E2 The Never Never identity; no new runtime/date adopted.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
       }
     },
     {
       "url": "https://tv.apple.com/us/episode/the-nublar-six/umc.cmc.jq2lv17f8xmgu09qm10k9ws5?showId=umc.cmc.3n0zka77cwk5girda2ahvt5b1",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "indexed_direct_unavailable",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -4893,6 +5043,16 @@
         "observations": [],
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "alternate direct exact",
+        "observation": "Camp Cretaceous S5E12 The Nublar Six; Jul 21 2022; 22m; existing values supported.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
       }
     },
@@ -5452,6 +5612,19 @@
         "limitations": [
           "Insufficient direct episode list; indexed snippets not field certification."
         ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "limited_content",
+        "method": "alternate direct exact",
+        "observation": "Daredevil S1 page identity only; 52m aggregate header cannot be assigned to every episode. Plex season list recovered for all 13 titles/premises.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://watch.plex.tv/en-GB/show/marvels-daredevil/season/1"
+        ]
       }
     },
     {
@@ -5546,6 +5719,19 @@
         "limitations": [
           "Aggregate list supports mapped identities/runtimes; individual dates, synopsis fidelity and availability not certified.",
           "Only episodes 1–6 visible; episodes 7–8 open."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "limited_content",
+        "method": "alternate direct exact",
+        "observation": "Alien: Earth series page identity only; 1h3m header is not episode-level duration. Disney+ previously retrieved all eight identities; FX podcast durations excluded.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://www.disneyplus.com/en-sx/browse/entity-ac314a24-c615-48ee-8e24-b26de75e64ef"
         ]
       }
     },
@@ -5643,7 +5829,7 @@
       "url": "https://tv.apple.com/us/show/lanterns/umc.cmc.13oon2dqireb1lhg9h97cudjj?at=10l66A&itscg=30200&itsct=tv_box_link&mttnsubad=umc.cmc.13oon2dqireb1lhg9h97cudjj",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "indexed_direct_unavailable",
+      "status": "limited_content",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -5675,6 +5861,19 @@
         "observations": [],
         "limitations": [
           "Direct extraction timed out or was unavailable; indexed content not direct field verification. Original URL retained for C/D recovery."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "individual exact retry",
+        "observation": "Lanterns series identity and season heading; 56m header not individual runtime. Direct specific HBO schedule separately recovered.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://press.wbd.com/us/media-release/whats-new-hbo-max-august-1"
         ]
       }
     },
@@ -5743,6 +5942,19 @@
         ],
         "limitations": [
           "Insufficient direct episode list; indexed snippets not field certification."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "limited_content",
+        "method": "individual exact retry",
+        "observation": "Peacemaker show and two season headings; 46m header cannot establish individual episode runtimes. Australian classification and WBD historical schedule corroborate S1 context.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://www.classification.gov.au/titles/peacemaker-season-1"
         ]
       }
     },
@@ -6519,7 +6731,7 @@
       "url": "https://watch.plex.tv/en-GB/show/marvels-daredevil/season/1",
       "baselineEpisodeCount": 13,
       "currentEpisodeCount": 13,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -6551,7 +6763,63 @@
         "defenders-1-ep11",
         "defenders-1-ep12",
         "defenders-1-ep13"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "Plex GB Daredevil S1 lists 13 numbered titles and premises; no exact runtimes or dates in season extraction.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
+    },
+    {
+      "url": "https://www.apple.com/tv-pr/news/2023/09/apples-highly-anticipated-monarch-legacy-of-monsters-unveils-monstrous-teaser-trailer-and-sets-global-premiere-for-friday-november-17/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 10,
+      "currentEpisodeIds": [
+        "monsterverse-monarch1-ep1",
+        "monsterverse-monarch1-ep10",
+        "monsterverse-monarch1-ep2",
+        "monsterverse-monarch1-ep3",
+        "monsterverse-monarch1-ep4",
+        "monsterverse-monarch1-ep5",
+        "monsterverse-monarch1-ep6",
+        "monsterverse-monarch1-ep7",
+        "monsterverse-monarch1-ep8",
+        "monsterverse-monarch1-ep9"
+      ],
+      "review": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "method": "direct official public content",
+        "observations": [
+          {
+            "episodeIds": [
+              "monsterverse-monarch1-ep1",
+              "monsterverse-monarch1-ep2",
+              "monsterverse-monarch1-ep3",
+              "monsterverse-monarch1-ep4",
+              "monsterverse-monarch1-ep5",
+              "monsterverse-monarch1-ep6",
+              "monsterverse-monarch1-ep7",
+              "monsterverse-monarch1-ep8",
+              "monsterverse-monarch1-ep9",
+              "monsterverse-monarch1-ep10"
+            ],
+            "observation": "Sep 8 2023 original Apple announcement: Nov 17 two episodes; planned weekly Fridays through Jan 12. TVmaze actual listing Nov 22 for third episode, US-facing Prime listing Nov 21. Retain source-specific prior dates, not uniform advertised schedule as actual air dates."
+          }
+        ],
+        "limitations": [
+          "Schedule announcement only; no individual runtime, playback or media rights claim."
+        ]
+      }
     },
     {
       "url": "https://www.apple.com/tv-pr/news/2025/11/apple-tvs-global-hit-monarch-legacy-of-monsters-sets-colossal-season-two-return-for-february-27/",
@@ -6612,7 +6880,7 @@
       "url": "https://www.awn.com/animationworld/new-tech-and-no-boundaries-fast-furious-spy-racers-season-5",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -6634,13 +6902,23 @@
         "fast-and-furious-spy5-ep6",
         "fast-and-furious-spy5-ep7",
         "fast-and-furious-spy5-ep8"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "individual exact retry",
+        "observation": "AWN creator interview confirms Aug 13 2021 S5 launch and season creative context; no individual runtime.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.awn.com/news/animated-planet-apes-tv-series-bows-dvd",
       "baselineEpisodeCount": 13,
       "currentEpisodeCount": 13,
-      "status": "direct_unavailable",
+      "status": "retrieved",
       "note": "Direct retrieval unavailable; no HTTP status exposed.",
       "httpStatus": null,
       "scope": "active",
@@ -6673,13 +6951,23 @@
         "planet-classic-7-ep11",
         "planet-classic-7-ep12",
         "planet-classic-7-ep13"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "direct_unavailable",
+        "method": "individual exact retry",
+        "observation": "AWN DVD article lists 13 Return to the Planet of the Apes installments in catalogue order. DVD date not adopted as original air date; article's historical DVD date requires separate verification.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.awn.com/news/dreamworks-drops-fast-furious-spy-racers-season-5-trailer",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -6701,7 +6989,17 @@
         "fast-and-furious-spy5-ep6",
         "fast-and-furious-spy5-ep7",
         "fast-and-furious-spy5-ep8"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "AWN July 16 2021 article based on DreamWorks announcement confirms Aug 13 S5 release.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.bbfc.co.uk/release/jurassic-world-chaos-theory-q29sbgvjdglvbjpwwc0xmdixndi3",
@@ -6821,7 +7119,7 @@
       "url": "https://www.classification.gov.au/titles/peacemaker-season-1",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -6843,13 +7141,23 @@
         "dc-extended-universe-peace1-ep6",
         "dc-extended-universe-peace1-ep7",
         "dc-extended-universe-peace1-ep8"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "Australian Classification Peacemaker S1 original sale/hire edition: eight episode titles and bonus features, 407 min, classification July 28 2022. Total includes extras; not individual runtime, not premiere date.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.classification.gov.au/titles/planet-apes-escape-tomorrow-gladiators-trap-good-seeds-said-be-tv-series-disc-one",
       "baselineEpisodeCount": 4,
       "currentEpisodeCount": 4,
-      "status": "not_reviewed",
+      "status": "indexed_direct_unavailable",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -6863,13 +7171,27 @@
         "planet-classic-6-ep2",
         "planet-classic-6-ep3",
         "planet-classic-6-ep4"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "exact retries failed; exact indexed government title",
+        "observation": "Australian Classification disc one identifies four episodes by title only; original durations remain unknown.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/",
+          "https://www.tvmaze.com/shows/1133/planet-of-the-apes/episodes"
+        ]
+      }
     },
     {
       "url": "https://www.classification.gov.au/titles/planet-apes-horse-race-interrogation-tyrant-cure-said-be-tv-series-disc-three",
       "baselineEpisodeCount": 4,
       "currentEpisodeCount": 4,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -6883,13 +7205,23 @@
         "planet-classic-6-ep10",
         "planet-classic-6-ep11",
         "planet-classic-6-ep12"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "individual exact retry",
+        "observation": "Australian Classification disc three names four episodes; 2003 home-video production field and PG classification. Duration field blank, not original air date.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.classification.gov.au/titles/planet-apes-liberator-above-world-so-high-said-be-tv-series-disc-four",
       "baselineEpisodeCount": 2,
       "currentEpisodeCount": 2,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -6899,7 +7231,17 @@
       "currentEpisodeIds": [
         "planet-classic-6-ep13",
         "planet-classic-6-ep14"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "individual exact retry",
+        "observation": "Australian Classification disc four names The Liberator and Up Above the World So High; 2003 home-video production field and PG classification. Duration blank; does not settle original broadcast dispute.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.disneyplus.com/browse/entity-01ad3367-1b24-458c-a8fb-a245226ea237?cid=DTCI-Synergy-StarWars-Site-Acquisition-StarWars-US-DisneyPlus-NA-EN-BlogArticleEmbed-Generic-NA",
@@ -7828,7 +8170,7 @@
       "url": "https://www.epguides.com/MonarchLegacyofMonsters/",
       "baselineEpisodeCount": 20,
       "currentEpisodeCount": 20,
-      "status": "direct_unavailable",
+      "status": "indexed_direct_unavailable",
       "note": "Direct retrieval unavailable; not confirmed broken.",
       "httpStatus": null,
       "scope": "active",
@@ -7875,7 +8217,21 @@
         "monsterverse-monarch2-ep8",
         "monsterverse-monarch2-ep9",
         "monsterverse-monarch2-ep10"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "direct_unavailable",
+        "method": "exact direct retries failed; indexed source identity",
+        "observation": "Monarch epguides source indexed but no complete directly retrieved list; TVmaze list and Apple press announcement recovered as stronger alternatives.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://www.apple.com/tv-pr/news/2023/09/apples-highly-anticipated-monarch-legacy-of-monsters-unveils-monstrous-teaser-trailer-and-sets-global-premiere-for-friday-november-17/",
+          "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+        ]
+      }
     },
     {
       "url": "https://www.fxnetworks.com/shows/alien-earth",
@@ -7910,7 +8266,7 @@
       "url": "https://www.intanibase.com/iad_entries/entry?shortID=51830",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "requested_no_result",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -7918,7 +8274,20 @@
       ],
       "currentEpisodeIds": [
         "planet-classic-7-ep1"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "exact direct retries failed; search inconclusive",
+        "observation": "Animation database entry 51830 not independently recovered; AWN DVD article supports title/order, not production credit or exact original broadcast.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://www.awn.com/news/animated-planet-apes-tv-series-bows-dvd"
+        ]
+      }
     },
     {
       "url": "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/",
@@ -8252,6 +8621,19 @@
           "Original query URL unresolved; add canonical as corroboration, preserve original pending D.",
           "No raw HTTP status independently captured."
         ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "exact retry failed; canonical already retrieved in C",
+        "observation": "Netflix final-batch announcement canonical link confirms Jan 11 2024. Query URL still unresolved, retain historical mapping.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://www.netflix.com/tudum/articles/sonic-prime-season-3-release-date-photos"
+        ]
       }
     },
     {
@@ -8298,6 +8680,19 @@
         "limitations": [
           "Australian URL not confirmed; cannot attribute US result to AU or certify all six entries.",
           "No raw HTTP status independently captured."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "limited_content",
+        "method": "web direct redirect; alternate exact retry timed out",
+        "observation": "AU Paramount+ redirects to international landing; existing US guide has six episode facts. No AU availability/runtime inferred.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://www.paramountplus.com/shows/knuckles/"
         ]
       }
     },
@@ -8779,7 +9174,7 @@
       "url": "https://www.rottentomatoes.com/tv/dune_prophecy/s01",
       "baselineEpisodeCount": 6,
       "currentEpisodeCount": 6,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8797,13 +9192,23 @@
         "dune-3-ep4",
         "dune-3-ep5",
         "dune-3-ep6"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "Dune: Prophecy S1 six numbered titles and dates Nov 17 through Dec 22 2024; story descriptions visible; no duration inferred.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.rottentomatoes.com/tv/peacemaker_2022/s02",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8825,13 +9230,23 @@
         "dcu-3-ep6",
         "dcu-3-ep7",
         "dcu-3-ep8"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "Peacemaker S2 numbered episode listing; visible dates Aug 21 through Oct 2 2025 for first seven; season title/launch and storyline relevant. No individual runtime or unobserved finale field inferred.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "direct_unavailable",
+      "status": "indexed_direct_unavailable",
       "note": "Direct retrieval unavailable; other title sources corroborate season 3.",
       "httpStatus": null,
       "scope": "active",
@@ -8854,13 +9269,26 @@
         "percy-jackson-s3-ep6",
         "percy-jackson-s3-ep7",
         "percy-jackson-s3-ep8"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "direct_unavailable",
+        "method": "exact direct failed; recent indexed season and individual pages",
+        "observation": "Percy S3 indexed season and episode identities, Nov 20/27 dates; direct original season page not recovered. Official Disney schedule available; preserve availability not verified.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer"
+        ]
+      }
     },
     {
       "url": "https://www.rottentomatoes.com/tv/the_penguin/s01",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8882,7 +9310,17 @@
         "the-batman-2-ep6",
         "the-batman-2-ep7",
         "the-batman-2-ep8"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "The Penguin eight numbered titles and dates Sep 19 through Nov 10 2024; repeated generic series description not episode synopsis evidence.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/news/ahsoka-episode-guides",
@@ -9496,6 +9934,44 @@
       ]
     },
     {
+      "url": "https://www.starwars.com/news/tales-of-the-underworld-announce",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 6,
+      "currentEpisodeIds": [
+        "star-wars-tales-underworld-ep1",
+        "star-wars-tales-underworld-ep2",
+        "star-wars-tales-underworld-ep3",
+        "star-wars-tales-underworld-ep4",
+        "star-wars-tales-underworld-ep5",
+        "star-wars-tales-underworld-ep6"
+      ],
+      "review": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "method": "direct official public content",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-tales-underworld-ep1",
+              "star-wars-tales-underworld-ep2",
+              "star-wars-tales-underworld-ep3",
+              "star-wars-tales-underworld-ep4",
+              "star-wars-tales-underworld-ep5",
+              "star-wars-tales-underworld-ep6"
+            ],
+            "observation": "Apr 2 2025 official announcement: six-episode anthology May 4 2025, Ventress/Cad Bane."
+          }
+        ],
+        "limitations": [
+          "Schedule announcement only; no individual runtime, playback or media rights claim."
+        ]
+      }
+    },
+    {
       "url": "https://www.starwars.com/news/tales-of-the-underworld-asajj-ventress-nika-futterman",
       "baselineEpisodeCount": 6,
       "currentEpisodeCount": 6,
@@ -9539,6 +10015,19 @@
         "limitations": [
           "Interview concerns Ventress, not a six-episode field-level listing; no dates inferred from article.",
           "No raw HTTP status independently captured."
+        ]
+      },
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "limited_content",
+        "method": "web direct exact interview",
+        "observation": "Ventress interview verifies series context; new direct Lucasfilm announcement confirms six-episode May 4 2025 release. Interview is not a complete episode guide.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://www.starwars.com/news/tales-of-the-underworld-announce"
         ]
       }
     },
@@ -10528,13 +11017,26 @@
         "percy-jackson-s3-ep6",
         "percy-jackson-s3-ep7",
         "percy-jackson-s3-ep8"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "exact direct failed; indexed schedule",
+        "observation": "TheWrap S3 indexed episode 7 Dec 11; Disney+ original schedule retrieved. No runtime or playback inferred.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer"
+        ]
+      }
     },
     {
       "url": "https://www.thewrap.com/percy-jackson-show-release-date-time-episodes-schedule/",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -10556,13 +11058,23 @@
         "percy-jackson-s1-ep6",
         "percy-jackson-s1-ep7",
         "percy-jackson-s1-ep8"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "TheWrap S1 eight numbered dates, Dec 19 2023 through Jan 30 2024; early Tuesday Disney+ rollout distinct from Hulu Dec 20 first episode.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-5/1030779421/",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -10584,13 +11096,23 @@
         "fast-and-furious-spy5-ep6",
         "fast-and-furious-spy5-ep7",
         "fast-and-furious-spy5-ep8"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "TV Guide S5 eight numbered episodes, Aug 13 2021, 23 min each; TVmaze 24 min versus 21m Apple listings. Label TV Guide values only for previously missing fields, no same-edition inference.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-6/1030779421/",
       "baselineEpisodeCount": 12,
       "currentEpisodeCount": 12,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -10620,13 +11142,23 @@
         "fast-and-furious-spy6-ep10",
         "fast-and-furious-spy6-ep11",
         "fast-and-furious-spy6-ep12"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "TV Guide S6 Dec 17 2021; Oil and Water 23m, TVmaze 24m. Label TV Guide listing only; keep existing Apple 21m values.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/",
       "baselineEpisodeCount": 14,
       "currentEpisodeCount": 14,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -10660,7 +11192,17 @@
         "planet-classic-6-ep12",
         "planet-classic-6-ep13",
         "planet-classic-6-ep14"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "TV Guide 1974 series titles/dates and 60m listing slots; The Liberator Dec 6 listing explicitly notes some US areas did not air it. No universal broadcast date or content runtime inferred.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/",
@@ -10705,7 +11247,7 @@
       "url": "https://www.tvmaze.com/shows/1133/planet-of-the-apes/episodes",
       "baselineEpisodeCount": 14,
       "currentEpisodeCount": 14,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -10739,13 +11281,23 @@
         "planet-classic-6-ep12",
         "planet-classic-6-ep13",
         "planet-classic-6-ep14"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "TVmaze 14 episode titles/dates, including Dec 6 1974 for The Liberator. Television Academy historical account of 13 aired remains reason to withhold disputed date.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.tvmaze.com/shows/42592/fast-furious-spy-racers/episodeguide",
       "baselineEpisodeCount": 3,
       "currentEpisodeCount": 3,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -10757,7 +11309,17 @@
         "fast-and-furious-spy5-ep3",
         "fast-and-furious-spy5-ep7",
         "fast-and-furious-spy6-ep10"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "TVmaze Anchors Away and The Takeover Aug 13 2021; Oil and Water Dec 17 2021; all 24m, differs from TV Guide 23m and other Apple 21m. Preserve source specificity.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     },
     {
       "url": "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodeguide",
@@ -10816,7 +11378,7 @@
       "url": "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodes",
       "baselineEpisodeCount": 0,
       "currentEpisodeCount": 8,
-      "status": "indexed_only",
+      "status": "limited_content",
       "note": "Indexed TVmaze list corroborates all eight season 3 titles and scheduled dates; not direct/live verification.",
       "httpStatus": null,
       "scope": "active",
@@ -10830,13 +11392,26 @@
         "percy-jackson-s3-ep6",
         "percy-jackson-s3-ep7",
         "percy-jackson-s3-ep8"
-      ]
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_only",
+        "method": "web direct stale snapshot; newer indexed result",
+        "observation": "TVmaze direct list only S1 and S2 (older snapshot); recent index shows S3 titles including finale. Official release schedule verified; missing S3E7/E8 runtimes remain withheld.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ],
+        "alternativeSources": [
+          "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer"
+        ]
+      }
     },
     {
       "url": "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes",
       "baselineEpisodeCount": 10,
-      "currentEpisodeCount": 10,
-      "status": "not_reviewed",
+      "currentEpisodeCount": 20,
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -10852,7 +11427,18 @@
         "monsterverse-monarch2-ep10"
       ],
       "currentEpisodeIds": [
+        "monsterverse-monarch1-ep1",
+        "monsterverse-monarch1-ep10",
+        "monsterverse-monarch1-ep2",
+        "monsterverse-monarch1-ep3",
+        "monsterverse-monarch1-ep4",
+        "monsterverse-monarch1-ep5",
+        "monsterverse-monarch1-ep6",
+        "monsterverse-monarch1-ep7",
+        "monsterverse-monarch1-ep8",
+        "monsterverse-monarch1-ep9",
         "monsterverse-monarch2-ep1",
+        "monsterverse-monarch2-ep10",
         "monsterverse-monarch2-ep2",
         "monsterverse-monarch2-ep3",
         "monsterverse-monarch2-ep4",
@@ -10860,42 +11446,50 @@
         "monsterverse-monarch2-ep6",
         "monsterverse-monarch2-ep7",
         "monsterverse-monarch2-ep8",
-        "monsterverse-monarch2-ep9",
-        "monsterverse-monarch2-ep10"
-      ]
+        "monsterverse-monarch2-ep9"
+      ],
+      "recoveryReview": {
+        "step": "12.14-F2.1-D",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct exact",
+        "observation": "TVmaze Monarch S2 all ten titles and Friday dates Feb 27–May 1 2026; S1 dates Nov 17,17,22; Dec 1,8,15,22,29; Jan 5,12. Distinguish Prime US-facing earlier dates; no runtime from list.",
+        "limitations": [
+          "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
     }
   ],
   "previousReconciliation": {
-    "step": "12.14-F2.1-B (partial: all target attempts; follow-up open)",
-    "catalogueCommit": "b819be311f7c12f744b3a84372de63517622c815",
+    "step": "12.14-F2.1-C (partial: official attempts complete; recovery pending)",
+    "catalogueCommit": "b5741b61bab2e95466c809f1efe8f10bcf6d9bf5",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 270,
+    "totalLedgerRecords": 271,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 9,
+    "newActiveUrls": 10,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 182,
-      "indexed_only": 4,
-      "requested_no_result": 5,
-      "indexed_direct_unavailable": 20,
-      "limited_content": 5,
-      "not_reviewed": 49,
-      "direct_unavailable": 5
+      "retrieved": 218,
+      "indexed_direct_unavailable": 21,
+      "limited_content": 7,
+      "not_reviewed": 19,
+      "direct_unavailable": 5,
+      "indexed_only": 1
     },
     "summaryScope": "baselineStatus is the historical disposition snapshot; currentStatus counts active URLs only; retiredStatus counts only sources no longer referenced; allRecordStatus counts the latest disposition of every ledger row.",
     "mappingScope": "Exact episode IDs, deduplicated per URL, derived from episode.source, episode.scheduleSource and merged episodeFacts[episode.id].sources using the pinned baseline and catalogue commits. Retired rows have no current episode IDs.",
     "unresolved": {
       "definition": "Active URLs with status other than retrieved; retrieved pages are not claim-level fact certification.",
-      "urlCount": 84,
-      "uniqueEpisodeCount": 253,
-      "priorityUrlCount": 80,
-      "priorityUniqueEpisodeCount": 251,
+      "urlCount": 49,
+      "uniqueEpisodeCount": 180,
+      "priorityUrlCount": 48,
+      "priorityUniqueEpisodeCount": 180,
       "priorityDefinition": "Unreviewed, missing retrieval results, direct unavailability and any limited content; indexed-only sources are a separate follow-up.",
       "byStatus": {
         "direct_unavailable": {
@@ -10903,24 +11497,20 @@
           "uniqueEpisodeCount": 41
         },
         "indexed_direct_unavailable": {
-          "urlCount": 20,
-          "uniqueEpisodeCount": 46
+          "urlCount": 21,
+          "uniqueEpisodeCount": 38
         },
         "indexed_only": {
-          "urlCount": 4,
-          "uniqueEpisodeCount": 10
+          "urlCount": 1,
+          "uniqueEpisodeCount": 8
         },
         "limited_content": {
-          "urlCount": 4,
-          "uniqueEpisodeCount": 28
+          "urlCount": 6,
+          "uniqueEpisodeCount": 40
         },
         "not_reviewed": {
-          "urlCount": 48,
-          "uniqueEpisodeCount": 195
-        },
-        "requested_no_result": {
-          "urlCount": 5,
-          "uniqueEpisodeCount": 26
+          "urlCount": 18,
+          "uniqueEpisodeCount": 96
         }
       },
       "episodeIds": [
@@ -10940,8 +11530,6 @@
         "dc-extended-universe-peace1-ep6",
         "dc-extended-universe-peace1-ep7",
         "dc-extended-universe-peace1-ep8",
-        "dcu-1-ep1",
-        "dcu-1-ep7",
         "dcu-3-ep1",
         "dcu-3-ep2",
         "dcu-3-ep3",
@@ -11004,34 +11592,7 @@
         "fast-and-furious-spy6-ep7",
         "fast-and-furious-spy6-ep8",
         "fast-and-furious-spy6-ep9",
-        "john-wick-continental-ep1",
-        "john-wick-continental-ep2",
-        "john-wick-continental-ep3",
         "jurassic-camp5-ep12",
-        "middle-earth-rings1-ep1",
-        "middle-earth-rings1-ep2",
-        "middle-earth-rings1-ep3",
-        "middle-earth-rings1-ep4",
-        "middle-earth-rings1-ep5",
-        "middle-earth-rings1-ep6",
-        "middle-earth-rings1-ep7",
-        "middle-earth-rings1-ep8",
-        "middle-earth-rings2-ep1",
-        "middle-earth-rings2-ep2",
-        "middle-earth-rings2-ep3",
-        "middle-earth-rings2-ep4",
-        "middle-earth-rings2-ep5",
-        "middle-earth-rings2-ep6",
-        "middle-earth-rings2-ep7",
-        "middle-earth-rings2-ep8",
-        "middle-earth-rings3-ep1",
-        "middle-earth-rings3-ep2",
-        "middle-earth-rings3-ep3",
-        "middle-earth-rings3-ep4",
-        "middle-earth-rings3-ep5",
-        "middle-earth-rings3-ep6",
-        "middle-earth-rings3-ep7",
-        "middle-earth-rings3-ep8",
         "monsterverse-monarch1-ep1",
         "monsterverse-monarch1-ep10",
         "monsterverse-monarch1-ep2",
@@ -11052,7 +11613,6 @@
         "monsterverse-monarch2-ep7",
         "monsterverse-monarch2-ep8",
         "monsterverse-monarch2-ep9",
-        "monsterverse-skull-ep1",
         "pacific-rim-4-ep1",
         "pacific-rim-4-ep2",
         "pacific-rim-4-ep5",
@@ -11106,14 +11666,6 @@
         "sonic-knuckles-ep4",
         "sonic-knuckles-ep5",
         "sonic-knuckles-ep6",
-        "sonic-prime-1-ep1",
-        "sonic-prime-1-ep2",
-        "sonic-prime-1-ep3",
-        "sonic-prime-1-ep4",
-        "sonic-prime-1-ep5",
-        "sonic-prime-1-ep6",
-        "sonic-prime-1-ep7",
-        "sonic-prime-1-ep8",
         "sonic-prime-2-ep8",
         "sonic-prime-3-ep1",
         "sonic-prime-3-ep2",
@@ -11122,47 +11674,12 @@
         "sonic-prime-3-ep5",
         "sonic-prime-3-ep6",
         "sonic-prime-3-ep7",
-        "star-wars-acolyte-ep1",
-        "star-wars-acolyte-ep2",
-        "star-wars-acolyte-ep3",
-        "star-wars-acolyte-ep4",
-        "star-wars-acolyte-ep5",
-        "star-wars-acolyte-ep6",
-        "star-wars-acolyte-ep7",
-        "star-wars-acolyte-ep8",
         "star-wars-ahsoka1-ep1",
         "star-wars-ahsoka1-ep2",
         "star-wars-ahsoka1-ep3",
         "star-wars-ahsoka1-ep4",
         "star-wars-ahsoka1-ep5",
         "star-wars-ahsoka1-ep6",
-        "star-wars-andor1-ep12",
-        "star-wars-andor1-ep9",
-        "star-wars-andor2-ep1",
-        "star-wars-andor2-ep12",
-        "star-wars-cw1-ep16",
-        "star-wars-cw2-ep16",
-        "star-wars-cw3-ep10",
-        "star-wars-mando1-ep1",
-        "star-wars-mando3-ep1",
-        "star-wars-obi-ep1",
-        "star-wars-obi-ep2",
-        "star-wars-obi-ep3",
-        "star-wars-obi-ep4",
-        "star-wars-obi-ep5",
-        "star-wars-obi-ep6",
-        "star-wars-tales-empire-ep1",
-        "star-wars-tales-empire-ep2",
-        "star-wars-tales-empire-ep3",
-        "star-wars-tales-empire-ep4",
-        "star-wars-tales-empire-ep5",
-        "star-wars-tales-empire-ep6",
-        "star-wars-tales-jedi-ep1",
-        "star-wars-tales-jedi-ep2",
-        "star-wars-tales-jedi-ep3",
-        "star-wars-tales-jedi-ep4",
-        "star-wars-tales-jedi-ep5",
-        "star-wars-tales-jedi-ep6",
         "star-wars-tales-underworld-ep1",
         "star-wars-tales-underworld-ep2",
         "star-wars-tales-underworld-ep3",
@@ -11180,12 +11697,12 @@
       ]
     },
     "validation": {
-      "method": "Offline reconstruction: all prior source mappings exact, new vendor URL eight IDs, historical baseline rows retained; CI/staging follow commit.",
+      "method": "Existing source mapping retained; checked affected IDs against prior ledger and added canonical link to seven mapped IDs; CI verifies full catalogue IDs and counts.",
       "allExistingUrlCountsMatched": true,
       "allExistingEpisodeIdsPreserved": true,
       "externalStatusUnchanged": false
     },
-    "catalogueCommitNote": "Pinned input; atomic change updates episodeFactUpdates and one corroboration URL.",
+    "catalogueCommitNote": "Pinned input; patch adds two summaries, two runtimes and one canonical URL, preserving earlier mappings.",
     "appleReview": {
       "targetAppleUrls": 111,
       "distinctEpisodes": 197,
@@ -11197,6 +11714,18 @@
       "runtimesAdded": 3,
       "runtimesCorrected": 2,
       "seasonDatesCorroborated": 8
+    },
+    "officialReview": {
+      "targetOfficialUrls": 40,
+      "distinctEpisodes": 142,
+      "retrieved": 35,
+      "limited": 2,
+      "indexedDirectUnavailable": 3,
+      "appleUnresolved": 21,
+      "newCorroborationUrls": 1,
+      "summariesAdded": 2,
+      "runtimesAdded": 2,
+      "datesAdded": 0
     }
   }
 }
