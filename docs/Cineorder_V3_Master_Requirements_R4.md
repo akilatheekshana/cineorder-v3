@@ -315,6 +315,14 @@ B5: 114 existing Rebels and Resistance episode records across six seasons manual
 
 ---
 
+## R4.22 — Phase 03 / Step 12.15B.6 selected Star Wars facts
+
+B5 build verified: commit `e0f85de45d1a479efe2479014f8de717ff5b8aeb`, build `0eecc7e4-18d4-4eac-b3bf-92f26cf27ae2`, stopped 2026-12-11T19:25:19.620Z, 108/108 tests passed, zero failed/skipped/cancelled, staging deployment version `0082f7c3-05ee-43dc-a90f-cac72e5f9e09`, 134.09 KiB gzip, 40 ms startup. B4 regression repair confirmed. No independent live browser acceptance.
+
+B6: directly retrieved TVmaze episode guides for The Mandalorian, Andor and The Bad Batch, manually reviewed existing 95 numbered episode records across eight seasons; updated 77 episodes with 28 short original editorial overviews, 69 individual listed runtimes and 36 missing reported dates (133 fields). Existing Apple/other source-specific durations and dates preserved even where values differ. Eight repeated Bad Batch S2 30-minute durations withheld (E1–6, E12, E14) as potential placeholders; other individually varying durations labelled TVmaze, edition not established. Andor S2 E9 60-minute duration is an individual variable listing; attempted Apple TV US comparison was inaccessible, no corroboration claimed. No further summaries for Bad Batch S2–3 in this batch. Expected totals 724/910 summaries, 675/910 runtimes, 754/910 dates; three new active source references, 306 active, 279 retrieved, 27 unresolved across same 100 episodes. All existing title/episode IDs, numbering, order, source-specific labels and progress storage preserved. Two new tests plus exact global coverage/ledger expectations; CI pending. No raw HTTP status, playback availability, commercial reuse approval, API integration or imported media. No production, DNS, old repository or paid service activation. Next: verify B6 build, then close remaining metadata gaps in other existing series and audit title descriptions. Manual browser acceptance remains deferred; commercial licensing and Phase 03 remain open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
