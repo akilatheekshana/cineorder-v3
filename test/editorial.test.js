@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {cloneChronology,episodes,episodesFor,episodeById,details,checked} from "../src/editorial.js";
+import {cloneChronology,episodes,episodesFor,episodeById,details,checked,cloneSource} from "../src/editorial.js";
 import {local,titles,renderRoute} from "../src/site.js";
 import worker from "../src/worker.js";
 test("episode IDs are stable unique children and never replace legacy titles",()=>{
@@ -18,7 +18,9 @@ test("Clone Wars official sequence covers all 133 episodes and film exactly once
 test("pilot metadata is source-labelled and missing fields remain explicit",()=>{
  assert.equal(details["star-wars-4"].runtime,136);assert.equal(checked,"2026-12-11");assert.equal(episodesFor("star-wars-obi").length,6);
  const h=renderRoute("/title/star-wars-4").html;assert.match(h,/1999-05-19/);assert.match(h,/136 min/);assert.match(h,/Selected fields source-checked/);assert.match(h,/data-watch="star-wars-4"/);
- assert.match(renderRoute("/title/star-wars-cw1").html,/Pending editorial review/);
+ assert.match(renderRoute("/title/jurassic-camp1").html,/Pending editorial review/);
+ assert.deepEqual(details["star-wars-cw1"].sources,[cloneSource]);
+ assert.match(renderRoute("/title/star-wars-cw1").html,/Unlisted facts/);
  assert.match(renderRoute("/title/star-wars-obi").html,/\/episode\/star-wars-obi-ep6/);
 });
 test("chronology and episode routes preserve parent IDs and expose separate episode controls",()=>{

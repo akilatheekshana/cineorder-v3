@@ -608,6 +608,7 @@ export const secondRemainingDetails={
   },
   "star-wars-cw7": {
     "sources": [
+      "https://www.starwars.com/news/star-wars-the-clone-wars-chronological-episodeorder",
       "https://www.starwars.com/news/star-wars-the-clone-wars-final-season"
     ],
     "date": "2020-02-21",
