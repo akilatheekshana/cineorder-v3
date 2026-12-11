@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {starWarsEpisodes,starWarsEpisodeFacts} from "../src/editorial-12-14-b.js";
-import {episodes,episodesFor,episodeFacts,cloneChronology} from "../src/editorial.js";
+import {episodes,episodesFor,episodeFactsThroughE2 as episodeFacts,cloneChronology} from "../src/editorial.js";
 import {titles,renderRoute,searchCatalogue} from "../src/site.js";
 import {customRows,orderGuides} from "../src/watch-orders.js";
 const counts={"star-wars-reb1":15,"star-wars-reb2":22,"star-wars-reb3":22,"star-wars-reb4":15,"star-wars-res1":21,"star-wars-res2":19,"star-wars-bad1":16,"star-wars-bad2":16,"star-wars-bad3":15,"star-wars-tales-jedi":6,"star-wars-tales-empire":6,"star-wars-tales-underworld":6,"star-wars-acolyte":8,"star-wars-skeleton":8,"star-wars-maul1":10};

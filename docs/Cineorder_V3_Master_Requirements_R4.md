@@ -513,6 +513,14 @@ E2 directly opened TVmaze and TV Guide Maul episode guides, matched existing epi
 
 ---
 
+## R4.46 — Phase 03 / Step 12.15E.3 split premiere runtimes
+
+E2 verified: Cloudflare build debfb29a-4480-4187-ba0c-0b73026ecca6 for 32967b2d13627af345e10f86aef9c0c227ae9128; 177/177 passed, zero failed/skipped, staging version f6d0c900-33d9-44ea-a329-7d6ef9a46c8e, 156.70 KiB gzip, 101 ms startup.
+
+E3 retrieved two Apple TV US Rebels individual pages (22/21 minutes) and Apple TV UK Resistance show page with split-specific 21/21-minute listings. Newer indexed UK excerpt lists 25/24 minutes; selected retrieved snapshot labelled with discrepancy, not definitive edition. Apple US Rebels pages list May 15 2015; do not treat as original 2014 broadcast; date gaps retained. Part 2 retrieved synopsis is generic and alternative split-specific pages inaccessible; no summary added. Return to Planet of the Apes TVmaze and TV Guide dates still disagree by title; TV Guide two 30-minute entries remain ambiguous; no historical dates added. Epguides, BCDB, IMDb and other comparative historical direct opens inaccessible. Four new runtime fields, three active retrieved source URLs; expected 361 active, 334 retrieved, 27 unresolved. Historical assertions scoped to E2; live coverage updated. Expected 907 summaries, 885 runtimes, 897 dates of 910; 41 remaining fields across nine parents. No new IDs, altered prior selected values, paid services, production, DNS, imported media or licensing claim. Two new tests, 179 expected; staging CI pending. Further source checks, final catalogue audit, rights and manual QA remain open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

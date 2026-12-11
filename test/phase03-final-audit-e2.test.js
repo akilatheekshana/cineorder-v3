@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {episodes,episodeFacts,episodeFactsThroughB13} from "../src/editorial.js";
+import {episodes,episodeFactsThroughE2 as episodeFacts,episodeFactsThroughB13} from "../src/editorial.js";
 import {maulE2} from "../src/editorial-12-15-e2.js";
 import {renderRoute} from "../src/site.js";
 const read=p=>JSON.parse(readFileSync(new URL("../docs/"+p,import.meta.url),"utf8"));

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {episodesFor,episodeFacts} from "../src/editorial.js";
+import {episodesFor,episodeFactsThroughE2 as episodeFacts} from "../src/editorial.js";
 import {resistanceB8} from "../src/editorial-12-15-b8.js";
 import {renderRoute} from "../src/site.js";
 test("B8 preserves Resistance split episode IDs and adds source-specific fields",()=>{

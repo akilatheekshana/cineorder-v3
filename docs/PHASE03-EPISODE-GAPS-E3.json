@@ -1,0 +1,114 @@
+{
+  "checkpoint": "12.15E.3",
+  "scope": "910 existing numbered episode records; field presence only, not proof of accuracy, release availability or licensing",
+  "episodes": 910,
+  "missing": {
+    "summary": 3,
+    "runtime": 25,
+    "date": 13
+  },
+  "totalMissing": 41,
+  "affectedParents": 9,
+  "groups": {
+    "fast-and-furious-spy2": {
+      "summary": [],
+      "runtime": [
+        "fast-and-furious-spy2-ep8"
+      ],
+      "date": []
+    },
+    "fast-and-furious-spy3": {
+      "summary": [],
+      "runtime": [
+        "fast-and-furious-spy3-ep8"
+      ],
+      "date": []
+    },
+    "fast-and-furious-spy4": {
+      "summary": [],
+      "runtime": [
+        "fast-and-furious-spy4-ep1"
+      ],
+      "date": []
+    },
+    "fast-and-furious-spy5": {
+      "summary": [],
+      "runtime": [
+        "fast-and-furious-spy5-ep3",
+        "fast-and-furious-spy5-ep7"
+      ],
+      "date": []
+    },
+    "fast-and-furious-spy6": {
+      "summary": [],
+      "runtime": [
+        "fast-and-furious-spy6-ep10"
+      ],
+      "date": []
+    },
+    "percy-jackson-s3": {
+      "summary": [
+        "percy-jackson-s3-ep7",
+        "percy-jackson-s3-ep8"
+      ],
+      "runtime": [
+        "percy-jackson-s3-ep7",
+        "percy-jackson-s3-ep8"
+      ],
+      "date": []
+    },
+    "planet-classic-6": {
+      "summary": [],
+      "runtime": [
+        "planet-classic-6-ep1",
+        "planet-classic-6-ep10",
+        "planet-classic-6-ep11",
+        "planet-classic-6-ep12",
+        "planet-classic-6-ep13",
+        "planet-classic-6-ep14",
+        "planet-classic-6-ep2",
+        "planet-classic-6-ep3",
+        "planet-classic-6-ep4",
+        "planet-classic-6-ep5",
+        "planet-classic-6-ep6",
+        "planet-classic-6-ep7",
+        "planet-classic-6-ep8",
+        "planet-classic-6-ep9"
+      ],
+      "date": [
+        "planet-classic-6-ep13"
+      ]
+    },
+    "planet-classic-7": {
+      "summary": [],
+      "runtime": [
+        "planet-classic-7-ep1",
+        "planet-classic-7-ep11",
+        "planet-classic-7-ep9"
+      ],
+      "date": [
+        "planet-classic-7-ep10",
+        "planet-classic-7-ep11",
+        "planet-classic-7-ep12",
+        "planet-classic-7-ep13",
+        "planet-classic-7-ep3",
+        "planet-classic-7-ep5",
+        "planet-classic-7-ep6",
+        "planet-classic-7-ep7",
+        "planet-classic-7-ep8",
+        "planet-classic-7-ep9"
+      ]
+    },
+    "star-wars-reb1": {
+      "summary": [
+        "star-wars-reb1-ep2"
+      ],
+      "runtime": [],
+      "date": [
+        "star-wars-reb1-ep1",
+        "star-wars-reb1-ep2"
+      ]
+    }
+  },
+  "policy": "Keep unsupported fields blank. Future batches may reduce this snapshot; compare current facts via script or coverage dashboard."
+}

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {episodesFor,episodeFacts} from "../src/editorial.js";
+import {episodesFor,episodeFactsThroughE2 as episodeFacts} from "../src/editorial.js";
 import {rebelsResistanceB5} from "../src/editorial-12-15-b5.js";
 import {renderRoute} from "../src/site.js";
 test("B5 retains the six stable Rebels and Resistance season sequences and adds exactly 106 reported dates",()=>{

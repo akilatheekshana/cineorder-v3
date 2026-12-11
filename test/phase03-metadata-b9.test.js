@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {episodesFor,episodeFacts} from "../src/editorial.js";
+import {episodesFor,episodeFactsThroughE2 as episodeFacts} from "../src/editorial.js";
 import {rebelsB9} from "../src/editorial-12-15-b9.js";
 import {renderRoute} from "../src/site.js";
 test("B9 preserves all Rebels numbering and adds the scoped source-specific fields",()=>{

@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 358,
+  "currentDistinctUrls": 361,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,7 +13,7 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 331,
+    "retrieved": 334,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
@@ -25,16 +25,16 @@
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 362,
+    "totalLedgerRecords": 365,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 101,
+    "newActiveUrls": 104,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 331,
+      "retrieved": 334,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -1021,6 +1021,38 @@
       "affectedParents": 10,
       "gapInventory": "docs/PHASE03-EPISODE-GAPS-E2.json",
       "exceptionRegister": "docs/PHASE03-EPISODE-EXCEPTIONS-E2.json"
+    },
+    "phase03E3": {
+      "previous": {
+        "currentDistinctUrls": 358,
+        "currentStatus": {
+          "retrieved": 331,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 362
+      },
+      "episodesUpdated": 4,
+      "added": {
+        "summaries": 0,
+        "runtimes": 4,
+        "dates": 0
+      },
+      "coverage": {
+        "summaries": 907,
+        "runtimes": 885,
+        "dates": 897
+      },
+      "newSourceUrls": [
+        "https://tv.apple.com/us/episode/spark-of-rebellion-part-1/umc.cmc.5g6yg5ccskcjxzvs0fkfpvavo?showId=umc.cmc.29znoughk8bnj2ud456pge0zu",
+        "https://tv.apple.com/us/episode/spark-of-rebellion-part-2/umc.cmc.18ht6pbks0oknhex66d4fd9hn?showId=umc.cmc.29znoughk8bnj2ud456pge0zu",
+        "https://tv.apple.com/gb/show/star-wars-resistance/umc.cmc.395bn3h2p28luigbpddyd79w6"
+      ],
+      "remainingFields": 41,
+      "affectedParents": 9,
+      "gapInventory": "docs/PHASE03-EPISODE-GAPS-E3.json",
+      "exceptionRegister": "docs/PHASE03-EPISODE-EXCEPTIONS-E3.json"
     }
   },
   "rows": [
@@ -17280,6 +17312,92 @@
         ],
         "limitations": [
           "No edition, playback, independent upstream provenance, raw HTTP status or commercial licensing claim."
+        ]
+      }
+    },
+    {
+      "url": "https://tv.apple.com/us/episode/spark-of-rebellion-part-1/umc.cmc.5g6yg5ccskcjxzvs0fkfpvavo?showId=umc.cmc.29znoughk8bnj2ud456pge0zu",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "star-wars-reb1-ep1"
+      ],
+      "review": {
+        "step": "12.15E.3",
+        "reviewed": "2026-12-12",
+        "method": "Direct Apple TV page inspected and numbered individual split-story listings matched",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-reb1-ep1"
+            ],
+            "observation": "Individual Apple TV US listing reports 22 minutes; its May 15, 2015 date is not treated as original broadcast."
+          }
+        ],
+        "limitations": [
+          "No edition equivalence, verified playback, raw HTTP status or commercial reuse approval."
+        ]
+      }
+    },
+    {
+      "url": "https://tv.apple.com/us/episode/spark-of-rebellion-part-2/umc.cmc.18ht6pbks0oknhex66d4fd9hn?showId=umc.cmc.29znoughk8bnj2ud456pge0zu",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "star-wars-reb1-ep2"
+      ],
+      "review": {
+        "step": "12.15E.3",
+        "reviewed": "2026-12-12",
+        "method": "Direct Apple TV page inspected and numbered individual split-story listings matched",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-reb1-ep2"
+            ],
+            "observation": "Individual Apple TV US listing reports 21 minutes; its May 15, 2015 date is not treated as original broadcast."
+          }
+        ],
+        "limitations": [
+          "No edition equivalence, verified playback, raw HTTP status or commercial reuse approval."
+        ]
+      }
+    },
+    {
+      "url": "https://tv.apple.com/gb/show/star-wars-resistance/umc.cmc.395bn3h2p28luigbpddyd79w6",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 2,
+      "currentEpisodeIds": [
+        "star-wars-res1-ep1",
+        "star-wars-res1-ep2"
+      ],
+      "review": {
+        "step": "12.15E.3",
+        "reviewed": "2026-12-12",
+        "method": "Direct Apple TV page inspected and numbered individual split-story listings matched",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-res1-ep1",
+              "star-wars-res1-ep2"
+            ],
+            "observation": "Retrieved UK show listing gives both parts 21 minutes; newer search index reports 25 and 24 minutes respectively, so edition/source snapshot differences are explicit."
+          }
+        ],
+        "limitations": [
+          "No edition equivalence, verified playback, raw HTTP status or commercial reuse approval."
         ]
       }
     }
