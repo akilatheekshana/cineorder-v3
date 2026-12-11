@@ -333,6 +333,14 @@ Engineering: replace shallow cross-batch spread with sequential fillMissingEpiso
 
 ---
 
+## R4.24 — Phase 03 / Step 12.15B.8 Resistance metadata
+
+B7 verified: commit `26146f469664a6121855b73eaedc2d1799832bbf`, build `ae9b66fb-9b33-4339-adaf-6117b1b523f5`, logs confirm 112/112 tests passed, zero failed/cancelled/skipped and successful staging deployment version `6082ed6e-d6cb-4b11-85c5-e07cc6fbb950`, 136.86 KiB gzip, 42 ms Worker startup. No independent browser acceptance.
+
+B8: inspected all 40 existing Resistance records; 39 updated, adding 34 brief original editorial overviews and 38 individually listed durations. Season 1 E3–21: TV Guide single-story listings, 22 minutes each; combined 45-minute premiere not split. Season 2: TheTVDB Disney+ order individually lists all 19 episodes at 25–27 minutes; TV Guide alternative 22-minute durations E1–17 and combined 43-minute finale explicitly distinguished. Separate finale parts 26 and 27 minutes supported by TheTVDB; official StarWars.com individual finale guides support summaries. All 40 summaries and dates, 38 runtimes expected. S1 premiere E1–2 durations withheld: split Apple TV listing indexed but directly inaccessible, as was TheTVDB S1 alternate listing; Disney+ direct page restricted. TV Guide dates for Triple Dark and Fuel for the Fire conflict with previously selected TVmaze-labelled dates; no dates changed; discrepancies noted. Five new active retrieved references, 318 active / 291 retrieved / 27 unresolved across the existing 100 episodes. Additional comparison-only access failures documented separately, not counted as active catalogue sources. Expected coverage 782 summaries, 721 runtimes, 754 dates of 910. Sequential additive merge retained; historical B5 runtime assertions scoped to original data while unknown combined premiere and Rebels durations remain tested. Two new tests, 114 total expected; CI and deployment pending. No raw HTTP status, playback, commercial licensing claim or imported media. No changes to episode/title IDs, chronology, progress schema, DNS, production, old repo or paid services. Next: verify B8, prioritize Rebels and remaining metadata, then title-description audit. Manual QA deferred. Phase 03 remains open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
