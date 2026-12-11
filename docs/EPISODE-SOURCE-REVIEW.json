@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 349,
+  "currentDistinctUrls": 356,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,28 +13,28 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 322,
+    "retrieved": 329,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.; 12.15B.8: 40 Resistance records reviewed; 34 original short summaries, 38 individually listed durations; two premiere runtimes withheld.; 12.15B.9: Rebels 74 records reviewed, 72 updated with 59 original summaries, 72 source-specific runtimes and six reported Disney XD broadcast dates.; 12.15B.10: Jurassic 88 numbered records reviewed, 73 updated, 126 added fields; global remaining-field inventory.; 12.15B.11: 86 records enriched with 98 previously missing fields; 13 directly opened references.; 12.15B.12: 36 records updated with 38 missing fields; 3 new references and existing source mappings expanded.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.; 12.15B.8: 40 Resistance records reviewed; 34 original short summaries, 38 individually listed durations; two premiere runtimes withheld.; 12.15B.9: Rebels 74 records reviewed, 72 updated with 59 original summaries, 72 source-specific runtimes and six reported Disney XD broadcast dates.; 12.15B.10: Jurassic 88 numbered records reviewed, 73 updated, 126 added fields; global remaining-field inventory.; 12.15B.11: 86 records enriched with 98 previously missing fields; 13 directly opened references.; 12.15B.12: 36 records updated with 38 missing fields; 3 new references and existing source mappings expanded.; 12.15B.13: 16 existing records, 19 fields, 7 new source mappings; 55 unresolved fields registered.",
   "reconciliation": {
-    "step": "12.15B.12 (selected historical and animation evidence; CI pending)",
+    "step": "12.15B.13 (selected final priority fields and exception inventory; CI pending)",
     "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 353,
+    "totalLedgerRecords": 360,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 92,
+    "newActiveUrls": 99,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 322,
+      "retrieved": 329,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -953,6 +953,43 @@
       "affectedParents": 17,
       "gapInventory": "docs/PHASE03-EPISODE-GAPS-B12.json",
       "limitations": "Spy Racers TVmaze uniform 24-minute runtime values not used to resolve prior disputed duration gaps. Classic live-action Apes TV Guide 60-minute slots withheld; The Liberator date disputed, retained blank. Animated Apes TV Guide 24-minute title-matched values selected for 10 records, premiere previously disputed and two 30-minute slots withheld. Only Tunnel of Fear date matched between TV Guide and epguides; other disputed dates withheld. No DVD renumbering. epguides comparison limited to factual date, not copied guide."
+    },
+    "phase03B13": {
+      "previous": {
+        "currentDistinctUrls": 349,
+        "currentStatus": {
+          "retrieved": 322,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 353
+      },
+      "episodesUpdated": 16,
+      "added": {
+        "summaries": 3,
+        "runtimes": 11,
+        "dates": 5
+      },
+      "coverage": {
+        "summaries": 901,
+        "runtimes": 877,
+        "dates": 897
+      },
+      "newSourceUrls": [
+        "https://www.tvguide.com/tvshows/alien-earth/episodes-season-1/1060524247/",
+        "https://www.tvguide.com/tvshows/the-penguin/episodes-season-1/1060471628/",
+        "https://www.tvmaze.com/shows/60920/the-penguin/episodeguide",
+        "https://www.tvguide.com/tvshows/peacemaker/episodes-season-2/1030870331/",
+        "https://thetvdb.com/series/peacemaker-2021/seasons/official/2",
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars:_The_Clone_Wars_episodes",
+        "https://www.tvmaze.com/shows/563/star-wars-the-clone-wars/episodeguide"
+      ],
+      "remainingFields": 55,
+      "affectedParents": 11,
+      "gapInventory": "docs/PHASE03-EPISODE-GAPS-B13.json",
+      "exceptionRegister": "docs/PHASE03-EPISODE-EXCEPTIONS-B13.json",
+      "limitations": "Direct TV Guide, TheTVDB, TVmaze and Wikipedia snapshots; runtimes source-labelled and edition not established. Five Clone Wars dates selected from additional evidence; differing dates retained in ledger. Senate Murders US March 19, earlier Canada March 12 and UK March 13. Remaining exceptions inherited from documented reviews; not all sources freshly reopened. Commercial licensing and factual quality review pending."
     }
   },
   "rows": [
@@ -16894,6 +16931,248 @@
         ],
         "limitations": [
           "No raw HTTP status, verified playback duration, commercial reuse approval, API integration or media import."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/alien-earth/episodes-season-1/1060524247/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 2,
+      "currentEpisodeIds": [
+        "alien-8-ep7",
+        "alien-8-ep8"
+      ],
+      "review": {
+        "step": "12.15B.13",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing or reference table inspected; title and episode number aligned",
+        "observations": [
+          {
+            "episodeIds": [
+              "alien-8-ep7",
+              "alien-8-ep8"
+            ],
+            "observation": "TV Guide individual entries: E7 44, E8 47 minutes. Apple US E7 indexed at 44 but direct open failed; not claimed as directly retrieved."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status, verified playback or commercial reuse approval. No API or media imported. Dates are reported, not worldwide earliest-release claims."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/the-penguin/episodes-season-1/1060471628/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 2,
+      "currentEpisodeIds": [
+        "the-batman-2-ep7",
+        "the-batman-2-ep8"
+      ],
+      "review": {
+        "step": "12.15B.13",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing or reference table inspected; title and episode number aligned",
+        "observations": [
+          {
+            "episodeIds": [
+              "the-batman-2-ep7",
+              "the-batman-2-ep8"
+            ],
+            "observation": "TV Guide E7 46 and E8 68 selected; plot premises reviewed."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status, verified playback or commercial reuse approval. No API or media imported. Dates are reported, not worldwide earliest-release claims."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/60920/the-penguin/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 2,
+      "currentEpisodeIds": [
+        "the-batman-2-ep7",
+        "the-batman-2-ep8"
+      ],
+      "review": {
+        "step": "12.15B.13",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing or reference table inspected; title and episode number aligned",
+        "observations": [
+          {
+            "episodeIds": [
+              "the-batman-2-ep7",
+              "the-batman-2-ep8"
+            ],
+            "observation": "TVmaze E7 60, E8 72 minute slots differ from TV Guide 46 and 68. Plot premises reviewed."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status, verified playback or commercial reuse approval. No API or media imported. Dates are reported, not worldwide earliest-release claims."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/peacemaker/episodes-season-2/1030870331/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 7,
+      "currentEpisodeIds": [
+        "dcu-3-ep1",
+        "dcu-3-ep2",
+        "dcu-3-ep3",
+        "dcu-3-ep4",
+        "dcu-3-ep5",
+        "dcu-3-ep6",
+        "dcu-3-ep7"
+      ],
+      "review": {
+        "step": "12.15B.13",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing or reference table inspected; title and episode number aligned",
+        "observations": [
+          {
+            "episodeIds": [
+              "dcu-3-ep1",
+              "dcu-3-ep2",
+              "dcu-3-ep3",
+              "dcu-3-ep4",
+              "dcu-3-ep5",
+              "dcu-3-ep6",
+              "dcu-3-ep7"
+            ],
+            "observation": "TV Guide E1–7 44,48,38,39,37,36,33 minutes; TheTVDB 45,48,38,38,37,34,33. TV Guide selected; differences labelled."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status, verified playback or commercial reuse approval. No API or media imported. Dates are reported, not worldwide earliest-release claims."
+        ]
+      }
+    },
+    {
+      "url": "https://thetvdb.com/series/peacemaker-2021/seasons/official/2",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 7,
+      "currentEpisodeIds": [
+        "dcu-3-ep1",
+        "dcu-3-ep2",
+        "dcu-3-ep3",
+        "dcu-3-ep4",
+        "dcu-3-ep5",
+        "dcu-3-ep6",
+        "dcu-3-ep7"
+      ],
+      "review": {
+        "step": "12.15B.13",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing or reference table inspected; title and episode number aligned",
+        "observations": [
+          {
+            "episodeIds": [
+              "dcu-3-ep1",
+              "dcu-3-ep2",
+              "dcu-3-ep3",
+              "dcu-3-ep4",
+              "dcu-3-ep5",
+              "dcu-3-ep6",
+              "dcu-3-ep7"
+            ],
+            "observation": "TV Guide E1–7 44,48,38,39,37,36,33 minutes; TheTVDB 45,48,38,38,37,34,33. TV Guide selected; differences labelled."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status, verified playback or commercial reuse approval. No API or media imported. Dates are reported, not worldwide earliest-release claims."
+        ]
+      }
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_Star_Wars:_The_Clone_Wars_episodes",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 5,
+      "currentEpisodeIds": [
+        "star-wars-cw2-ep15",
+        "star-wars-cw2-ep4",
+        "star-wars-cw3-ep18",
+        "star-wars-cw5-ep10",
+        "star-wars-cw5-ep9"
+      ],
+      "review": {
+        "step": "12.15B.13",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing or reference table inspected; title and episode number aligned",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-cw2-ep15",
+              "star-wars-cw2-ep4",
+              "star-wars-cw3-ep18",
+              "star-wars-cw5-ep10",
+              "star-wars-cw5-ep9"
+            ],
+            "observation": "Five previously disputed dates assessed; S2 E4 2009-10-16, E15 US 2010-03-19, S3 E18 2011-02-18 agree across TVmaze/Wikipedia; Wikipedia reports S5 E9 2012-11-24 and E10 2012-12-01, TVmaze reports 2012-11-23 and 2012-11-25. US dates selected, discrepancies retained."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status, verified playback or commercial reuse approval. No API or media imported. Dates are reported, not worldwide earliest-release claims."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/563/star-wars-the-clone-wars/episodeguide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 5,
+      "currentEpisodeIds": [
+        "star-wars-cw2-ep15",
+        "star-wars-cw2-ep4",
+        "star-wars-cw3-ep18",
+        "star-wars-cw5-ep10",
+        "star-wars-cw5-ep9"
+      ],
+      "review": {
+        "step": "12.15B.13",
+        "reviewed": "2026-12-12",
+        "method": "Direct public episode listing or reference table inspected; title and episode number aligned",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-cw2-ep15",
+              "star-wars-cw2-ep4",
+              "star-wars-cw3-ep18",
+              "star-wars-cw5-ep10",
+              "star-wars-cw5-ep9"
+            ],
+            "observation": "Five previously disputed dates assessed; S2 E4 2009-10-16, E15 US 2010-03-19, S3 E18 2011-02-18 agree across TVmaze/Wikipedia; Wikipedia reports S5 E9 2012-11-24 and E10 2012-12-01, TVmaze reports 2012-11-23 and 2012-11-25. US dates selected, discrepancies retained."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status, verified playback or commercial reuse approval. No API or media imported. Dates are reported, not worldwide earliest-release claims."
         ]
       }
     }
