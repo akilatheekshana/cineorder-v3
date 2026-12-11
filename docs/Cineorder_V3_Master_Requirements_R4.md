@@ -395,6 +395,12 @@ Source issue: the X-Men studio page has the correct 2000 metadata but describes 
 
 ---
 
+## R4.31 — C1 regression repair
+
+Cloudflare build a36dae70-06f9-4d47-b3b3-5c82f71ccc8c for e39e3dbd96d9a798dfd952af54d64c74faebcc8a failed with 122/125 passing. Three assertions were incompatible with additive enrichment: reference equality of historical metadata objects and a historical missing summary assertion. Updated tests to verify every original field by deep equality and preserve every original source URL, while retaining the historical missing-summary assertion against the original batch and requiring the new Deadpool 2 summary. No test removed, no catalogue or runtime code changed. Rechecked Apple listings for Deadpool 2 and The Conjuring: The Devil Made Me Do It; both support C1 summaries. Repair build pending. C2 enrichment deferred until green CI. No production changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
