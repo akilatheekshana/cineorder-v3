@@ -547,7 +547,7 @@ export const defendersEpisodes=[
     "number": 1,
     "label": "Episode 1",
     "name": "3 AM",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-7-ep2",
@@ -556,7 +556,7 @@ export const defendersEpisodes=[
     "number": 2,
     "label": "Episode 2",
     "name": "Two Dead Men",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-7-ep3",
@@ -565,7 +565,7 @@ export const defendersEpisodes=[
     "number": 3,
     "label": "Episode 3",
     "name": "Kandahar",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-7-ep4",
@@ -574,7 +574,7 @@ export const defendersEpisodes=[
     "number": 4,
     "label": "Episode 4",
     "name": "Resupply",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-7-ep5",
@@ -583,7 +583,7 @@ export const defendersEpisodes=[
     "number": 5,
     "label": "Episode 5",
     "name": "Gunner",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-7-ep6",
@@ -592,7 +592,7 @@ export const defendersEpisodes=[
     "number": 6,
     "label": "Episode 6",
     "name": "The Judas Goat",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-7-ep7",
@@ -601,7 +601,7 @@ export const defendersEpisodes=[
     "number": 7,
     "label": "Episode 7",
     "name": "Crosshairs",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-7-ep8",
@@ -610,7 +610,7 @@ export const defendersEpisodes=[
     "number": 8,
     "label": "Episode 8",
     "name": "Cold Steel",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-7-ep9",
@@ -619,7 +619,7 @@ export const defendersEpisodes=[
     "number": 9,
     "label": "Episode 9",
     "name": "Front Toward Enemy",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-7-ep10",
@@ -628,7 +628,7 @@ export const defendersEpisodes=[
     "number": 10,
     "label": "Episode 10",
     "name": "Virtue of the Vicious",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-7-ep11",
@@ -637,7 +637,7 @@ export const defendersEpisodes=[
     "number": 11,
     "label": "Episode 11",
     "name": "Danger Close",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-7-ep12",
@@ -646,7 +646,7 @@ export const defendersEpisodes=[
     "number": 12,
     "label": "Episode 12",
     "name": "Home",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-7-ep13",
@@ -655,7 +655,7 @@ export const defendersEpisodes=[
     "number": 13,
     "label": "Episode 13",
     "name": "Memento Mori",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-8-ep1",
@@ -1105,7 +1105,7 @@ export const defendersEpisodes=[
     "number": 1,
     "label": "Episode 1",
     "name": "Roadhouse Blues",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-12-ep2",
@@ -1114,7 +1114,7 @@ export const defendersEpisodes=[
     "number": 2,
     "label": "Episode 2",
     "name": "Fight Or Flight",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-12-ep3",
@@ -1123,7 +1123,7 @@ export const defendersEpisodes=[
     "number": 3,
     "label": "Episode 3",
     "name": "Trouble The Water",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-12-ep4",
@@ -1132,7 +1132,7 @@ export const defendersEpisodes=[
     "number": 4,
     "label": "Episode 4",
     "name": "Scar Tissue",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-12-ep5",
@@ -1141,7 +1141,7 @@ export const defendersEpisodes=[
     "number": 5,
     "label": "Episode 5",
     "name": "One-Eyed Jacks",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-12-ep6",
@@ -1150,7 +1150,7 @@ export const defendersEpisodes=[
     "number": 6,
     "label": "Episode 6",
     "name": "Nakazat",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-12-ep7",
@@ -1159,7 +1159,7 @@ export const defendersEpisodes=[
     "number": 7,
     "label": "Episode 7",
     "name": "One Bad Day",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-12-ep8",
@@ -1168,7 +1168,7 @@ export const defendersEpisodes=[
     "number": 8,
     "label": "Episode 8",
     "name": "My Brother's Keeper",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-12-ep9",
@@ -1177,7 +1177,7 @@ export const defendersEpisodes=[
     "number": 9,
     "label": "Episode 9",
     "name": "Flustercluck",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-12-ep10",
@@ -1186,7 +1186,7 @@ export const defendersEpisodes=[
     "number": 10,
     "label": "Episode 10",
     "name": "The Hearts of Men",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-12-ep11",
@@ -1195,7 +1195,7 @@ export const defendersEpisodes=[
     "number": 11,
     "label": "Episode 11",
     "name": "The Abyss",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-12-ep12",
@@ -1204,7 +1204,7 @@ export const defendersEpisodes=[
     "number": 12,
     "label": "Episode 12",
     "name": "Collision Course",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-12-ep13",
@@ -1213,7 +1213,7 @@ export const defendersEpisodes=[
     "number": 13,
     "label": "Episode 13",
     "name": "The Whirlwind",
-    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+    "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
   },
   {
     "id": "defenders-13-ep1",
@@ -1776,80 +1776,80 @@ export const defendersEpisodeFacts={
     "date": "2017-11-17",
     "dateLabel": "Release date (Apple TV UK listing)",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632",
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991",
       "https://tv.apple.com/gb/episode/3-am/umc.cmc.2p5ayhe5p1sksn9m7y2mhgb7f?showId=umc.cmc.js4i73kjg5z4wp6pksqm2eky"
     ]
   },
   "defenders-7-ep2": {
     "summary": "A stranger discovers Frank's secret.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-7-ep3": {
     "summary": "Frank remembers his military past.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-7-ep4": {
     "summary": "Frank and Micro investigate an operation together.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-7-ep5": {
     "summary": "A former comrade may have answers.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-7-ep6": {
     "summary": "Frank encounters people he trusts.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-7-ep7": {
     "summary": "Another conspirator comes into Frank's sights.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-7-ep8": {
     "summary": "Russo's divided loyalties have consequences.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-7-ep9": {
     "summary": "Frank's intervention exposes his survival.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-7-ep10": {
     "summary": "Karen is endangered amid the conflict.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-7-ep11": {
     "summary": "The conspiracy threatens Micro's family.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-7-ep12": {
     "summary": "The struggle against Rawlins and Russo intensifies.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-7-ep13": {
     "summary": "Frank attempts to bring the conflict to an end.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-8-ep1": {
@@ -2168,80 +2168,80 @@ export const defendersEpisodeFacts={
     "date": "2019-01-18",
     "dateLabel": "Release date (Apple TV Canada listing)",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632",
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991",
       "https://tv.apple.com/ca/episode/roadhouse-blues/umc.cmc.64baa93g8h3m5mc4ptv6urngp?showId=umc.cmc.js4i73kjg5z4wp6pksqm2eky"
     ]
   },
   "defenders-12-ep2": {
     "summary": "Frank and Amy flee their pursuers.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-12-ep3": {
     "summary": "The pair end up in custody.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-12-ep4": {
     "summary": "Amy reveals more about her circumstances.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-12-ep5": {
     "summary": "Frank anticipates an ambush; Madani confides.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-12-ep6": {
     "summary": "New evidence suggests a larger scheme.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-12-ep7": {
     "summary": "Russo's team moves ahead with its plans.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-12-ep8": {
     "summary": "Russo struggles with disturbing recollections.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-12-ep9": {
     "summary": "A reward draws adversaries toward Frank.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-12-ep10": {
     "summary": "Frank prepares to enter Russo's stronghold.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-12-ep11": {
     "summary": "Amy attempts to safeguard an injured Frank.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-12-ep12": {
     "summary": "Russo takes action while Madani confesses.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-12-ep13": {
     "summary": "The remaining conflicts converge.",
     "sources": [
-      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991?msockid=23b7d594bfe7670920a8c3e6bed16632"
+      "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991"
     ]
   },
   "defenders-13-ep1": {

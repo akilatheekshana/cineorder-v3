@@ -78,3 +78,6 @@ Baseline 2d59b04 / 8bffaf2d: 83 native tests passed. Added 113 episode reference
 
 ## Step 12.14-F1 — comprehensive structural audit and targeted corrections
 85-test baseline 8eac01c. All 910 identities, 83 seasons and 328 titles retained. Added repeatable offline audit and two regression tests. See EPISODE-METADATA-AUDIT.md. Native CI and staging verification pending; external field and URL verification not complete.
+
+## Step 12.14-F2 — external source review tranche
+All 261 baseline distinct URLs inventoried, partial direct/indexed content checks and targeted replacements/additions; 265 current URLs. Full source verification remains open. See EPISODE-METADATA-AUDIT.md and EPISODE-SOURCE-REVIEW.json. Three regression tests and opt-in HTTP diagnostics added; CI and deploy pending.

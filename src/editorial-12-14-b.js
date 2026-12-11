@@ -1033,7 +1033,7 @@ export const starWarsEpisodes=[
     "number": 1,
     "label": "Episode 1",
     "name": "Aftermath",
-    "source": "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94"
+    "source": "https://www.starwars.com/series/the-bad-batch/aftermath-episode-guide"
   },
   {
     "id": "star-wars-bad1-ep2",
@@ -1042,7 +1042,7 @@ export const starWarsEpisodes=[
     "number": 2,
     "label": "Episode 2",
     "name": "Cut and Run",
-    "source": "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94"
+    "source": "https://www.starwars.com/series/the-bad-batch/cut-and-run-episode-guide"
   },
   {
     "id": "star-wars-bad1-ep3",
@@ -1973,8 +1973,12 @@ export const starWarsEpisodeFacts={
     "runtimeLabel": "Runtime (Apple TV US listing)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://tv.apple.com/us/show/star-wars-the-bad-batch/umc.cmc.jzpcwzmyd6h9eaadrakph6ta"
-    ]
+      "https://tv.apple.com/us/show/star-wars-the-bad-batch/umc.cmc.jzpcwzmyd6h9eaadrakph6ta",
+      "https://www.starwars.com/series/the-bad-batch/aftermath-episode-guide",
+      "https://www.starwars.com/news/star-wars-the-bad-batch-is-here"
+    ],
+    "date": "2021-05-04",
+    "dateLabel": "Release date (Lucasfilm premiere announcement)"
   },
   "star-wars-bad1-ep2": {
     "summary": "The squad looks for help from a former acquaintance.",
@@ -1982,8 +1986,12 @@ export const starWarsEpisodeFacts={
     "runtimeLabel": "Runtime (Apple TV US listing)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://tv.apple.com/us/show/star-wars-the-bad-batch/umc.cmc.jzpcwzmyd6h9eaadrakph6ta"
-    ]
+      "https://tv.apple.com/us/show/star-wars-the-bad-batch/umc.cmc.jzpcwzmyd6h9eaadrakph6ta",
+      "https://www.starwars.com/series/the-bad-batch/cut-and-run-episode-guide",
+      "https://www.starwars.com/news/star-wars-the-bad-batch-is-here"
+    ],
+    "date": "2021-05-07",
+    "dateLabel": "Release date (Lucasfilm premiere announcement)"
   },
   "star-wars-bad1-ep3": {
     "summary": "A stranded squad must cope with a hostile moon.",
@@ -2167,7 +2175,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep2": {
@@ -2175,7 +2184,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep3": {
@@ -2184,7 +2194,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep4": {
@@ -2192,7 +2203,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep5": {
@@ -2200,7 +2212,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep6": {
@@ -2208,7 +2221,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep7": {
@@ -2216,7 +2230,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep8": {
@@ -2224,7 +2239,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep9": {
@@ -2232,7 +2248,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep10": {
@@ -2241,7 +2258,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep11": {
@@ -2249,7 +2267,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep12": {
@@ -2257,7 +2276,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep13": {
@@ -2265,7 +2285,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep14": {
@@ -2273,7 +2294,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-bad3-ep15": {
@@ -2282,7 +2304,8 @@ export const starWarsEpisodeFacts={
     "dateLabel": "Announced release date (Lucasfilm/Disney+ schedule)",
     "sources": [
       "https://www.disneyplus.com/browse/entity-c93113fb-94ec-43b6-9d38-308825f7cd94",
-      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster"
+      "https://press.disneyplus.com/news/disney-plus-unveils-star-wars-the-bad-batch-season-2-trailer-and-teaser-poster",
+      "https://www.starwars.com/news/the-bad-batch-season-3-trailer"
     ]
   },
   "star-wars-tales-jedi-ep1": {

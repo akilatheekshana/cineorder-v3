@@ -1,0 +1,6 @@
+import {episodes,episodeFacts} from "../src/editorial.js";
+import {collectSources,probeUrl} from "./episode-source-check.js";
+import {readFile} from "node:fs/promises";
+const ledger=JSON.parse(await readFile(new URL("../docs/EPISODE-SOURCE-REVIEW.json",import.meta.url),"utf8")),known=new Map(ledger.rows.map(r=>[r.url,r]));const rows=collectSources(episodes,episodeFacts).map(r=>({...r,review:known.get(r.url)||{status:"not_reviewed",httpStatus:null}}));
+if(process.argv.includes("--http")){const hosts=new Map();for(const row of rows){const host=new URL(row.url).hostname;if(!hosts.has(host))hosts.set(host,[]);hosts.get(host).push(row);}const queue=[...hosts.values()];await Promise.all(Array.from({length:4},async()=>{while(queue.length){const group=queue.shift();for(const row of group){row.live=await probeUrl(row.url);await new Promise(r=>setTimeout(r,250));}}}));}
+console.log(JSON.stringify({generatedAt:new Date().toISOString(),distinctUrls:rows.length,mode:process.argv.includes("--http")?"opt_in_http":"offline_inventory",warning:"HTTP success does not establish content relevance or fact accuracy; cross-origin redirects require human review. No live HTTP is implied by stored research evidence.",rows},null,2));

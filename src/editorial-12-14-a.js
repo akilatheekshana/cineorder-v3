@@ -151,7 +151,7 @@ export const newEpisodes=[
     "number": 1,
     "label": "Chapter 17",
     "name": "The Apostate",
-    "source": "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+    "source": "https://www.starwars.com/news/tag/mando-download"
   },
   {
     "id": "star-wars-mando3-ep2",
@@ -160,7 +160,7 @@ export const newEpisodes=[
     "number": 2,
     "label": "Chapter 18",
     "name": "The Mines of Mandalore",
-    "source": "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+    "source": "https://www.starwars.com/news/tag/mando-download"
   },
   {
     "id": "star-wars-mando3-ep3",
@@ -169,7 +169,7 @@ export const newEpisodes=[
     "number": 3,
     "label": "Chapter 19",
     "name": "The Convert",
-    "source": "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+    "source": "https://www.starwars.com/news/tag/mando-download"
   },
   {
     "id": "star-wars-mando3-ep4",
@@ -178,7 +178,7 @@ export const newEpisodes=[
     "number": 4,
     "label": "Chapter 20",
     "name": "The Foundling",
-    "source": "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+    "source": "https://www.starwars.com/news/tag/mando-download"
   },
   {
     "id": "star-wars-mando3-ep5",
@@ -187,7 +187,7 @@ export const newEpisodes=[
     "number": 5,
     "label": "Chapter 21",
     "name": "The Pirate",
-    "source": "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+    "source": "https://www.starwars.com/news/tag/mando-download"
   },
   {
     "id": "star-wars-mando3-ep6",
@@ -196,7 +196,7 @@ export const newEpisodes=[
     "number": 6,
     "label": "Chapter 22",
     "name": "Guns for Hire",
-    "source": "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+    "source": "https://www.starwars.com/news/tag/mando-download"
   },
   {
     "id": "star-wars-mando3-ep7",
@@ -205,7 +205,7 @@ export const newEpisodes=[
     "number": 7,
     "label": "Chapter 23",
     "name": "The Spies",
-    "source": "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+    "source": "https://www.starwars.com/news/tag/mando-download"
   },
   {
     "id": "star-wars-mando3-ep8",
@@ -214,7 +214,7 @@ export const newEpisodes=[
     "number": 8,
     "label": "Chapter 24",
     "name": "The Return",
-    "source": "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+    "source": "https://www.starwars.com/news/tag/mando-download"
   },
   {
     "id": "star-wars-boba-ep1",
@@ -676,44 +676,44 @@ export const newEpisodeFacts={
     "date": "2023-03-01",
     "dateLabel": "Announced US release date (Disney/Lucasfilm schedule)",
     "sources": [
-      "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights",
-      "https://www.starwars.com/news/mando-download-chapter-17-the-apostate"
+      "https://www.starwars.com/news/mando-download-chapter-17-the-apostate",
+      "https://www.starwars.com/news/tag/mando-download"
     ]
   },
   "star-wars-mando3-ep3": {
     "summary": "Former Imperial personnel attempt to rebuild their lives on Coruscant.",
     "sources": [
-      "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+      "https://www.starwars.com/news/tag/mando-download"
     ]
   },
   "star-wars-mando3-ep4": {
     "summary": "A rescue mission prompts Grogu to recall his past.",
     "sources": [
-      "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+      "https://www.starwars.com/news/tag/mando-download"
     ]
   },
   "star-wars-mando3-ep5": {
     "summary": "Gorian Shard renews his campaign against the settlement.",
     "sources": [
-      "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+      "https://www.starwars.com/news/tag/mando-download"
     ]
   },
   "star-wars-mando3-ep6": {
     "summary": "Din and Bo-Katan investigate a disturbance involving droids.",
     "sources": [
-      "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+      "https://www.starwars.com/news/tag/mando-download"
     ]
   },
   "star-wars-mando3-ep7": {
     "summary": "Competing forces prepare for control of Mandalore.",
     "sources": [
-      "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+      "https://www.starwars.com/news/tag/mando-download"
     ]
   },
   "star-wars-mando3-ep8": {
     "summary": "Din and Bo-Katan confront Gideon's forces.",
     "sources": [
-      "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights"
+      "https://www.starwars.com/news/tag/mando-download"
     ]
   },
   "star-wars-boba-ep1": {
@@ -1065,6 +1065,11 @@ export const newEpisodeFacts={
     "sources": [
       "https://www.starwars.com/series/andor/season-2-episode-12-episode-guide",
       "https://press.disneyplus.com/news/next-on-disney-plus-may-2025"
+    ]
+  },
+  "star-wars-mando3-ep2": {
+    "sources": [
+      "https://www.starwars.com/news/tag/mando-download"
     ]
   }
 };

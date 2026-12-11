@@ -20,35 +20,43 @@ export const episodeIdentityUpdates={
   },
   "percy-jackson-s3-ep1": {
     "name": "My Rescue Operation Goes Very Wrong",
-    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/"
+    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
+    "scheduleSource": "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer"
   },
   "percy-jackson-s3-ep2": {
     "name": "An Old Dead Friend Comes to Visit",
-    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/"
+    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
+    "scheduleSource": "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer"
   },
   "percy-jackson-s3-ep3": {
     "name": "I Learn How to Grow Zombies",
-    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/"
+    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
+    "scheduleSource": "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer"
   },
   "percy-jackson-s3-ep4": {
     "name": "We Visit the Junkyard of the Gods",
-    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/"
+    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
+    "scheduleSource": "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer"
   },
   "percy-jackson-s3-ep5": {
     "name": "I Have a Dam Problem",
-    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/"
+    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
+    "scheduleSource": "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer"
   },
   "percy-jackson-s3-ep6": {
     "name": "I Wrestle Santa's Evil Twin",
-    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/"
+    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
+    "scheduleSource": "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer"
   },
   "percy-jackson-s3-ep7": {
     "name": "I Put on a Few Million Extra Pounds",
-    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/"
+    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
+    "scheduleSource": "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer"
   },
   "percy-jackson-s3-ep8": {
     "name": "The Gods Vote How to Kill Us",
-    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/"
+    "source": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
+    "scheduleSource": "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer"
   }
 };
 export const episodeFactUpdates={
@@ -357,71 +365,94 @@ export const episodeFactUpdates={
     "dateLabel": "Announced Disney+ two-episode weekly schedule (availability not independently verified)",
     "sources": [
       "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer",
-      "https://www.disneyplus.com/explore/articles/percy-jackson-season-3",
       "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
-      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03"
+      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodeguide",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodes"
     ],
-    "summary": "A rescue mission involving Percy and his friends ends in complications."
+    "summary": "A rescue mission involving Percy and his friends ends in complications.",
+    "runtime": 40,
+    "runtimeLabel": "Runtime (TVmaze indexed episode listing)"
   },
   "percy-jackson-s3-ep2": {
     "date": "2026-11-20",
     "dateLabel": "Announced Disney+ two-episode weekly schedule (availability not independently verified)",
     "sources": [
       "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer",
-      "https://www.disneyplus.com/explore/articles/percy-jackson-season-3",
       "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
-      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03"
-    ]
+      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodeguide",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodes"
+    ],
+    "runtime": 45,
+    "runtimeLabel": "Runtime (TVmaze indexed episode listing)",
+    "summary": "Percy and Thalia face both a familiar adversary and their own disagreements at camp."
   },
   "percy-jackson-s3-ep3": {
     "date": "2026-11-27",
     "dateLabel": "Announced Disney+ two-episode weekly schedule (availability not independently verified)",
     "sources": [
       "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer",
-      "https://www.disneyplus.com/explore/articles/percy-jackson-season-3",
       "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
-      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03"
-    ]
+      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodeguide",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodes"
+    ],
+    "runtime": 47,
+    "runtimeLabel": "Runtime (TVmaze indexed episode listing)",
+    "summary": "The search for Annabeth brings the quest group under pursuit."
   },
   "percy-jackson-s3-ep4": {
     "date": "2026-11-27",
     "dateLabel": "Announced Disney+ two-episode weekly schedule (availability not independently verified)",
     "sources": [
       "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer",
-      "https://www.disneyplus.com/explore/articles/percy-jackson-season-3",
       "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
-      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03"
-    ]
+      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodeguide",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodes"
+    ],
+    "runtime": 46,
+    "runtimeLabel": "Runtime (TVmaze indexed episode listing)",
+    "summary": "The travelers become lost in a divine scrapyard and face an unusually formidable opponent."
   },
   "percy-jackson-s3-ep5": {
     "date": "2026-12-04",
     "dateLabel": "Announced Disney+ two-episode weekly schedule (availability not independently verified)",
     "sources": [
       "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer",
-      "https://www.disneyplus.com/explore/articles/percy-jackson-season-3",
       "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
-      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03"
-    ]
+      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodeguide",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodes"
+    ],
+    "runtime": 46,
+    "runtimeLabel": "Runtime (TVmaze indexed episode listing)",
+    "summary": "Percy and Thalia try to reconcile their differences on the river journey."
   },
   "percy-jackson-s3-ep6": {
     "date": "2026-12-04",
     "dateLabel": "Announced Disney+ two-episode weekly schedule (availability not independently verified)",
     "sources": [
       "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer",
-      "https://www.disneyplus.com/explore/articles/percy-jackson-season-3",
       "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
-      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03"
+      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodeguide",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodes"
     ],
-    "summary": "The group reaches San Francisco, where the quest separates the travelers."
+    "summary": "The group reaches San Francisco, where the quest separates the travelers.",
+    "runtime": 40,
+    "runtimeLabel": "Runtime (TVmaze indexed episode listing)"
   },
   "percy-jackson-s3-ep7": {
     "date": "2026-12-11",
     "dateLabel": "Announced Disney+ two-episode weekly schedule (availability not independently verified)",
     "sources": [
       "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer",
-      "https://www.disneyplus.com/explore/articles/percy-jackson-season-3",
       "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
-      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03"
+      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodeguide",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodes"
     ]
   },
   "percy-jackson-s3-ep8": {
@@ -429,9 +460,10 @@ export const episodeFactUpdates={
     "dateLabel": "Announced Disney+ two-episode weekly schedule (availability not independently verified)",
     "sources": [
       "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer",
-      "https://www.disneyplus.com/explore/articles/percy-jackson-season-3",
       "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
-      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03"
+      "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodeguide",
+      "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodes"
     ]
   }
 };

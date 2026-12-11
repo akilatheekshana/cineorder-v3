@@ -1403,8 +1403,11 @@ export const televisionEpisodeFacts={
       "https://www.primevideo.com/detail/0OPMJVVY4HSQUM83ST7TBV4E30",
       "https://tv.apple.com/us/info/monarch-legacy-of-monsters",
       "https://www.epguides.com/MonarchLegacyofMonsters/",
-      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
-    ]
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes",
+      "https://www.apple.com/tv-pr/news/2025/11/apple-tvs-global-hit-monarch-legacy-of-monsters-sets-colossal-season-two-return-for-february-27/"
+    ],
+    "runtime": 55,
+    "runtimeLabel": "Runtime (Prime Video listing)"
   },
   "monsterverse-monarch2-ep2": {
     "date": "2026-03-06",
@@ -1413,8 +1416,12 @@ export const televisionEpisodeFacts={
       "https://www.primevideo.com/detail/0OPMJVVY4HSQUM83ST7TBV4E30",
       "https://tv.apple.com/us/info/monarch-legacy-of-monsters",
       "https://www.epguides.com/MonarchLegacyofMonsters/",
-      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
-    ]
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes",
+      "https://www.apple.com/tv-pr/news/2025/11/apple-tvs-global-hit-monarch-legacy-of-monsters-sets-colossal-season-two-return-for-february-27/"
+    ],
+    "runtime": 46,
+    "runtimeLabel": "Runtime (Prime Video listing)",
+    "summary": "Lee and Keiko explore a village linked to Titan X while Cate encounters a new danger."
   },
   "monsterverse-monarch2-ep3": {
     "date": "2026-03-13",
@@ -1423,8 +1430,12 @@ export const televisionEpisodeFacts={
       "https://www.primevideo.com/detail/0OPMJVVY4HSQUM83ST7TBV4E30",
       "https://tv.apple.com/us/info/monarch-legacy-of-monsters",
       "https://www.epguides.com/MonarchLegacyofMonsters/",
-      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
-    ]
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes",
+      "https://www.apple.com/tv-pr/news/2025/11/apple-tvs-global-hit-monarch-legacy-of-monsters-sets-colossal-season-two-return-for-february-27/"
+    ],
+    "runtime": 46,
+    "runtimeLabel": "Runtime (Prime Video listing)",
+    "summary": "The team acts independently to track Titan X as Cate struggles with what she has done."
   },
   "monsterverse-monarch2-ep4": {
     "date": "2026-03-20",
@@ -1433,8 +1444,12 @@ export const televisionEpisodeFacts={
       "https://www.primevideo.com/detail/0OPMJVVY4HSQUM83ST7TBV4E30",
       "https://tv.apple.com/us/info/monarch-legacy-of-monsters",
       "https://www.epguides.com/MonarchLegacyofMonsters/",
-      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
-    ]
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes",
+      "https://www.apple.com/tv-pr/news/2025/11/apple-tvs-global-hit-monarch-legacy-of-monsters-sets-colossal-season-two-return-for-february-27/"
+    ],
+    "runtime": 47,
+    "runtimeLabel": "Runtime (Prime Video listing)",
+    "summary": "The group breaks into Apex to retrieve a device belonging to Hiroshi."
   },
   "monsterverse-monarch2-ep5": {
     "date": "2026-03-27",
@@ -1443,8 +1458,12 @@ export const televisionEpisodeFacts={
       "https://www.primevideo.com/detail/0OPMJVVY4HSQUM83ST7TBV4E30",
       "https://tv.apple.com/us/info/monarch-legacy-of-monsters",
       "https://www.epguides.com/MonarchLegacyofMonsters/",
-      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
-    ]
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes",
+      "https://www.apple.com/tv-pr/news/2025/11/apple-tvs-global-hit-monarch-legacy-of-monsters-sets-colossal-season-two-return-for-february-27/"
+    ],
+    "runtime": 46,
+    "runtimeLabel": "Runtime (Prime Video listing)",
+    "summary": "A covert experiment involving Titan X draws the Randas and Shaw into an intervention."
   },
   "monsterverse-monarch2-ep6": {
     "date": "2026-04-03",
@@ -1453,8 +1472,12 @@ export const televisionEpisodeFacts={
       "https://www.primevideo.com/detail/0OPMJVVY4HSQUM83ST7TBV4E30",
       "https://tv.apple.com/us/info/monarch-legacy-of-monsters",
       "https://www.epguides.com/MonarchLegacyofMonsters/",
-      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
-    ]
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes",
+      "https://www.apple.com/tv-pr/news/2025/11/apple-tvs-global-hit-monarch-legacy-of-monsters-sets-colossal-season-two-return-for-february-27/"
+    ],
+    "runtime": 53,
+    "runtimeLabel": "Runtime (Prime Video listing)",
+    "summary": "An experimental signal intended for Godzilla unexpectedly reconnects Shaw with his past."
   },
   "monsterverse-monarch2-ep7": {
     "summary": "Shaw hears an unlikely transmission while Cate investigates Titan X's history.",
@@ -1466,7 +1489,8 @@ export const televisionEpisodeFacts={
       "https://www.primevideo.com/detail/0OPMJVVY4HSQUM83ST7TBV4E30",
       "https://tv.apple.com/us/info/monarch-legacy-of-monsters",
       "https://www.epguides.com/MonarchLegacyofMonsters/",
-      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes",
+      "https://www.apple.com/tv-pr/news/2025/11/apple-tvs-global-hit-monarch-legacy-of-monsters-sets-colossal-season-two-return-for-february-27/"
     ]
   },
   "monsterverse-monarch2-ep8": {
@@ -1479,7 +1503,8 @@ export const televisionEpisodeFacts={
       "https://www.primevideo.com/detail/0OPMJVVY4HSQUM83ST7TBV4E30",
       "https://tv.apple.com/us/info/monarch-legacy-of-monsters",
       "https://www.epguides.com/MonarchLegacyofMonsters/",
-      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes",
+      "https://www.apple.com/tv-pr/news/2025/11/apple-tvs-global-hit-monarch-legacy-of-monsters-sets-colossal-season-two-return-for-february-27/"
     ]
   },
   "monsterverse-monarch2-ep9": {
@@ -1492,7 +1517,8 @@ export const televisionEpisodeFacts={
       "https://www.primevideo.com/detail/0OPMJVVY4HSQUM83ST7TBV4E30",
       "https://tv.apple.com/us/info/monarch-legacy-of-monsters",
       "https://www.epguides.com/MonarchLegacyofMonsters/",
-      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes",
+      "https://www.apple.com/tv-pr/news/2025/11/apple-tvs-global-hit-monarch-legacy-of-monsters-sets-colossal-season-two-return-for-february-27/"
     ]
   },
   "monsterverse-monarch2-ep10": {
@@ -1505,7 +1531,8 @@ export const televisionEpisodeFacts={
       "https://www.primevideo.com/detail/0OPMJVVY4HSQUM83ST7TBV4E30",
       "https://tv.apple.com/us/info/monarch-legacy-of-monsters",
       "https://www.epguides.com/MonarchLegacyofMonsters/",
-      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes"
+      "https://www.tvmaze.com/shows/60090/monarch-legacy-of-monsters/episodes",
+      "https://www.apple.com/tv-pr/news/2025/11/apple-tvs-global-hit-monarch-legacy-of-monsters-sets-colossal-season-two-return-for-february-27/"
     ]
   },
   "john-wick-continental-ep1": {
