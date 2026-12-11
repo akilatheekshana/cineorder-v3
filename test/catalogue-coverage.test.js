@@ -6,7 +6,7 @@ const root="/catalogue-coverage";
 test("catalogue coverage counts populated facts without inventing missing metadata",()=>{
  const total=catalogueCoverage();
  assert.equal(total.titles.total,328);
- assert.deepEqual(total.episodes,{total:910,summary:683,runtime:494,date:474,source:910});
+ assert.deepEqual(total.episodes,{total:910,summary:696,runtime:525,date:499,source:910});
  assert.equal(local.length,39);
  for(const type of ["titles","episodes"]){
   for(const key of Object.keys(total[type])){
@@ -20,7 +20,7 @@ test("coverage dashboard links each local universe, title and episode drilldown"
  assert.equal(home.status,200);
  assert.match(home.html,/Field presence only, not factual verification/);
  assert.match(home.html,/External Marvel destination excluded/);
- assert.match(home.html,/683 \/ 910 populated/);
+ assert.match(home.html,/696 \/ 910 populated/);
  assert.match(renderRoute("/universes").html,/href="\/catalogue-coverage"/);
  for(const g of local){
   assert.ok(home.html.includes('href="'+root+'/'+g.id+'"'));
