@@ -2824,6 +2824,299 @@ export default [
     "chronNote": "Two separate adaptation sequences, films first and television second; not a shared timeline."
   },
   {
+    "id": "back-to-the-future",
+    "name": "Back to the Future",
+    "category": "Sci-fi",
+    "tagline": "Time travel and the consequences of changing history.",
+    "scope": "The three theatrical films; animated series and other media excluded. Follow release order, not the dates visited.",
+    "entries": [
+      {
+        "id": "back-to-the-future-1",
+        "title": "Back to the Future",
+        "year": 1985,
+        "kind": "Film",
+        "desc": "Marty travels into his parents’ youth and must return to his own time."
+      },
+      {
+        "id": "back-to-the-future-2",
+        "title": "Back to the Future Part II",
+        "year": 1989,
+        "kind": "Film",
+        "desc": "A trip into the future changes Marty's present, forcing a return to an earlier adventure."
+      },
+      {
+        "id": "back-to-the-future-3",
+        "title": "Back to the Future Part III",
+        "year": 1990,
+        "kind": "Film",
+        "desc": "Marty ventures into the Old West to help Doc Brown."
+      }
+    ],
+    "chron": [
+      0,
+      1,
+      2
+    ],
+    "chronNote": "Follow the selected theatrical sequence in release order.",
+    "sources": [
+      "https://www.universalpicturesathome.com/movies/back-to-the-future",
+      "https://www.universalpicturesathome.com/movies/back-to-the-future-part-ii",
+      "https://www.universalpicturesathome.com/movies/back-to-the-future-part-iii"
+    ]
+  },
+  {
+    "id": "the-mummy",
+    "name": "The Mummy",
+    "category": "Adventure",
+    "tagline": "Ancient mysteries and the O’Connell family’s adventures.",
+    "scope": "The Brendan Fraser theatrical trilogy only. Earlier monster films, the 2017 reboot and Scorpion King spin-offs are excluded.",
+    "entries": [
+      {
+        "id": "the-mummy-1",
+        "title": "The Mummy",
+        "year": 1999,
+        "kind": "Film",
+        "desc": "An expedition in Egypt awakens an ancient menace."
+      },
+      {
+        "id": "the-mummy-2",
+        "title": "The Mummy Returns",
+        "year": 2001,
+        "kind": "Film",
+        "desc": "The O’Connell family confronts a returning enemy and another ancient power."
+      },
+      {
+        "id": "the-mummy-3",
+        "title": "The Mummy: Tomb of the Dragon Emperor",
+        "year": 2008,
+        "kind": "Film",
+        "desc": "The family encounters a resurrected ruler in China."
+      }
+    ],
+    "chron": [
+      0,
+      1,
+      2
+    ],
+    "chronNote": "Follow the selected theatrical sequence in release order.",
+    "sources": [
+      "https://www.universalpicturesathome.com/movies/the-mummy-1999",
+      "https://www.universalpicturesathome.com/movies/the-mummy-returns",
+      "https://www.universalpicturesathome.com/movies/the-mummy-tomb-of-the-dragon-emperor"
+    ]
+  },
+  {
+    "id": "narnia",
+    "name": "The Chronicles of Narnia",
+    "category": "Fantasy",
+    "tagline": "Beyond the wardrobe, a world of magic and adventure.",
+    "scope": "The 2005–2010 theatrical trilogy. Earlier and newer adaptations are separate and excluded.",
+    "entries": [
+      {
+        "id": "narnia-1",
+        "title": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+        "year": 2005,
+        "kind": "Film",
+        "desc": "Four siblings discover another world and help resist its oppressive ruler."
+      },
+      {
+        "id": "narnia-2",
+        "title": "The Chronicles of Narnia: Prince Caspian",
+        "year": 2008,
+        "kind": "Film",
+        "desc": "The siblings return to aid a prince seeking to restore Narnia."
+      },
+      {
+        "id": "narnia-3",
+        "title": "The Chronicles of Narnia: The Voyage of the Dawn Treader",
+        "year": 2010,
+        "kind": "Film",
+        "desc": "Lucy, Edmund and Eustace accompany Caspian on a voyage beyond familiar waters."
+      }
+    ],
+    "chron": [
+      0,
+      1,
+      2
+    ],
+    "chronNote": "Follow the selected theatrical sequence in release order.",
+    "sources": [
+      "https://movies.disney.com/the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe",
+      "https://movies.disney.com/the-chronicles-of-narnia-prince-caspian",
+      "https://family.20thcenturystudios.com/movies/the-chronicles-of-narnia-the-voyage-of-the-dawn-treader"
+    ]
+  },
+  {
+    "id": "terminator",
+    "name": "Terminator",
+    "category": "Sci-fi",
+    "tagline": "Humanity, machines and competing futures.",
+    "scope": "Six theatrical films. Time travel and competing sequels create separate viewing branches. TV and animation excluded. Release order is not one canonical chronology.",
+    "entries": [
+      {
+        "id": "terminator-1",
+        "title": "The Terminator",
+        "year": 1984,
+        "kind": "Film",
+        "desc": "A soldier from the future tries to protect Sarah Connor from a machine."
+      },
+      {
+        "id": "terminator-2",
+        "title": "Terminator 2: Judgment Day",
+        "year": 1991,
+        "kind": "Film",
+        "desc": "Sarah and John Connor receive unexpected protection from a new threat."
+      },
+      {
+        "id": "terminator-3",
+        "title": "Terminator 3: Rise of the Machines",
+        "year": 2003,
+        "kind": "Film",
+        "desc": "An older John Connor faces another threat from the future."
+      },
+      {
+        "id": "terminator-4",
+        "title": "Terminator Salvation",
+        "year": 2009,
+        "kind": "Film",
+        "desc": "Resistance fighters confront a machine-dominated future."
+      },
+      {
+        "id": "terminator-5",
+        "title": "Terminator Genisys",
+        "year": 2015,
+        "kind": "Film",
+        "desc": "A familiar rescue mission encounters a radically altered past."
+      },
+      {
+        "id": "terminator-6",
+        "title": "Terminator: Dark Fate",
+        "year": 2019,
+        "kind": "Film",
+        "desc": "Sarah Connor helps protect a new target in a revised future."
+      }
+    ],
+    "chron": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "chronNote": "Compare release order across branches; choose a dedicated branch route for story viewing.",
+    "sources": [
+      "https://ew.com/how-to-watch-terminator-movies-in-order-11862751",
+      "https://time.com/5697301/terminator-movies-timeline-explained/"
+    ],
+    "routes": [
+      {
+        "mode": "route-salvation",
+        "label": "Original sequel branch",
+        "ids": [
+          "terminator-1",
+          "terminator-2",
+          "terminator-3",
+          "terminator-4"
+        ]
+      },
+      {
+        "mode": "route-dark-fate",
+        "label": "Dark Fate branch",
+        "ids": [
+          "terminator-1",
+          "terminator-2",
+          "terminator-6"
+        ]
+      },
+      {
+        "mode": "route-genisys",
+        "label": "Genisys reimagining",
+        "ids": [
+          "terminator-5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ghostbusters",
+    "name": "Ghostbusters",
+    "category": "Comedy",
+    "tagline": "Supernatural adventures and generations of ghost hunters.",
+    "scope": "Five selected theatrical films. The original continuity and 2016 reimagining are separate. Animated series and other media excluded.",
+    "entries": [
+      {
+        "id": "ghostbusters-1",
+        "title": "Ghostbusters",
+        "year": 1984,
+        "kind": "Film",
+        "desc": "New York researchers start a supernatural removal business."
+      },
+      {
+        "id": "ghostbusters-2",
+        "title": "Ghostbusters II",
+        "year": 1989,
+        "kind": "Film",
+        "desc": "The original team reunites when an unusual threat emerges in Manhattan."
+      },
+      {
+        "id": "ghostbusters-3",
+        "title": "Ghostbusters: Answer the Call",
+        "year": 2016,
+        "kind": "Film",
+        "desc": "A new team confronts an outbreak of paranormal activity."
+      },
+      {
+        "id": "ghostbusters-4",
+        "title": "Ghostbusters: Afterlife",
+        "year": 2021,
+        "kind": "Film",
+        "desc": "A family discovers its ties to the earlier team after moving to a small town."
+      },
+      {
+        "id": "ghostbusters-5",
+        "title": "Ghostbusters: Frozen Empire",
+        "year": 2024,
+        "kind": "Film",
+        "desc": "New and returning ghost hunters face an icy threat in New York."
+      }
+    ],
+    "chron": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "chronNote": "Compare release order across branches; choose a dedicated branch route for story viewing.",
+    "sources": [
+      "https://www.sonypictures.com/movies/ghostbusters",
+      "https://www.sonypictures.com/movies/ghostbustersii",
+      "https://www.sonypictures.com/movies/ghostbustersanswerthecall",
+      "https://www.sonypictures.com/movies/ghostbustersafterlife",
+      "https://www.sonypictures.com/movies/ghostbustersfrozenempire"
+    ],
+    "routes": [
+      {
+        "mode": "route-original",
+        "label": "Original continuity",
+        "ids": [
+          "ghostbusters-1",
+          "ghostbusters-2",
+          "ghostbusters-4",
+          "ghostbusters-5"
+        ]
+      },
+      {
+        "mode": "route-reboot",
+        "label": "2016 reimagining",
+        "ids": [
+          "ghostbusters-3"
+        ]
+      }
+    ]
+  },
+  {
     "id": "marvel",
     "name": "Marvel Cinematic Universe",
     "category": "Superhero",

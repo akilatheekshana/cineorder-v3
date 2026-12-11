@@ -6,7 +6,7 @@ import worker from "../src/worker.js";
 test("episode IDs are stable unique children and never replace legacy titles",()=>{
  assert.equal(episodes.length,176);assert.equal(new Set(episodes.map(e=>e.id)).size,176);
  const parents=new Set(titles.map(t=>t.e.id));for(const e of episodes){assert.ok(parents.has(e.parentId));assert.ok(!parents.has(e.id));assert.equal(episodeById(e.id),e);}
- assert.equal(titles.length,255);assert.equal(local.length,28);
+ assert.equal(titles.length,275);assert.equal(local.length,33);
 });
 test("Clone Wars official sequence covers all 133 episodes and film exactly once",()=>{
  assert.equal(cloneChronology.length,134);assert.equal(new Set(cloneChronology.map(e=>e.id)).size,134);
@@ -36,7 +36,7 @@ test("new dynamic routes retain staging security and read-only methods",()=>{
 test("expanded metadata reaches all existing local universes without changing catalogue IDs",()=>{
  for(const g of local){assert.ok(g.entries.some(e=>{const d=details[e.id];return d?.sources?.length&&(d.summary||d.runtime||d.director||d.cast||d.rating||d.date||d.genres)}),g.id)}
  for(const [id,d] of Object.entries(details)){assert.ok(titles.some(t=>t.e.id===id),id);assert.ok(d.sources.length);for(const s of d.sources)assert.equal(new URL(s).protocol,"https:")}
- assert.match(renderRoute("/universes").html,/Editorial coverage: 42 of 255/);
+ assert.match(renderRoute("/universes").html,/Editorial coverage: 64 of 275/);
  assert.match(renderRoute("/title/avatar-2").html,/192 min/);assert.match(renderRoute("/title/avatar-2").html,/James Cameron/);
  assert.match(renderRoute("/title/wizarding-world-1").html,/britishcouncil\.org/);
 });
