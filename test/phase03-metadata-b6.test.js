@@ -14,7 +14,7 @@ test("B6 adds missing Star Wars facts while preserving all numbered episode IDs"
 });
 test("B6 preserves previously selected durations and withholds repeated uncertain listings",()=>{
  for(const [id,r] of [["mando1-ep1",41],["mando1-ep2",34],["andor1-ep1",41],["andor2-ep1",50],["bad1-ep1",76],["bad1-ep2",31]])assert.equal(episodeFacts["star-wars-"+id].runtime,r);
- for(const n of [1,2,3,4,5,6,12,14])assert.equal(episodeFacts["star-wars-bad2-ep"+n]?.runtime,undefined);
+ for(const n of [1,2,3,4,5,6,12,14])assert.equal(starWarsB6["star-wars-bad2-ep"+n]?.runtime,undefined);assert.equal(episodeFacts["planet-classic-7-ep1"].runtime,undefined);
  assert.equal(episodeFacts["star-wars-mando3-ep2"].runtime,42);
  assert.equal(episodeFacts["star-wars-andor2-ep9"].runtime,60);
  assert.match(episodeFacts["star-wars-andor2-ep9"].runtimeLabel,/TVmaze individual episode listing/);
