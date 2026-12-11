@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 266,
+  "currentDistinctUrls": 267,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,46 +13,44 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 182,
-    "indexed_only": 4,
-    "requested_no_result": 5,
-    "indexed_direct_unavailable": 20,
-    "limited_content": 4,
-    "not_reviewed": 48,
-    "direct_unavailable": 3
+    "retrieved": 218,
+    "indexed_direct_unavailable": 21,
+    "limited_content": 6,
+    "not_reviewed": 18,
+    "direct_unavailable": 3,
+    "indexed_only": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.",
   "reconciliation": {
-    "step": "12.14-F2.1-B (partial: all target attempts; follow-up open)",
-    "catalogueCommit": "b819be311f7c12f744b3a84372de63517622c815",
+    "step": "12.14-F2.1-C (partial: official attempts complete; recovery pending)",
+    "catalogueCommit": "b5741b61bab2e95466c809f1efe8f10bcf6d9bf5",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 270,
+    "totalLedgerRecords": 271,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 9,
+    "newActiveUrls": 10,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 182,
-      "indexed_only": 4,
-      "requested_no_result": 5,
-      "indexed_direct_unavailable": 20,
-      "limited_content": 5,
-      "not_reviewed": 49,
-      "direct_unavailable": 5
+      "retrieved": 218,
+      "indexed_direct_unavailable": 21,
+      "limited_content": 7,
+      "not_reviewed": 19,
+      "direct_unavailable": 5,
+      "indexed_only": 1
     },
     "summaryScope": "baselineStatus is the historical disposition snapshot; currentStatus counts active URLs only; retiredStatus counts only sources no longer referenced; allRecordStatus counts the latest disposition of every ledger row.",
     "mappingScope": "Exact episode IDs, deduplicated per URL, derived from episode.source, episode.scheduleSource and merged episodeFacts[episode.id].sources using the pinned baseline and catalogue commits. Retired rows have no current episode IDs.",
     "unresolved": {
       "definition": "Active URLs with status other than retrieved; retrieved pages are not claim-level fact certification.",
-      "urlCount": 84,
-      "uniqueEpisodeCount": 253,
-      "priorityUrlCount": 80,
-      "priorityUniqueEpisodeCount": 251,
+      "urlCount": 49,
+      "uniqueEpisodeCount": 180,
+      "priorityUrlCount": 48,
+      "priorityUniqueEpisodeCount": 180,
       "priorityDefinition": "Unreviewed, missing retrieval results, direct unavailability and any limited content; indexed-only sources are a separate follow-up.",
       "byStatus": {
         "direct_unavailable": {
@@ -60,24 +58,20 @@
           "uniqueEpisodeCount": 41
         },
         "indexed_direct_unavailable": {
-          "urlCount": 20,
-          "uniqueEpisodeCount": 46
+          "urlCount": 21,
+          "uniqueEpisodeCount": 38
         },
         "indexed_only": {
-          "urlCount": 4,
-          "uniqueEpisodeCount": 10
+          "urlCount": 1,
+          "uniqueEpisodeCount": 8
         },
         "limited_content": {
-          "urlCount": 4,
-          "uniqueEpisodeCount": 28
+          "urlCount": 6,
+          "uniqueEpisodeCount": 40
         },
         "not_reviewed": {
-          "urlCount": 48,
-          "uniqueEpisodeCount": 195
-        },
-        "requested_no_result": {
-          "urlCount": 5,
-          "uniqueEpisodeCount": 26
+          "urlCount": 18,
+          "uniqueEpisodeCount": 96
         }
       },
       "episodeIds": [
@@ -97,8 +91,6 @@
         "dc-extended-universe-peace1-ep6",
         "dc-extended-universe-peace1-ep7",
         "dc-extended-universe-peace1-ep8",
-        "dcu-1-ep1",
-        "dcu-1-ep7",
         "dcu-3-ep1",
         "dcu-3-ep2",
         "dcu-3-ep3",
@@ -161,34 +153,7 @@
         "fast-and-furious-spy6-ep7",
         "fast-and-furious-spy6-ep8",
         "fast-and-furious-spy6-ep9",
-        "john-wick-continental-ep1",
-        "john-wick-continental-ep2",
-        "john-wick-continental-ep3",
         "jurassic-camp5-ep12",
-        "middle-earth-rings1-ep1",
-        "middle-earth-rings1-ep2",
-        "middle-earth-rings1-ep3",
-        "middle-earth-rings1-ep4",
-        "middle-earth-rings1-ep5",
-        "middle-earth-rings1-ep6",
-        "middle-earth-rings1-ep7",
-        "middle-earth-rings1-ep8",
-        "middle-earth-rings2-ep1",
-        "middle-earth-rings2-ep2",
-        "middle-earth-rings2-ep3",
-        "middle-earth-rings2-ep4",
-        "middle-earth-rings2-ep5",
-        "middle-earth-rings2-ep6",
-        "middle-earth-rings2-ep7",
-        "middle-earth-rings2-ep8",
-        "middle-earth-rings3-ep1",
-        "middle-earth-rings3-ep2",
-        "middle-earth-rings3-ep3",
-        "middle-earth-rings3-ep4",
-        "middle-earth-rings3-ep5",
-        "middle-earth-rings3-ep6",
-        "middle-earth-rings3-ep7",
-        "middle-earth-rings3-ep8",
         "monsterverse-monarch1-ep1",
         "monsterverse-monarch1-ep10",
         "monsterverse-monarch1-ep2",
@@ -209,7 +174,6 @@
         "monsterverse-monarch2-ep7",
         "monsterverse-monarch2-ep8",
         "monsterverse-monarch2-ep9",
-        "monsterverse-skull-ep1",
         "pacific-rim-4-ep1",
         "pacific-rim-4-ep2",
         "pacific-rim-4-ep5",
@@ -263,14 +227,6 @@
         "sonic-knuckles-ep4",
         "sonic-knuckles-ep5",
         "sonic-knuckles-ep6",
-        "sonic-prime-1-ep1",
-        "sonic-prime-1-ep2",
-        "sonic-prime-1-ep3",
-        "sonic-prime-1-ep4",
-        "sonic-prime-1-ep5",
-        "sonic-prime-1-ep6",
-        "sonic-prime-1-ep7",
-        "sonic-prime-1-ep8",
         "sonic-prime-2-ep8",
         "sonic-prime-3-ep1",
         "sonic-prime-3-ep2",
@@ -279,47 +235,12 @@
         "sonic-prime-3-ep5",
         "sonic-prime-3-ep6",
         "sonic-prime-3-ep7",
-        "star-wars-acolyte-ep1",
-        "star-wars-acolyte-ep2",
-        "star-wars-acolyte-ep3",
-        "star-wars-acolyte-ep4",
-        "star-wars-acolyte-ep5",
-        "star-wars-acolyte-ep6",
-        "star-wars-acolyte-ep7",
-        "star-wars-acolyte-ep8",
         "star-wars-ahsoka1-ep1",
         "star-wars-ahsoka1-ep2",
         "star-wars-ahsoka1-ep3",
         "star-wars-ahsoka1-ep4",
         "star-wars-ahsoka1-ep5",
         "star-wars-ahsoka1-ep6",
-        "star-wars-andor1-ep12",
-        "star-wars-andor1-ep9",
-        "star-wars-andor2-ep1",
-        "star-wars-andor2-ep12",
-        "star-wars-cw1-ep16",
-        "star-wars-cw2-ep16",
-        "star-wars-cw3-ep10",
-        "star-wars-mando1-ep1",
-        "star-wars-mando3-ep1",
-        "star-wars-obi-ep1",
-        "star-wars-obi-ep2",
-        "star-wars-obi-ep3",
-        "star-wars-obi-ep4",
-        "star-wars-obi-ep5",
-        "star-wars-obi-ep6",
-        "star-wars-tales-empire-ep1",
-        "star-wars-tales-empire-ep2",
-        "star-wars-tales-empire-ep3",
-        "star-wars-tales-empire-ep4",
-        "star-wars-tales-empire-ep5",
-        "star-wars-tales-empire-ep6",
-        "star-wars-tales-jedi-ep1",
-        "star-wars-tales-jedi-ep2",
-        "star-wars-tales-jedi-ep3",
-        "star-wars-tales-jedi-ep4",
-        "star-wars-tales-jedi-ep5",
-        "star-wars-tales-jedi-ep6",
         "star-wars-tales-underworld-ep1",
         "star-wars-tales-underworld-ep2",
         "star-wars-tales-underworld-ep3",
@@ -337,12 +258,12 @@
       ]
     },
     "validation": {
-      "method": "Offline reconstruction: all prior source mappings exact, new vendor URL eight IDs, historical baseline rows retained; CI/staging follow commit.",
+      "method": "Existing source mapping retained; checked affected IDs against prior ledger and added canonical link to seven mapped IDs; CI verifies full catalogue IDs and counts.",
       "allExistingUrlCountsMatched": true,
       "allExistingEpisodeIdsPreserved": true,
       "externalStatusUnchanged": false
     },
-    "catalogueCommitNote": "Pinned input; atomic change updates episodeFactUpdates and one corroboration URL.",
+    "catalogueCommitNote": "Pinned input; patch adds two summaries, two runtimes and one canonical URL, preserving earlier mappings.",
     "appleReview": {
       "targetAppleUrls": 111,
       "distinctEpisodes": 197,
@@ -354,6 +275,18 @@
       "runtimesAdded": 3,
       "runtimesCorrected": 2,
       "seasonDatesCorroborated": 8
+    },
+    "officialReview": {
+      "targetOfficialUrls": 40,
+      "distinctEpisodes": 142,
+      "retrieved": 35,
+      "limited": 2,
+      "indexedDirectUnavailable": 3,
+      "appleUnresolved": 21,
+      "newCorroborationUrls": 1,
+      "summariesAdded": 2,
+      "runtimesAdded": 2,
+      "datesAdded": 0
     }
   },
   "rows": [
@@ -773,7 +706,7 @@
       "url": "https://press.disneyplus.com/news/disney-plus-percy-jackson-season-3-official-trailer",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "indexed_only",
+      "status": "indexed_direct_unavailable",
       "note": "Official November 2 trailer search excerpt confirms two episodes on November 20 and two weekly; direct result not returned.",
       "httpStatus": null,
       "scope": "active",
@@ -796,7 +729,32 @@
         "percy-jackson-s3-ep6",
         "percy-jackson-s3-ep7",
         "percy-jackson-s3-ep8"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_only",
+        "method": "official indexed full release; direct open failed and alternate retrieval timed out",
+        "observations": [
+          {
+            "episodeIds": [
+              "percy-jackson-s3-ep1",
+              "percy-jackson-s3-ep2",
+              "percy-jackson-s3-ep3",
+              "percy-jackson-s3-ep4",
+              "percy-jackson-s3-ep5",
+              "percy-jackson-s3-ep6",
+              "percy-jackson-s3-ep7",
+              "percy-jackson-s3-ep8"
+            ],
+            "observation": "Nov 2, 2026 press release: two episodes Nov 20, two weekly thereafter; eight-episode map consistent with Nov 20/27, Dec 4/11 schedule."
+          }
+        ],
+        "limitations": [
+          "Does not establish playback or individual titles/runtimes. Existing scheduled/availability restrictions remain.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://press.disneyplus.com/news/disney-plus-releases-new-obi-wan-kenobi-trailer-and-key-art",
@@ -945,7 +903,7 @@
       "url": "https://press.wbd.com/na/media-release/hbo-max/creature-commandos/max-original-adult-animated-series-creature-commandos-dc-studios-debuts-december-5",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "requested_no_result",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -953,13 +911,31 @@
       ],
       "currentEpisodeIds": [
         "dcu-1-ep1"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "requested_no_result",
+        "method": "alternate direct content; indexed full release",
+        "observations": [
+          {
+            "episodeIds": [
+              "dcu-1-ep1"
+            ],
+            "observation": "Sept 5, 2024: seven episodes, premiere Dec 5; preliminary finale Jan 16."
+          }
+        ],
+        "limitations": [
+          "Later Dec 23 release supersedes finale date; no individual runtime.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://press.wbd.com/na/media-release/hbo-max/creature-commandos/max-renews-original-adult-animated-series-creature-commandos-dc-studios-second-season",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "requested_no_result",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -967,13 +943,31 @@
       ],
       "currentEpisodeIds": [
         "dcu-1-ep7"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "requested_no_result",
+        "method": "alternate direct content; indexed full release",
+        "observations": [
+          {
+            "episodeIds": [
+              "dcu-1-ep7"
+            ],
+            "observation": "Dec 23, 2024 renewal announcement: finale Jan 9, 2025; weekly Thursday releases."
+          }
+        ],
+        "limitations": [
+          "Supports existing finale date, not individual runtime or S2 availability.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://press.wbd.com/na/property/peacemaker/media-releases",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "requested_no_result",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -995,13 +989,38 @@
         "dc-extended-universe-peace1-ep6",
         "dc-extended-universe-peace1-ep7",
         "dc-extended-universe-peace1-ep8"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "requested_no_result",
+        "method": "alternate direct content; indexed press index",
+        "observations": [
+          {
+            "episodeIds": [
+              "dc-extended-universe-peace1-ep1",
+              "dc-extended-universe-peace1-ep2",
+              "dc-extended-universe-peace1-ep3",
+              "dc-extended-universe-peace1-ep4",
+              "dc-extended-universe-peace1-ep5",
+              "dc-extended-universe-peace1-ep6",
+              "dc-extended-universe-peace1-ep7",
+              "dc-extended-universe-peace1-ep8"
+            ],
+            "observation": "Dec 2, 2021 trailer entry: three episodes Jan 13, then weekly; Feb 16, 2022 renewal entry."
+          }
+        ],
+        "limitations": [
+          "Press index corroborates rollout, not episode titles/runtimes.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://press.wbd.com/us/brands/hbo-max/media-releases",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "requested_no_result",
+      "status": "indexed_direct_unavailable",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -1023,13 +1042,38 @@
         "dcu-5-ep6",
         "dcu-5-ep7",
         "dcu-5-ep8"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "requested_no_result",
+        "method": "official indexed press index; direct timeout",
+        "observations": [
+          {
+            "episodeIds": [
+              "dcu-5-ep1",
+              "dcu-5-ep2",
+              "dcu-5-ep3",
+              "dcu-5-ep4",
+              "dcu-5-ep5",
+              "dcu-5-ep6",
+              "dcu-5-ep7",
+              "dcu-5-ep8"
+            ],
+            "observation": "July 22, 2026 August programming entry: Lanterns Aug 16 premiere, eight weekly episodes; July 24 trailer entry."
+          }
+        ],
+        "limitations": [
+          "Indexed content only; not full episode listings. Keep original US schedule labels.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://press.wbd.com/us/media-release/season-two-max-original-series-peacemaker-dc-studios-debuts-august-21",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "requested_no_result",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -1051,13 +1095,38 @@
         "dcu-3-ep6",
         "dcu-3-ep7",
         "dcu-3-ep8"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "requested_no_result",
+        "method": "alternate direct content; indexed full release",
+        "observations": [
+          {
+            "episodeIds": [
+              "dcu-3-ep1",
+              "dcu-3-ep2",
+              "dcu-3-ep3",
+              "dcu-3-ep4",
+              "dcu-3-ep5",
+              "dcu-3-ep6",
+              "dcu-3-ep7",
+              "dcu-3-ep8"
+            ],
+            "observation": "May 9, 2025 announcement: eight S2 episodes, Aug 21 at 9 p.m. ET/PT."
+          }
+        ],
+        "limitations": [
+          "Premiere and count, not every episode date/runtime.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://press.wbd.com/us/na/media-release/hbo-max-hit-series-peacemaker-renewed-second-season-0?language_content_entity=en",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "indexed_direct_unavailable",
+      "status": "retrieved",
       "note": "Direct retrieval failed; indexed press release concerns renewal, not complete episode schedule.",
       "httpStatus": null,
       "scope": "active",
@@ -1080,7 +1149,32 @@
         "dc-extended-universe-peace1-ep6",
         "dc-extended-universe-peace1-ep7",
         "dc-extended-universe-peace1-ep8"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "alternate direct content; indexed full release",
+        "observations": [
+          {
+            "episodeIds": [
+              "dc-extended-universe-peace1-ep1",
+              "dc-extended-universe-peace1-ep2",
+              "dc-extended-universe-peace1-ep3",
+              "dc-extended-universe-peace1-ep4",
+              "dc-extended-universe-peace1-ep5",
+              "dc-extended-universe-peace1-ep6",
+              "dc-extended-universe-peace1-ep7",
+              "dc-extended-universe-peace1-ep8"
+            ],
+            "observation": "Feb 16, 2022: eight S1 episodes, Jan 13 premiere, Feb 17 finale."
+          }
+        ],
+        "limitations": [
+          "Endpoints only.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://thetvdb.com/series/the-lord-of-the-rings/allseasons/official",
@@ -7569,7 +7663,7 @@
       "url": "https://www.disneyplus.com/en-sx/browse/entity-ac314a24-c615-48ee-8e24-b26de75e64ef",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -7591,7 +7685,32 @@
         "alien-8-ep6",
         "alien-8-ep7",
         "alien-8-ep8"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct content, Disney+ SX listing",
+        "observations": [
+          {
+            "episodeIds": [
+              "alien-8-ep1",
+              "alien-8-ep2",
+              "alien-8-ep3",
+              "alien-8-ep4",
+              "alien-8-ep5",
+              "alien-8-ep6",
+              "alien-8-ep7",
+              "alien-8-ep8"
+            ],
+            "observation": "All eight S1 titles and numbers: Neverland; Mr. October; Metamorphosis; Observation; In Space, No One…; The Fly; Emergence; The Real Monsters. Existing story summaries consistent with listed premises."
+          }
+        ],
+        "limitations": [
+          "No runtimes or exact episode dates displayed; no local availability claim.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.disneyplus.com/explore/articles/percy-jackson-season-3",
@@ -7962,7 +8081,7 @@
       "url": "https://www.netflix.com/tudum/articles/new-holiday-shows-movies-2022",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -7984,13 +8103,38 @@
         "sonic-prime-1-ep6",
         "sonic-prime-1-ep7",
         "sonic-prime-1-ep8"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct content, holiday announcement",
+        "observations": [
+          {
+            "episodeIds": [
+              "sonic-prime-1-ep1",
+              "sonic-prime-1-ep2",
+              "sonic-prime-1-ep3",
+              "sonic-prime-1-ep4",
+              "sonic-prime-1-ep5",
+              "sonic-prime-1-ep6",
+              "sonic-prime-1-ep7",
+              "sonic-prime-1-ep8"
+            ],
+            "observation": "Nov 4, 2022 article lists Sonic Prime S1 release Dec 15, 2022."
+          }
+        ],
+        "limitations": [
+          "Season launch only, not each runtime or plot.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.netflix.com/tudum/articles/skull-island-release-date-news",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -7998,7 +8142,66 @@
       ],
       "currentEpisodeIds": [
         "monsterverse-skull-ep1"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct content, Netflix editorial",
+        "observations": [
+          {
+            "episodeIds": [
+              "monsterverse-skull-ep1"
+            ],
+            "observation": "June 22, 2023 series overview confirms MonsterVerse affiliation and launch-era listing."
+          }
+        ],
+        "limitations": [
+          "Series overview, not episode-one-specific runtime or title.",
+          "No raw HTTP status independently captured."
+        ]
+      }
+    },
+    {
+      "url": "https://www.netflix.com/tudum/articles/sonic-prime-season-3-release-date-photos",
+      "baselineEpisodeCount": 0,
+      "currentEpisodeCount": 7,
+      "status": "retrieved",
+      "httpStatus": null,
+      "scope": "active",
+      "baselineEpisodeIds": [],
+      "currentEpisodeIds": [
+        "sonic-prime-3-ep1",
+        "sonic-prime-3-ep2",
+        "sonic-prime-3-ep3",
+        "sonic-prime-3-ep4",
+        "sonic-prime-3-ep5",
+        "sonic-prime-3-ep6",
+        "sonic-prime-3-ep7"
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "method": "web direct canonical Netflix article",
+        "observations": [
+          {
+            "scope": "announced final batch",
+            "date": "2024-01-11",
+            "episodeIds": [
+              "sonic-prime-3-ep1",
+              "sonic-prime-3-ep2",
+              "sonic-prime-3-ep3",
+              "sonic-prime-3-ep4",
+              "sonic-prime-3-ep5",
+              "sonic-prime-3-ep6",
+              "sonic-prime-3-ep7"
+            ]
+          }
+        ],
+        "limitations": [
+          "Season batch date only; no individual runtimes or present availability. Original query URL retained unresolved."
+        ]
+      }
     },
     {
       "url": "https://www.netflix.com/tudum/articles/sonic-prime-season-3-release-date-photos?inapp=true-65",
@@ -8025,13 +8228,37 @@
         "sonic-prime-3-ep5",
         "sonic-prime-3-ep6",
         "sonic-prime-3-ep7"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_direct_unavailable",
+        "method": "exact URL failed; canonical URL retrieved",
+        "observations": [
+          {
+            "episodeIds": [
+              "sonic-prime-3-ep1",
+              "sonic-prime-3-ep2",
+              "sonic-prime-3-ep3",
+              "sonic-prime-3-ep4",
+              "sonic-prime-3-ep5",
+              "sonic-prime-3-ep6",
+              "sonic-prime-3-ep7"
+            ],
+            "observation": "Canonical article announces final batch Jan 11, 2024."
+          }
+        ],
+        "limitations": [
+          "Original query URL unresolved; add canonical as corroboration, preserve original pending D.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.paramountplus.com/au/shows/knuckles/episodes/1/",
       "baselineEpisodeCount": 6,
       "currentEpisodeCount": 6,
-      "status": "not_reviewed",
+      "status": "limited_content",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8049,13 +8276,36 @@
         "sonic-knuckles-ep4",
         "sonic-knuckles-ep5",
         "sonic-knuckles-ep6"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web redirected to international landing; alternate returned US season route, partial extraction",
+        "observations": [
+          {
+            "episodeIds": [
+              "sonic-knuckles-ep1",
+              "sonic-knuckles-ep2",
+              "sonic-knuckles-ep3",
+              "sonic-knuckles-ep4",
+              "sonic-knuckles-ep5",
+              "sonic-knuckles-ep6"
+            ],
+            "observation": "Only episodes 2 and 4 displayed in alternate extraction; season-one identity confirmed."
+          }
+        ],
+        "limitations": [
+          "Australian URL not confirmed; cannot attribute US result to AU or certify all six entries.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.paramountplus.com/shows/knuckles/",
       "baselineEpisodeCount": 6,
       "currentEpisodeCount": 6,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8073,13 +8323,36 @@
         "sonic-knuckles-ep4",
         "sonic-knuckles-ep5",
         "sonic-knuckles-ep6"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "alternate direct content; web direct failed",
+        "observations": [
+          {
+            "episodeIds": [
+              "sonic-knuckles-ep1",
+              "sonic-knuckles-ep2",
+              "sonic-knuckles-ep3",
+              "sonic-knuckles-ep4",
+              "sonic-knuckles-ep5",
+              "sonic-knuckles-ep6"
+            ],
+            "observation": "US-facing show listing: all six titles, Apr 26, 2024; runtimes 33,25,28,23,30,29 minutes."
+          }
+        ],
+        "limitations": [
+          "Regional listing values only; no access/subscription claim.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.paramountplus.com/shows/knuckles/episodes/",
       "baselineEpisodeCount": 6,
       "currentEpisodeCount": 6,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8097,13 +8370,36 @@
         "sonic-knuckles-ep4",
         "sonic-knuckles-ep5",
         "sonic-knuckles-ep6"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct redirect to AU episode guide; US indexed guide",
+        "observations": [
+          {
+            "episodeIds": [
+              "sonic-knuckles-ep1",
+              "sonic-knuckles-ep2",
+              "sonic-knuckles-ep3",
+              "sonic-knuckles-ep4",
+              "sonic-knuckles-ep5",
+              "sonic-knuckles-ep6"
+            ],
+            "observation": "AU guide displays all six numbered titles and premises; US indexed listing gives Apr 26, 2024 for all six."
+          }
+        ],
+        "limitations": [
+          "AU extraction contains no runtimes or dates; US and AU content distinguished.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.peacocktv.com/blog/the-continental-from-the-world-of-john-wick-trailer",
       "baselineEpisodeCount": 3,
       "currentEpisodeCount": 3,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8115,13 +8411,33 @@
         "john-wick-continental-ep1",
         "john-wick-continental-ep2",
         "john-wick-continental-ep3"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "alternate direct content; web geographic redirect",
+        "observations": [
+          {
+            "episodeIds": [
+              "john-wick-continental-ep1",
+              "john-wick-continental-ep2",
+              "john-wick-continental-ep3"
+            ],
+            "observation": "Aug 10, 2023 Peacock release: three parts Sept 22, Sept 29, Oct 6."
+          }
+        ],
+        "limitations": [
+          "Historical US schedule, not local playback.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.peacocktv.com/watch-online/tv/the-continental/6864891780056401112",
       "baselineEpisodeCount": 3,
       "currentEpisodeCount": 3,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8133,13 +8449,33 @@
         "john-wick-continental-ep1",
         "john-wick-continental-ep2",
         "john-wick-continental-ep3"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "alternate direct content; web geographic redirect",
+        "observations": [
+          {
+            "episodeIds": [
+              "john-wick-continental-ep1",
+              "john-wick-continental-ep2",
+              "john-wick-continental-ep3"
+            ],
+            "observation": "All three titles; 86,79,97 minutes respectively."
+          }
+        ],
+        "limitations": [
+          "Listing durations only; no regional availability inference.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.primevideo.com/detail/0LKCA36702YE3ZVHQWLAU6N1SD",
       "baselineEpisodeCount": 10,
       "currentEpisodeCount": 10,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8165,13 +8501,40 @@
         "monsterverse-monarch1-ep8",
         "monsterverse-monarch1-ep9",
         "monsterverse-monarch1-ep10"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct content, Prime Video listing",
+        "observations": [
+          {
+            "episodeIds": [
+              "monsterverse-monarch1-ep1",
+              "monsterverse-monarch1-ep2",
+              "monsterverse-monarch1-ep3",
+              "monsterverse-monarch1-ep4",
+              "monsterverse-monarch1-ep5",
+              "monsterverse-monarch1-ep6",
+              "monsterverse-monarch1-ep7",
+              "monsterverse-monarch1-ep8",
+              "monsterverse-monarch1-ep9",
+              "monsterverse-monarch1-ep10"
+            ],
+            "observation": "Ten episodes; runtimes 51,48,45,43,53,52,49,45,47,47. Dates Nov 17,17,22; Dec 1,8,15,22,29; Jan 5,12. Existing catalogue uses US-facing earlier dates; episode 1 52 vs 51 minutes."
+          }
+        ],
+        "limitations": [
+          "Regional listing discrepancy not proof of different cut; retain existing source-labelled values pending same-region corroboration.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.primevideo.com/detail/0NGJWN4I3V9O8AY50RRY31MQV4",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8193,13 +8556,38 @@
         "middle-earth-rings3-ep6",
         "middle-earth-rings3-ep7",
         "middle-earth-rings3-ep8"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "older web snapshot pre-release; alternate direct current listing",
+        "observations": [
+          {
+            "episodeIds": [
+              "middle-earth-rings3-ep1",
+              "middle-earth-rings3-ep2",
+              "middle-earth-rings3-ep3",
+              "middle-earth-rings3-ep4",
+              "middle-earth-rings3-ep5",
+              "middle-earth-rings3-ep6",
+              "middle-earth-rings3-ep7",
+              "middle-earth-rings3-ep8"
+            ],
+            "observation": "Eight titles match; US-facing dates Nov 10 (1–4), Nov 17 (5–6), Nov 24 (7–8), 2026; runtimes 73,68,58,57,55,64,67,70."
+          }
+        ],
+        "limitations": [
+          "UK indexed dates one day later for visible first three; no inference from tr parameter; preserve US-facing dates.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.primevideo.com/detail/0NGJWN4I3V9O8AY50RRY31MQV4?tr=pk",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8221,7 +8609,32 @@
         "middle-earth-rings3-ep6",
         "middle-earth-rings3-ep7",
         "middle-earth-rings3-ep8"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "older web snapshot pre-release; alternate direct current listing",
+        "observations": [
+          {
+            "episodeIds": [
+              "middle-earth-rings3-ep1",
+              "middle-earth-rings3-ep2",
+              "middle-earth-rings3-ep3",
+              "middle-earth-rings3-ep4",
+              "middle-earth-rings3-ep5",
+              "middle-earth-rings3-ep6",
+              "middle-earth-rings3-ep7",
+              "middle-earth-rings3-ep8"
+            ],
+            "observation": "Same eight titles, runtimes and US-facing dates as canonical listing."
+          }
+        ],
+        "limitations": [
+          "tr=pk did not establish Pakistan region; no local availability inference.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.primevideo.com/detail/0OPMJVVY4HSQUM83ST7TBV4E30",
@@ -8260,7 +8673,7 @@
       "url": "https://www.primevideo.com/detail/0TUVXIO58IUNEPNBF8363Z7YGL",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8282,13 +8695,38 @@
         "middle-earth-rings1-ep6",
         "middle-earth-rings1-ep7",
         "middle-earth-rings1-ep8"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct content, Prime Video season listing",
+        "observations": [
+          {
+            "episodeIds": [
+              "middle-earth-rings1-ep1",
+              "middle-earth-rings1-ep2",
+              "middle-earth-rings1-ep3",
+              "middle-earth-rings1-ep4",
+              "middle-earth-rings1-ep5",
+              "middle-earth-rings1-ep6",
+              "middle-earth-rings1-ep7",
+              "middle-earth-rings1-ep8"
+            ],
+            "observation": "Eight numbered titles and story premises; runtimes 65,67,69,71,72,69,72,72; dates Sep 2,2,9,16,23,30; Oct 7,14 2022 match existing."
+          }
+        ],
+        "limitations": [
+          "No universal release time or regional playback claim.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.primevideo.com/detail/0UB2ZI7XTDU5ENEYYH4GR048TQ",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8310,7 +8748,32 @@
         "middle-earth-rings2-ep6",
         "middle-earth-rings2-ep7",
         "middle-earth-rings2-ep8"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct content, Prime Video season listing",
+        "observations": [
+          {
+            "episodeIds": [
+              "middle-earth-rings2-ep1",
+              "middle-earth-rings2-ep2",
+              "middle-earth-rings2-ep3",
+              "middle-earth-rings2-ep4",
+              "middle-earth-rings2-ep5",
+              "middle-earth-rings2-ep6",
+              "middle-earth-rings2-ep7",
+              "middle-earth-rings2-ep8"
+            ],
+            "observation": "Eight numbered titles and story premises; runtimes 76,63,66,65,61,63,72,73; dates Aug 29,29,29; Sep 5,12,19,26; Oct 3 2024 match existing."
+          }
+        ],
+        "limitations": [
+          "No universal availability claim.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.rottentomatoes.com/tv/dune_prophecy/s01",
@@ -8487,7 +8950,7 @@
       "url": "https://www.starwars.com/news/mando-download-chapter-17-the-apostate",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "indexed_only",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8495,7 +8958,25 @@
       ],
       "currentEpisodeIds": [
         "star-wars-mando3-ep1"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_only",
+        "method": "web direct Lucasfilm article",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-mando3-ep1"
+            ],
+            "observation": "Mar 7, 2023 article confirms season 3 begins with Chapter 17: The Apostate; redemption journey."
+          }
+        ],
+        "limitations": [
+          "Publication date is not premiere date; no runtime.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/news/skeleton-crew-premiere-date",
@@ -8549,7 +9030,7 @@
       "url": "https://www.starwars.com/news/star-wars-tales-of-the-empire-is-here",
       "baselineEpisodeCount": 6,
       "currentEpisodeCount": 6,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -8567,7 +9048,30 @@
         "star-wars-tales-empire-ep4",
         "star-wars-tales-empire-ep5",
         "star-wars-tales-empire-ep6"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct Lucasfilm release announcement",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-tales-empire-ep1",
+              "star-wars-tales-empire-ep2",
+              "star-wars-tales-empire-ep3",
+              "star-wars-tales-empire-ep4",
+              "star-wars-tales-empire-ep5",
+              "star-wars-tales-empire-ep6"
+            ],
+            "observation": "May 4, 2024 six-part anthology launched; three installments each for Morgan Elsbeth and Barriss Offee."
+          }
+        ],
+        "limitations": [
+          "Batch release, not individual runtimes.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/news/star-wars-the-bad-batch-is-here",
@@ -8995,7 +9499,7 @@
       "url": "https://www.starwars.com/news/tales-of-the-underworld-asajj-ventress-nika-futterman",
       "baselineEpisodeCount": 6,
       "currentEpisodeCount": 6,
-      "status": "not_reviewed",
+      "status": "limited_content",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9013,13 +9517,36 @@
         "star-wars-tales-underworld-ep4",
         "star-wars-tales-underworld-ep5",
         "star-wars-tales-underworld-ep6"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct Lucasfilm interview",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-tales-underworld-ep1",
+              "star-wars-tales-underworld-ep2",
+              "star-wars-tales-underworld-ep3",
+              "star-wars-tales-underworld-ep4",
+              "star-wars-tales-underworld-ep5",
+              "star-wars-tales-underworld-ep6"
+            ],
+            "observation": "May 2, 2025 interview describes Ventress return and series context."
+          }
+        ],
+        "limitations": [
+          "Interview concerns Ventress, not a six-episode field-level listing; no dates inferred from article.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/news/the-acolyte-is-here",
       "baselineEpisodeCount": 8,
       "currentEpisodeCount": 8,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9041,7 +9568,32 @@
         "star-wars-acolyte-ep6",
         "star-wars-acolyte-ep7",
         "star-wars-acolyte-ep8"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct Lucasfilm announcement",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-acolyte-ep1",
+              "star-wars-acolyte-ep2",
+              "star-wars-acolyte-ep3",
+              "star-wars-acolyte-ep4",
+              "star-wars-acolyte-ep5",
+              "star-wars-acolyte-ep6",
+              "star-wars-acolyte-ep7",
+              "star-wars-acolyte-ep8"
+            ],
+            "observation": "June 5, 2024 article confirms two-episode premiere already available and weekly follow-up."
+          }
+        ],
+        "limitations": [
+          "Publication date not US premiere date; no change to existing June 4 schedule.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/news/the-bad-batch-season-3-trailer",
@@ -9074,7 +9626,7 @@
       "url": "https://www.starwars.com/series/andor/andor-season-1-episode-12-episode-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9082,13 +9634,31 @@
       ],
       "currentEpisodeIds": [
         "star-wars-andor1-ep12"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode guide",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-andor1-ep12"
+            ],
+            "observation": "Andor S1E12 Rix Road; funeral on Ferrix and Imperial confrontation."
+          }
+        ],
+        "limitations": [
+          "Identity and story, not exact runtime/date.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/andor/andor-season-1-episode-9-episode-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9096,13 +9666,31 @@
       ],
       "currentEpisodeIds": [
         "star-wars-andor1-ep9"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode guide",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-andor1-ep9"
+            ],
+            "observation": "Andor S1E9 Nobody's Listening!; prison conditions drive escape plans."
+          }
+        ],
+        "limitations": [
+          "Identity and story, not runtime/date.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/andor/season-2-episode-1-episode-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9110,13 +9698,31 @@
       ],
       "currentEpisodeIds": [
         "star-wars-andor2-ep1"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode guide",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-andor2-ep1"
+            ],
+            "observation": "Andor S2E1 One Year Later; Cassian undercover and friends in hiding."
+          }
+        ],
+        "limitations": [
+          "Identity and story, not runtime/date.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/andor/season-2-episode-12-episode-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9124,13 +9730,31 @@
       ],
       "currentEpisodeIds": [
         "star-wars-andor2-ep12"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode guide",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-andor2-ep12"
+            ],
+            "observation": "Andor S2E12 Jedha, Kyber, Erso; rebel intelligence and mission leading into Rogue One."
+          }
+        ],
+        "limitations": [
+          "Identity and story, not runtime/date.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/clone-wars/cat-and-mouse-episode-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9138,13 +9762,31 @@
       ],
       "currentEpisodeIds": [
         "star-wars-cw2-ep16"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode guide",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-cw2-ep16"
+            ],
+            "observation": "Cat and Mouse: Anakin faces Admiral Trench's blockade above Christophsis."
+          }
+        ],
+        "limitations": [
+          "Episode-specific identity and premise; no runtime/date inferred.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/clone-wars/heroes-on-both-sides-episode-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9152,13 +9794,31 @@
       ],
       "currentEpisodeIds": [
         "star-wars-cw3-ep10"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode guide",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-cw3-ep10"
+            ],
+            "observation": "Heroes on Both Sides: Padmé and Ahsoka seek a diplomatic solution; Senate dispute over war financing."
+          }
+        ],
+        "limitations": [
+          "Episode premise supports new original summary; no runtime/date.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/clone-wars/the-hidden-enemy-episode-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9166,13 +9826,31 @@
       ],
       "currentEpisodeIds": [
         "star-wars-cw1-ep16"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode guide",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-cw1-ep16"
+            ],
+            "observation": "The Hidden Enemy: an ambush reveals a suspected traitor; Rex and Cody investigate."
+          }
+        ],
+        "limitations": [
+          "Episode premise supports new original summary; no runtime/date.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/obi-wan-kenobi/part-i-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9180,13 +9858,31 @@
       ],
       "currentEpisodeIds": [
         "star-wars-obi-ep1"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode-specific official gallery",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-obi-ep1"
+            ],
+            "observation": "Obi-Wan Kenobi Part I story/trivia gallery headings confirm episode identity."
+          }
+        ],
+        "limitations": [
+          "Gallery text extraction does not establish runtime, release date or complete plot. No media copied.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/obi-wan-kenobi/part-ii-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9194,13 +9890,31 @@
       ],
       "currentEpisodeIds": [
         "star-wars-obi-ep2"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode-specific official gallery",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-obi-ep2"
+            ],
+            "observation": "Obi-Wan Kenobi Part II story/trivia gallery headings confirm episode identity."
+          }
+        ],
+        "limitations": [
+          "Gallery text extraction does not establish runtime, release date or complete plot. No media copied.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/obi-wan-kenobi/part-iii-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9208,13 +9922,31 @@
       ],
       "currentEpisodeIds": [
         "star-wars-obi-ep3"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode-specific official gallery",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-obi-ep3"
+            ],
+            "observation": "Obi-Wan Kenobi Part III story/trivia gallery headings confirm episode identity."
+          }
+        ],
+        "limitations": [
+          "Gallery text extraction does not establish runtime, release date or complete plot. No media copied.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/obi-wan-kenobi/part-iv-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9222,13 +9954,31 @@
       ],
       "currentEpisodeIds": [
         "star-wars-obi-ep4"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode-specific official gallery",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-obi-ep4"
+            ],
+            "observation": "Obi-Wan Kenobi Part IV story/trivia gallery headings confirm episode identity."
+          }
+        ],
+        "limitations": [
+          "Gallery text extraction does not establish runtime, release date or complete plot. No media copied.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/obi-wan-kenobi/part-v-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9236,13 +9986,31 @@
       ],
       "currentEpisodeIds": [
         "star-wars-obi-ep5"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode-specific official gallery",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-obi-ep5"
+            ],
+            "observation": "Obi-Wan Kenobi Part V story/trivia gallery headings confirm episode identity."
+          }
+        ],
+        "limitations": [
+          "Gallery text extraction does not establish runtime, release date or complete plot. No media copied.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/obi-wan-kenobi/part-vi-guide",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9250,7 +10018,25 @@
       ],
       "currentEpisodeIds": [
         "star-wars-obi-ep6"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct episode-specific official gallery",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-obi-ep6"
+            ],
+            "observation": "Obi-Wan Kenobi Part VI story/trivia gallery headings confirm episode identity."
+          }
+        ],
+        "limitations": [
+          "Gallery text extraction does not establish runtime, release date or complete plot. No media copied.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/star-wars-maul-shadow-lord",
@@ -9316,7 +10102,7 @@
       "url": "https://www.starwars.com/series/tales-of-the-jedi",
       "baselineEpisodeCount": 6,
       "currentEpisodeCount": 6,
-      "status": "not_reviewed",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9334,7 +10120,30 @@
         "star-wars-tales-jedi-ep4",
         "star-wars-tales-jedi-ep5",
         "star-wars-tales-jedi-ep6"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "not_reviewed",
+        "method": "web direct Lucasfilm series page",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-tales-jedi-ep1",
+              "star-wars-tales-jedi-ep2",
+              "star-wars-tales-jedi-ep3",
+              "star-wars-tales-jedi-ep4",
+              "star-wars-tales-jedi-ep5",
+              "star-wars-tales-jedi-ep6"
+            ],
+            "observation": "Six shorts announced for Oct 26, 2022; Ahsoka and Dooku anthology."
+          }
+        ],
+        "limitations": [
+          "Batch release; no individual duration.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/the-acolyte",
@@ -9420,7 +10229,7 @@
       "url": "https://www.starwars.com/series/the-mandalorian",
       "baselineEpisodeCount": 1,
       "currentEpisodeCount": 1,
-      "status": "indexed_only",
+      "status": "retrieved",
       "httpStatus": null,
       "scope": "active",
       "baselineEpisodeIds": [
@@ -9428,7 +10237,25 @@
       ],
       "currentEpisodeIds": [
         "star-wars-mando1-ep1"
-      ]
+      ],
+      "review": {
+        "step": "12.14-F2.1-C",
+        "reviewed": "2026-12-11",
+        "priorStatus": "indexed_only",
+        "method": "web direct Lucasfilm series page",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-mando1-ep1"
+            ],
+            "observation": "Series premiere Nov 12, 2019; season guide index and series premise."
+          }
+        ],
+        "limitations": [
+          "Series premiere context only; not individual runtime.",
+          "No raw HTTP status independently captured."
+        ]
+      }
     },
     {
       "url": "https://www.starwars.com/series/the-mandalorian/bounty-hunting-highlights",
@@ -10039,57 +10866,61 @@
     }
   ],
   "previousReconciliation": {
-    "step": "12.14-F2.1-A",
-    "catalogueCommit": "f671cbb054ff37f982e4ec0ed6ab507fb3c935f1",
+    "step": "12.14-F2.1-B (partial: all target attempts; follow-up open)",
+    "catalogueCommit": "b819be311f7c12f744b3a84372de63517622c815",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 269,
+    "totalLedgerRecords": 270,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 8,
+    "newActiveUrls": 9,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 91,
-      "indexed_only": 5,
-      "requested_no_result": 19,
-      "indexed_direct_unavailable": 3,
-      "direct_unavailable": 7,
-      "not_reviewed": 143,
-      "limited_content": 1
+      "retrieved": 182,
+      "indexed_only": 4,
+      "requested_no_result": 5,
+      "indexed_direct_unavailable": 20,
+      "limited_content": 5,
+      "not_reviewed": 49,
+      "direct_unavailable": 5
     },
     "summaryScope": "baselineStatus is the historical disposition snapshot; currentStatus counts active URLs only; retiredStatus counts only sources no longer referenced; allRecordStatus counts the latest disposition of every ledger row.",
     "mappingScope": "Exact episode IDs, deduplicated per URL, derived from episode.source, episode.scheduleSource and merged episodeFacts[episode.id].sources using the pinned baseline and catalogue commits. Retired rows have no current episode IDs.",
     "unresolved": {
       "definition": "Active URLs with status other than retrieved; retrieved pages are not claim-level fact certification.",
-      "urlCount": 174,
-      "uniqueEpisodeCount": 339,
-      "priorityUrlCount": 169,
-      "priorityUniqueEpisodeCount": 337,
+      "urlCount": 84,
+      "uniqueEpisodeCount": 253,
+      "priorityUrlCount": 80,
+      "priorityUniqueEpisodeCount": 251,
       "priorityDefinition": "Unreviewed, missing retrieval results, direct unavailability and any limited content; indexed-only sources are a separate follow-up.",
       "byStatus": {
         "direct_unavailable": {
-          "urlCount": 5,
-          "uniqueEpisodeCount": 43
+          "urlCount": 3,
+          "uniqueEpisodeCount": 41
         },
         "indexed_direct_unavailable": {
-          "urlCount": 3,
-          "uniqueEpisodeCount": 23
+          "urlCount": 20,
+          "uniqueEpisodeCount": 46
         },
         "indexed_only": {
-          "urlCount": 5,
-          "uniqueEpisodeCount": 20
+          "urlCount": 4,
+          "uniqueEpisodeCount": 10
+        },
+        "limited_content": {
+          "urlCount": 4,
+          "uniqueEpisodeCount": 28
         },
         "not_reviewed": {
-          "urlCount": 142,
-          "uniqueEpisodeCount": 303
+          "urlCount": 48,
+          "uniqueEpisodeCount": 195
         },
         "requested_no_result": {
-          "urlCount": 19,
-          "uniqueEpisodeCount": 44
+          "urlCount": 5,
+          "uniqueEpisodeCount": 26
         }
       },
       "episodeIds": [
@@ -10110,11 +10941,6 @@
         "dc-extended-universe-peace1-ep7",
         "dc-extended-universe-peace1-ep8",
         "dcu-1-ep1",
-        "dcu-1-ep2",
-        "dcu-1-ep3",
-        "dcu-1-ep4",
-        "dcu-1-ep5",
-        "dcu-1-ep6",
         "dcu-1-ep7",
         "dcu-3-ep1",
         "dcu-3-ep2",
@@ -10145,19 +10971,6 @@
         "defenders-1-ep7",
         "defenders-1-ep8",
         "defenders-1-ep9",
-        "defenders-10-ep1",
-        "defenders-11-ep1",
-        "defenders-13-ep1",
-        "defenders-2-ep1",
-        "defenders-3-ep1",
-        "defenders-4-ep1",
-        "defenders-5-ep2",
-        "defenders-5-ep3",
-        "defenders-5-ep4",
-        "defenders-5-ep5",
-        "defenders-5-ep6",
-        "defenders-6-ep1",
-        "defenders-8-ep1",
         "dune-3-ep1",
         "dune-3-ep2",
         "dune-3-ep3",
@@ -10165,31 +10978,12 @@
         "dune-3-ep5",
         "dune-3-ep6",
         "fast-and-furious-spy1-ep7",
-        "fast-and-furious-spy1-ep8",
         "fast-and-furious-spy2-ep1",
-        "fast-and-furious-spy2-ep2",
         "fast-and-furious-spy2-ep3",
         "fast-and-furious-spy2-ep4",
         "fast-and-furious-spy2-ep5",
-        "fast-and-furious-spy2-ep6",
-        "fast-and-furious-spy2-ep7",
-        "fast-and-furious-spy2-ep8",
         "fast-and-furious-spy3-ep1",
-        "fast-and-furious-spy3-ep2",
-        "fast-and-furious-spy3-ep3",
         "fast-and-furious-spy3-ep4",
-        "fast-and-furious-spy3-ep5",
-        "fast-and-furious-spy3-ep6",
-        "fast-and-furious-spy3-ep7",
-        "fast-and-furious-spy3-ep8",
-        "fast-and-furious-spy4-ep1",
-        "fast-and-furious-spy4-ep2",
-        "fast-and-furious-spy4-ep3",
-        "fast-and-furious-spy4-ep4",
-        "fast-and-furious-spy4-ep5",
-        "fast-and-furious-spy4-ep6",
-        "fast-and-furious-spy4-ep7",
-        "fast-and-furious-spy4-ep8",
         "fast-and-furious-spy5-ep1",
         "fast-and-furious-spy5-ep2",
         "fast-and-furious-spy5-ep3",
@@ -10213,22 +11007,7 @@
         "john-wick-continental-ep1",
         "john-wick-continental-ep2",
         "john-wick-continental-ep3",
-        "jurassic-camp1-ep8",
-        "jurassic-camp3-ep1",
-        "jurassic-camp3-ep10",
-        "jurassic-camp3-ep2",
-        "jurassic-camp3-ep3",
-        "jurassic-camp3-ep5",
-        "jurassic-camp3-ep6",
-        "jurassic-camp3-ep7",
-        "jurassic-camp3-ep9",
-        "jurassic-camp4-ep10",
-        "jurassic-camp4-ep11",
-        "jurassic-camp4-ep5",
-        "jurassic-camp5-ep1",
-        "jurassic-camp5-ep11",
         "jurassic-camp5-ep12",
-        "jurassic-camp5-ep4",
         "middle-earth-rings1-ep1",
         "middle-earth-rings1-ep2",
         "middle-earth-rings1-ep3",
@@ -10276,10 +11055,7 @@
         "monsterverse-skull-ep1",
         "pacific-rim-4-ep1",
         "pacific-rim-4-ep2",
-        "pacific-rim-4-ep3",
-        "pacific-rim-4-ep4",
         "pacific-rim-4-ep5",
-        "pacific-rim-4-ep6",
         "pacific-rim-4-ep7",
         "percy-jackson-s1-ep1",
         "percy-jackson-s1-ep2",
@@ -10338,13 +11114,6 @@
         "sonic-prime-1-ep6",
         "sonic-prime-1-ep7",
         "sonic-prime-1-ep8",
-        "sonic-prime-2-ep1",
-        "sonic-prime-2-ep2",
-        "sonic-prime-2-ep3",
-        "sonic-prime-2-ep4",
-        "sonic-prime-2-ep5",
-        "sonic-prime-2-ep6",
-        "sonic-prime-2-ep7",
         "sonic-prime-2-ep8",
         "sonic-prime-3-ep1",
         "sonic-prime-3-ep2",
@@ -10371,41 +11140,17 @@
         "star-wars-andor1-ep9",
         "star-wars-andor2-ep1",
         "star-wars-andor2-ep12",
-        "star-wars-bad1-ep1",
-        "star-wars-bad1-ep2",
-        "star-wars-bad1-ep3",
-        "star-wars-bad1-ep4",
-        "star-wars-bad1-ep5",
-        "star-wars-bad1-ep6",
-        "star-wars-boba-ep1",
-        "star-wars-boba-ep2",
-        "star-wars-boba-ep3",
-        "star-wars-boba-ep4",
-        "star-wars-boba-ep5",
-        "star-wars-boba-ep6",
         "star-wars-cw1-ep16",
         "star-wars-cw2-ep16",
         "star-wars-cw3-ep10",
         "star-wars-mando1-ep1",
         "star-wars-mando3-ep1",
-        "star-wars-maul1-ep1",
-        "star-wars-maul1-ep2",
-        "star-wars-maul1-ep3",
-        "star-wars-maul1-ep4",
-        "star-wars-maul1-ep5",
-        "star-wars-maul1-ep6",
         "star-wars-obi-ep1",
         "star-wars-obi-ep2",
         "star-wars-obi-ep3",
         "star-wars-obi-ep4",
         "star-wars-obi-ep5",
         "star-wars-obi-ep6",
-        "star-wars-skeleton-ep1",
-        "star-wars-skeleton-ep2",
-        "star-wars-skeleton-ep3",
-        "star-wars-skeleton-ep4",
-        "star-wars-skeleton-ep5",
-        "star-wars-skeleton-ep6",
         "star-wars-tales-empire-ep1",
         "star-wars-tales-empire-ep2",
         "star-wars-tales-empire-ep3",
@@ -10435,10 +11180,23 @@
       ]
     },
     "validation": {
-      "method": "Offline reconstruction of the catalogue's JSON literals, generated identities and merge semantics; matched every existing baseline/current per-URL count, URL union, unique identity sequence and evidence status. No new external retrieval or live HTTP testing performed.",
+      "method": "Offline reconstruction: all prior source mappings exact, new vendor URL eight IDs, historical baseline rows retained; CI/staging follow commit.",
       "allExistingUrlCountsMatched": true,
       "allExistingEpisodeIdsPreserved": true,
-      "externalStatusUnchanged": true
+      "externalStatusUnchanged": false
+    },
+    "catalogueCommitNote": "Pinned input; atomic change updates episodeFactUpdates and one corroboration URL.",
+    "appleReview": {
+      "targetAppleUrls": 111,
+      "distinctEpisodes": 197,
+      "directContent": 94,
+      "retrieved": 90,
+      "limited": 4,
+      "indexedDirectUnavailable": 17,
+      "datesAdded": 13,
+      "runtimesAdded": 3,
+      "runtimesCorrected": 2,
+      "seasonDatesCorroborated": 8
     }
   }
 }

@@ -624,6 +624,67 @@ export const episodeFactUpdates={
     "sources": [
       "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/"
     ]
+  },
+  "star-wars-cw3-ep10": {
+    "summary": "Padmé and Ahsoka pursue peace talks as political interests threaten to prolong the war.",
+    "sources": [
+      "https://www.starwars.com/series/clone-wars/heroes-on-both-sides-episode-guide"
+    ]
+  },
+  "star-wars-cw1-ep16": {
+    "summary": "After a Republic ambush, Rex and Cody investigate a possible betrayal within their ranks.",
+    "sources": [
+      "https://www.starwars.com/series/clone-wars/the-hidden-enemy-episode-guide"
+    ]
+  },
+  "sonic-knuckles-ep5": {
+    "runtime": 30,
+    "runtimeLabel": "Runtime (Paramount+ US listing)",
+    "sources": [
+      "https://www.paramountplus.com/shows/knuckles/"
+    ]
+  },
+  "sonic-knuckles-ep6": {
+    "runtime": 29,
+    "runtimeLabel": "Runtime (Paramount+ US listing)",
+    "sources": [
+      "https://www.paramountplus.com/shows/knuckles/"
+    ]
+  },
+  "sonic-prime-3-ep1": {
+    "sources": [
+      "https://www.netflix.com/tudum/articles/sonic-prime-season-3-release-date-photos"
+    ]
+  },
+  "sonic-prime-3-ep2": {
+    "sources": [
+      "https://www.netflix.com/tudum/articles/sonic-prime-season-3-release-date-photos"
+    ]
+  },
+  "sonic-prime-3-ep3": {
+    "sources": [
+      "https://www.netflix.com/tudum/articles/sonic-prime-season-3-release-date-photos"
+    ]
+  },
+  "sonic-prime-3-ep4": {
+    "sources": [
+      "https://www.netflix.com/tudum/articles/sonic-prime-season-3-release-date-photos"
+    ]
+  },
+  "sonic-prime-3-ep5": {
+    "sources": [
+      "https://www.netflix.com/tudum/articles/sonic-prime-season-3-release-date-photos"
+    ]
+  },
+  "sonic-prime-3-ep6": {
+    "sources": [
+      "https://www.netflix.com/tudum/articles/sonic-prime-season-3-release-date-photos"
+    ]
+  },
+  "sonic-prime-3-ep7": {
+    "sources": [
+      "https://www.netflix.com/tudum/articles/sonic-prime-season-3-release-date-photos"
+    ]
   }
 };
 export function mergeEpisodeFacts(base,updates){const result={...base};for(const [id,next] of Object.entries(updates)){const prior=base[id]||{};result[id]={...prior,...next,sources:[...new Set([...(prior.sources||[]),...(next.sources||[])])]};}return result;}

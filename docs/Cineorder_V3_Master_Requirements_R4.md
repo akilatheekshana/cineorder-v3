@@ -201,6 +201,16 @@ Pinned input: `b819be311f7c12f744b3a84372de63517622c815`. Supplements R4.9; does
 
 ---
 
+## R4.11 — 12.14-F2.1-C official source checkpoint
+
+B regression/deployment evidence: commit b5741b61bab2e95466c809f1efe8f10bcf6d9bf5, build 034de7ff-5bbc-44e5-87db-5d6a83428a8b, 91/91 tests passed after two historical count assertions were updated; staging version 6d35b896-9e26-4e05-82c2-99e884921333 at 100% traffic and three changed episode routes checked. This supersedes R4.10's pending-CI wording for B.
+
+**PARTIAL — all 40 existing unresolved official URLs attempted; 35 retrieved, 2 limited, 3 indexed/direct-unavailable.** Scope 142 distinct episodes. 21 unresolved Apple references unchanged. 23 other non-Apple secondary/government sources remain outside this rights-holder batch. Added two original Clone Wars summaries and two Paramount+ US Knuckles runtimes (30,29); no date or identity changes. Added canonical Netflix final-batch announcement to seven existing Sonic Prime S3 IDs, retaining failed query URL for D. Disney+ Alien: Earth eight identities and premises corroborated. Prime Video Rings of Power S1–3 lists 24 durations consistent with existing; S3 US-facing dates retained, older pre-release snapshot and indexed UK difference logged; Monarch S1 alternate listing differs in dates and first runtime (51 vs 52); retain earlier region-labelled fields until same-region corroboration. Peacock three part dates/runtimes confirmed via alternate content despite geographic redirect; HBO Creature Commandos later finale Jan 9 supersedes initial Jan 16 announcement. Percy S3 indexed official schedule supports existing labels but direct extraction unavailable. No playback availability claim, copyrighted media or copied synopsis. Active ledger 267, 218 retrieved, 49 unresolved across 180 distinct episodes; coverage expected 557 summaries, 358 runtimes, 340 dates of 910. CI/staging verification pending commit. Production, DNS, old repositories and paid services untouched.
+
+Pinned input: `b5741b61bab2e95466c809f1efe8f10bcf6d9bf5`. Next D: recover unresolved Apple and official references and review remaining secondary/government references; preserve all constraints. No requirement removed.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
