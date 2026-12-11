@@ -648,7 +648,41 @@ export default [
         "https://www.primevideo.com/detail/0NGJWN4I3V9O8AY50RRY31MQV4"
       ]
     ],
-    "tip": "The Rings of Power is a separate adaptation of the Second Age; it is not a direct prequel in Jackson’s film continuity."
+    "tip": "The Rings of Power is a separate adaptation of the Second Age; it is not a direct prequel in Jackson’s film continuity.",
+    "chronLabel": "Story-era comparison",
+    "chronNote": "Compare the Second Age television adaptation with the later film stories. This is an era-based comparison, not a single screen continuity. Choose the dedicated branch routes to watch each adaptation separately.",
+    "chronologyReview": {
+      "checked": "2026-12-12",
+      "note": "Amazon's guide places the Hobbit trilogy before the original film trilogy; the official Rohirrim synopsis places that film 183 years before the original trilogy. The relative film placement retains the inherited era order. The television route is kept separate; the sources do not establish one combined screen canon.",
+      "sources": [
+        "https://www.aboutamazon.com/news/entertainment/where-to-watch-lord-of-the-rings",
+        "https://www.lotrthewaroftherohirrim.com/"
+      ]
+    },
+    "routes": [
+      {
+        "mode": "route-films-story",
+        "label": "Film stories — era order",
+        "ids": [
+          "middle-earth-rohirrim",
+          "middle-earth-4",
+          "middle-earth-5",
+          "middle-earth-6",
+          "middle-earth-1",
+          "middle-earth-2",
+          "middle-earth-3"
+        ]
+      },
+      {
+        "mode": "route-rings-of-power",
+        "label": "The Rings of Power — season order",
+        "ids": [
+          "middle-earth-rings1",
+          "middle-earth-rings2",
+          "middle-earth-rings3"
+        ]
+      }
+    ]
   },
   {
     "id": "monsterverse",

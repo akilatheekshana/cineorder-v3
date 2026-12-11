@@ -441,6 +441,14 @@ C6 adds six independently written overviews for The Penguin, Pacific Rim: The Bl
 
 ---
 
+## R4.37 — Phase 03 / Step 12.15D.1 structural order audit and Middle-earth routes
+
+C5 confirmed from Cloudflare logs: build f1cf9dea-5f85-4bfc-81bf-baa41ac459a9, 130/130 passed, zero failed/skipped, version 7799c833-4f3f-4afa-9bc1-d1243480bcf4, 148.09 KiB gzip, 45 ms startup. C6 confirmed: build e4724969-0356-428b-8196-6b2c13179d4d for aaf9ab3ef040975ccf41dfde606337d33644d72d; 132/132 passed, zero failed/skipped, staging version 0d5b77ad-3045-4464-907b-baf416ee0fd4, 148.68 KiB gzip, 45 ms startup. Title overview presence and rendering 328/328 achieved; no full factual certification.
+
+D1 inspected all 39 local guides, 328 titles, 15 existing branch routes. No invalid chronological permutations, release-year inversions or invalid branch references found. Frozen structural snapshot docs/PHASE03-ORDER-BASELINE-D1.json preserves release/story sequence and previous branch IDs. Middle-earth: retain original combined sequence but label as Story-era comparison, add two dedicated routes (seven film entries in inherited story-era order, three Rings of Power seasons), show limited chronology evidence on guide and studio. Directly opened Amazon film guide and official War of the Rohirrim film page support Hobbit-before-original trilogy and Rohirrim's 183-year relative setting. Exact relative placement against Hobbit not independently re-established in this batch; inherited era placement retained. No assertion that the television adaptation is film canon. Two new regression tests, 134 expected, 17 total branch routes. D1 build pending. No new title IDs, no changes to existing release/story sequences, episode records, progress schema, production, DNS or paid services. Next: verify D1 then audit further guide-specific continuity and classification. Full chronology, factual quality, 55 episode gaps, 158 legacy placeholders, commercial licensing and manual browser acceptance remain open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
