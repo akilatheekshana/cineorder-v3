@@ -283,6 +283,14 @@ B1 implementation: 66 existing Clone Wars S1–3 records reviewed against three 
 
 ---
 
+## R4.18 — Phase 03 / Step 12.15B.2 Clone Wars S4–7 metadata
+
+B1 build verification: commit `a085c16dd80fd17ba339c8f12d4880abf9aac660`, Cloudflare build `df0b3bee-2789-400a-9761-b6a84678db7b`, completed 2026-12-11T19:06:31.001Z; 100/100 tests passed, zero failed/skipped/cancelled, staging deployment version `02190dbe-e609-4853-849c-2f684a38a7f3`, 128.10 KiB gzip, 32 ms startup. No independent browser acceptance.
+
+B2: 67 existing numbered episodes of seasons 4–7 reviewed from directly opened TV Guide seasonal listings and TVmaze episode-list date comparison. Added 67 short original editorial overviews, 67 individual listed runtimes (edition not established) and 65 mutually matching reported dates, 199 populated fields. S5 E9 (2012-11-24 vs 2012-11-23) and E10 (2012-12-01 vs 2012-11-25) date conflicts withheld; earlier B1 three withheld dates preserved. All 133 Clone Wars numbered episodes should now have summaries and runtimes; 128 should have dates. Expected catalogue coverage 683/910 summaries, 494/910 runtimes, 474/910 dates. Four new TV Guide sources, expanded existing TVmaze list mapping from 66 to 133 episodes, total 291 active sources, 264 retrieved and 27 unresolved across same 100 episodes. No raw HTTP status, verified release availability or licensing claim. Specials not imported, stable IDs and official Clone Wars chronology unchanged. Source ledger, regression expectations and two new tests updated; CI/deployment pending. No production, DNS, old repository, paid services or progress schema changes. Next B3: verify build, then prioritize other Star Wars and Defenders missing metadata. Manual screenshot/device acceptance remains deferred. Phase 03 remains open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
