@@ -167,7 +167,7 @@
       "allExistingEpisodeIdsPreserved": true,
       "externalStatusUnchanged": false
     },
-    "catalogueCommitNote": "Pinned input; D adds source-labelled fields and three official sources, expands existing TVmaze Monarch mapping to S1.",
+    "catalogueCommitNote": "Pinned input; D adds five dates/runtimes, two summaries and three official sources; conflicting Spy Racers runtime candidates remain audit-only; expands TVmaze Monarch mapping.",
     "appleReview": {
       "targetAppleUrls": 111,
       "distinctEpisodes": 197,
@@ -198,7 +198,7 @@
       "originalRetrieved": 27,
       "originalRemaining": 22,
       "newOfficialUrls": 3,
-      "runtimesAdded": 8,
+      "runtimesAdded": 5,
       "datesAdded": 5,
       "summariesAdded": 2,
       "activeAppleRemaining": 12,
@@ -207,7 +207,12 @@
         "indexed_direct_unavailable": 12,
         "requested_no_result": 1
       },
-      "unresolvedEpisodes": 94
+      "unresolvedEpisodes": 94,
+      "withheldConflictingRuntimes": [
+        "fast-and-furious-spy5-ep3",
+        "fast-and-furious-spy5-ep7",
+        "fast-and-furious-spy6-ep10"
+      ]
     }
   },
   "rows": [
@@ -11102,7 +11107,7 @@
         "reviewed": "2026-12-11",
         "priorStatus": "not_reviewed",
         "method": "web direct exact",
-        "observation": "TV Guide S5 eight numbered episodes, Aug 13 2021, 23 min each; TVmaze 24 min versus 21m Apple listings. Label TV Guide values only for previously missing fields, no same-edition inference.",
+        "observation": "TV Guide S5 eight numbered episodes, Aug 13 2021, 23 min each; TVmaze 24 min versus 21m Apple listings. Keep contested runtime fields blank under existing D2 restriction; no same-edition inference.",
         "limitations": [
           "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]
@@ -11148,7 +11153,7 @@
         "reviewed": "2026-12-11",
         "priorStatus": "not_reviewed",
         "method": "web direct exact",
-        "observation": "TV Guide S6 Dec 17 2021; Oil and Water 23m, TVmaze 24m. Label TV Guide listing only; keep existing Apple 21m values.",
+        "observation": "TV Guide S6 Dec 17 2021; Oil and Water 23m, TVmaze 24m. Keep Oil and Water runtime blank under existing D2 restriction; retain other Apple 21m values.",
         "limitations": [
           "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
         ]

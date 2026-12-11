@@ -594,9 +594,7 @@ export const episodeFactUpdates={
     "sources": [
       "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/",
       "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-5/1030779421/"
-    ],
-    "runtime": 23,
-    "runtimeLabel": "Runtime (TV Guide listing; TVmaze lists 24 min)"
+    ]
   },
   "fast-and-furious-spy5-ep4": {
     "dateLabel": "Season release (Mikros Animation; existing release evidence)",
@@ -621,9 +619,7 @@ export const episodeFactUpdates={
     "sources": [
       "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/",
       "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-5/1030779421/"
-    ],
-    "runtime": 23,
-    "runtimeLabel": "Runtime (TV Guide listing; TVmaze lists 24 min)"
+    ]
   },
   "fast-and-furious-spy5-ep8": {
     "dateLabel": "Season release (Mikros Animation; existing release evidence)",
@@ -738,8 +734,6 @@ export const episodeFactUpdates={
     ]
   },
   "fast-and-furious-spy6-ep10": {
-    "runtime": 23,
-    "runtimeLabel": "Runtime (TV Guide listing; TVmaze lists 24 min)",
     "sources": [
       "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-6/1030779421/"
     ]
