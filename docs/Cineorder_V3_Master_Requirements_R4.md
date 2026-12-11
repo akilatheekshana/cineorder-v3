@@ -433,6 +433,14 @@ C5 adds nine original, spoiler-aware Defenders season overviews: Jessica Jones S
 
 ---
 
+## R4.36 — Phase 03 / Step 12.15C.6 final title overview gaps
+
+C5 build f1cf9dea-5f85-4bfc-81bf-baa41ac459a9, commit d185c8a21600d628ebca6c0934307bb342eb7441: verification pending when C6 prepared; do not infer deployment success.
+
+C6 adds six independently written overviews for The Penguin, Pacific Rim: The Black S2, Planet of the Apes (1974), Return to the Planet of the Apes (1975), Alien: Earth S1, and Predator: Killer of Killers. Seven directly retrieved supporting pages from Sky, Rotten Tomatoes, Wikipedia, TheTVDB, Disney corporate newsroom and 20th Century Studios; HBO Max and Crunchyroll direct opens were inaccessible, so alternate evidence was used. Existing URLs and prior facts remain intact. No streaming availability or license claim. C5 historical checkpoint tests scoped to C5 snapshot; historic missing Predator summary assertion retained against C5 and enriched record checked. Two additional tests target exact gap closure, uniqueness, preservation and rendering of every 328 title routes with source and watch control. Expected 328/328 nonempty distinct title overviews (100%), zero missing, 132 tests. This is coverage, not proof of complete factual accuracy, commercial permissions, comprehensive metadata or full franchise inclusion. C6 build pending. 55 episode exceptions, 158 repeated legacy descriptions, chronology/canon audit, full metadata quality, commercial licensing and manual browser QA remain open. No production, DNS, paid products, storage or progress schema changes. Next: verify C6 then follow remaining Phase 03 requirements.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
