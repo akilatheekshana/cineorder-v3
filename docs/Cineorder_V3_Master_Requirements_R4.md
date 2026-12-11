@@ -193,6 +193,14 @@ The editorial Step 12.14-F2.1-B can proceed independently of billing read access
 
 ---
 
+## R4.10 — 12.14-F2.1-B Apple TV checkpoint
+
+**PARTIAL — all 111 original unresolved Apple URLs attempted; 21 remain limited or directly unavailable.** 94 returned direct content (90 retrieved, 4 limited); 17 indexed but not directly retrieved. Scope 197 unique episodes. Retrieval does not certify all claims. Ledger observations include field limits; no measured HTTP statuses. One vendor corroboration URL added; original links retained for recovery. Added 13 explicit listing dates and 3 labelled runtimes; corrected two same-source Spy Racers S4 runtimes from 23 to 21; all eight S5 dates retained as 2021-08-13, corroborated by Mikros Animation. Sonic Prime BBFC durations preserved; Apple discrepancies logged. Lanterns regional dates not conflated; Peacemaker SG/US match. Jurassic title variants not overwritten. No copied synopsis, identity, numbering, parent, availability, schedule restriction or policy changes. Coverage: 555 summaries, 356 runtimes, 340 dates of 910 episodes. Active ledger 266, 182 retrieved, 84 unresolved across 253 episodes. Pending: 17 inaccessible indexed URLs, four content-limited pages, claim-level corroboration and regional discrepancies; C/D carry forward. CI/deployment must be verified after commit. No production/DNS/paid service changes.
+
+Pinned input: `b819be311f7c12f744b3a84372de63517622c815`. Supplements R4.9; does not close B or supersede owner constraints. Next: C/D corroboration; verify CI for this change. No requirement removed.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

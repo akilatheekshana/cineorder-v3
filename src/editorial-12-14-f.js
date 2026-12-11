@@ -465,6 +465,165 @@ export const episodeFactUpdates={
       "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodeguide",
       "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodes"
     ]
+  },
+  "fast-and-furious-spy2-ep6": {
+    "date": "2020-10-09",
+    "dateLabel": "Release date (Apple TV Canada listing)",
+    "runtime": 23,
+    "runtimeLabel": "Runtime (Apple TV Canada listing)",
+    "sources": [
+      "https://tv.apple.com/ca/episode/an-echo-of-nowhere/umc.cmc.cp71owp0z66t167ee29yzsv4?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "sonic-prime-2-ep5": {
+    "date": "2023-07-13",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/a-madness-to-their-methods/umc.cmc.3dtcjld7ot0eyoxuapqqyzph0?showId=umc.cmc.5co7rup16r8nvkfylkz4ythcu"
+    ]
+  },
+  "sonic-prime-2-ep1": {
+    "date": "2023-07-13",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/avoid-the-void/umc.cmc.5deof8mptz8wl4ssjm642e6uy?showId=umc.cmc.5co7rup16r8nvkfylkz4ythcu"
+    ]
+  },
+  "sonic-prime-2-ep6": {
+    "date": "2023-07-13",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/double-trouble/umc.cmc.2e9ynsucqir82ig1p7jmtj77n?showId=umc.cmc.5co7rup16r8nvkfylkz4ythcu"
+    ]
+  },
+  "defenders-4-ep1": {
+    "date": "2016-09-30",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/moment-of-truth/umc.cmc.6wtefb91pblvkuix0tcou6928?showId=umc.cmc.5fzserydb2e7np3wdcxs66hy"
+    ]
+  },
+  "sonic-prime-2-ep4": {
+    "date": "2023-07-13",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/no-way-out/umc.cmc.5kv97mdq2w19ofuenfqlwbsr9?showId=umc.cmc.5co7rup16r8nvkfylkz4ythcu"
+    ]
+  },
+  "fast-and-furious-spy3-ep7": {
+    "date": "2020-12-26",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/robocleve/umc.cmc.yr9oh4x1owa1lyi1d817w22j?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "jurassic-camp3-ep2": {
+    "date": "2021-05-21",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/safe-harbor/umc.cmc.6jibfde141ak13rcrn74xq347?showId=umc.cmc.3n0zka77cwk5girda2ahvt5b1"
+    ]
+  },
+  "fast-and-furious-spy2-ep2": {
+    "date": "2020-10-09",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "runtime": 21,
+    "runtimeLabel": "Runtime (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/that-sinking-feeling/umc.cmc.7bvtod6qxty6rzcs0vi95ilf2?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "fast-and-furious-spy4-ep4": {
+    "runtime": 21,
+    "runtimeLabel": "Runtime (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/thats-a-moray/umc.cmc.yobm4indwhhjhq9a4vxlema?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "fast-and-furious-spy3-ep6": {
+    "date": "2020-12-26",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/the-eye-of-the-sahara/umc.cmc.3dfypczkccuoc2whmfn6wtvd7?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "fast-and-furious-spy1-ep8": {
+    "date": "2019-12-26",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/the-key-to-the-strip/umc.cmc.48c3cc0j2rtmiciqutw4ya8fm?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "fast-and-furious-spy2-ep7": {
+    "date": "2020-10-09",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "runtime": 23,
+    "runtimeLabel": "Runtime (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/the-patroness/umc.cmc.4yczxy99vd6brzrhmz705vnhu?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "fast-and-furious-spy4-ep6": {
+    "runtime": 21,
+    "runtimeLabel": "Runtime (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/the-siege/umc.cmc.4kgfso4endtmhi04ve0wmtvq9?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz"
+    ]
+  },
+  "jurassic-camp3-ep1": {
+    "date": "2021-05-21",
+    "dateLabel": "Release date (Apple TV US listing)",
+    "sources": [
+      "https://tv.apple.com/us/episode/view-from-the-top/umc.cmc.2jcqrzy8emzxxjdu9asm42hhx?showId=umc.cmc.3n0zka77cwk5girda2ahvt5b1"
+    ]
+  },
+  "fast-and-furious-spy5-ep1": {
+    "dateLabel": "Season release (Mikros Animation; existing release evidence)",
+    "sources": [
+      "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/"
+    ]
+  },
+  "fast-and-furious-spy5-ep2": {
+    "dateLabel": "Season release (Mikros Animation; existing release evidence)",
+    "sources": [
+      "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/"
+    ]
+  },
+  "fast-and-furious-spy5-ep3": {
+    "dateLabel": "Season release (Mikros Animation; existing release evidence)",
+    "sources": [
+      "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/"
+    ]
+  },
+  "fast-and-furious-spy5-ep4": {
+    "dateLabel": "Season release (Mikros Animation; existing release evidence)",
+    "sources": [
+      "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/"
+    ]
+  },
+  "fast-and-furious-spy5-ep5": {
+    "dateLabel": "Season release (Mikros Animation; existing release evidence)",
+    "sources": [
+      "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/"
+    ]
+  },
+  "fast-and-furious-spy5-ep6": {
+    "dateLabel": "Season release (Mikros Animation; existing release evidence)",
+    "sources": [
+      "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/"
+    ]
+  },
+  "fast-and-furious-spy5-ep7": {
+    "dateLabel": "Season release (Mikros Animation; existing release evidence)",
+    "sources": [
+      "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/"
+    ]
+  },
+  "fast-and-furious-spy5-ep8": {
+    "dateLabel": "Season release (Mikros Animation; existing release evidence)",
+    "sources": [
+      "https://www.mikrosanimation.com/en/news/fast-and-furious-season5/"
+    ]
   }
 };
 export function mergeEpisodeFacts(base,updates){const result={...base};for(const [id,next] of Object.entries(updates)){const prior=base[id]||{};result[id]={...prior,...next,sources:[...new Set([...(prior.sources||[]),...(next.sources||[])])]};}return result;}
