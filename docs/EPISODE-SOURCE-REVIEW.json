@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 313,
+  "currentDistinctUrls": 318,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,28 +13,28 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 286,
+    "retrieved": 291,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.; 12.15B.2: 67 remaining Clone Wars episode records reviewed, two dates withheld, raw HTTP unmeasured.; 12.15B.3: 39 Daredevil episodes reviewed, additive fields, source-specific durations, raw HTTP unmeasured.; 12.15B.4: remaining 122 original Netflix Defenders episodes reviewed; 113 dates and 81 individually listed non-60-minute durations added.; 12.15B.5: 114 Rebels and Resistance records reviewed, 106 source-specific dates, eight withheld.; 12.15B.6: 95 numbered episodes checked, 77 updated with 133 missing fields; 8 uncertain runtimes withheld.; 12.15B.7: Bad Batch 24 original overviews and eight alternate individual durations; source comparisons and no raw HTTP assertion.; 12.15B.8: 40 Resistance records reviewed; 34 original short summaries, 38 individually listed durations; two premiere runtimes withheld.",
   "reconciliation": {
-    "step": "12.15B.7 (Bad Batch missing summaries and alternate duration evidence; CI pending)",
+    "step": "12.15B.8 (Resistance summaries and individual durations; CI pending)",
     "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 317,
+    "totalLedgerRecords": 322,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 56,
+    "newActiveUrls": 61,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 286,
+      "retrieved": 291,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -742,6 +742,59 @@
         "star-wars-bad2-ep14"
       ],
       "limitations": "Selected TV Guide durations for eight missing fields; five agree with TheTVDB and three differ. Earlier durations preserved. Disney+ source retrieved again; existing mapping unchanged. Apple episode opens unavailable."
+    },
+    "phase03B8": {
+      "previous": {
+        "currentDistinctUrls": 313,
+        "currentStatus": {
+          "retrieved": 286,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 317
+      },
+      "episodesReviewed": 40,
+      "episodesUpdated": 39,
+      "added": {
+        "summaries": 34,
+        "runtimes": 38,
+        "dates": 0
+      },
+      "coverage": {
+        "summaries": 782,
+        "runtimes": 721,
+        "dates": 754
+      },
+      "newSourceUrls": [
+        "https://www.tvguide.com/tvshows/star-wars-resistance/episodes-season-1/1000676251/",
+        "https://www.thetvdb.com/series/star-wars-resistance/seasons/alternate/2",
+        "https://www.tvguide.com/tvshows/star-wars-resistance/episodes-season-2/1000676251/",
+        "https://www.starwars.com/series/star-wars-resistance/the-escape-part-1-episode-guide",
+        "https://www.starwars.com/series/star-wars-resistance/the-escape-part-2-episode-guide"
+      ],
+      "withheldRuntimeIds": [
+        "star-wars-res1-ep1",
+        "star-wars-res1-ep2"
+      ],
+      "comparisonAttempts": [
+        {
+          "url": "https://tv.apple.com/ie/show/star-wars-resistance/umc.cmc.395bn3h2p28luigbpddyd79w6",
+          "status": "indexed_direct_unavailable",
+          "note": "Indexed listing shows 25 and 24 minutes, respectively; direct opening failed. GB and CA show pages also inaccessible; values not imported."
+        },
+        {
+          "url": "https://www.thetvdb.com/series/star-wars-resistance/seasons/alternate/1",
+          "status": "indexed_direct_unavailable"
+        },
+        {
+          "url": "https://www.disneyplus.com/browse/entity-01ad3367-1b24-458c-a8fb-a245226ea237",
+          "status": "limited_content",
+          "note": "Proxy restriction page; no episode data retrieved."
+        }
+      ],
+      "dateDiscrepancies": "TV Guide lists Oct 7 for Triple Dark and Fuel for Fire, TVmaze Oct 14 and 21; existing TVmaze-labelled dates preserved and flagged for review.",
+      "limitations": "S1 single-story durations TV Guide; S2 individual Disney+ order TheTVDB; TV Guide 22-minute alternative for E1–17 explicitly labelled. No division of combined runtime; original brief descriptions based on existing TVmaze and newly inspected sources."
     }
   },
   "rows": [
@@ -14861,6 +14914,250 @@
         ],
         "limitations": [
           "Public source citation, not rights approval. No raw HTTP status, API integration, media import or playback availability verification."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/star-wars-resistance/episodes-season-1/1000676251/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 19,
+      "currentEpisodeIds": [
+        "star-wars-res1-ep10",
+        "star-wars-res1-ep11",
+        "star-wars-res1-ep12",
+        "star-wars-res1-ep13",
+        "star-wars-res1-ep14",
+        "star-wars-res1-ep15",
+        "star-wars-res1-ep16",
+        "star-wars-res1-ep17",
+        "star-wars-res1-ep18",
+        "star-wars-res1-ep19",
+        "star-wars-res1-ep20",
+        "star-wars-res1-ep21",
+        "star-wars-res1-ep3",
+        "star-wars-res1-ep4",
+        "star-wars-res1-ep5",
+        "star-wars-res1-ep6",
+        "star-wars-res1-ep7",
+        "star-wars-res1-ep8",
+        "star-wars-res1-ep9"
+      ],
+      "review": {
+        "step": "12.15B.8",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; episode titles manually matched",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-res1-ep10",
+              "star-wars-res1-ep11",
+              "star-wars-res1-ep12",
+              "star-wars-res1-ep13",
+              "star-wars-res1-ep14",
+              "star-wars-res1-ep15",
+              "star-wars-res1-ep16",
+              "star-wars-res1-ep17",
+              "star-wars-res1-ep18",
+              "star-wars-res1-ep19",
+              "star-wars-res1-ep20",
+              "star-wars-res1-ep21",
+              "star-wars-res1-ep3",
+              "star-wars-res1-ep4",
+              "star-wars-res1-ep5",
+              "star-wars-res1-ep6",
+              "star-wars-res1-ep7",
+              "star-wars-res1-ep8",
+              "star-wars-res1-ep9"
+            ],
+            "observation": "Matched 19 single episodes by title (catalogue E3–21); TV Guide lists 22 minutes each. The Recruit is a combined 45-minute listing, not assigned to either split record. E3/E4 TV Guide dates conflict with TVmaze; dates were not changed."
+          }
+        ],
+        "limitations": [
+          "Edition-specific source listing, not verified playback duration. No raw HTTP status or commercial reuse approval; no API or media imported."
+        ]
+      }
+    },
+    {
+      "url": "https://www.thetvdb.com/series/star-wars-resistance/seasons/alternate/2",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 19,
+      "currentEpisodeIds": [
+        "star-wars-res2-ep1",
+        "star-wars-res2-ep10",
+        "star-wars-res2-ep11",
+        "star-wars-res2-ep12",
+        "star-wars-res2-ep13",
+        "star-wars-res2-ep14",
+        "star-wars-res2-ep15",
+        "star-wars-res2-ep16",
+        "star-wars-res2-ep17",
+        "star-wars-res2-ep18",
+        "star-wars-res2-ep19",
+        "star-wars-res2-ep2",
+        "star-wars-res2-ep3",
+        "star-wars-res2-ep4",
+        "star-wars-res2-ep5",
+        "star-wars-res2-ep6",
+        "star-wars-res2-ep7",
+        "star-wars-res2-ep8",
+        "star-wars-res2-ep9"
+      ],
+      "review": {
+        "step": "12.15B.8",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; episode titles manually matched",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-res2-ep1",
+              "star-wars-res2-ep10",
+              "star-wars-res2-ep11",
+              "star-wars-res2-ep12",
+              "star-wars-res2-ep13",
+              "star-wars-res2-ep14",
+              "star-wars-res2-ep15",
+              "star-wars-res2-ep16",
+              "star-wars-res2-ep17",
+              "star-wars-res2-ep18",
+              "star-wars-res2-ep19",
+              "star-wars-res2-ep2",
+              "star-wars-res2-ep3",
+              "star-wars-res2-ep4",
+              "star-wars-res2-ep5",
+              "star-wars-res2-ep6",
+              "star-wars-res2-ep7",
+              "star-wars-res2-ep8",
+              "star-wars-res2-ep9"
+            ],
+            "observation": "Disney+ order lists all 19 separate episodes at 25–27 minutes, including separate finale parts at 26 and 27 minutes. Selected these explicitly labelled values."
+          }
+        ],
+        "limitations": [
+          "Edition-specific source listing, not verified playback duration. No raw HTTP status or commercial reuse approval; no API or media imported."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/star-wars-resistance/episodes-season-2/1000676251/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 17,
+      "currentEpisodeIds": [
+        "star-wars-res2-ep1",
+        "star-wars-res2-ep10",
+        "star-wars-res2-ep11",
+        "star-wars-res2-ep12",
+        "star-wars-res2-ep13",
+        "star-wars-res2-ep14",
+        "star-wars-res2-ep15",
+        "star-wars-res2-ep16",
+        "star-wars-res2-ep17",
+        "star-wars-res2-ep2",
+        "star-wars-res2-ep3",
+        "star-wars-res2-ep4",
+        "star-wars-res2-ep5",
+        "star-wars-res2-ep6",
+        "star-wars-res2-ep7",
+        "star-wars-res2-ep8",
+        "star-wars-res2-ep9"
+      ],
+      "review": {
+        "step": "12.15B.8",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; episode titles manually matched",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-res2-ep1",
+              "star-wars-res2-ep10",
+              "star-wars-res2-ep11",
+              "star-wars-res2-ep12",
+              "star-wars-res2-ep13",
+              "star-wars-res2-ep14",
+              "star-wars-res2-ep15",
+              "star-wars-res2-ep16",
+              "star-wars-res2-ep17",
+              "star-wars-res2-ep2",
+              "star-wars-res2-ep3",
+              "star-wars-res2-ep4",
+              "star-wars-res2-ep5",
+              "star-wars-res2-ep6",
+              "star-wars-res2-ep7",
+              "star-wars-res2-ep8",
+              "star-wars-res2-ep9"
+            ],
+            "observation": "17 individually listed stories at 22 minutes; alternative TheTVDB listing 25–26 minutes. Combined finale at 43 minutes not divided."
+          }
+        ],
+        "limitations": [
+          "Edition-specific source listing, not verified playback duration. No raw HTTP status or commercial reuse approval; no API or media imported."
+        ]
+      }
+    },
+    {
+      "url": "https://www.starwars.com/series/star-wars-resistance/the-escape-part-1-episode-guide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "star-wars-res2-ep18"
+      ],
+      "review": {
+        "step": "12.15B.8",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; episode titles manually matched",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-res2-ep18"
+            ],
+            "observation": "Direct official individual episode guide supports the corresponding finale overview."
+          }
+        ],
+        "limitations": [
+          "Edition-specific source listing, not verified playback duration. No raw HTTP status or commercial reuse approval; no API or media imported."
+        ]
+      }
+    },
+    {
+      "url": "https://www.starwars.com/series/star-wars-resistance/the-escape-part-2-episode-guide",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "star-wars-res2-ep19"
+      ],
+      "review": {
+        "step": "12.15B.8",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; episode titles manually matched",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-res2-ep19"
+            ],
+            "observation": "Direct official individual episode guide supports the corresponding finale overview."
+          }
+        ],
+        "limitations": [
+          "Edition-specific source listing, not verified playback duration. No raw HTTP status or commercial reuse approval; no API or media imported."
         ]
       }
     }
