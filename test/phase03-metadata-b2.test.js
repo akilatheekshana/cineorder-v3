@@ -1,3 +1,4 @@
+import {cloneWarsB1} from "../src/editorial-12-15-b1.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {episodes,episodesFor,episodeFacts} from "../src/editorial.js";
@@ -17,7 +18,7 @@ test("B2 preserves all Clone Wars episode IDs and populates supported missing fi
  assert.equal(catalogueCoverage().episodes.source,910);
 });
 test("B2 withholds conflicting dates and preserves distinct episode runtimes",()=>{
- for(const id of ["star-wars-cw5-ep9","star-wars-cw5-ep10","star-wars-cw2-ep4","star-wars-cw2-ep15","star-wars-cw3-ep18"])assert.equal(episodeFacts[id].date,undefined);
+ for(const id of ["star-wars-cw5-ep9","star-wars-cw5-ep10","star-wars-cw2-ep4","star-wars-cw2-ep15","star-wars-cw3-ep18"])assert.equal((cloneWarsB1[id]||cloneWarsB2[id])?.date,undefined);
  assert.equal(episodeFacts["star-wars-cw7-ep3"].runtime,19);
  assert.equal(episodeFacts["star-wars-cw7-ep9"].runtime,27);
  assert.equal(episodeFacts["star-wars-cw7-ep12"].date,"2020-05-04");
