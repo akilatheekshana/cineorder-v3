@@ -299,6 +299,14 @@ B3: 39 original Netflix Daredevil episodes (parents defenders-1, defenders-3, de
 
 ---
 
+## R4.20 — Phase 03 / Step 12.15B.4 remaining original Netflix Defenders seasons
+
+B3 and B2 repair verified: commit `6fa5032c28302b0918880dca6ec0dc3b700a9ab6`, build `bcc968ba-fa92-48d5-9efa-37a6caad5b9e`, completed 2026-12-11T19:15:25.375Z, 104/104 tests, zero failed/skipped/cancelled, version `9f9e5cd2-9b55-4840-82f3-45784c927e1c`, 131.68 KiB gzip, 54 ms startup. No independent browser acceptance.
+
+B4 reviewed the remaining ten original Netflix Defenders seasons (122 episodes), using directly opened TVmaze guides for Jessica Jones, Luke Cage, Iron Fist, The Defenders and The Punisher. TV Guide direct access restricted, so no dual-source confirmation claimed. Added 113 missing reported dates and 81 missing individually listed durations (194 fields), with explicit TVmaze and edition-not-established labels; 27 missing runtimes withheld because TVmaze listed 60-minute values potentially reflecting placeholders. No change to existing summaries, identity, dates or populated runtimes. Across 13 original Netflix seasons, 161 episodes now have all summaries and reported dates and 134 runtimes. Minor existing title variants (e.g. shortened Jessica Jones S2 E9/Punisher S2 E10) retained for later identity/title audit; no new episodes or reordering. Five new exact source mappings, 301 active URLs, 274 retrieved, 27 unresolved across same 100 episodes. Expected total 696 summaries, 606 runtimes, 612 dates of 910; two new tests. Source-specific evidence and restrictions preserved. No raw HTTP status, playback, API integration or licence claim. No imported synopsis or artwork. CI and deployment pending. Commercial source review and all deferred browser checks remain open. No production, DNS, old repository, paid service or storage changes. Next: verify B4 build and prioritize missing Star Wars fields; continue Phase 03.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
