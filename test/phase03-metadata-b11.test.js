@@ -1,3 +1,4 @@
+import {mixedB13} from "../src/editorial-12-15-b13.js";
 import {mixedB12} from "../src/editorial-12-15-b12.js";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -13,12 +14,12 @@ test("B11 fills only existing gaps with individual source evidence and preserves
  assert.equal(episodeFacts["defenders-9-ep3"].runtime,60);
  assert.equal(episodeFacts["defenders-1-ep1"].runtime,53);
  assert.equal(episodeFacts["star-wars-ahsoka1-ep6"].runtime,49);
- for(const n of [7,8])assert.equal(episodeFacts["alien-8-ep"+n].runtime,undefined);
+ for(const n of [7,8])assert.equal(mixedB11["alien-8-ep"+n]?.runtime,undefined);
 });
 test("B11 gap inventory matches every current missing field",()=>{
  const snapshot=JSON.parse(readFileSync(new URL("../docs/PHASE03-EPISODE-GAPS-B11.json",import.meta.url),"utf8"));
  const missing={summary:0,runtime:0,date:0},groups={};
- for(const e of episodes)for(const k of Object.keys(missing))if(!episodeFacts[e.id]?.[k]||mixedB12[e.id]?.[k]){
+ for(const e of episodes)for(const k of Object.keys(missing))if(!episodeFacts[e.id]?.[k]||mixedB12[e.id]?.[k]||mixedB13[e.id]?.[k]){
   missing[k]++;const g=groups[e.parentId]??={summary:[],runtime:[],date:[]};g[k].push(e.id);
  }
  for(const g of Object.values(groups))for(const k of Object.keys(g))g[k].sort();
