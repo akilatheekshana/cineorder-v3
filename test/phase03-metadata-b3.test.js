@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {episodesFor,episodeFacts} from "../src/editorial.js";
+import {episodesFor,episodeFacts,episodeFactsThroughE3} from "../src/editorial.js";
 import {daredevilB3} from "../src/editorial-12-15-b3.js";
 import {renderRoute} from "../src/site.js";
 test("B3 fills missing Daredevil facts across all three original seasons and retains IDs",()=>{
@@ -21,5 +21,5 @@ test("B3 retains existing Apple and Disney runtimes, labels differences and rend
  assert.match(episodeFacts["defenders-1-ep9"].runtimeLabel,/TheTVDB differs/);
  assert.match(renderRoute("/episode/defenders-11-ep13").html,/2018-10-19/);
  assert.match(renderRoute("/episode/defenders-11-ep13").html,/54 min/);
- assert.equal(episodeFacts["planet-classic-7-ep1"].runtime,undefined);
+ assert.equal(episodeFactsThroughE3["planet-classic-7-ep1"].runtime,undefined);assert.equal(episodeFacts["planet-classic-7-ep1"].runtime,24);
 });

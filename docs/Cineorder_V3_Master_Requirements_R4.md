@@ -529,6 +529,12 @@ E4 directly inspected the DVD Journal Fox Home Video review and TV Guide animate
 
 ---
 
+## R4.48 — Phase 03 / Step 12.15E.4-R1 regression repair
+
+E4 CI build 2e463adf-3399-4874-9338-6ca88180803d for cae4354496a07fec04cd237e7f12222229d09144 failed: 181 tests, 176 passed, five failed, zero skipped; no E4 deployment. Five existing assertions in editorial.test.js, episode-expansion-12-14.test.js, and B3/B6/B7 metadata tests expected the old absent Flames of Doom runtime. E4's two new tests and all other tests passed. R1 scopes historical missing-value assertions to the pre-E4 snapshot and checks the new 24-minute source-labelled runtime; current route tests also retain missing-value assertions against Trail to the Unknown (DVD entry 9). No catalogue, source ledger, runtime, production, DNS, progress, or paid-service changes. Expected 181 tests; verify repair CI before starting E5. Last successful staging version f454c532-f099-45fe-8474-164841d0391e (E3). E4 coverage remains committed but not deployed until repair passes. 
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

@@ -62,6 +62,6 @@ test("selected episode facts render with attribution and explicit missing fields
  const obi=renderRoute("/episode/star-wars-obi-ep1").html;assert.match(obi,/55 min/);assert.match(obi,/Apple TV US listing/);assert.match(obi,/Unlisted episode facts remain pending/);
  const dd=renderRoute("/episode/defenders-1-ep1").html;assert.match(dd,/53 min/);assert.match(dd,/watch\.plex\.tv/);
  assert.match(renderRoute("/episode/star-wars-cw7-ep12").html,/<dt>Runtime \(TV Guide individual episode listing; edition not established\)<\/dt><dd>23 min/);
- assert.doesNotMatch(renderRoute("/episode/planet-classic-7-ep1").html,/<dt>Runtime/);
+ assert.match(renderRoute("/episode/planet-classic-7-ep1").html,/<dt>Runtime \(TV Guide title-matched individual listing; 30-minute slot\/edition differs\)<\/dt><dd>24 min<\/dd>/);assert.doesNotMatch(renderRoute("/episode/planet-classic-7-ep9").html,/<dt>Runtime/);
  assert.match(renderRoute("/episode/planet-classic-7-ep1").html,/Unlisted episode facts remain pending/);
 });

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {episodesFor,episodeFacts,fillMissingEpisodeFacts} from "../src/editorial.js";
+import {episodesFor,episodeFacts,fillMissingEpisodeFacts,episodeFactsThroughE3} from "../src/editorial.js";
 import {badBatchB7} from "../src/editorial-12-15-b7.js";
 import {renderRoute} from "../src/site.js";
 test("B7 completes all existing Bad Batch episodes' summary, runtime and date fields",()=>{
@@ -17,7 +17,7 @@ test("B7 completes all existing Bad Batch episodes' summary, runtime and date fi
  assert.match(episodeFacts["star-wars-bad2-ep12"].runtimeLabel,/listings agree/);
  assert.equal(episodeFacts["star-wars-bad2-ep13"].runtime,29);
  assert.match(renderRoute("/episode/star-wars-bad2-ep12").html,/29 min/);
- assert.equal(episodeFacts["planet-classic-7-ep1"].runtime,undefined);
+ assert.equal(episodeFactsThroughE3["planet-classic-7-ep1"].runtime,undefined);assert.equal(episodeFacts["planet-classic-7-ep1"].runtime,24);
 });
 test("Sequential additive enrichment preserves earlier fields and unions sources on overlapping episodes",()=>{
  const base={a:{runtime:25,runtimeLabel:"original",sources:["https://example.com/a"]}};
