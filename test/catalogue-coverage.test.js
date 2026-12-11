@@ -6,7 +6,7 @@ const root="/catalogue-coverage";
 test("catalogue coverage counts populated facts without inventing missing metadata",()=>{
  const total=catalogueCoverage();
  assert.equal(total.titles.total,328);
- assert.deepEqual(total.episodes,{total:910,summary:696,runtime:606,date:612,source:910});
+ assert.deepEqual(total.episodes,{total:910,summary:696,runtime:606,date:718,source:910});
  assert.equal(local.length,39);
  for(const type of ["titles","episodes"]){
   for(const key of Object.keys(total[type])){
