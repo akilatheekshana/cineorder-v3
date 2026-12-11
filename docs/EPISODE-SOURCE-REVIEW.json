@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 283,
+  "currentDistinctUrls": 287,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,28 +13,28 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 256,
+    "retrieved": 260,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
   },
-  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.",
+  "method": "Web retrieval and indexed evidence, not raw live HTTP. Retrieved means a relevant page was returned; not every fact on the page was independently matched. Requested_no_result means the batch response did not expose that result. Null HTTP means not measured. Superseded URLs retained in this audit only.; F2.1-B exact Apple batches, direct web retries, indexed recovery, vendor corroboration. HTTP statuses unmeasured.; F2.1-C official exact-URL checks, bounded alternate retrieval and indexed corroboration; no HTTP statuses inferred.; F2.1-D all remaining exact URL attempts, alternate extraction, indexed evidence and direct official replacements. No measured HTTP statuses.; F2.1-E all 910 catalogue records structurally audited, populated runtime/date source labels checked, and region/edition conflicts recorded; raw HTTP statuses not measured.; E continuation exact recheck: eight new source URLs returned relevant direct content; five returned exact indexed results only.; 12.15B.1: 66 Clone Wars records reviewed using TV Guide and TVmaze dates, three conflicts withheld, raw HTTP unmeasured.",
   "reconciliation": {
-    "step": "12.14-F2.1-E (catalogue correction tested and staging deployment verified; independent public-route verification blocked)",
+    "step": "12.15B.1 (Clone Wars seasons 1–3 additive facts; CI pending)",
     "catalogueCommit": "c02d848a7759ebbf1f47aaafca699f23fc18de07",
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 287,
+    "totalLedgerRecords": 291,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 26,
+    "newActiveUrls": 30,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 256,
+      "retrieved": 260,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -437,6 +437,54 @@
         },
         "scope": "E code/audit verification; F/G final gates remain open; no production, DNS, progress schema, old repository or paid service change."
       }
+    },
+    "phase03B1": {
+      "previous": {
+        "currentDistinctUrls": 283,
+        "currentStatus": {
+          "retrieved": 256,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 287
+      },
+      "episodesReviewed": 66,
+      "added": {
+        "summaries": 57,
+        "runtimes": 60,
+        "dates": 63
+      },
+      "coverage": {
+        "summaries": 616,
+        "runtimes": 427,
+        "dates": 409
+      },
+      "withheldDates": [
+        {
+          "id": "star-wars-cw2-ep4",
+          "tvGuide": "2009-10-17",
+          "tvmaze": "2009-10-16"
+        },
+        {
+          "id": "star-wars-cw2-ep15",
+          "tvGuide": "2010-03-05",
+          "tvmaze": "2010-03-19"
+        },
+        {
+          "id": "star-wars-cw3-ep18",
+          "tvGuide": "2011-02-11",
+          "tvmaze": "2011-02-18"
+        }
+      ],
+      "preservedPriorRuntimes": "S1 E1–6 Apple TV US values retained despite shorter TV Guide listing",
+      "newSourceUrls": [
+        "https://www.tvguide.com/tvshows/star-wars-the-clone-wars/episodes-season-1/1030226038/",
+        "https://www.tvguide.com/tvshows/star-wars-the-clone-wars/episodes-season-2/1030226038/",
+        "https://www.tvguide.com/tvshows/star-wars-the-clone-wars/episodes-season-3/1030226038/",
+        "https://www.tvmaze.com/shows/563/star-wars-the-clone-wars/episodes"
+      ],
+      "priorReview": "catalogueReview is historical E evidence, not the current coverage snapshot"
     }
   },
   "rows": [
@@ -12356,6 +12404,378 @@
         "observation": "TVmaze Monarch S2 all ten titles and Friday dates Feb 27–May 1 2026; S1 dates Nov 17,17,22; Dec 1,8,15,22,29; Jan 5,12. Distinguish Prime US-facing earlier dates; no runtime from list.",
         "limitations": [
           "Raw HTTP status not independently measured; no playback, universal availability, media reuse or licensing claim. Retrieved means relevant content observed, not every mapped fact certified."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/star-wars-the-clone-wars/episodes-season-1/1030226038/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 22,
+      "currentEpisodeIds": [
+        "star-wars-cw1-ep1",
+        "star-wars-cw1-ep10",
+        "star-wars-cw1-ep11",
+        "star-wars-cw1-ep12",
+        "star-wars-cw1-ep13",
+        "star-wars-cw1-ep14",
+        "star-wars-cw1-ep15",
+        "star-wars-cw1-ep16",
+        "star-wars-cw1-ep17",
+        "star-wars-cw1-ep18",
+        "star-wars-cw1-ep19",
+        "star-wars-cw1-ep2",
+        "star-wars-cw1-ep20",
+        "star-wars-cw1-ep21",
+        "star-wars-cw1-ep22",
+        "star-wars-cw1-ep3",
+        "star-wars-cw1-ep4",
+        "star-wars-cw1-ep5",
+        "star-wars-cw1-ep6",
+        "star-wars-cw1-ep7",
+        "star-wars-cw1-ep8",
+        "star-wars-cw1-ep9"
+      ],
+      "review": {
+        "step": "12.15B.1",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; TV Guide numbered episode listings and TVmaze episode-date comparison",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-cw1-ep1",
+              "star-wars-cw1-ep10",
+              "star-wars-cw1-ep11",
+              "star-wars-cw1-ep12",
+              "star-wars-cw1-ep13",
+              "star-wars-cw1-ep14",
+              "star-wars-cw1-ep15",
+              "star-wars-cw1-ep16",
+              "star-wars-cw1-ep17",
+              "star-wars-cw1-ep18",
+              "star-wars-cw1-ep19",
+              "star-wars-cw1-ep2",
+              "star-wars-cw1-ep20",
+              "star-wars-cw1-ep21",
+              "star-wars-cw1-ep22",
+              "star-wars-cw1-ep3",
+              "star-wars-cw1-ep4",
+              "star-wars-cw1-ep5",
+              "star-wars-cw1-ep6",
+              "star-wars-cw1-ep7",
+              "star-wars-cw1-ep8",
+              "star-wars-cw1-ep9"
+            ],
+            "observation": "Episode identities, listed runtimes and plot premises inspected; only previously missing fields filled. Dates corroborated by TVmaze or withheld."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status measured; no playback availability claim.",
+          "Source citations for manually researched facts; no copied synopsis, API integration or commercial media licence claim."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/star-wars-the-clone-wars/episodes-season-2/1030226038/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 22,
+      "currentEpisodeIds": [
+        "star-wars-cw2-ep1",
+        "star-wars-cw2-ep10",
+        "star-wars-cw2-ep11",
+        "star-wars-cw2-ep12",
+        "star-wars-cw2-ep13",
+        "star-wars-cw2-ep14",
+        "star-wars-cw2-ep15",
+        "star-wars-cw2-ep16",
+        "star-wars-cw2-ep17",
+        "star-wars-cw2-ep18",
+        "star-wars-cw2-ep19",
+        "star-wars-cw2-ep2",
+        "star-wars-cw2-ep20",
+        "star-wars-cw2-ep21",
+        "star-wars-cw2-ep22",
+        "star-wars-cw2-ep3",
+        "star-wars-cw2-ep4",
+        "star-wars-cw2-ep5",
+        "star-wars-cw2-ep6",
+        "star-wars-cw2-ep7",
+        "star-wars-cw2-ep8",
+        "star-wars-cw2-ep9"
+      ],
+      "review": {
+        "step": "12.15B.1",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; TV Guide numbered episode listings and TVmaze episode-date comparison",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-cw2-ep1",
+              "star-wars-cw2-ep10",
+              "star-wars-cw2-ep11",
+              "star-wars-cw2-ep12",
+              "star-wars-cw2-ep13",
+              "star-wars-cw2-ep14",
+              "star-wars-cw2-ep15",
+              "star-wars-cw2-ep16",
+              "star-wars-cw2-ep17",
+              "star-wars-cw2-ep18",
+              "star-wars-cw2-ep19",
+              "star-wars-cw2-ep2",
+              "star-wars-cw2-ep20",
+              "star-wars-cw2-ep21",
+              "star-wars-cw2-ep22",
+              "star-wars-cw2-ep3",
+              "star-wars-cw2-ep4",
+              "star-wars-cw2-ep5",
+              "star-wars-cw2-ep6",
+              "star-wars-cw2-ep7",
+              "star-wars-cw2-ep8",
+              "star-wars-cw2-ep9"
+            ],
+            "observation": "Episode identities, listed runtimes and plot premises inspected; only previously missing fields filled. Dates corroborated by TVmaze or withheld."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status measured; no playback availability claim.",
+          "Source citations for manually researched facts; no copied synopsis, API integration or commercial media licence claim."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvguide.com/tvshows/star-wars-the-clone-wars/episodes-season-3/1030226038/",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 22,
+      "currentEpisodeIds": [
+        "star-wars-cw3-ep1",
+        "star-wars-cw3-ep10",
+        "star-wars-cw3-ep11",
+        "star-wars-cw3-ep12",
+        "star-wars-cw3-ep13",
+        "star-wars-cw3-ep14",
+        "star-wars-cw3-ep15",
+        "star-wars-cw3-ep16",
+        "star-wars-cw3-ep17",
+        "star-wars-cw3-ep18",
+        "star-wars-cw3-ep19",
+        "star-wars-cw3-ep2",
+        "star-wars-cw3-ep20",
+        "star-wars-cw3-ep21",
+        "star-wars-cw3-ep22",
+        "star-wars-cw3-ep3",
+        "star-wars-cw3-ep4",
+        "star-wars-cw3-ep5",
+        "star-wars-cw3-ep6",
+        "star-wars-cw3-ep7",
+        "star-wars-cw3-ep8",
+        "star-wars-cw3-ep9"
+      ],
+      "review": {
+        "step": "12.15B.1",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; TV Guide numbered episode listings and TVmaze episode-date comparison",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-cw3-ep1",
+              "star-wars-cw3-ep10",
+              "star-wars-cw3-ep11",
+              "star-wars-cw3-ep12",
+              "star-wars-cw3-ep13",
+              "star-wars-cw3-ep14",
+              "star-wars-cw3-ep15",
+              "star-wars-cw3-ep16",
+              "star-wars-cw3-ep17",
+              "star-wars-cw3-ep18",
+              "star-wars-cw3-ep19",
+              "star-wars-cw3-ep2",
+              "star-wars-cw3-ep20",
+              "star-wars-cw3-ep21",
+              "star-wars-cw3-ep22",
+              "star-wars-cw3-ep3",
+              "star-wars-cw3-ep4",
+              "star-wars-cw3-ep5",
+              "star-wars-cw3-ep6",
+              "star-wars-cw3-ep7",
+              "star-wars-cw3-ep8",
+              "star-wars-cw3-ep9"
+            ],
+            "observation": "Episode identities, listed runtimes and plot premises inspected; only previously missing fields filled. Dates corroborated by TVmaze or withheld."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status measured; no playback availability claim.",
+          "Source citations for manually researched facts; no copied synopsis, API integration or commercial media licence claim."
+        ]
+      }
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/563/star-wars-the-clone-wars/episodes",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 66,
+      "currentEpisodeIds": [
+        "star-wars-cw1-ep1",
+        "star-wars-cw1-ep10",
+        "star-wars-cw1-ep11",
+        "star-wars-cw1-ep12",
+        "star-wars-cw1-ep13",
+        "star-wars-cw1-ep14",
+        "star-wars-cw1-ep15",
+        "star-wars-cw1-ep16",
+        "star-wars-cw1-ep17",
+        "star-wars-cw1-ep18",
+        "star-wars-cw1-ep19",
+        "star-wars-cw1-ep2",
+        "star-wars-cw1-ep20",
+        "star-wars-cw1-ep21",
+        "star-wars-cw1-ep22",
+        "star-wars-cw1-ep3",
+        "star-wars-cw1-ep4",
+        "star-wars-cw1-ep5",
+        "star-wars-cw1-ep6",
+        "star-wars-cw1-ep7",
+        "star-wars-cw1-ep8",
+        "star-wars-cw1-ep9",
+        "star-wars-cw2-ep1",
+        "star-wars-cw2-ep10",
+        "star-wars-cw2-ep11",
+        "star-wars-cw2-ep12",
+        "star-wars-cw2-ep13",
+        "star-wars-cw2-ep14",
+        "star-wars-cw2-ep15",
+        "star-wars-cw2-ep16",
+        "star-wars-cw2-ep17",
+        "star-wars-cw2-ep18",
+        "star-wars-cw2-ep19",
+        "star-wars-cw2-ep2",
+        "star-wars-cw2-ep20",
+        "star-wars-cw2-ep21",
+        "star-wars-cw2-ep22",
+        "star-wars-cw2-ep3",
+        "star-wars-cw2-ep4",
+        "star-wars-cw2-ep5",
+        "star-wars-cw2-ep6",
+        "star-wars-cw2-ep7",
+        "star-wars-cw2-ep8",
+        "star-wars-cw2-ep9",
+        "star-wars-cw3-ep1",
+        "star-wars-cw3-ep10",
+        "star-wars-cw3-ep11",
+        "star-wars-cw3-ep12",
+        "star-wars-cw3-ep13",
+        "star-wars-cw3-ep14",
+        "star-wars-cw3-ep15",
+        "star-wars-cw3-ep16",
+        "star-wars-cw3-ep17",
+        "star-wars-cw3-ep18",
+        "star-wars-cw3-ep19",
+        "star-wars-cw3-ep2",
+        "star-wars-cw3-ep20",
+        "star-wars-cw3-ep21",
+        "star-wars-cw3-ep22",
+        "star-wars-cw3-ep3",
+        "star-wars-cw3-ep4",
+        "star-wars-cw3-ep5",
+        "star-wars-cw3-ep6",
+        "star-wars-cw3-ep7",
+        "star-wars-cw3-ep8",
+        "star-wars-cw3-ep9"
+      ],
+      "review": {
+        "step": "12.15B.1",
+        "reviewed": "2026-12-12",
+        "method": "Direct public page snapshot inspected; TV Guide numbered episode listings and TVmaze episode-date comparison",
+        "observations": [
+          {
+            "episodeIds": [
+              "star-wars-cw1-ep1",
+              "star-wars-cw1-ep10",
+              "star-wars-cw1-ep11",
+              "star-wars-cw1-ep12",
+              "star-wars-cw1-ep13",
+              "star-wars-cw1-ep14",
+              "star-wars-cw1-ep15",
+              "star-wars-cw1-ep16",
+              "star-wars-cw1-ep17",
+              "star-wars-cw1-ep18",
+              "star-wars-cw1-ep19",
+              "star-wars-cw1-ep2",
+              "star-wars-cw1-ep20",
+              "star-wars-cw1-ep21",
+              "star-wars-cw1-ep22",
+              "star-wars-cw1-ep3",
+              "star-wars-cw1-ep4",
+              "star-wars-cw1-ep5",
+              "star-wars-cw1-ep6",
+              "star-wars-cw1-ep7",
+              "star-wars-cw1-ep8",
+              "star-wars-cw1-ep9",
+              "star-wars-cw2-ep1",
+              "star-wars-cw2-ep10",
+              "star-wars-cw2-ep11",
+              "star-wars-cw2-ep12",
+              "star-wars-cw2-ep13",
+              "star-wars-cw2-ep14",
+              "star-wars-cw2-ep15",
+              "star-wars-cw2-ep16",
+              "star-wars-cw2-ep17",
+              "star-wars-cw2-ep18",
+              "star-wars-cw2-ep19",
+              "star-wars-cw2-ep2",
+              "star-wars-cw2-ep20",
+              "star-wars-cw2-ep21",
+              "star-wars-cw2-ep22",
+              "star-wars-cw2-ep3",
+              "star-wars-cw2-ep4",
+              "star-wars-cw2-ep5",
+              "star-wars-cw2-ep6",
+              "star-wars-cw2-ep7",
+              "star-wars-cw2-ep8",
+              "star-wars-cw2-ep9",
+              "star-wars-cw3-ep1",
+              "star-wars-cw3-ep10",
+              "star-wars-cw3-ep11",
+              "star-wars-cw3-ep12",
+              "star-wars-cw3-ep13",
+              "star-wars-cw3-ep14",
+              "star-wars-cw3-ep15",
+              "star-wars-cw3-ep16",
+              "star-wars-cw3-ep17",
+              "star-wars-cw3-ep18",
+              "star-wars-cw3-ep19",
+              "star-wars-cw3-ep2",
+              "star-wars-cw3-ep20",
+              "star-wars-cw3-ep21",
+              "star-wars-cw3-ep22",
+              "star-wars-cw3-ep3",
+              "star-wars-cw3-ep4",
+              "star-wars-cw3-ep5",
+              "star-wars-cw3-ep6",
+              "star-wars-cw3-ep7",
+              "star-wars-cw3-ep8",
+              "star-wars-cw3-ep9"
+            ],
+            "observation": "Date cross-check for all 66 records; three discrepancies withheld. No TVmaze broadcast-slot runtimes or ratings imported."
+          }
+        ],
+        "limitations": [
+          "No raw HTTP status measured; no playback availability claim.",
+          "Source citations for manually researched facts; no copied synopsis, API integration or commercial media licence claim."
         ]
       }
     }
