@@ -2,7 +2,7 @@
   "reviewDate": "2026-12-11",
   "baselineCommit": "a3f5aadbce3b1691d2a422c35ed7081fad7c26a4",
   "baselineDistinctUrls": 261,
-  "currentDistinctUrls": 361,
+  "currentDistinctUrls": 362,
   "baselineStatus": {
     "retrieved": 84,
     "indexed_only": 4,
@@ -13,7 +13,7 @@
     "limited_content": 1
   },
   "currentStatus": {
-    "retrieved": 334,
+    "retrieved": 335,
     "limited_content": 9,
     "indexed_direct_unavailable": 17,
     "requested_no_result": 1
@@ -25,16 +25,16 @@
     "baselineEpisodeCount": 910,
     "currentEpisodeCount": 910,
     "episodeIdentitySequenceUnchanged": true,
-    "totalLedgerRecords": 365,
+    "totalLedgerRecords": 366,
     "retiredDistinctUrls": 4,
-    "newActiveUrls": 104,
+    "newActiveUrls": 105,
     "retiredStatus": {
       "direct_unavailable": 2,
       "not_reviewed": 1,
       "limited_content": 1
     },
     "allRecordStatus": {
-      "retrieved": 334,
+      "retrieved": 335,
       "limited_content": 10,
       "indexed_direct_unavailable": 17,
       "direct_unavailable": 2,
@@ -1053,6 +1053,36 @@
       "affectedParents": 9,
       "gapInventory": "docs/PHASE03-EPISODE-GAPS-E3.json",
       "exceptionRegister": "docs/PHASE03-EPISODE-EXCEPTIONS-E3.json"
+    },
+    "phase03E4": {
+      "previous": {
+        "currentDistinctUrls": 361,
+        "currentStatus": {
+          "retrieved": 334,
+          "limited_content": 9,
+          "indexed_direct_unavailable": 17,
+          "requested_no_result": 1
+        },
+        "totalLedgerRecords": 365
+      },
+      "episodesUpdated": 2,
+      "added": {
+        "summaries": 0,
+        "runtimes": 2,
+        "dates": 0
+      },
+      "coverage": {
+        "summaries": 907,
+        "runtimes": 887,
+        "dates": 897
+      },
+      "newSourceUrls": [
+        "https://www.dvdjournal.com/reviews/p/planetoftheapes_tv.shtml"
+      ],
+      "remainingFields": 39,
+      "affectedParents": 9,
+      "gapInventory": "docs/PHASE03-EPISODE-GAPS-E4.json",
+      "exceptionRegister": "docs/PHASE03-EPISODE-EXCEPTIONS-E4.json"
     }
   },
   "rows": [
@@ -12681,6 +12711,14 @@
           "planet-classic-7-ep8"
         ],
         "observation": "Directly reopened listing; title-matched supported missing facts. Uniform broadcast/slot durations and previously conflicting facts withheld."
+      },
+      "phase03E4Review": {
+        "step": "12.15E.4",
+        "reviewed": "2026-12-12",
+        "episodeIds": [
+          "planet-classic-7-ep1"
+        ],
+        "observation": "Title-matched TV Guide individual listing gives Flames of Doom 24 minutes. IMDb indexed episode listing agrees, Plex lists 30 minutes; no new broadcast date claim. Other TV Guide entries for Trail to the Unknown and Mission of Mercy are 30 minutes, and title-matched dates conflict with TVmaze."
       }
     },
     {
@@ -17398,6 +17436,34 @@
         ],
         "limitations": [
           "No edition equivalence, verified playback, raw HTTP status or commercial reuse approval."
+        ]
+      }
+    },
+    {
+      "url": "https://www.dvdjournal.com/reviews/p/planetoftheapes_tv.shtml",
+      "scope": "active",
+      "status": "retrieved",
+      "httpStatus": null,
+      "baselineEpisodeCount": 0,
+      "baselineEpisodeIds": [],
+      "currentEpisodeCount": 1,
+      "currentEpisodeIds": [
+        "planet-classic-6-ep1"
+      ],
+      "review": {
+        "step": "12.15E.4",
+        "reviewed": "2026-12-12",
+        "method": "Direct DVD review inspected; title-specific prose identifies 48 minutes",
+        "observations": [
+          {
+            "episodeIds": [
+              "planet-classic-6-ep1"
+            ],
+            "observation": "Fox Home Video four-DVD review describes Escape from Tomorrow as 48 minutes; not a measured disc timestamp."
+          }
+        ],
+        "limitations": [
+          "Approximate reviewer-reported content duration; edition-specific; no raw HTTP status or commercial reuse approval."
         ]
       }
     }

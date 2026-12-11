@@ -521,6 +521,14 @@ E3 retrieved two Apple TV US Rebels individual pages (22/21 minutes) and Apple T
 
 ---
 
+## R4.47 — Phase 03 / Step 12.15E.4 historical Apes duration recovery
+
+E3 verified: Cloudflare build 57bfcdc4-fde9-4149-9458-725be05f44df for 720d63af12648b0f7fd1f8051c72cad5a606cb15; 179/179 passed, zero failed/skipped, staging version f454c532-f099-45fe-8474-164841d0391e, 156.94 KiB gzip, 116 ms startup.
+
+E4 directly inspected the DVD Journal Fox Home Video review and TV Guide animated-series listing. Escape from Tomorrow receives approximate 48-minute reviewer-reported DVD duration; Flames of Doom receives title-matched 24-minute listing, with indexed IMDb corroboration and conflicting 30-minute Plex entry noted. No generic 50/60-minute or 30-minute slot assigned to other episodes, no division of season totals, no disputed broadcast dates added. Other historical listings were inaccessible or inconsistent by title/edition. The Liberator's original US airdate remains withheld (DVD review reports no first-run US broadcast). New DVD review source mapping, existing TV Guide source retained. Expected 362 active episode source URLs, 335 retrieved, 27 unresolved; 907 summaries, 887 runtimes, 897 dates, 39 fields missing across nine parents. Historical E3 snapshot scoped; active coverage and source ledger tests updated. Two new tests, 181 expected. CI pending. No production, DNS, paid services, ID/schema changes, media import or licensing claim. Next: verify E4; consider remaining Spy Racers and recent episode exceptions, and document historical unresolved evidence rather than indefinitely forcing completeness.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

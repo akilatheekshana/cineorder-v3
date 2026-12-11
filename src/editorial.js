@@ -47,7 +47,9 @@ import {maulE2} from "./editorial-12-15-e2.js";
 export const episodeFactsThroughB13=fillMissingEpisodeFacts(priorEpisodeFacts,[cloneWarsB1,cloneWarsB2,daredevilB3,defendersB4,rebelsResistanceB5,starWarsB6,badBatchB7,resistanceB8,rebelsB9,jurassicB10,mixedB11,mixedB12,mixedB13]);
 import {splitE3} from "./editorial-12-15-e3.js";
 export const episodeFactsThroughE2=fillMissingEpisodeFacts(episodeFactsThroughB13,[maulE2]);
-export const episodeFacts=fillMissingEpisodeFacts(episodeFactsThroughE2,[splitE3]);
+import {apesE4} from "./editorial-12-15-e4.js";
+export const episodeFactsThroughE3=fillMissingEpisodeFacts(episodeFactsThroughE2,[splitE3]);
+export const episodeFacts=fillMissingEpisodeFacts(episodeFactsThroughE3,[apesE4]);
 export const episodesFor=id=>episodes.filter(e=>e.parentId===id).sort((a,b)=>a.number-b.number);
 export const episodeById=id=>episodes.find(e=>e.id===id);
 const baseDetails={
