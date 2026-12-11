@@ -1,0 +1,440 @@
+{
+  "checkpoint": "12.15B.10",
+  "scope": "910 existing numbered episode records; field presence only, not proof of accuracy, release availability or licensing",
+  "episodes": 910,
+  "missing": {
+    "summary": 40,
+    "runtime": 90,
+    "date": 80
+  },
+  "totalMissing": 210,
+  "affectedParents": 32,
+  "groups": {
+    "alien-8": {
+      "summary": [],
+      "runtime": [
+        "alien-8-ep7",
+        "alien-8-ep8"
+      ],
+      "date": [
+        "alien-8-ep1",
+        "alien-8-ep2",
+        "alien-8-ep3",
+        "alien-8-ep4",
+        "alien-8-ep5",
+        "alien-8-ep6",
+        "alien-8-ep7",
+        "alien-8-ep8"
+      ]
+    },
+    "dc-extended-universe-peace1": {
+      "summary": [
+        "dc-extended-universe-peace1-ep3",
+        "dc-extended-universe-peace1-ep4",
+        "dc-extended-universe-peace1-ep5",
+        "dc-extended-universe-peace1-ep7",
+        "dc-extended-universe-peace1-ep8"
+      ],
+      "runtime": [],
+      "date": []
+    },
+    "dcu-1": {
+      "summary": [],
+      "runtime": [],
+      "date": [
+        "dcu-1-ep2",
+        "dcu-1-ep3",
+        "dcu-1-ep4",
+        "dcu-1-ep5",
+        "dcu-1-ep6"
+      ]
+    },
+    "dcu-3": {
+      "summary": [
+        "dcu-3-ep7"
+      ],
+      "runtime": [
+        "dcu-3-ep1",
+        "dcu-3-ep2",
+        "dcu-3-ep3",
+        "dcu-3-ep4",
+        "dcu-3-ep5",
+        "dcu-3-ep6",
+        "dcu-3-ep7"
+      ],
+      "date": []
+    },
+    "defenders-2": {
+      "summary": [],
+      "runtime": [
+        "defenders-2-ep10",
+        "defenders-2-ep11",
+        "defenders-2-ep12",
+        "defenders-2-ep13",
+        "defenders-2-ep2",
+        "defenders-2-ep3",
+        "defenders-2-ep4",
+        "defenders-2-ep5",
+        "defenders-2-ep6",
+        "defenders-2-ep7",
+        "defenders-2-ep8",
+        "defenders-2-ep9"
+      ],
+      "date": []
+    },
+    "defenders-4": {
+      "summary": [],
+      "runtime": [
+        "defenders-4-ep10",
+        "defenders-4-ep11",
+        "defenders-4-ep2",
+        "defenders-4-ep4",
+        "defenders-4-ep5",
+        "defenders-4-ep6",
+        "defenders-4-ep7",
+        "defenders-4-ep8",
+        "defenders-4-ep9"
+      ],
+      "date": []
+    },
+    "defenders-7": {
+      "summary": [],
+      "runtime": [
+        "defenders-7-ep2",
+        "defenders-7-ep3",
+        "defenders-7-ep4",
+        "defenders-7-ep5",
+        "defenders-7-ep6"
+      ],
+      "date": []
+    },
+    "defenders-9": {
+      "summary": [],
+      "runtime": [
+        "defenders-9-ep3"
+      ],
+      "date": []
+    },
+    "dune-3": {
+      "summary": [],
+      "runtime": [],
+      "date": [
+        "dune-3-ep4",
+        "dune-3-ep5",
+        "dune-3-ep6"
+      ]
+    },
+    "fast-and-furious-spy1": {
+      "summary": [],
+      "runtime": [],
+      "date": [
+        "fast-and-furious-spy1-ep1",
+        "fast-and-furious-spy1-ep2",
+        "fast-and-furious-spy1-ep3",
+        "fast-and-furious-spy1-ep4",
+        "fast-and-furious-spy1-ep5",
+        "fast-and-furious-spy1-ep6"
+      ]
+    },
+    "fast-and-furious-spy2": {
+      "summary": [
+        "fast-and-furious-spy2-ep2",
+        "fast-and-furious-spy2-ep7"
+      ],
+      "runtime": [
+        "fast-and-furious-spy2-ep8"
+      ],
+      "date": [
+        "fast-and-furious-spy2-ep8"
+      ]
+    },
+    "fast-and-furious-spy3": {
+      "summary": [
+        "fast-and-furious-spy3-ep2",
+        "fast-and-furious-spy3-ep4",
+        "fast-and-furious-spy3-ep5",
+        "fast-and-furious-spy3-ep6",
+        "fast-and-furious-spy3-ep7"
+      ],
+      "runtime": [
+        "fast-and-furious-spy3-ep8"
+      ],
+      "date": [
+        "fast-and-furious-spy3-ep8"
+      ]
+    },
+    "fast-and-furious-spy4": {
+      "summary": [
+        "fast-and-furious-spy4-ep1"
+      ],
+      "runtime": [
+        "fast-and-furious-spy4-ep1"
+      ],
+      "date": [
+        "fast-and-furious-spy4-ep1"
+      ]
+    },
+    "fast-and-furious-spy5": {
+      "summary": [],
+      "runtime": [
+        "fast-and-furious-spy5-ep3",
+        "fast-and-furious-spy5-ep7"
+      ],
+      "date": []
+    },
+    "fast-and-furious-spy6": {
+      "summary": [],
+      "runtime": [
+        "fast-and-furious-spy6-ep10"
+      ],
+      "date": []
+    },
+    "monsterverse-skull": {
+      "summary": [],
+      "runtime": [],
+      "date": [
+        "monsterverse-skull-ep2",
+        "monsterverse-skull-ep3",
+        "monsterverse-skull-ep4",
+        "monsterverse-skull-ep5",
+        "monsterverse-skull-ep6",
+        "monsterverse-skull-ep7",
+        "monsterverse-skull-ep8"
+      ]
+    },
+    "pacific-rim-3": {
+      "summary": [],
+      "runtime": [],
+      "date": [
+        "pacific-rim-3-ep1",
+        "pacific-rim-3-ep2",
+        "pacific-rim-3-ep3",
+        "pacific-rim-3-ep4",
+        "pacific-rim-3-ep5",
+        "pacific-rim-3-ep6",
+        "pacific-rim-3-ep7"
+      ]
+    },
+    "pacific-rim-4": {
+      "summary": [
+        "pacific-rim-4-ep3",
+        "pacific-rim-4-ep5"
+      ],
+      "runtime": [
+        "pacific-rim-4-ep6",
+        "pacific-rim-4-ep7"
+      ],
+      "date": [
+        "pacific-rim-4-ep6",
+        "pacific-rim-4-ep7"
+      ]
+    },
+    "percy-jackson-s3": {
+      "summary": [
+        "percy-jackson-s3-ep7",
+        "percy-jackson-s3-ep8"
+      ],
+      "runtime": [
+        "percy-jackson-s3-ep7",
+        "percy-jackson-s3-ep8"
+      ],
+      "date": []
+    },
+    "planet-classic-6": {
+      "summary": [
+        "planet-classic-6-ep2",
+        "planet-classic-6-ep3",
+        "planet-classic-6-ep4",
+        "planet-classic-6-ep5",
+        "planet-classic-6-ep6"
+      ],
+      "runtime": [
+        "planet-classic-6-ep1",
+        "planet-classic-6-ep10",
+        "planet-classic-6-ep11",
+        "planet-classic-6-ep12",
+        "planet-classic-6-ep13",
+        "planet-classic-6-ep14",
+        "planet-classic-6-ep2",
+        "planet-classic-6-ep3",
+        "planet-classic-6-ep4",
+        "planet-classic-6-ep5",
+        "planet-classic-6-ep6",
+        "planet-classic-6-ep7",
+        "planet-classic-6-ep8",
+        "planet-classic-6-ep9"
+      ],
+      "date": [
+        "planet-classic-6-ep13"
+      ]
+    },
+    "planet-classic-7": {
+      "summary": [],
+      "runtime": [
+        "planet-classic-7-ep1",
+        "planet-classic-7-ep10",
+        "planet-classic-7-ep11",
+        "planet-classic-7-ep12",
+        "planet-classic-7-ep13",
+        "planet-classic-7-ep2",
+        "planet-classic-7-ep3",
+        "planet-classic-7-ep4",
+        "planet-classic-7-ep5",
+        "planet-classic-7-ep6",
+        "planet-classic-7-ep7",
+        "planet-classic-7-ep8",
+        "planet-classic-7-ep9"
+      ],
+      "date": [
+        "planet-classic-7-ep10",
+        "planet-classic-7-ep11",
+        "planet-classic-7-ep12",
+        "planet-classic-7-ep13",
+        "planet-classic-7-ep3",
+        "planet-classic-7-ep4",
+        "planet-classic-7-ep5",
+        "planet-classic-7-ep6",
+        "planet-classic-7-ep7",
+        "planet-classic-7-ep8",
+        "planet-classic-7-ep9"
+      ]
+    },
+    "star-wars-acolyte": {
+      "summary": [
+        "star-wars-acolyte-ep4",
+        "star-wars-acolyte-ep6",
+        "star-wars-acolyte-ep8"
+      ],
+      "runtime": [
+        "star-wars-acolyte-ep7",
+        "star-wars-acolyte-ep8"
+      ],
+      "date": []
+    },
+    "star-wars-ahsoka1": {
+      "summary": [],
+      "runtime": [
+        "star-wars-ahsoka1-ep7",
+        "star-wars-ahsoka1-ep8"
+      ],
+      "date": [
+        "star-wars-ahsoka1-ep1",
+        "star-wars-ahsoka1-ep2",
+        "star-wars-ahsoka1-ep3",
+        "star-wars-ahsoka1-ep4",
+        "star-wars-ahsoka1-ep5",
+        "star-wars-ahsoka1-ep6",
+        "star-wars-ahsoka1-ep7",
+        "star-wars-ahsoka1-ep8"
+      ]
+    },
+    "star-wars-boba": {
+      "summary": [],
+      "runtime": [
+        "star-wars-boba-ep7"
+      ],
+      "date": [
+        "star-wars-boba-ep2",
+        "star-wars-boba-ep3",
+        "star-wars-boba-ep4",
+        "star-wars-boba-ep5",
+        "star-wars-boba-ep6",
+        "star-wars-boba-ep7"
+      ]
+    },
+    "star-wars-cw2": {
+      "summary": [],
+      "runtime": [],
+      "date": [
+        "star-wars-cw2-ep15",
+        "star-wars-cw2-ep4"
+      ]
+    },
+    "star-wars-cw3": {
+      "summary": [],
+      "runtime": [],
+      "date": [
+        "star-wars-cw3-ep18"
+      ]
+    },
+    "star-wars-cw5": {
+      "summary": [],
+      "runtime": [],
+      "date": [
+        "star-wars-cw5-ep10",
+        "star-wars-cw5-ep9"
+      ]
+    },
+    "star-wars-maul1": {
+      "summary": [
+        "star-wars-maul1-ep10",
+        "star-wars-maul1-ep4",
+        "star-wars-maul1-ep5",
+        "star-wars-maul1-ep7",
+        "star-wars-maul1-ep8",
+        "star-wars-maul1-ep9"
+      ],
+      "runtime": [
+        "star-wars-maul1-ep10",
+        "star-wars-maul1-ep7",
+        "star-wars-maul1-ep8",
+        "star-wars-maul1-ep9"
+      ],
+      "date": []
+    },
+    "star-wars-reb1": {
+      "summary": [
+        "star-wars-reb1-ep2"
+      ],
+      "runtime": [
+        "star-wars-reb1-ep1",
+        "star-wars-reb1-ep2"
+      ],
+      "date": [
+        "star-wars-reb1-ep1",
+        "star-wars-reb1-ep2"
+      ]
+    },
+    "star-wars-res1": {
+      "summary": [],
+      "runtime": [
+        "star-wars-res1-ep1",
+        "star-wars-res1-ep2"
+      ],
+      "date": []
+    },
+    "star-wars-skeleton": {
+      "summary": [
+        "star-wars-skeleton-ep2",
+        "star-wars-skeleton-ep4",
+        "star-wars-skeleton-ep6",
+        "star-wars-skeleton-ep7",
+        "star-wars-skeleton-ep8"
+      ],
+      "runtime": [
+        "star-wars-skeleton-ep7",
+        "star-wars-skeleton-ep8"
+      ],
+      "date": [
+        "star-wars-skeleton-ep3",
+        "star-wars-skeleton-ep4",
+        "star-wars-skeleton-ep5",
+        "star-wars-skeleton-ep6",
+        "star-wars-skeleton-ep7",
+        "star-wars-skeleton-ep8"
+      ]
+    },
+    "the-batman-2": {
+      "summary": [
+        "the-batman-2-ep7",
+        "the-batman-2-ep8"
+      ],
+      "runtime": [
+        "the-batman-2-ep7",
+        "the-batman-2-ep8"
+      ],
+      "date": []
+    }
+  },
+  "policy": "Keep unsupported fields blank. Future batches may reduce this snapshot; compare current facts via script or coverage dashboard."
+}
