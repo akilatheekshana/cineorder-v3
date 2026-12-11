@@ -55,8 +55,8 @@ Baseline 83 season entries, 176 existing episode references. First tranche adds 
 | fast-and-furious | fast-and-furious-spy2 | Fast & Furious: Spy Racers — Season 2 | 0 | 8 | New complete numbered list (12.14-D) |
 | fast-and-furious | fast-and-furious-spy3 | Fast & Furious: Spy Racers — Season 3 | 0 | 8 | New complete numbered list (12.14-D) |
 | fast-and-furious | fast-and-furious-spy4 | Fast & Furious: Spy Racers — Season 4 | 0 | 8 | New complete numbered list (12.14-D) |
-| fast-and-furious | fast-and-furious-spy5 | Fast & Furious: Spy Racers — Season 5 | 0 | 0 | Pending |
-| fast-and-furious | fast-and-furious-spy6 | Fast & Furious: Spy Racers — Season 6 | 0 | 0 | Pending |
+| fast-and-furious | fast-and-furious-spy5 | Fast & Furious: Spy Racers — Season 5 | 0 | 8 | Complete list (12.14-D2; mixed distributor and TV listings) |
+| fast-and-furious | fast-and-furious-spy6 | Fast & Furious: Spy Racers — Season 6 | 0 | 12 | Complete list (12.14-D2; mixed distributor and TV listings) |
 | dune | dune-3 | Dune: Prophecy — Season 1 | 0 | 0 | Pending |
 | the-batman | the-batman-2 | The Penguin — Season 1 | 0 | 0 | Pending |
 | dcu | dcu-1 | Creature Commandos — Season 1 | 0 | 7 | New complete numbered list (12.14-D) |
@@ -78,7 +78,7 @@ Baseline 83 season entries, 176 existing episode references. First tranche adds 
 | defenders | defenders-12 | The Punisher — Season 2 | 0 | 13 | New complete numbered list (12.14-C) |
 | defenders | defenders-13 | Jessica Jones — Season 3 | 0 | 13 | New complete numbered list (12.14-C) |
 | planet-classic | planet-classic-6 | Planet of the Apes — Season 1 | 0 | 0 | Pending |
-| planet-classic | planet-classic-7 | Return to the Planet of the Apes | 0 | 0 | Pending |
+| planet-classic | planet-classic-7 | Return to the Planet of the Apes | 0 | 13 | Complete list (12.14-D2; documented DVD order) |
 | alien | alien-8 | Alien: Earth — Season 1 | 0 | 0 | Pending |
 | percy-jackson | percy-jackson-s1 | Percy Jackson and the Olympians — Season 1 | 8 | 8 | Existing references; further verification pending |
 | percy-jackson | percy-jackson-s2 | Percy Jackson and the Olympians — Season 2 | 8 | 8 | Existing references; further verification pending |
@@ -88,7 +88,7 @@ Baseline 83 season entries, 176 existing episode references. First tranche adds 
 | sonic | sonic-prime-3 | Sonic Prime — Season 3 | 0 | 7 | New complete numbered list (12.14-D) |
 | sonic | sonic-knuckles | Knuckles | 0 | 0 | Pending |
 
-Total: 66 of 83 seasons have references, 17 remain pending; 764 episode IDs. Exact air dates are source-labelled; Andor season 1 weekly dates are derived from Lucasfilm's announced three-episode premiere and weekly Wednesday schedule, confirmed by Disney's finale announcement. No availability claim. Runtimes are distributor listing values. No season total runtime, external artwork, paid API or dependency. No progress schema changes.
+Total: 69 of 83 seasons have references, 14 remain pending; 797 episode IDs. Exact air dates are source-labelled; Andor season 1 weekly dates are derived from Lucasfilm's announced three-episode premiere and weekly Wednesday schedule, confirmed by Disney's finale announcement. No availability claim. Runtimes are distributor listing values. No season total runtime, external artwork, paid API or dependency. No progress schema changes.
 
 ## 12.14-B
 All 30 existing Star Wars season entries now have episode references. Added 205 identities across 15 complete lists. Rebels and Resistance use Disney+ split-part numbering, with Rebels S4 finale a single listed item; no combined distributor runtimes copied onto individual parts. Bad Batch S2/S3 dates from official schedules; Acolyte and Maul dates derived from official premiere and weekly cadence, anthology dates from official full-season releases. Some dates and runtimes remain unknown. No claims of region-specific availability. Older episode references and titles untouched. Full metadata research and other franchises pending.
@@ -98,3 +98,6 @@ All 13 original Defenders Saga seasons now have individual references: 161 episo
 
 ## 12.14-D — animation first tranche
 20 complete numbered seasons added (172 episodes). All five Camp Cretaceous, four Chaos Theory, first four Spy Racers, three Sonic Prime, Skull Island, both Pacific Rim: The Black, Creature Commandos. Official studio/distributor listings, including Amblin, Netflix, Apple TV and HBO pressroom; BBFC classified Netflix submissions support later Chaos Theory and Sonic Prime durations, rounded to whole minutes with exact measured duration in label. Classification date is NOT a release date. No blanket dates inferred where evidence is insufficient. Spy Racers S5/S6 and Return to the Planet of the Apes remain pending: not every episode identity could be confirmed from primary sources. Spy Racers S5 has conflicting Apple dates; Mikros Animation confirms all eight released August 13, 2021. No fabricated entries or fan-source substitution. Later Chaos Theory summaries pending. All previous episode identities preserved.
+
+## 12.14-D2
+33 new identities complete all three deferred animated seasons. Spy Racers: 17 Apple TV individual episode listings, 3 independently corroborated secondary TV Guide/TVmaze identities (S5 E3/E7, S6 E10). The latter have no runtime because 23/24-minute listings conflict with the 21-minute Apple edition. Season 5 date August 13, 2021 supported by DreamWorks trailer announcement reported by AWN and TV Guide, not inconsistent April 16 Apple fields. Season 6 date December 17, 2021 corroborated by individual Apple listings and TV Guide. Finale part numbering from regional Apple listings. Return to the Planet of the Apes: all 13 names corroborated by contemporary Fox DVD release trade reporting and actual disc-content review; use documented 2006 Ultimate DVD Collection disc sequence, not asserted original broadcast or canon sequence. TV Guide provides independently worded plot references. Only first two mutually corroborated original dates populated; other dates withheld due conflicting archive numbering. One approximate measured runtime from animation database; other runtimes withheld. All 764 previous IDs retained. Sources are not exclusively primary; no claim of full source or licensing certification.
