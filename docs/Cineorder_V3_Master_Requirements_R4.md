@@ -341,6 +341,14 @@ B8: inspected all 40 existing Resistance records; 39 updated, adding 34 brief or
 
 ---
 
+## R4.25 — Phase 03 / Step 12.15B.9 Rebels metadata
+
+B8 build verified: commit `3cf72cc41aa07a630c56ebdec8b44a6576610d36`, build `a3913045-4fff-46dd-8c06-8a978a89ec48`, completed 2026-12-11T19:40:27.081Z; 114/114 tests, zero failed/skipped/cancelled, staging deployment version `91f2120e-9767-47e2-8c95-4d4977f30dde`, 138.14 KiB gzip, 52 ms startup. No independent live browser acceptance.
+
+B9: all 74 existing Rebels records reviewed; 72 updated with 59 short original editorial summaries, 72 source-specific durations and six Disney XD reported broadcast dates (137 new fields). Direct TV Guide and TheTVDB aired-order season listings inspected, plus existing TVmaze guide. TheTVDB individually listed durations selected where title and part align, TV Guide separate S2/S3 premieres and 47-minute combined S4 finale selected; discrepancies labelled (S4 finale TheTVDB two 25-minute parts vs TV Guide 47 and TVmaze 60-minute slot). S1 combined premiere (TV Guide 42 minutes, TVmaze 60-minute slot) not split. Two S1 premiere dates and durations and one part-two summary withheld pending split-specific evidence; alternate TheTVDB and Disney+ regional direct pages inaccessible. Six S4 reported Disney XD dates selected from agreement between TV Guide and TheTVDB (October 16, 23, 30 2017), with TVmaze earlier dates retained in ledger and explicitly distinguished; no earliest-release claim. All previously selected fields and stable IDs retained. No new titles, episode numbering or chronology changes. Expected Rebels coverage 73/74 summaries, 72/74 runtimes, 72/74 dates. Overall expected 841 summaries, 793 runtimes, 760 dates of 910. Eight new active retrieved source references; 326 active, 299 retrieved, 27 unresolved across existing 100 episodes. Two new tests; historical B5 tests scoped to original evidence and actual outstanding unknowns; exact global counts and source mappings updated. CI/deploy pending. No raw HTTP status, playback, commercial reuse approval, API integration or media import. No production, DNS, paid services, old repository or progress changes. Next: verify B9; audit remaining episode gaps and complete movie/season description and continuity review. Manual browser QA deferred, Phase 03 remains open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
