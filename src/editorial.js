@@ -101,7 +101,25 @@ export const titleDetailsThroughR59=fillMissingEpisodeFacts(titleDetailsThroughR
 import {filmFactsR60} from "./editorial-r60.js";
 export const titleDetailsThroughR60=fillMissingEpisodeFacts(titleDetailsThroughR59,[filmFactsR60]);
 import {filmFactsR61} from "./editorial-r61.js";
-export const details=fillMissingEpisodeFacts(titleDetailsThroughR60,[filmFactsR61]);
+export const titleDetailsThroughR61=fillMissingEpisodeFacts(titleDetailsThroughR60,[filmFactsR61]);
+import {filmFactsR62} from "./editorial-r62.js";
+export const titleDetailsThroughR62Films=fillMissingEpisodeFacts(titleDetailsThroughR61,[filmFactsR62]);
+// A first numbered episode is not necessarily a premiere (DVD order, staggered airings, schedules).
+// Reuse the existing dated episode evidence rather than silently assuming a season premiere.
+export function firstEpisodeDateFacts(base){
+ const additions={};
+ for(const id of new Set(episodes.map(e=>e.parentId))){
+  if(!base[id]||base[id].date!==undefined)continue;
+  const first=episodesFor(id).find(e=>e.number===1),f=first&&episodeFacts[first.id];
+  if(!f?.date)continue;
+  const sources=[...new Set([...(f.sources||[]),first.source,first.scheduleSource].filter(s=>typeof s==="string"&&s.startsWith("https://")))];
+  if(!sources.length)continue;
+  additions[id]={date:f.date,dateLabel:"First numbered episode date or schedule (not necessarily original season premiere): "+(f.dateLabel||"source listing"),sources};
+ }
+ return additions;
+}
+export const seasonDateFactsR62=firstEpisodeDateFacts(titleDetailsThroughR62Films);
+export const details=fillMissingEpisodeFacts(titleDetailsThroughR62Films,[seasonDateFactsR62]);
 export function seasonEvidence(id){
  const eps=episodesFor(id);if(!eps.length)return null;
  const known=eps.filter(e=>Number.isInteger(episodeFacts[e.id]?.runtime)&&episodeFacts[e.id].runtime>0);

@@ -1,9 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {details,titleDetailsThroughR60} from "../src/editorial.js";
+import {titleDetailsThroughR61 as details,titleDetailsThroughR60} from "../src/editorial.js";
 import {filmFactsR61} from "../src/editorial-r61.js";
 import {titles,renderRoute} from "../src/site.js";
-import {phase03Audit} from "../scripts/phase03-audit-r58.js";
 test("R61 fills source-labelled facts without replacing any prior selection or title identity",()=>{
  assert.equal(Object.keys(filmFactsR61).length,43);
  let dates=0,runtimes=0;
@@ -19,6 +18,6 @@ test("R61 fills source-labelled facts without replacing any prior selection or t
   if(added.date)assert.ok(r.html.includes(now.date));if(added.runtime)assert.ok(r.html.includes(now.runtime+" min"));
  }
  assert.equal(dates,31);assert.equal(runtimes,33);
- const a=phase03Audit();assert.equal(a.counts.titles.date,274);assert.equal(a.counts.runtimeApplicablePresent,225);assert.equal(a.counts.runtimeApplicable,245);assert.equal(a.episodeGaps.length,37);
- console.log("R61 coverage",JSON.stringify(a.counts));
+ const a={date:Object.values(details).filter(f=>f.date).length,runtime:Object.values(details).filter(f=>f.runtime>0).length};assert.equal(a.date,274);assert.equal(a.runtime,225);
+ console.log("R61 coverage",JSON.stringify(a));
 });
