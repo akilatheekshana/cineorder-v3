@@ -735,6 +735,12 @@ R72 verified: build d67a5013-e4aa-4d59-b2c5-b297978859e1, 211/211 tests, zero fa
 
 ---
 
+## R4.74 — Source-specific season credits, final language gaps and official studio trailer pages
+
+R73 verified: build abfc2dbd-691b-4bdf-89fc-f7bdb89fbc15, 212/212 tests, zero failures/skips, staging version 1af2bde5-d16b-4043-9e4d-81d7a8c224dc, gzip upload 207.47 KiB, 55 ms startup. 715 fields added, 6563/7165 tracked = 91.60%; 602 unpopulated. R74 queried season entities with P527/P179 and P1545 ordinal and P31 television season; 42 linked season records, 13 candidate seasons with director/cast/genre facts. Merge only missing fields, preserve separate season item provenance. Added remaining eight qualified language fields (five Camp Cretaceous and two Pacific Rim series-level Netflix original audio references; Turbo Charged Prelude largely silent, archival dialogue caveat). Wikidata P1651/P3831 trailer-qualified candidate query returned 27 items; all 32 attempted YouTube oEmbed checks failed invalid_redirect_url; candidate ledger preserved, not treated as verified official. Instead 14 Lucasfilm title-specific direct trailer pages, one official Superman trailer page and one indexed verified 20th Century Studios YouTube trailer for Predator Badlands selected. Studio URL allowlist and exact source/evidence requirements, separate display labels, links only, no embedding/rehosting or playback certification. Expected 328/328 language field coverage, 24/328 official trailer links, >=6587/7165 (91.93%) slots before season additions; 213 tests expected, CI pending. User requests full 100%; no waiver of remaining chronology, scope, source/rights and browser acceptance. No production, DNS, billing or paid changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

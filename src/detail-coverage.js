@@ -1,7 +1,13 @@
 // Separate primary completeness from detailed field presence.
 export const detailFields=[["director","Director"],["cast","Selected cast"],["genres","Genres"],["rating","Age rating"],["imdbId","IMDb title identifier / season reference"],["trailerUrl","Direct official trailer"],["language","Original language"]];
 export function imdbUrl(f){if(!/^tt[0-9]{7,}$/.test(f?.imdbId||""))return null;const base="https://www.imdb.com/title/"+f.imdbId+"/";if(f.imdbSeason===undefined)return base;return Number.isSafeInteger(f.imdbSeason)&&f.imdbSeason>0?base+"episodes/?season="+f.imdbSeason:null;}
-export function officialTrailerUrl(f){try{const u=new URL(f?.trailerUrl);return u.protocol==="https:"&&u.hostname==="www.youtube.com"&&u.pathname==="/watch"&&/^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get("v")||"")&&f.trailerSource?u.href:null;}catch{return null;}}
+export function officialTrailerUrl(f){try{const u=new URL(f?.trailerUrl);if(u.protocol!=="https:"||u.username||u.password||u.port||!f.trailerSource)return null;
+ if(u.hostname==="www.youtube.com"&&u.pathname==="/watch"&&/^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get("v")||""))return u.href;
+ if(f.trailerHost!=="studio"||f.trailerSource!==f.trailerUrl||!f.trailerEvidence||u.search||u.hash)return null;
+ if(u.hostname==="www.starwars.com"&&/^\/video\/[a-z0-9-]*trailer[a-z0-9-]*$/.test(u.pathname))return u.href;
+ if(u.hostname==="www.superman.com"&&u.pathname==="/trailer/")return u.href;
+ return null;
+ }catch{return null;}}
 export function detailFlags(f){const filled=k=>Array.isArray(f?.[k])?f[k].length>0:typeof f?.[k]==="string"&&!!f[k].trim();return Object.fromEntries(detailFields.map(([k])=>[k,k==="imdbId"?!!imdbUrl(f):k==="trailerUrl"?!!officialTrailerUrl(f):filled(k)]));}
 export function detailedCoverage(entries,details){const out={total:entries.length,...Object.fromEntries(detailFields.map(([k])=>[k,0]))};for(const e of entries){const flags=detailFlags(details[e.id]);for(const [k] of detailFields)if(flags[k])out[k]++;}return out;}
 

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {details,titleDetailsThroughR72,wikidataSelectedR73,selectWikidataDetails} from "../src/editorial.js";
+import {titleDetailsThroughR73 as details,titleDetailsThroughR72,wikidataSelectedR73,selectWikidataDetails} from "../src/editorial.js";
 import {titleFactsR73} from "../src/editorial-r73.js";
 import {detailedCoverage,trackedMetadataProgress,imdbUrl} from "../src/detail-coverage.js";
 import {titles,renderRoute,catalogueCoverage} from "../src/site.js";

@@ -1,0 +1,134 @@
+{
+  "checkpoint": "R74",
+  "method": "P1651 statement with P3831 trailer qualifier, non-deprecated. Candidates only; official publisher and title not confirmed, do not display as official.",
+  "logs": [
+    {
+      "batch": 0,
+      "rows": 4
+    },
+    {
+      "batch": 1,
+      "rows": 3
+    },
+    {
+      "batch": 2,
+      "rows": 3
+    },
+    {
+      "batch": 3,
+      "rows": 11
+    },
+    {
+      "batch": 4,
+      "rows": 0
+    },
+    {
+      "batch": 5,
+      "rows": 13
+    },
+    {
+      "batch": 6,
+      "rows": 3
+    },
+    {
+      "batch": 7,
+      "rows": 2
+    }
+  ],
+  "errors": [],
+  "candidates": {
+    "Q18486021": [
+      "Q0CbN8sfihY",
+      "zB4I68XVPzQ"
+    ],
+    "Q124246549": [
+      "IHWlvwu8t1w"
+    ],
+    "Q134533491": [
+      "xxibTF2FQeQ"
+    ],
+    "Q61876374": [
+      "-1fpv6Y6N6U",
+      "8jRMVhGwy0M"
+    ],
+    "Q61876370": [
+      "2m1drlOZSDw"
+    ],
+    "Q124380480": [
+      "jan5CFWs9ic",
+      "smavD1fopZ8"
+    ],
+    "Q126390739": [
+      "CINFIAohu4U"
+    ],
+    "Q163872": [
+      "kmJLuwP3MbY"
+    ],
+    "Q3604746": [
+      "d9MyW72ELq0"
+    ],
+    "Q116921951": [
+      "s1-pfiVMKAs"
+    ],
+    "Q24278982": [
+      "ZfVYgWYaHmE"
+    ],
+    "Q131460936": [
+      "OGO4Mqvo3jI"
+    ],
+    "Q29580929": [
+      "nb_fFj_0rq8",
+      "Ma1x7ikpid8"
+    ],
+    "Q64969653": [
+      "xtfsd6xpUZc"
+    ],
+    "Q116547790": [
+      "brI3gt9girI",
+      "Ox8ZLF6cGM0",
+      "pngEIbGpozw"
+    ],
+    "Q80322391": [
+      "4J4ZlAjSp9Y",
+      "AjaCeNKGkso"
+    ],
+    "Q126396314": [
+      "oFkbsEKaoSE",
+      "43R9l7EkJwE"
+    ],
+    "Q114802043": [
+      "bMgfsdYoEEo"
+    ],
+    "Q162255": [
+      "5O_8QkJ9puY"
+    ],
+    "Q170564": [
+      "GMejQs5Q5_4",
+      "lwSysg9o7wE",
+      "GPuHsU3lTKk",
+      "2ttNiy81HxQ"
+    ],
+    "Q15140437": [
+      "FqbOFjl7ZWE"
+    ],
+    "Q29054009": [
+      "5UgPJhyJmlM"
+    ],
+    "Q39072454": [
+      "oxy8udgWRmo"
+    ],
+    "Q21534241": [
+      "Og2vYP7VzUs",
+      "vw2FOYjCz38"
+    ],
+    "Q113300586": [
+      "HpOBXh02rVc"
+    ],
+    "Q127605787": [
+      "ZSdOwt-G49w"
+    ],
+    "Q118904382": [
+      "5lzoxHSn0C0"
+    ]
+  }
+}
