@@ -1,0 +1,143 @@
+{
+  "checkpoint": "Phase04-B / R98",
+  "baseline": "6f6fff320171c8fb36049377b070bd8af71cd93e",
+  "reviewDate": "2026-12-12",
+  "verifiedR97": {
+    "build": "2e9cebfe-7ea9-4ca9-a8d2-797a09d9ad7c",
+    "version": "acae3808-9c78-45e1-bbcb-65407380c437",
+    "tests": 237,
+    "passed": 237,
+    "failed": 0,
+    "distinctUrls": 2081,
+    "hosts": 110
+  },
+  "policyReview": [
+    {
+      "id": "wikidata",
+      "name": "Wikidata structured data",
+      "hosts": [
+        "wikidata.org"
+      ],
+      "status": "conditional",
+      "license": "CC0 1.0",
+      "terms": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "rule": "Structured statements only; retain provenance. Images and non-structured text require separate review."
+    },
+    {
+      "id": "tvmaze",
+      "name": "TVmaze public API",
+      "hosts": [
+        "tvmaze.com"
+      ],
+      "status": "conditional",
+      "license": "CC BY-SA (public API)",
+      "terms": "https://www.tvmaze.com/api",
+      "rule": "CC BY-SA applies to the public API; a website citation alone does not establish API provenance or image rights. Attribute, link the applicable licence, identify changes and resolve ShareAlike before release."
+    },
+    {
+      "id": "tmdb",
+      "name": "TMDB",
+      "hosts": [
+        "themoviedb.org",
+        "tmdb.org"
+      ],
+      "status": "blocked",
+      "license": "Free API non-commercial",
+      "terms": "https://developer.themoviedb.org/docs/faq",
+      "rule": "No API data or image integration without separate commercial permission."
+    },
+    {
+      "id": "imdb",
+      "name": "IMDb",
+      "hosts": [
+        "imdb.com"
+      ],
+      "status": "reference-only",
+      "license": "No dataset reuse approved",
+      "terms": "https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX",
+      "rule": "Retain matched title identifiers and outbound links as references; no ratings feed, bulk dataset or copied media approved."
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "hosts": [
+        "youtube.com",
+        "youtu.be"
+      ],
+      "status": "reference-only",
+      "license": "External publisher video links",
+      "terms": "https://www.youtube.com/t/terms",
+      "rule": "Link out to publisher videos only; no downloaded video, scraped thumbnails, API integration or embedding approved by this checkpoint."
+    },
+    {
+      "id": "commons",
+      "name": "Wikimedia Commons",
+      "hosts": [
+        "commons.wikimedia.org",
+        "upload.wikimedia.org"
+      ],
+      "status": "conditional",
+      "license": "File-specific",
+      "terms": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+      "rule": "Check each file, author, licence, attribution, modifications, territorial and other rights before import."
+    },
+    {
+      "id": "apple-tv",
+      "name": "Apple TV",
+      "hosts": [
+        "tv.apple.com"
+      ],
+      "status": "reference-only",
+      "license": "Commercial reuse not established",
+      "terms": "https://www.apple.com/legal/internet-services/itunes/",
+      "rule": "No catalogue feed, copied synopsis, poster or video import approved. Review applicable regional terms and independently establish factual provenance."
+    },
+    {
+      "id": "rotten-tomatoes",
+      "name": "Rotten Tomatoes / Fandango",
+      "hosts": [
+        "rottentomatoes.com",
+        "fandango.com"
+      ],
+      "status": "reference-only",
+      "license": "Commercial reuse not established",
+      "terms": "https://www.rottentomatoes.com/policies/terms-of-use",
+      "rule": "No copied listings, ratings, reviews or artwork approved. Existing factual references require provenance review."
+    },
+    {
+      "id": "tvguide",
+      "name": "TV Guide",
+      "hosts": [
+        "tvguide.com"
+      ],
+      "status": "reference-only",
+      "license": "Commercial reuse requires permission",
+      "terms": "https://www.fandom.com/terms-of-service-pp1",
+      "rule": "Do not import listings or descriptions; review existing selected facts for independent evidence before commercial launch."
+    },
+    {
+      "id": "thetvdb",
+      "name": "TheTVDB",
+      "hosts": [
+        "thetvdb.com"
+      ],
+      "status": "reference-only",
+      "license": "Separate API/data permission required",
+      "terms": "https://thetvdb.com/api-information",
+      "rule": "No API, bulk data or image integration approved; no paid or subscriber key activated."
+    }
+  ],
+  "licenceReferences": [
+    "https://creativecommons.org/licenses/by-sa/4.0/",
+    "https://creativecommons.org/publicdomain/zero/1.0/",
+    "https://www.tvguide.com/about/",
+    "https://thetvdb.com/tos"
+  ],
+  "disposition": "Ten preliminary provider policies; existing canonical references grouped deterministically with explicit unreviewed default. Public source credits and provider terms are not proof of original extraction route or permission. No new API data imported, no unreviewed source automatically approved.",
+  "remaining": [
+    "Field-level provenance and independent re-sourcing of restricted-provider facts; resolve applicable TVmaze licence obligations before commercial release.",
+    "Unreviewed host review and guide/trailer-exception references outside the canonical inventory.",
+    "Asset, dependencies and commercial readiness remain open. Phase03 exceptions retained. R98 CI pending."
+  ],
+  "limits": "No paid products, live production, DNS, data changes or new media."
+}

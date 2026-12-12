@@ -20,7 +20,7 @@ export const sourcePolicies=[
     "status": "conditional",
     "license": "CC BY-SA (public API)",
     "terms": "https://www.tvmaze.com/api",
-    "rule": "Attribute TVmaze, link the licence and identify changes; review ShareAlike for any adapted data before commercial release. Do not infer poster rights."
+    "rule": "CC BY-SA applies to the public API; a website citation alone does not establish API provenance or image rights. Attribute, link the applicable licence, identify changes and resolve ShareAlike before release."
   },
   {
     "id": "tmdb",
@@ -42,7 +42,7 @@ export const sourcePolicies=[
     ],
     "status": "reference-only",
     "license": "No dataset reuse approved",
-    "terms": "https://developer.imdb.com/",
+    "terms": "https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX",
     "rule": "Retain matched title identifiers and outbound links as references; no ratings feed, bulk dataset or copied media approved."
   },
   {
@@ -54,7 +54,7 @@ export const sourcePolicies=[
     ],
     "status": "reference-only",
     "license": "External publisher video links",
-    "terms": "https://developers.google.com/youtube/terms/developer-policies",
+    "terms": "https://www.youtube.com/t/terms",
     "rule": "Link out to publisher videos only; no downloaded video, scraped thumbnails, API integration or embedding approved by this checkpoint."
   },
   {
@@ -68,6 +68,51 @@ export const sourcePolicies=[
     "license": "File-specific",
     "terms": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
     "rule": "Check each file, author, licence, attribution, modifications, territorial and other rights before import."
+  },
+  {
+    "id": "apple-tv",
+    "name": "Apple TV",
+    "hosts": [
+      "tv.apple.com"
+    ],
+    "status": "reference-only",
+    "license": "Commercial reuse not established",
+    "terms": "https://www.apple.com/legal/internet-services/itunes/",
+    "rule": "No catalogue feed, copied synopsis, poster or video import approved. Review applicable regional terms and independently establish factual provenance."
+  },
+  {
+    "id": "rotten-tomatoes",
+    "name": "Rotten Tomatoes / Fandango",
+    "hosts": [
+      "rottentomatoes.com",
+      "fandango.com"
+    ],
+    "status": "reference-only",
+    "license": "Commercial reuse not established",
+    "terms": "https://www.rottentomatoes.com/policies/terms-of-use",
+    "rule": "No copied listings, ratings, reviews or artwork approved. Existing factual references require provenance review."
+  },
+  {
+    "id": "tvguide",
+    "name": "TV Guide",
+    "hosts": [
+      "tvguide.com"
+    ],
+    "status": "reference-only",
+    "license": "Commercial reuse requires permission",
+    "terms": "https://www.fandom.com/terms-of-service-pp1",
+    "rule": "Do not import listings or descriptions; review existing selected facts for independent evidence before commercial launch."
+  },
+  {
+    "id": "thetvdb",
+    "name": "TheTVDB",
+    "hosts": [
+      "thetvdb.com"
+    ],
+    "status": "reference-only",
+    "license": "Separate API/data permission required",
+    "terms": "https://thetvdb.com/api-information",
+    "rule": "No API, bulk data or image integration approved; no paid or subscriber key activated."
   }
 ];
 export function classifySource(value){
@@ -79,4 +124,16 @@ export function inventorySources({details={},episodes=[],episodeFacts={}}={}){
  for(const [id,f] of Object.entries(details)){for(const u of f.sources||[])add(u,id,"title-source");add(f.imdbSource,id,"identifier-evidence");add(f.trailerUrl,id,"trailer-link");add(f.trailerSource,id,"trailer-evidence");}
  for(const e of episodes){add(e.source,e.id,"episode-source");add(e.scheduleSource,e.id,"schedule-source");for(const u of episodeFacts[e.id]?.sources||[])add(u,e.id,"episode-fact-source");}
  return [...map.values()].map(x=>({...x,records:[...x.records].sort(),kinds:[...x.kinds].sort()})).sort((a,b)=>a.url.localeCompare(b.url));
+}
+
+export const policyLabels={"conditional":"Conditional open-data or file-specific rights","reference-only":"Reference only; reuse not approved","blocked":"Integration blocked","unreviewed":"Unreviewed; reuse not approved"};
+export function sourceAuditSummary(rows){
+ const statuses=Object.create(null),hosts=Object.create(null);
+ for(const row of rows){statuses[row.status]=(statuses[row.status]||0)+1;const h=hosts[row.host]||{host:row.host,status:row.status,policy:row.id,urls:0};h.urls++;hosts[row.host]=h;}
+ return {total:rows.length,statuses,hosts:Object.values(hosts).sort((a,b)=>b.urls-a.urls||a.host.localeCompare(b.host))};
+}
+export function sourceCredits(sources){
+ const entries=new Map();
+ for(const u of sources){const info=classifySource(u);const p=sourcePolicies.find(p=>p.id===info.id);if(p&&!entries.has(p.id))entries.set(p.id,p);}
+ return [...entries.values()];
 }
