@@ -1,0 +1,117 @@
+{
+  "checkpoint": "R95",
+  "baseline": "f31c64fcd68397b43e198acd1e6e4bd113054886",
+  "reviewDate": "2026-12-12",
+  "verifiedBaseline": {
+    "build": "6a8724fd-565a-40ce-b9a0-e113d45c423b",
+    "version": "038115bc-51f7-4603-a028-6dcb59dddce0",
+    "tests": 233,
+    "passed": 233,
+    "failed": 0,
+    "metadata": {
+      "populated": 7159,
+      "total": 7165,
+      "remaining": 6,
+      "percent": 99.92
+    }
+  },
+  "research": [
+    {
+      "id": "star-wars-cw1",
+      "references": [
+        {
+          "url": "https://www.starwars.com/video/the-ryloth-trilogy-trailer",
+          "label": "Lucasfilm: three-episode arc preview (indexed; direct retrieval unavailable)"
+        },
+        {
+          "url": "https://www.rottentomatoes.com/tv/star-wars-the-clone-wars/s01",
+          "label": "Season 1 episode listing and unidentified trailer control"
+        }
+      ],
+      "disposition": "No exact authorized standalone trailer independently established; not waived."
+    },
+    {
+      "id": "jurassic-battle",
+      "references": [
+        {
+          "url": "https://amblin.com/movie/battle-at-big-rock/",
+          "label": "Amblin: full short film (not a trailer)"
+        }
+      ],
+      "disposition": "No exact authorized standalone trailer independently established; not waived."
+    },
+    {
+      "id": "fast-and-furious-turbo",
+      "references": [
+        {
+          "url": "https://www.imdb.com/title/tt2055789/",
+          "label": "IMDb: exact 2003 short film listing (indexed)"
+        }
+      ],
+      "disposition": "No exact authorized standalone trailer independently established; not waived."
+    },
+    {
+      "id": "fast-and-furious-bandoleros",
+      "references": [
+        {
+          "url": "https://www.imdb.com/title/tt1538503/",
+          "label": "IMDb: exact 2009 short film listing (indexed)"
+        },
+        {
+          "url": "https://www.filmofilia.com/vin-diesels-los-bandoleros-us-premiere-9728/",
+          "label": "Home-video release and premiere reporting (not trailer verification)"
+        }
+      ],
+      "disposition": "No exact authorized standalone trailer independently established; not waived."
+    },
+    {
+      "id": "planet-classic-6",
+      "references": [
+        {
+          "url": "https://www.tvmaze.com/shows/1133/planet-of-the-apes",
+          "label": "TVmaze: 1974 series identity (indexed)"
+        },
+        {
+          "url": "https://www.tvinsider.com/show/planet-of-the-apes-1974/",
+          "label": "TV Insider: trailer candidate, uploader and authorization unconfirmed"
+        }
+      ],
+      "disposition": "No exact authorized standalone trailer independently established; not waived."
+    },
+    {
+      "id": "planet-classic-7",
+      "references": [
+        {
+          "url": "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes",
+          "label": "TVmaze: 1975 animated series listing; no exact trailer verified"
+        }
+      ],
+      "disposition": "No exact authorized standalone trailer independently established; not waived."
+    }
+  ],
+  "rejectedCandidates": [
+    {
+      "id": "planet-classic-6",
+      "url": "https://www.youtube.com/watch?v=oVeQQbDVyCs",
+      "reason": "TV Insider links to this candidate but direct retrieval failed; uploader and exact video not established."
+    },
+    {
+      "id": "jurassic-battle",
+      "url": "https://www.youtube.com/watch?v=C7kbVvpOGdQ",
+      "reason": "Indexed publisher upload is the full short, not a trailer."
+    },
+    {
+      "id": "fast-and-furious-turbo",
+      "url": "https://www.movie-trailer.co.uk/trailers/2003/the-turbo-charged-prelude-for-2-fast-2-furious/",
+      "reason": "Direct retrieval failed; replaced public research link with indexed exact title reference, not a trailer."
+    }
+  ],
+  "remainingAcceptance": [
+    "Six direct official trailer references unconfirmed; not proof they do not exist.",
+    "Independent episode source evidence remains incomplete; five exact source retry attempts (Monarch epguides, Spy Racers TVmaze, Sonic Netflix, Australian classification, Intanibase) returned no content through public web retrieval.",
+    "Full release order, chronology, canon, release-status and regional fact certification remain open.",
+    "Manual browser/device acceptance deferred by owner to final QA; independent staging coverage route web retrieval returned unavailable, not proof of downtime.",
+    "Commercial source rights are a separate Phase 04 gate; no production or billing changes."
+  ],
+  "scope": "Correct references and evidence labels, not a change to metadata counts, acceptance denominator, IDs, or scope. R95 build not yet verified."
+}

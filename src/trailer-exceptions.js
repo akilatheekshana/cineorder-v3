@@ -25,45 +25,49 @@ export const trailerResearchReferences={
   "star-wars-cw1": [
     {
       "url": "https://www.starwars.com/video/the-ryloth-trilogy-trailer",
-      "label": "Lucasfilm: Ryloth trilogy preview"
+      "label": "Lucasfilm: three-episode arc preview (indexed; direct retrieval unavailable)"
     },
     {
-      "url": "https://www.lucasfilm.com/productions/star-wars-the-clone-wars/",
-      "label": "Lucasfilm: series overview"
+      "url": "https://www.rottentomatoes.com/tv/star-wars-the-clone-wars/s01",
+      "label": "Season 1 episode listing and unidentified trailer control"
     }
   ],
   "jurassic-battle": [
     {
       "url": "https://amblin.com/movie/battle-at-big-rock/",
-      "label": "Amblin: full short film"
+      "label": "Amblin: full short film (not a trailer)"
     }
   ],
   "fast-and-furious-turbo": [
     {
-      "url": "https://www.movie-trailer.co.uk/trailers/2003/the-turbo-charged-prelude-for-2-fast-2-furious/",
-      "label": "Third-party trailer candidate (publisher authorization unconfirmed)"
+      "url": "https://www.imdb.com/title/tt2055789/",
+      "label": "IMDb: exact 2003 short film listing (indexed)"
     }
   ],
   "fast-and-furious-bandoleros": [
     {
       "url": "https://www.imdb.com/title/tt1538503/",
-      "label": "IMDb: short film and home-video release"
+      "label": "IMDb: exact 2009 short film listing (indexed)"
+    },
+    {
+      "url": "https://www.filmofilia.com/vin-diesels-los-bandoleros-us-premiere-9728/",
+      "label": "Home-video release and premiere reporting (not trailer verification)"
     }
   ],
   "planet-classic-6": [
     {
       "url": "https://www.tvmaze.com/shows/1133/planet-of-the-apes",
-      "label": "TVmaze: 1974 series identity"
+      "label": "TVmaze: 1974 series identity (indexed)"
     },
     {
-      "url": "https://www.rottentomatoes.com/tv/planet_of_the_apes/s01",
-      "label": "Rotten Tomatoes: season listing"
+      "url": "https://www.tvinsider.com/show/planet-of-the-apes-1974/",
+      "label": "TV Insider: trailer candidate, uploader and authorization unconfirmed"
     }
   ],
   "planet-classic-7": [
     {
       "url": "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes",
-      "label": "TVmaze: animated series identity"
+      "label": "TVmaze: 1975 animated series listing; no exact trailer verified"
     }
   ]
 };
