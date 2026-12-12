@@ -1,0 +1,40 @@
+{
+  "checkpoint": "05-F.1 / R119",
+  "baseline": "09f462e9f84eed754abfdd3a3a78e8e6a29cd600",
+  "verifiedR118": {
+    "build": "9fff8c82-bc27-4281-8fd2-7bef1dd34439",
+    "version": "43ab6d59-ab7b-44b3-b7f0-5e7f718ff196",
+    "tests": 285,
+    "passed": 284,
+    "failed": 0,
+    "skipped": 1,
+    "gzipKiB": 267.9
+  },
+  "audit": {
+    "live": "Container curl DNS resolution failed; Playwright Chromium live navigation net::ERR_BLOCKED_BY_ADMINISTRATOR. No successful live screenshots.",
+    "fixture": "Real local Chromium, representative hand-reconstructed subset of HTML/CSS plus proposed fixes, NOT full application. 320/390/768/1440 CSS px x dark/light, all eight had zero horizontal overflow, 44px watch label and skip link focus main. Screenshots available in conversation, not repository.",
+    "contrast": "Actual base CSS declarations evaluated in tool isolate; 36 pairs including explicit dark/light/system-light, 24 distinct pairs; all meet thresholds. Does not cover gradients or every state.",
+    "sourceReview": [
+      "Skip target lacked tabindex.",
+      "Whole-title checkboxes and save-guide controls enabled before initialization.",
+      "Watch labels outside entry rows lacked shared 44px minimum.",
+      "Small-width search controls cramped; wrap at <=380px.",
+      "Overflow-hidden decorative cards may clip outward focus outline."
+    ]
+  },
+  "implementation": [
+    "Focus target and no-JS notice across routes",
+    "Disabled pre-hydration tracking controls; existing client enables on valid state",
+    "Shared sizing, wrapping and focus CSS",
+    "Actual CSS contrast audit and route regression tests",
+    "Optional local Worker audit: 14 routes x 4 widths x 2 themes, screenshots and JSON; not executed against full repository."
+  ],
+  "decisions": [
+    "44px recommended touch target, 380px small-search breakpoint. No dependency installation or paid service."
+  ],
+  "limits": [
+    "R119 CI pending; full browser matrix, 200% zoom/text resize, gradient contrast, keyboard flows beyond skip link, screen reader and OS/device QA open. Not WCAG certification.",
+    "No production, DNS, billing, external media, catalogue IDs or progress schema changed. Phase03/04 unresolved requirements and CAT-06 full calendar preserved."
+  ],
+  "next": "05-F.2 verify R119, run full repository browser audit wherever local Chromium available, reconcile remaining accessibility issues and test keyboard flows."
+}
