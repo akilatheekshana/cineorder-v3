@@ -1,0 +1,31 @@
+# R134 — Phase 06-C.3 offline verification and private receipt hardening
+
+Status: Linux offline candidate regression gate passed for executed tests. Overall acceptance remains open: two inherited Phase 04 dependency inventory tests skipped and Windows persistent storage ACL assurance unavailable. No transition to Phase 06-C.4, merging, staging deployment, production, publication, auth activation, independent-review waiver, resources or billing change authorized.
+
+## Verified archive and environment
+Owner supplied the GitHub ZIP of R133 commit 1be74e73183dba24af138296c2b3d22d722c7345. ZIP comment matched commit. Safely extracted 413 tracked files and reconstructed Git tree 2c638d417d5349d4a38e032789ed47caa6734453, identical to the GitHub commit tree. Linux, Node 22.16.0, node:sqlite, Python Pillow 12.3.0. All tests run locally, no external data fetching or service use. Local Git repository used only to reconstruct the tree, not to pretend to possess the original commit history.
+
+## Actual test evidence (npm test)
+R133 exact archive: 328 tests, 326 passed, 0 failed, 2 skipped, duration 56,847 ms.
+R134 source plus added tests: 330 tests, 328 passed, 0 failed, 2 skipped, 0 cancelled, duration 111,355 ms; exit 0.
+- R107 real offline preparation and CLI packaging: passed, 3 synthetic variants, 4,800 bytes; invalid input and overwrite rejected. No approved media added.
+- Original R130 independent approval/conflict regression: passed (test 257).
+- R131 persistent workspace, audit replay, sealed restore, corrupted backup and tampered queue rejection: passed. Restored backup 32,100,352 bytes, unchanged baseline parity.
+- R132 real persistent workspace projection and rollback: passed. R132 synthetic stale revision, exact field linkage, rights escalation, review and tampering regressions passed.
+- R133 incremental hash compatibility and receipt tests: passed.
+- R134 new unsafe receipt parent regression: first failed against R133 (missing expected exception); now passes. New real maximum batch regression: passed. All 7 core/receipt tests additionally passed under non-root UID 1000.
+- Existing progress suite, full V1/V2 ID round trip, unknown ID preservation, custom routes, backup/merge/reset/recovery and public admin route denial tests passed.
+
+Two inherited tests remain skipped locally: R106 installed dependency licence inventory and R108 nested licence notice evidence. The ZIP does not contain node_modules. An isolated npm install --offline --ignore-scripts --no-audit --no-fund failed ENOTCACHED for @cloudflare/vite-plugin; no dependency fetching, deployment, dependency substitutions or skip suppression performed. These are environment-dependent Phase 04 gates; no new evidence of build dependency approval. No build/deploy run. Prior Phase 03/04/05 gates remain in full.
+
+## Real catalogue maximum batch
+R134 uses existing 54,005 normalized catalogue rows; proposals are synthetic temporary records only. 50 distinct summary fields, each 2,000 characters and five exact-field source links (250 total); 150 audit events. All rights and new facts remain blocked; no real identity assurance claimed. Reversed selection yields identical candidate seal within the checkpoint. All non-metadata tables unchanged, including IDs and order membership. Exact rollback reconstructed all baseline rows and workspace database bytes were identical before and after candidate operations. Wrong seal, 51 selections and receipt tampering rejected. Baseline parity f9429a23fed6b94cc2e0980b236af1dd155c7dd6d9310b7fbe2e28b622d87ae9.
+
+Final suite batch measurements: build 5,505 ms; verify reversed 5,678 ms; save receipt 5,848 ms; verify receipt 5,426 ms; rollback 5,836 ms; total 59,132 ms (includes setup and negative tests). Workspace 36,130,816 bytes; compact receipt 706,457 bytes. Process peak RSS 1,119,784 KiB (includes earlier single-proposal integration in same process), standalone batch before parent patch 1,081,008 KiB and 62,005 ms. Same projection SHA-256 4b9d0474af4251eecd2167cbc44fd64ef680c6b4b778cb8ada7354e445417792 across both runs. Final candidate seal 2ec259974ddb7557800a16f094c66d27509d78954accc8e8d00983a693e88f09; separate runs have different audit IDs/times, so seals need not match across checkpoints. Real catalogue fixture measurements are not proof of performance on every device or maximum possible field/evidence combinations.
+
+## Receipt parent hardening and Windows decision
+R133 accepted non-private parents. A private destination alone does not prevent directory substitution through a writable ancestor. New check requires a current-user-owned immediate parent with no group/other access; ancestors must be owned by current user or root and not group/other writable unless sticky. Test rejects non-private parent, unsafe ancestor on write and on read after permission changes. Existing no-overwrite, symlink, hard-link, bounded-size, separate seal and replay checks retained. Trusted local POSIX boundary only; not a guarantee against privileged/same-user interference, hostile filesystems or OS races. Use a dedicated private parent directory; no receipt contains a full projection.
+Windows remains deliberately unsupported for private receipt persistence. An actual Windows test environment and explicit ACL/DACL ownership, inheritance, reparse point and hard-link controls and negative tests with separate users are needed. R131 workspace Windows ACL limitation also remains open; no weakening or unsupported claim of confidentiality. Existing in-memory-only review and earlier restrictions unchanged.
+
+## Preservation and next gate
+Only receipt helper, two test files and this evidence document changed. No canonical catalogue, public src, user-progress code, auth routes, dependencies or cloud config changed. GitHub isolated development branch only; main remains R131. Full real editorial/rights review and authenticated independent identities remain unapproved; no catalogue apply/publish function. Keep all prior Phase 03, Phase 04 and Phase 05 unresolved requirements. Verify actual Windows private storage or explicitly agree on POSIX-only operation, and resolve two inherited dependency tests using verified free/offline dependencies or existing authorized evidence. Do not merge/deploy or advance without separate authorization and remaining acceptance review.

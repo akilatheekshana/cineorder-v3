@@ -11,6 +11,15 @@ function outside(path){
  if(typeof path!=="string"||!isAbsolute(path)||resolve(path)!==path)fail("Absolute normalized private receipt path required");
  if(realpathSync(dirname(path))!==dirname(path))fail("Symlink receipt parent denied");
  const rel=relative(root,path);if(rel===""||(!isAbsolute(rel)&&rel!==".."&&!rel.startsWith(".."+sep)))fail("Receipt must be outside repository");
+ // A 0700 destination alone does not prevent directory substitution in a shared parent.
+ // Require a private immediate parent, and reject untrusted or writable non-sticky ancestors.
+ const parent=dirname(path),owner=process.getuid(),st=lstatSync(parent);
+ if(!st.isDirectory()||st.uid!==owner||(st.mode&0o077)!==0)fail("Private receipt parent must be owned by current user with no group/other access");
+ for(let a=dirname(parent);;a=dirname(a)){
+  const s=lstatSync(a);
+  if(!s.isDirectory()||(s.uid!==0&&s.uid!==owner)||((s.mode&0o022)!==0&&(s.mode&0o1000)===0))fail("Unsafe receipt ancestor");
+  if(dirname(a)===a)break;
+ }
  return path;
 }
 function privateStat(st,directory){

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {mkdtempSync,rmSync,lstatSync,readFileSync,writeFileSync,chmodSync,linkSync,unlinkSync,symlinkSync} from "node:fs";
+import {mkdtempSync,mkdirSync,rmSync,lstatSync,readFileSync,writeFileSync,chmodSync,linkSync,unlinkSync,symlinkSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -67,5 +67,17 @@ test("R133 private compact receipt: no overwrite, replay, tampering and stale se
   symlinkSync(dir,join(root,"linked-dir"));assert.throws(()=>verifyReceipt(join(root,"linked-dir"),c,c.seal),/Unsafe|Symlink/);
   unlinkSync(file);symlinkSync(join(root,"missing"),file);assert.throws(()=>verifyReceipt(dir,c,c.seal));
   assert.throws(()=>writeReceipt(fileURLToPath(new URL("../forbidden-receipt",import.meta.url)),c,c.seal),/outside repository/);
+ }finally{rmSync(root,{recursive:true,force:true});}
+});
+
+test("R134 receipt refuses non-private parent and unsafe ancestor",{skip:process.platform==="win32"},()=>{
+ const root=mkdtempSync(join(tmpdir(),"cine-r134-parent-"));
+ try{
+  const c=projectCandidate(fixture()),shared=join(root,"shared"),child=join(shared,"private");
+  mkdirSync(shared,{mode:0o700});chmodSync(shared,0o777);mkdirSync(child,{mode:0o700});
+  assert.throws(()=>writeReceipt(join(shared,"receipt"),c,c.seal),/Private receipt parent/);
+  assert.throws(()=>writeReceipt(join(child,"receipt"),c,c.seal),/Unsafe receipt ancestor/);
+  chmodSync(shared,0o700);const dir=join(child,"receipt");writeReceipt(dir,c,c.seal);assert.ok(verifyReceipt(dir,c,c.seal).bytes>0);
+  chmodSync(shared,0o777);assert.throws(()=>verifyReceipt(dir,c,c.seal),/Unsafe receipt ancestor/);
  }finally{rmSync(root,{recursive:true,force:true});}
 });
