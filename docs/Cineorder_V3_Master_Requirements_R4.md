@@ -601,6 +601,14 @@ R55 directly retrieved all 25 official Eon Bond film archive title-specific page
 
 ---
 
+## R4.56 — Indiana Jones and Mission: Impossible factual enrichment
+
+R55 verified via Cloudflare build 732b27f5-ed19-4ccf-9370-31327125c1c3: 193/193 tests passed, none failed/skipped; staging version 3f86a3f4-123d-4c65-af6e-4b13bda9432f, 162.41 KiB gzip, 47 ms startup. Confirmed 158 dates and 114 runtimes across 328 titles.
+
+R56 adds 13 source-specific theatrical dates, six missing runtimes, US ratings for the five Indiana Jones films and first Mission: Impossible, and the missing Raiders director, where not already selected. AFI and Disney Movies supply Indiana Jones facts; AFI supplies the first Mission: Impossible's Los Angeles opening and 111-minute listed duration (other listings differ); Box Office Mojo supplies remaining domestic theatrical dates. Ghost Protocol distinguishes initial December 16 from wide December 21 release. Preserve pre-existing runtimes and all earlier fields and links. R55 historical counts tested against R55 snapshot. New R56 route, source, and preservation test expects 171/328 dates and 120/328 runtimes, 194 tests; CI pending. No artwork, trailer completeness, rights, production, billing or DNS changes claimed. Next verify R56 and continue remaining catalogue gaps.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

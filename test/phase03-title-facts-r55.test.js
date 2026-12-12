@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {details,titleDetailsThroughR53} from "../src/editorial.js";
+import {titleDetailsThroughR55 as details,titleDetailsThroughR53} from "../src/editorial.js";
 import {bondFactsR55} from "../src/editorial-r55.js";
 import {titles,catalogueCoverage,renderRoute} from "../src/site.js";
 test("R55 official Bond archive facts preserve all selected prior fields and title identities",()=>{
  assert.equal(Object.keys(bondFactsR55).length,25);
+ const snapshotCoverage={date:Object.values(details).filter(f=>f.date).length,runtime:Object.values(details).filter(f=>f.runtime>0).length};
  const oldCount=Object.values(titleDetailsThroughR53).filter(f=>f.date).length;
  for(const {e} of titles){
   const old=titleDetailsThroughR53[e.id],now=details[e.id],added=bondFactsR55[e.id];
@@ -17,8 +18,8 @@ test("R55 official Bond archive facts preserve all selected prior fields and tit
   assert.equal(now.factsReviewed,"2026-12-12");
   const r=renderRoute("/title/"+e.id);assert.equal(r.status,200);assert.ok(r.html.includes(now.date));assert.ok(r.html.includes(now.director));assert.ok(r.html.includes('data-watch="'+e.id+'"'));
  }
- assert.equal(catalogueCoverage().titles.date,oldCount+24);
- assert.equal(catalogueCoverage().titles.date,158);
- assert.equal(catalogueCoverage().titles.runtime,114);
- console.log("R55 title coverage",JSON.stringify(catalogueCoverage().titles));
+ assert.equal(snapshotCoverage.date,oldCount+24);
+ assert.equal(snapshotCoverage.date,158);
+ assert.equal(snapshotCoverage.runtime,114);
+ console.log("R55 title coverage",JSON.stringify(snapshotCoverage));
 });

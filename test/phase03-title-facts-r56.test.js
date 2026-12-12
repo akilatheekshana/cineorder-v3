@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {details,titleDetailsThroughR55} from "../src/editorial.js";
+import {adventureFactsR56} from "../src/editorial-r56.js";
+import {titles,catalogueCoverage,renderRoute} from "../src/site.js";
+test("R56 Indiana Jones and Mission Impossible facts preserve prior selected fields and stable routes",()=>{
+ assert.equal(Object.keys(adventureFactsR56).length,13);
+ let dates=0,runtimes=0;
+ for(const {e} of titles){
+  const old=titleDetailsThroughR55[e.id],now=details[e.id],added=adventureFactsR56[e.id];
+  if(!added){assert.equal(now,old,e.id);continue;}
+  assert.ok(old,e.id);
+  for(const [k,v] of Object.entries(old))if(k!=="sources")assert.deepEqual(now[k],v,e.id+" "+k);
+  for(const [k,v] of Object.entries(added))if(k!=="sources"&&old[k]===undefined)assert.deepEqual(now[k],v,e.id+" "+k);
+  assert.ok(added.sources.every(u=>now.sources.includes(u)));
+  assert.ok(old.sources.every(u=>now.sources.includes(u)));
+  if(!old.date&&now.date)dates++;
+  if(!old.runtime&&now.runtime)runtimes++;
+  const r=renderRoute("/title/"+e.id);assert.equal(r.status,200);assert.ok(r.html.includes(now.date));assert.ok(r.html.includes('data-watch="'+e.id+'"'));
+ }
+ assert.equal(dates,13);assert.equal(runtimes,6);
+ assert.equal(catalogueCoverage().titles.date,171);
+ assert.equal(catalogueCoverage().titles.runtime,120);
+ console.log("R56 title coverage",JSON.stringify(catalogueCoverage().titles));
+});
