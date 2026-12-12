@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {canonicalCandidateJSON as json,tableIntegrity,projectCandidate,verifyProjection,rollbackProjection} from "../scripts/catalogue-candidate-core.js";
+import {mkdtempSync,rmSync,lstatSync,readFileSync,writeFileSync,chmodSync,linkSync,unlinkSync,symlinkSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {fileURLToPath} from "node:url";
+import {writeReceipt,verifyReceipt} from "../scripts/offline-candidate-receipt.js";
+import {canonicalCandidateJSON as json,candidateDigest,tableIntegrity,projectCandidate,verifyProjection,rollbackProjection} from "../scripts/catalogue-candidate-core.js";
 const hash=v=>createHash("sha256").update(json(v)).digest("hex");
 function fixture(){
  const principals=[{id:"editor",role:"editor"},{id:"owner",role:"owner"},{id:"reviewer",role:"reviewer"}],manifest="a".repeat(64),base="review:"+manifest;
@@ -41,4 +46,26 @@ test("R132 rejects tampering including coherently resealed content and stale aud
  let bad=structuredClone(c);bad.projection.metadata_fields[0][5]='"forged"';assert.throws(()=>verifyProjection(bad,c.seal,f),/tampering/);
  bad=structuredClone(c);bad.manifest.validation.commercialClearance=true;bad.seal=hash(bad.manifest);assert.throws(()=>verifyProjection(bad,bad.seal,f),/tampering/);
  const stale={...f,audit:{...f.audit,tip:"d".repeat(64)}};assert.throws(()=>rollbackProjection(c,c.seal,stale),/stale checkpoint/);
+});
+
+test("R133 incremental digests preserve canonical bytes including Unicode and chunk boundaries",()=>{
+ const v={z:["x".repeat(65535)+"😀","\ud800",null,1],a:{c:true,b:"é"}};
+ assert.equal(candidateDigest(v),hash(v));assert.throws(()=>candidateDigest([,]),/Sparse/);assert.throws(()=>candidateDigest({bad:NaN}),/Non-JSON/);
+ const f=fixture();assert.equal(projectCandidate(f).manifest.projectionSha256,hash(projectCandidate(f).projection));
+});
+test("R133 private compact receipt: no overwrite, replay, tampering and stale seal",{skip:process.platform==="win32"},()=>{
+ const root=mkdtempSync(join(tmpdir(),"cine-r133-")),dir=join(root,"receipt");
+ try{
+  const f=fixture(),c=projectCandidate(f),saved=writeReceipt(dir,c,c.seal),file=join(dir,"receipt.json");
+  assert.equal(saved.publicationAuthorized,false);assert.equal(lstatSync(file).mode&0o777,0o600);assert.equal(lstatSync(dir).mode&0o777,0o700);
+  const raw=readFileSync(file);assert.equal(Object.hasOwn(JSON.parse(raw),"projection"),false);assert.equal(verifyReceipt(dir,c,c.seal).bytes,raw.length);
+  assert.throws(()=>writeReceipt(dir,c,c.seal),/EEXIST/);assert.deepEqual(readFileSync(file),raw);
+  const bad=JSON.parse(raw);bad.diffs[0].after[5]='999';writeFileSync(file,JSON.stringify(bad));assert.throws(()=>verifyReceipt(dir,c,c.seal),/tampering/);writeFileSync(file,raw);
+  const stale=projectCandidate({...f,audit:{...f.audit,tip:"d".repeat(64)}});assert.throws(()=>verifyReceipt(dir,stale,c.seal),/external seal/);
+  chmodSync(file,0o644);assert.throws(()=>verifyReceipt(dir,c,c.seal),/Unsafe/);chmodSync(file,0o600);
+  linkSync(file,join(root,"hardlink"));assert.throws(()=>verifyReceipt(dir,c,c.seal),/Unsafe/);unlinkSync(join(root,"hardlink"));
+  symlinkSync(dir,join(root,"linked-dir"));assert.throws(()=>verifyReceipt(join(root,"linked-dir"),c,c.seal),/Unsafe|Symlink/);
+  unlinkSync(file);symlinkSync(join(root,"missing"),file);assert.throws(()=>verifyReceipt(dir,c,c.seal));
+  assert.throws(()=>writeReceipt(fileURLToPath(new URL("../forbidden-receipt",import.meta.url)),c,c.seal),/outside repository/);
+ }finally{rmSync(root,{recursive:true,force:true});}
 });

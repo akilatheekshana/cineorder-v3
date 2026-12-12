@@ -1,24 +1,32 @@
 // Offline candidate projection only. No filesystem, database, network or publication API.
 import {createHash} from "node:crypto";
-export function canonicalCandidateJSON(value){
+import {isDeepStrictEqual} from "node:util";
+// Emit the same canonical UTF-8 bytes incrementally for large projections.
+function visitCanonical(value,emit){
  const stack=new Set();
  function encode(v){
-  if(v===null||typeof v==="string"||typeof v==="boolean")return JSON.stringify(v);
-  if(typeof v==="number"){if(!Number.isFinite(v)||Object.is(v,-0))throw Error("Non-JSON number");return JSON.stringify(v);}
+  if(v===null||typeof v==="string"||typeof v==="boolean"){emit(JSON.stringify(v));return;}
+  if(typeof v==="number"){if(!Number.isFinite(v)||Object.is(v,-0))throw Error("Non-JSON number");emit(JSON.stringify(v));return;}
   if(!v||typeof v!=="object"||stack.has(v))throw Error("Unsupported or cyclic JSON value");
-  stack.add(v);let result;
+  stack.add(v);
   if(Array.isArray(v)){
    if(Object.keys(v).length!==v.length||Object.getOwnPropertySymbols(v).length)throw Error("Sparse or non-JSON array");
-   result="["+Array.from(v,encode).join(",")+"]";
+   emit("[");for(let i=0;i<v.length;i++){if(i)emit(",");encode(v[i]);}emit("]");
   }else{
    if(![Object.prototype,null].includes(Object.getPrototypeOf(v))||Object.getOwnPropertySymbols(v).length)throw Error("Non-JSON object");
-   result="{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+encode(v[k])).join(",")+"}";
+   emit("{");let first=true;for(const k of Object.keys(v).sort()){if(!first)emit(",");first=false;emit(JSON.stringify(k));emit(":");encode(v[k]);}emit("}");
   }
-  stack.delete(v);return result;
+  stack.delete(v);
  }
- return encode(value);
+ encode(value);
 }
-const json=canonicalCandidateJSON,hash=v=>createHash("sha256").update(json(v),"utf8").digest("hex"),clone=v=>JSON.parse(json(v));
+export function canonicalCandidateJSON(value){const pieces=[];visitCanonical(value,p=>pieces.push(p));return pieces.join("");}
+export function candidateDigest(value){
+ const h=createHash("sha256");let pending="";
+ visitCanonical(value,p=>{pending+=p;if(pending.length>=65536){h.update(pending,"utf8");pending="";}});
+ h.update(pending,"utf8");return h.digest("hex");
+}
+const json=canonicalCandidateJSON,hash=candidateDigest,clone=v=>JSON.parse(json(v));
 const fail=m=>{throw Error(m);},eq=(a,b)=>json(a)===json(b),hex=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
 const key=(id,field)=>json([id,field,"editorial",0]);
 const rowKey=r=>json(r.slice(0,4));
@@ -48,7 +56,10 @@ export function projectCandidate({rows,descriptor,audit,principals,proposals,sel
  const original=new Map(rows.metadata_fields.map((r,i)=>[rowKey(r),{r,i}]));
  const identities=new Map(rows.catalogue_entities.map(r=>[r[0],r]));
  const sources=new Map(rows.sources.map(r=>[r[0],r]));
- const projection=clone(rows);
+ const projection=structuredClone(rows);
+ const linksBySource=new Map(),rightsBySource=new Map();
+ for(const r of rows.field_sources){if(!["record-reference-only","explicit-evidence-review-required"].includes(r[5]))continue;const k=json([...r.slice(0,4),r[4]]);if(!linksBySource.has(k))linksBySource.set(k,[]);linksBySource.get(k).push(r);}
+ for(const r of rows.rights_records){if(r[1]!=="source")continue;if(!rightsBySource.has(r[2]))rightsBySource.set(r[2],[]);rightsBySource.get(r[2]).push(r);}
  for(const pick of selection){
   if(!pick||!eq(Object.keys(pick).sort(),["proposalId","version"])||typeof pick.proposalId!=="string"||!Number.isSafeInteger(pick.version)||selected.has(pick.proposalId))fail("Invalid or duplicate proposal selection");
   selected.add(pick.proposalId);const p=byId.get(pick.proposalId);
@@ -62,9 +73,9 @@ export function projectCandidate({rows,descriptor,audit,principals,proposals,sel
   if(!eq(d.previous,{presence:before[4],valueJSON:before[5]})||(before[4]==="present"&&before[5]===json(d.proposed)))fail("Stale field revision or no change");
   if(!Array.isArray(e.sourceIds)||e.sourceIds.length<1||e.sourceIds.length>5||new Set(e.sourceIds).size!==e.sourceIds.length)fail("Invalid candidate sources");
   const evidence=e.sourceIds.slice().sort().map(id=>{
-   const source=sources.get(id),links=rows.field_sources.filter(r=>rowKey(r)===k&&r[4]===id&&["record-reference-only","explicit-evidence-review-required"].includes(r[5]));
+   const source=sources.get(id),links=linksBySource.get(json([d.entityId,d.field,"editorial",0,id]))??[];
    if(!source||!links.length)fail("Source is not linked to exact field");
-   const rights=rows.rights_records.filter(r=>r[1]==="source"&&r[2]===id).sort((a,b)=>json(a)<json(b)?-1:json(a)>json(b)?1:0);
+   const rights=[...(rightsBySource.get(id)??[])].sort((a,b)=>json(a)<json(b)?-1:json(a)>json(b)?1:0);
    if(rights.some(r=>r[8]!==0))fail("Unexpected rights clearance; separate policy review required");
    return {sourceId:id,url:source[1],sourceRightsState:source[6],baselineFieldLinks:clone(links),baselineRightsRecords:clone(rights),rightsStatus:rights.length?"not-cleared":"missing-rights-record",proposedValueVerified:false,commercialClearance:false};
   });
@@ -86,13 +97,13 @@ export function projectCandidate({rows,descriptor,audit,principals,proposals,sel
 export function verifyProjection(candidate,expectedSeal,inputs){
  if(!hex(expectedSeal)||candidate?.seal!==expectedSeal||hash(candidate.manifest)!==expectedSeal)fail("Candidate seal mismatch");
  const expected=projectCandidate(inputs);
- if(expected.seal!==expectedSeal||!eq(candidate,expected))fail("Candidate tampering or stale checkpoint");
+ if(expected.seal!==expectedSeal||!isDeepStrictEqual(candidate,expected))fail("Candidate tampering or stale checkpoint");
  return expected;
 }
 export function rollbackProjection(candidate,expectedSeal,inputs){
- const checked=verifyProjection(candidate,expectedSeal,inputs),restored=clone(checked.projection);
+ const checked=verifyProjection(candidate,expectedSeal,inputs),restored=structuredClone(checked.projection);
  const positions=new Map(restored.metadata_fields.map((r,i)=>[rowKey(r),i]));
  for(const d of checked.diffs){const i=positions.get(key(d.entityId,d.field));if(!eq(restored.metadata_fields[i],d.after))fail("Rollback field mismatch");restored.metadata_fields[i]=clone(d.before);}
- if(!eq(restored,inputs.rows)||!eq(tableIntegrity(restored),checked.manifest.baseline))fail("Rollback parity mismatch");
+ if(!isDeepStrictEqual(restored,inputs.rows)||!eq(tableIntegrity(restored),checked.manifest.baseline))fail("Rollback parity mismatch");
  return {restored,parity:checked.manifest.baseline.parity,publicationAuthorized:false,writes:0};
 }
