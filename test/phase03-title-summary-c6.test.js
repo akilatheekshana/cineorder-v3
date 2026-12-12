@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import catalogue from "../src/catalogue.js";
-import {details,titleDetailsThroughC5,episodes} from "../src/editorial.js";
+import {details,titleDetailsThroughC5,titleDetailsThroughC6,episodes} from "../src/editorial.js";
 import {titleSummaryC6} from "../src/editorial-12-15-c6.js";
 import {renderRoute} from "../src/site.js";
 import {readFileSync} from "node:fs";
@@ -12,14 +12,14 @@ test("C6 fills all six remaining title overview gaps without replacing existing 
  assert.deepEqual(Object.keys(titleSummaryC6).sort(),priorMissing);
  for(const [id,f] of Object.entries(titleSummaryC6)){
   const prior=titleDetailsThroughC5[id];assert.ok(prior);assert.equal(prior.summary,undefined);
-  assert.equal(details[id].summary,f.summary);assert.deepEqual(details[id].sources,[...new Set([...prior.sources,...f.sources])]);
-  for(const [k,v] of Object.entries(prior))if(k!=="sources")assert.deepEqual(details[id][k],v);
+  assert.equal(titleDetailsThroughC6[id].summary,f.summary);assert.deepEqual(titleDetailsThroughC6[id].sources,[...new Set([...prior.sources,...f.sources])]);
+  for(const [k,v] of Object.entries(prior))if(k!=="sources")assert.deepEqual(titleDetailsThroughC6[id][k],v);
  }
- for(const {id} of titles)if(!titleSummaryC6[id])assert.deepEqual(details[id],titleDetailsThroughC5[id]);
+ for(const {id} of titles)if(!titleSummaryC6[id])assert.deepEqual(titleDetailsThroughC6[id],titleDetailsThroughC5[id]);
  const gaps=JSON.parse(readFileSync(new URL("../docs/PHASE03-TITLE-SUMMARY-GAPS-C6.json",import.meta.url),"utf8"));
- assert.deepEqual(titles.filter(e=>!details[e.id]?.summary?.trim()).map(e=>e.id),gaps.missingIds);
+ assert.deepEqual(titles.filter(e=>!titleDetailsThroughC6[e.id]?.summary?.trim()).map(e=>e.id),gaps.missingIds);
  assert.equal(gaps.total,328);assert.equal(gaps.present,328);assert.equal(gaps.missing,0);
- assert.equal(new Set(titles.map(e=>details[e.id].summary)).size,328);
+ assert.equal(new Set(titles.map(e=>titleDetailsThroughC6[e.id].summary)).size,328);
 });
 test("All 328 catalogue title routes render a sourced story overview and preserve watch control",()=>{
  for(const {id} of catalogue.flatMap(g=>g.entries)){

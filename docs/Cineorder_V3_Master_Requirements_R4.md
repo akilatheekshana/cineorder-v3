@@ -587,6 +587,12 @@ R53 adds 18 selected film records' previously absent dates and expected 17 missi
 
 ---
 
+## R4.54 — R53 regression repair
+
+R53 Cloudflare build cf5445a1-31b3-4bb0-9979-ac88f1067b19 for b47a1c9f8603bb664c992a7cf67c181bf7c79e97 failed: 191/192 passed, one failed, zero skipped. Both new R53 tests passed. Runtime count 114/328, date count 134/328, summaries and source references 328/328 in R53 test output. Historical C6 exact equality test compared current details to its pre-R53 snapshot; repair uses the existing titleDetailsThroughC6 snapshot for the historical test only, while retaining live route/story assertions. No metadata, production, DNS or cost changes. Expected 192 tests; staging remains R52 until repair succeeds. Do not claim Phase 03 accepted until remaining title-level metadata and open scope have been addressed.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
