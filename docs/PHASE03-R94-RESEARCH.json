@@ -1,0 +1,74 @@
+{
+  "checkpoint": "R94",
+  "baseline": "d75c3d795eb400f5a9c184cbf1d0812bf6ffca34",
+  "status": "open; no requirement waiver",
+  "verifiedR93": {
+    "build": "e9d0189f-0f6c-4ef4-858d-e670d8b3ff41",
+    "version": "84734e68-af08-40cb-8070-71aff7275369",
+    "tests": 232,
+    "passed": 232,
+    "failed": 0,
+    "metadata": {
+      "populated": 7159,
+      "total": 7165,
+      "remaining": 6,
+      "percent": 99.92
+    }
+  },
+  "newResearch": {
+    "date": "2026-12-12",
+    "method": "Public web search and indexed/retrieved source evidence; no raw HTTP or playback certification.",
+    "references": {
+      "star-wars-cw1": [
+        {
+          "url": "https://www.starwars.com/video/the-ryloth-trilogy-trailer",
+          "label": "Lucasfilm: Ryloth trilogy preview"
+        },
+        {
+          "url": "https://www.lucasfilm.com/productions/star-wars-the-clone-wars/",
+          "label": "Lucasfilm: series overview"
+        }
+      ],
+      "jurassic-battle": [
+        {
+          "url": "https://amblin.com/movie/battle-at-big-rock/",
+          "label": "Amblin: full short film"
+        }
+      ],
+      "fast-and-furious-turbo": [
+        {
+          "url": "https://www.movie-trailer.co.uk/trailers/2003/the-turbo-charged-prelude-for-2-fast-2-furious/",
+          "label": "Third-party trailer candidate (publisher authorization unconfirmed)"
+        }
+      ],
+      "fast-and-furious-bandoleros": [
+        {
+          "url": "https://www.imdb.com/title/tt1538503/",
+          "label": "IMDb: short film and home-video release"
+        }
+      ],
+      "planet-classic-6": [
+        {
+          "url": "https://www.tvmaze.com/shows/1133/planet-of-the-apes",
+          "label": "TVmaze: 1974 series identity"
+        },
+        {
+          "url": "https://www.rottentomatoes.com/tv/planet_of_the_apes/s01",
+          "label": "Rotten Tomatoes: season listing"
+        }
+      ],
+      "planet-classic-7": [
+        {
+          "url": "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes",
+          "label": "TVmaze: animated series identity"
+        }
+      ]
+    },
+    "disposition": "Six of six missing trailer entries documented; zero new exact authorized trailers established. No fabricated or generic links counted."
+  },
+  "limitations": [
+    "Chronology and canon certification, episode source review, regional facts, and real-browser device acceptance remain open.",
+    "Independent staging web retrieval attempted for coverage and three title routes but unavailable through this web tool; does not prove downtime.",
+    "R94 CI pending; no production, billing, DNS, ID or scope changes."
+  ]
+}
