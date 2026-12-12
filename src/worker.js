@@ -1,3 +1,4 @@
+import {brandReviewSvg} from "./brand-review.js";
 import {approvedMediaResponse} from "./approved-media.js";
 import { renderRoute } from "./site.js";
 import css from "./foundation-css.js";
@@ -9,6 +10,7 @@ export default {fetch(request){
  const send=(body,type,status=200,extra={})=>new Response(request.method==="HEAD"?null:body,{status,headers:{...headers,"Content-Type":type,...extra}});
  if(!["GET","HEAD"].includes(request.method))return send("Method not allowed","text/plain; charset=utf-8",405,{"Allow":"GET, HEAD"});
  if(path==="/media-credits"||path.startsWith("/assets/approved/"))return approvedMediaResponse(request,send);
+ if(path.startsWith("/brand-review/")&&path.endsWith(".svg")){const svg=brandReviewSvg(path);return svg?send(svg,"image/svg+xml; charset=utf-8"):send("Not found","text/plain; charset=utf-8",404);}
  if(path==="/favicon.svg")return send(favicon,"image/svg+xml; charset=utf-8");
  if(path==="/favicon.ico")return send(null,"text/plain; charset=utf-8",302,{"Location":"/favicon.svg"});
  if(path==="/health")return send(JSON.stringify({status:"ok",environment:"staging"}),"application/json");

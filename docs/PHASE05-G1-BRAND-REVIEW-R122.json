@@ -1,0 +1,32 @@
+{
+  "checkpoint": "05-G.1 / R122",
+  "baseline": "32a225aed1afcac3ad61d6f0ef7e3a3fde9b8959",
+  "verifiedR121": {
+    "build": "249726d5-8a47-471c-b2b3-63976e27d404",
+    "version": "f00ed131-db51-45f0-8691-d1861731684f",
+    "tests": 294,
+    "passed": 293,
+    "failed": 0,
+    "skipped": 1,
+    "gzipKiB": 268.82
+  },
+  "proposal": {
+    "concepts": 3,
+    "recommended": "sequence",
+    "faviconCandidates": 3,
+    "socialTemplates": 369,
+    "reviewRecords": 375,
+    "ownerApproved": false,
+    "commercialClearance": false
+  },
+  "precommit": "Actual catalogue and artwork functions evaluated in isolated JavaScript. 369 distinct social SVGs; 375 records; no external media references; invalid SVG paths rejected.",
+  "decisions": [
+    "Dark-backed champagne-gold master brand, three marks, system fonts, 1200x630 SVG templates, separate review routes. Active brand and favicon retained. No active social metadata.",
+    "Preview uses recommended Sequence mark; no catalogue or progress changes."
+  ],
+  "limits": [
+    "R122 CI pending; actual browser/physical-device and screen-reader testing, text clipping, small-icon legibility, raster export and platform validation open. No trademark search or legal clearance claim. No owner approval or production authorization.",
+    "Phase 03/04 and Phase 05 acceptance remain open; all prior accessibility checks outstanding. No paid service, DNS, production, new storage keys or catalogue changes."
+  ],
+  "next": "05-G.2 verify R122, collect owner decision on logo and sharing style; retain review-only rights pending approval and evidence. Reconcile final Phase05 acceptance."
+}
