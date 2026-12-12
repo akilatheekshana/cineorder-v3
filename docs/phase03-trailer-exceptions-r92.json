@@ -1,0 +1,23 @@
+{
+  "checkpoint": "R92",
+  "status": "open; not waived",
+  "scope": "tracked metadata field presence only",
+  "expectedPopulated": 7159,
+  "total": 7165,
+  "remaining": 6,
+  "checkedOn": "2026-12-12",
+  "exceptions": {
+    "star-wars-cw1": "No exact season-one official trailer verified. Exact season-one publisher path returned 404; Ryloth trilogy is only an arc; theatrical film trailer is different.",
+    "jurassic-battle": "Official Jurassic World upload C7kbVvpOGdQ is the complete short, not its trailer. No separate publisher trailer confirmed.",
+    "fast-and-furious-turbo": "No separate authorized trailer confirmed for the 2003 short; third-party trailer candidates not accepted.",
+    "fast-and-furious-bandoleros": "No separate authorized trailer confirmed for the 2009 short; third-party trailer candidates not accepted.",
+    "planet-classic-6": "1974 series: archival CBS fall-preview candidate not verified as an authorized exact-title trailer.",
+    "planet-classic-7": "1975 animated series: full episode/archival material is not a verified official trailer."
+  },
+  "notes": [
+    "Eight exact Apple TV official trailer clip pages inspected; regional playback not independently verified.",
+    "No claim that remaining trailers do not exist.",
+    "No change to original acceptance requirements. Factual verification, chronology, manual browser/device checks and rights review are separate gates.",
+    "Punisher season one now resolved: Netflix Malaysia official trailer 2, uploaded 2017-10-19, HTTP 200 and description explicitly announces global premiere November 17, 2017."
+  ]
+}
