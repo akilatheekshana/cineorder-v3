@@ -157,6 +157,109 @@ export const sourcePolicies=[
     "license": "Consumer digital content limited to private non-commercial viewing",
     "terms": "https://www.primevideo.com/help?nodeId=202095490",
     "rule": "No media or listing reuse permission established; region-specific factual references require independent review."
+  },
+  {
+    "id": "box-office-mojo",
+    "name": "Box Office Mojo",
+    "hosts": [
+      "boxofficemojo.com"
+    ],
+    "status": "reference-only",
+    "license": "IMDb Conditions of Use; commercial data reuse not approved",
+    "terms": "https://www.boxofficemojo.com/conditions/",
+    "rule": "No bulk data import or commercial box office feed. Existing identifiers require open-data corroboration; retain historical citations."
+  },
+  {
+    "id": "disney-studios",
+    "name": "Disney / Lucasfilm studio references",
+    "hosts": [
+      "starwars.com",
+      "20thcenturystudios.com",
+      "movies.disney.com",
+      "lucasfilm.com",
+      "video.disney.com"
+    ],
+    "status": "reference-only",
+    "license": "No commercial site-content reuse established",
+    "terms": "https://disneytermsofuse.com/english/",
+    "rule": "Conservative group policy; applicable site and regional terms still require individual review. No copied artwork, video, synopsis or data feed approved."
+  },
+  {
+    "id": "disney-plus",
+    "name": "Disney+",
+    "hosts": [
+      "disneyplus.com"
+    ],
+    "status": "reference-only",
+    "license": "Personal, noncommercial consumer service; press material rights separate",
+    "terms": "https://www.disneyplus.com/welcome/subscriber-agreement",
+    "rule": "No streaming catalogue or media import approved; press subdomain requires separate rights evidence."
+  },
+  {
+    "id": "universal-home",
+    "name": "Universal Pictures Home Entertainment",
+    "hosts": [
+      "universalpicturesathome.com"
+    ],
+    "status": "reference-only",
+    "license": "No commercial content reuse approved",
+    "terms": "https://www.universalpicturesathome.com/terms-of-use",
+    "rule": "Retain factual reference links only; no images, descriptions, or bulk extraction."
+  },
+  {
+    "id": "dreamworks",
+    "name": "DreamWorks",
+    "hosts": [
+      "dreamworks.com"
+    ],
+    "status": "reference-only",
+    "license": "No commercial content reuse approved",
+    "terms": "https://www.dreamworks.com/terms-of-use",
+    "rule": "No site artwork, descriptions or data feed imported."
+  },
+  {
+    "id": "dc",
+    "name": "DC",
+    "hosts": [
+      "dc.com"
+    ],
+    "status": "reference-only",
+    "license": "No commercial content reuse approved",
+    "terms": "https://www.dc.com/terms",
+    "rule": "No logos, copied artwork or commercial feed approval."
+  },
+  {
+    "id": "paramount-plus",
+    "name": "Paramount+",
+    "hosts": [
+      "paramountplus.com"
+    ],
+    "status": "reference-only",
+    "license": "Consumer service terms; territory-specific",
+    "terms": "https://legal.paramount.com/us/en/pplus/termsofuse",
+    "rule": "No listing or media redistribution approved."
+  },
+  {
+    "id": "wbd",
+    "name": "Warner Bros. Discovery",
+    "hosts": [
+      "wbd.com"
+    ],
+    "status": "reference-only",
+    "license": "Site-content rights reserved; press rights separate",
+    "terms": "https://www.wbd.com/terms-of-use",
+    "rule": "No commercial reuse without appropriate permission; press assets require separate review."
+  },
+  {
+    "id": "illumination",
+    "name": "Illumination",
+    "hosts": [
+      "illumination.com"
+    ],
+    "status": "reference-only",
+    "license": "No commercial site-content reuse approved",
+    "terms": "https://www.illumination.com/homepage/terms-and-conditions/",
+    "rule": "No artwork, synopsis or data import approved."
   }
 ];
 export function classifySource(value){

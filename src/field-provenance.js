@@ -1,5 +1,6 @@
 // Field evidence is not a commercial licence. Never infer provenance from unrelated record citations.
 import {classifySource} from "./source-policy.js";
+import {matchingIdentifierEvidence} from "./identifier-corroboration.js";
 export const titleFields=["summary","date","runtime","director","cast","genres","rating","imdbId","trailerUrl","language"];
 export const episodeFields=["summary","runtime","date"];
 const present=v=>Array.isArray(v)?v.length>0:typeof v==="string"?!!v.trim():typeof v==="number"?Number.isFinite(v)&&v>0:false;
@@ -28,12 +29,13 @@ export function provenanceAudit({titles=[],details={},episodes=[],episodeFacts={
    const statuses=[...new Set(evidenceUrls.map(u=>classifySource(u).status))].sort();
    const referenceStatuses=[...new Set(refs.map(u=>classifySource(u).status))].sort();
    const disposition=claims.length?"explicit-evidence-review-required":"record-reference-only";
-   rows.push({record,kind,field,disposition,claims,evidenceUrls,referenceStatuses,statuses,recordReferences:refs});
+   const openCorroboration=kind==="title"&&field==="imdbId"?matchingIdentifierEvidence(record,f):null;
+   rows.push({record,kind,field,disposition,claims,evidenceUrls,referenceStatuses,statuses,recordReferences:refs,openCorroboration});
   }
  }
  for(const e of titles){const f=details[e.id]||{};inspect(e.id,"title",f,titleFields.filter(k=>k!=="runtime"||!/season/i.test(e.kind)),[]);}
  for(const e of episodes)inspect(e.id,"episode",episodeFacts[e.id]||{},episodeFields,[e.source,e.scheduleSource]);
- const counts={total:rows.length,explicit:0,recordOnly:0,restrictedEvidence:0,restrictedRecordReferences:0,unreviewedRecordReferences:0};
- for(const r of rows){if(r.claims.length)counts.explicit++;else counts.recordOnly++;if(r.statuses.some(s=>s==="reference-only"||s==="blocked"))counts.restrictedEvidence++;if(r.referenceStatuses.some(s=>s==="reference-only"||s==="blocked"))counts.restrictedRecordReferences++;if(r.referenceStatuses.includes("unreviewed"))counts.unreviewedRecordReferences++;}
+ const counts={total:rows.length,explicit:0,recordOnly:0,restrictedEvidence:0,restrictedRecordReferences:0,unreviewedRecordReferences:0,openIdentifierCorroboration:0};
+ for(const r of rows){if(r.openCorroboration)counts.openIdentifierCorroboration++;if(r.claims.length)counts.explicit++;else counts.recordOnly++;if(r.statuses.some(s=>s==="reference-only"||s==="blocked"))counts.restrictedEvidence++;if(r.referenceStatuses.some(s=>s==="reference-only"||s==="blocked"))counts.restrictedRecordReferences++;if(r.referenceStatuses.includes("unreviewed"))counts.unreviewedRecordReferences++;}
  return {counts,rows};
 }

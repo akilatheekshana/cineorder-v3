@@ -1,0 +1,180 @@
+{
+  "checkpoint": "04-B.3 / R100",
+  "baseline": "1e4f1c1dbe1f9e0516c97e97df035a968542ade3",
+  "reviewDate": "2026-12-12",
+  "verifiedR99": {
+    "build": "1f453314-ae8e-4beb-afe4-4e165eb2d04f",
+    "version": "ffb94390-fd14-4915-9595-dd9b6febbe79",
+    "tests": 241,
+    "passed": 241,
+    "failed": 0,
+    "counts": {
+      "total": 5921,
+      "explicit": 1591,
+      "recordOnly": 4330,
+      "restrictedEvidence": 438,
+      "restrictedRecordReferences": 5054,
+      "unreviewedRecordReferences": 5567
+    },
+    "statuses": {
+      "unreviewed": 798,
+      "conditional": 551,
+      "reference-only": 732
+    }
+  },
+  "newPolicies": [
+    {
+      "id": "box-office-mojo",
+      "name": "Box Office Mojo",
+      "hosts": [
+        "boxofficemojo.com"
+      ],
+      "status": "reference-only",
+      "license": "IMDb Conditions of Use; commercial data reuse not approved",
+      "terms": "https://www.boxofficemojo.com/conditions/",
+      "rule": "No bulk data import or commercial box office feed. Existing identifiers require open-data corroboration; retain historical citations."
+    },
+    {
+      "id": "disney-studios",
+      "name": "Disney / Lucasfilm studio references",
+      "hosts": [
+        "starwars.com",
+        "20thcenturystudios.com",
+        "movies.disney.com",
+        "lucasfilm.com",
+        "video.disney.com"
+      ],
+      "status": "reference-only",
+      "license": "No commercial site-content reuse established",
+      "terms": "https://disneytermsofuse.com/english/",
+      "rule": "Conservative group policy; applicable site and regional terms still require individual review. No copied artwork, video, synopsis or data feed approved."
+    },
+    {
+      "id": "disney-plus",
+      "name": "Disney+",
+      "hosts": [
+        "disneyplus.com"
+      ],
+      "status": "reference-only",
+      "license": "Personal, noncommercial consumer service; press material rights separate",
+      "terms": "https://www.disneyplus.com/welcome/subscriber-agreement",
+      "rule": "No streaming catalogue or media import approved; press subdomain requires separate rights evidence."
+    },
+    {
+      "id": "universal-home",
+      "name": "Universal Pictures Home Entertainment",
+      "hosts": [
+        "universalpicturesathome.com"
+      ],
+      "status": "reference-only",
+      "license": "No commercial content reuse approved",
+      "terms": "https://www.universalpicturesathome.com/terms-of-use",
+      "rule": "Retain factual reference links only; no images, descriptions, or bulk extraction."
+    },
+    {
+      "id": "dreamworks",
+      "name": "DreamWorks",
+      "hosts": [
+        "dreamworks.com"
+      ],
+      "status": "reference-only",
+      "license": "No commercial content reuse approved",
+      "terms": "https://www.dreamworks.com/terms-of-use",
+      "rule": "No site artwork, descriptions or data feed imported."
+    },
+    {
+      "id": "dc",
+      "name": "DC",
+      "hosts": [
+        "dc.com"
+      ],
+      "status": "reference-only",
+      "license": "No commercial content reuse approved",
+      "terms": "https://www.dc.com/terms",
+      "rule": "No logos, copied artwork or commercial feed approval."
+    },
+    {
+      "id": "paramount-plus",
+      "name": "Paramount+",
+      "hosts": [
+        "paramountplus.com"
+      ],
+      "status": "reference-only",
+      "license": "Consumer service terms; territory-specific",
+      "terms": "https://legal.paramount.com/us/en/pplus/termsofuse",
+      "rule": "No listing or media redistribution approved."
+    },
+    {
+      "id": "wbd",
+      "name": "Warner Bros. Discovery",
+      "hosts": [
+        "wbd.com"
+      ],
+      "status": "reference-only",
+      "license": "Site-content rights reserved; press rights separate",
+      "terms": "https://www.wbd.com/terms-of-use",
+      "rule": "No commercial reuse without appropriate permission; press assets require separate review."
+    },
+    {
+      "id": "illumination",
+      "name": "Illumination",
+      "hosts": [
+        "illumination.com"
+      ],
+      "status": "reference-only",
+      "license": "No commercial site-content reuse approved",
+      "terms": "https://www.illumination.com/homepage/terms-and-conditions/",
+      "rule": "No artwork, synopsis or data import approved."
+    }
+  ],
+  "corroboration": {
+    "star-wars-1": {
+      "value": "tt0076759",
+      "source": "https://www.wikidata.org/wiki/Q17738",
+      "q": "Q17738",
+      "checked": "2026-12-12",
+      "method": "Retrieved title-matched Wikidata record contains the same IMDb identifier. Underlying provenance is not independently certified."
+    },
+    "star-wars-2": {
+      "value": "tt0080684",
+      "source": "https://www.wikidata.org/wiki/Q181795",
+      "q": "Q181795",
+      "checked": "2026-12-12",
+      "method": "Retrieved title-matched Wikidata record contains the same IMDb identifier. Underlying provenance is not independently certified."
+    },
+    "star-wars-4": {
+      "value": "tt0120915",
+      "source": "https://www.wikidata.org/wiki/Q165713",
+      "q": "Q165713",
+      "checked": "2026-12-12",
+      "method": "Retrieved title-matched Wikidata record contains the same IMDb identifier. Underlying provenance is not independently certified."
+    },
+    "star-wars-5": {
+      "value": "tt0121765",
+      "source": "https://www.wikidata.org/wiki/Q181069",
+      "q": "Q181069",
+      "checked": "2026-12-12",
+      "method": "Retrieved title-matched Wikidata record contains the same IMDb identifier. Underlying provenance is not independently certified."
+    },
+    "star-wars-6": {
+      "value": "tt0121766",
+      "source": "https://www.wikidata.org/wiki/Q42051",
+      "q": "Q42051",
+      "checked": "2026-12-12",
+      "method": "Retrieved title-matched Wikidata record contains the same IMDb identifier. Underlying provenance is not independently certified."
+    },
+    "star-wars-cw-film": {
+      "value": "tt1185834",
+      "source": "https://www.wikidata.org/wiki/Q382289",
+      "q": "Q382289",
+      "checked": "2026-12-12",
+      "method": "Retrieved title-matched Wikidata record contains the same IMDb identifier. Underlying provenance is not independently certified."
+    }
+  },
+  "license": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+  "limitations": [
+    "Six exact identifier corroborations only. No original values, historical citations, IDs or storage changed. CC0 structured-data reference is not a certification of underlying third-party rights, data extraction history or commercial launch readiness.",
+    "007 and AFI provider terms not established in this batch; remain unreviewed. Disney and WBD group restrictions are conservative; site-specific and territorial terms remain to review.",
+    "Canonical URL inventory retains its original scope; new corroboration ledger separately counted. No artwork, APIs, paid services or production changes. R100 CI pending."
+  ]
+}
