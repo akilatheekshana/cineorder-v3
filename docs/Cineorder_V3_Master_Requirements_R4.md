@@ -681,6 +681,12 @@ R64 fresh TinyFish recheck of all 27 formerly unresolved active episode URLs: 26
 
 ---
 
+## R4.65 — R64 regression repair and final episode summary coverage
+
+R64 build 830496cf-9ee2-485f-999d-4c1405ddd9a3 failed 201/203 tests; R64 audit itself confirmed 893/910 runtimes and 31 missing episode fields. Correct outdated coverage expectation and historical absence assertion (retain positive check). R63 remains last verified deployment. Fresh TinyFish extraction on December 12 returned Percy Jackson S3E7/E8 individual entries in TVmaze full-series and season guides, 38 and 48 minutes respectively, with plot descriptions. Apple TV Qatar individual Rebels S1E2 listing resolves split-story summary; preserve existing combined-story date and runtime. Add original paraphrased summaries for all three; existing dates/schedule and availability qualifiers preserved. TVmaze sources are same provider, not independent corroboration. TV Guide 1974 Apes episode listings report 60-minute broadcast slots, not measured programme runtimes; do not fill historical conflicts on this basis. Expected episode coverage 910/910 summaries, 895/910 durations, 899/910 dates, 26 missing fields in two classic Apes entries (15 durations, 11 dates). Preserve original episode IDs and all earlier facts. R64 snapshot tests pinned; current source union and exception rendering checked separately. New report docs/PHASE03-EPISODE-RECHECK-R65.json. Expected 204 tests; CI pending. No production, billing, DNS or paid changes; chronology, detailed metadata and full browser/rights gates remain open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

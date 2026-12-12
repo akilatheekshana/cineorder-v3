@@ -1,10 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {episodes,episodeFacts,episodeFactsThroughE5} from "../src/editorial.js";
+import {episodes,episodeFactsThroughR64 as episodeFacts,episodeFactsThroughE5} from "../src/editorial.js";
 import {episodeFactsR64} from "../src/editorial-r64.js";
 import {collectSources} from "../scripts/episode-source-check.js";
-import {phase03Audit} from "../scripts/phase03-audit-r58.js";
 import {renderRoute} from "../src/site.js";
 const read=p=>JSON.parse(readFileSync(new URL("../docs/"+p,import.meta.url),"utf8"));
 test("R64 rechecks all 27 historical unresolved sources, preserves IDs and reconciles current source mappings",()=>{
@@ -22,7 +21,6 @@ test("R64 rechecks all 27 historical unresolved sources, preserves IDs and recon
  assert.equal(old.runtime,undefined);assert.equal(now.runtime,added.runtime);assert.match(now.runtimeLabel,/TVmaze lists 24 min/);
  for(const [k,v] of Object.entries(old))if(k!=="sources")assert.deepEqual(now[k],v,e.id+" "+k);
  const page=renderRoute("/episode/"+e.id);assert.equal(page.status,200);assert.ok(page.html.includes(now.runtime+" min"));assert.ok(page.html.includes('data-episode-watch="'+e.id+'"'));assert.doesNotMatch(page.html,/<h2>Pending metadata<\/h2>/);}
- const audit=phase03Audit();assert.equal(audit.counts.episodes.runtime,893);assert.equal(audit.episodeGaps.length,31);
- assert.deepEqual(audit.episodeGaps.map(x=>x.episodeId+":"+x.field).sort(),r.remainingFields.map(x=>x.episodeId+":"+x.field).sort());
- console.log("R64 coverage",JSON.stringify(audit.counts));console.log("R64 source recheck",JSON.stringify(r.counts));
+ const gaps=episodes.flatMap(e=>["summary","runtime","date"].filter(k=>!episodeFacts[e.id]?.[k]).map(k=>e.id+":"+k));assert.equal(gaps.length,31);assert.equal(episodes.filter(e=>episodeFacts[e.id]?.runtime).length,893);
+ assert.deepEqual(gaps.sort(),r.remainingFields.map(x=>x.episodeId+":"+x.field).sort());console.log("R64 source recheck",JSON.stringify(r.counts));
 });
