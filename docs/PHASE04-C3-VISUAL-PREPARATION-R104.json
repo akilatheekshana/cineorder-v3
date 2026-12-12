@@ -1,0 +1,144 @@
+{
+  "checkpoint": "04-C.3 / R104",
+  "baseline": "dfa97c499ab896abddfebb77c7c41be056856a86",
+  "verifiedR103": {
+    "build": "4ac79b19-debd-420b-a0b9-35151cdd0bd4",
+    "version": "dad77dff-6aff-4eff-a390-4ea258a22ad1",
+    "tests": 249,
+    "passed": 249,
+    "failed": 0,
+    "gzipKiB": 247.82
+  },
+  "backgroundCandidates": [
+    {
+      "id": "candidate:aurora",
+      "title": "Northern lights scenic aurora borealis",
+      "creator": "Primmer, Rich and Rose, U.S. Fish and Wildlife Service",
+      "source": "https://commons.wikimedia.org/wiki/File:Northern_lights_scenic_aurora_borealis.jpg",
+      "license": "Public domain dedication (as stated on file page)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Northern_lights_scenic_aurora_borealis.jpg#Licensing",
+      "attribution": "Primmer, Rich and Rose / U.S. Fish and Wildlife Service, via Wikimedia Commons",
+      "themes": [
+        "star-wars",
+        "narnia"
+      ],
+      "evidence": "File page retrieved; named author and worldwide public-domain dedication with fallback permission. Original source and exact bytes not independently checked.",
+      "retrieval": "page",
+      "restrictions": "Verify original provenance and territorial rights; no endorsement.",
+      "status": "candidate",
+      "commercialClearance": false,
+      "thirdPartyRightsReviewed": false,
+      "changes": "None; not downloaded or imported",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "candidate:ocean-surface",
+      "title": "Surface layer of the ocean",
+      "creator": "NOAA",
+      "source": "https://commons.wikimedia.org/wiki/File:Surface_layer_of_the_ocean.jpg",
+      "license": "US federal government work (US public domain)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Surface_layer_of_the_ocean.jpg#Licensing",
+      "attribution": "NOAA, via Wikimedia Commons",
+      "themes": [
+        "pirates",
+        "avatar"
+      ],
+      "evidence": "Indexed file record identifies NOAA as author and describes US federal-government public domain status.",
+      "retrieval": "indexed",
+      "restrictions": "Confirm original file, current licence and territorial rights before use; original width only 960 px.",
+      "status": "candidate",
+      "commercialClearance": false,
+      "thirdPartyRightsReviewed": false,
+      "changes": "None; not downloaded or imported",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "candidate:iceland-waterfall",
+      "title": "Small Waterfall in Iceland",
+      "creator": "Unkn0wnCat (Wikimedia username; creator role requires direct review)",
+      "source": "https://commons.wikimedia.org/wiki/File:Small_Waterfall_in_Iceland.jpg",
+      "license": "CC BY 4.0 (indexed)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Small Waterfall in Iceland — creator to be confirmed, via Wikimedia Commons",
+      "themes": [
+        "middle-earth",
+        "how-to-train-your-dragon"
+      ],
+      "evidence": "Indexed file listing identifies CC BY 4.0 and username; direct page retrieval unavailable.",
+      "retrieval": "indexed",
+      "restrictions": "Do not approve until creator, original file and licence are directly verified; retain credit, licence and modification notices.",
+      "status": "candidate",
+      "commercialClearance": false,
+      "thirdPartyRightsReviewed": false,
+      "changes": "None; not downloaded or imported",
+      "checked": "2026-12-12"
+    }
+  ],
+  "typographyCandidates": [
+    {
+      "id": "inter",
+      "kind": "font",
+      "name": "Inter",
+      "license": "OFL-1.1",
+      "source": "https://github.com/rsms/inter",
+      "terms": "https://github.com/rsms/inter/blob/master/LICENSE.txt",
+      "rule": "Retain font copyright and OFL notices; observe reserved font names for modifications; use local WOFF2 after version review.",
+      "status": "candidate",
+      "commercialClearance": false
+    },
+    {
+      "id": "manrope",
+      "kind": "font",
+      "name": "Manrope",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/manrope",
+      "terms": "https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt",
+      "rule": "Retain font copyright and OFL notices; verify exact version and modification naming conditions.",
+      "status": "candidate",
+      "commercialClearance": false
+    },
+    {
+      "id": "lucide",
+      "kind": "icon",
+      "name": "Lucide",
+      "license": "ISC; Feather-derived icons MIT",
+      "source": "https://lucide.dev/license",
+      "terms": "https://lucide.dev/license",
+      "rule": "Retain ISC notice and MIT notice for Feather-derived icons; import only selected non-brand icons after version review.",
+      "status": "candidate",
+      "commercialClearance": false
+    },
+    {
+      "id": "tabler",
+      "kind": "icon",
+      "name": "Tabler Icons",
+      "license": "MIT",
+      "source": "https://github.com/tabler/tabler-icons",
+      "terms": "https://github.com/tabler/tabler-icons/blob/main/LICENSE",
+      "rule": "Retain copyright and MIT permission notice; use selected generic icons, not marks implying affiliation.",
+      "status": "candidate",
+      "commercialClearance": false
+    }
+  ],
+  "saferMotifDirections": {
+    "wizarding-world": "Layered atmospheric arcs without franchise insignia",
+    "the-batman": "Rain and skyline geometry without bat silhouette",
+    "x-men": "Abstract intersecting light beams without circular X",
+    "dcu": "Atmospheric gradient without diamond emblem",
+    "alien": "Deep-space texture without creature silhouette",
+    "terminator": "Industrial grids without a face",
+    "ghostbusters": "Fog and light without ghost silhouette",
+    "marvel": "Abstract cinematic light bars without rectangular logo",
+    "predator": "Forest atmosphere without targeting symbol",
+    "percy-jackson": "Ocean ripples without trident",
+    "despicable-me": "Abstract industrial light without character-like geometry"
+  },
+  "workflow": "Offline optional Python/Pillow prep writes review-only WebP variants with SHA-256, dimensions, size, transformation notes. No network or paid service. Node tests validate manifest metadata and attribution; not an actual byte decoder or commercial rights certification.",
+  "decisions": "Proposed image budgets 640/960/1600 px, 90/160/280 KB decimal. Keep current system fonts and geometric fallback unchanged pending approval. No hotlinking or imported media.",
+  "limitations": [
+    "Two additional candidate entries are indexed-only; exact creator and file identity require verification. No actual candidate files downloaded or optimized.",
+    "Source-level alternative directions are not visual comparison or trademark certification. Owner confirmation and brand review remain.",
+    "Dependency inventory execution, exact font/icon release notices, Phase04-B permissions and Phase03 acceptance remain open.",
+    "R104 CI pending. No production, DNS, paid products, catalogue IDs or progress changes."
+  ]
+}
