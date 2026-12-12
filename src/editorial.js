@@ -222,7 +222,9 @@ export function selectEpisodeDirectorsR83(base,candidates){
 }
 export const episodeDirectorsSelectedR83=selectEpisodeDirectorsR83(titleDetailsThroughR82,episodeDirectorCandidatesR83);
 export const seasonGenresSelectedR83=selectSeasonListingsR78(titleDetailsThroughR82,seasonGenreFactsR83);
-export const details=fillMissingEpisodeFacts(titleDetailsThroughR82,[episodeDirectorsSelectedR83,seasonGenresSelectedR83,trailerFactsR83,filmRatingFactsR83]);
+export const titleDetailsThroughR83=fillMissingEpisodeFacts(titleDetailsThroughR82,[episodeDirectorsSelectedR83,seasonGenresSelectedR83,trailerFactsR83,filmRatingFactsR83]);
+import {titleFactsR84} from './editorial-r84.js';
+export const details=fillMissingEpisodeFacts(titleDetailsThroughR83,[titleFactsR84]);
 export function seasonEvidence(id){
  const eps=episodesFor(id);if(!eps.length)return null;
  const known=eps.filter(e=>Number.isInteger(episodeFacts[e.id]?.runtime)&&episodeFacts[e.id].runtime>0);
