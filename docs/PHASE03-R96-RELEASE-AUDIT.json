@@ -1,0 +1,32 @@
+{
+  "checkpoint": "R96",
+  "baseline": "72d39fbbcc669706dfca28fc1f83303579a1b10b",
+  "verifiedR95": {
+    "build": "ce45937c-3a4a-4019-92ce-c74eb7d3db37",
+    "version": "efba8dd7-7cd0-4cb9-a7e3-015580f79279",
+    "tests": 233,
+    "passed": 233,
+    "failed": 0,
+    "metadata": {
+      "populated": 7159,
+      "total": 7165,
+      "remaining": 6,
+      "percent": 99.92
+    }
+  },
+  "changes": [
+    "Per-guide release-date evidence comparison across 328 titles; explicit flags rather than silent reordering.",
+    "Count selected short and alternate-cut durations in watch-order estimates, preserving season exclusions and ID sequence."
+  ],
+  "research": {
+    "date": "2026-12-12",
+    "confirmed": "Amblin identifies Battle at Big Rock as a complete short. Lucasfilm's series page does not establish a standalone S1 trailer. Google Play's Fast and Furious Saga listing identifies both short titles without establishing separate trailers.",
+    "sources": [
+      "https://amblin.com/movie/battle-at-big-rock/",
+      "https://www.lucasfilm.com/productions/star-wars-the-clone-wars/",
+      "https://play.google.com/store/tv/show?cdid=tvseason-WenO5NOP62IVB8jUhk5B8A&gdid=tvepisode-n9jUfWZWPCw&id=sk-IFYQqCzM"
+    ],
+    "limitations": "No new authorized standalone trailers confirmed. Four staging URLs could not be retrieved by public web tool; does not establish downtime."
+  },
+  "acceptance": "R96 CI pending. Release comparison is not canonical chronology or release-status certification. Six trailer fields, source verification and deferred browser/device QA remain open. No production, billing, DNS or scope changes."
+}

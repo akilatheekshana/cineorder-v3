@@ -2,7 +2,7 @@ import catalogue from "./catalogue.js";
 import {episodesFor,details,episodeFacts,cloneChronology} from "./editorial.js";
 export const orderGuides=catalogue.filter(g=>!g.url);
 const film=e=>/film/i.test(e.kind);
-const row=e=>({id:e.id,label:e.title,kind:e.kind,year:e.year,href:"/title/"+e.id,runtime:film(e)?details[e.id]?.runtime||0:0,episodes:episodesFor(e.id).map(x=>x.id),classification:e.kind==="Alternate cut"?"Optional alternate cut":"Included in selected guide"});
+const row=e=>({id:e.id,label:e.title,kind:e.kind,year:e.year,href:"/title/"+e.id,runtime:!/season/i.test(e.kind)&&Number.isFinite(details[e.id]?.runtime)&&details[e.id].runtime>0?details[e.id].runtime:0,episodes:episodesFor(e.id).map(x=>x.id),classification:e.kind==="Alternate cut"?"Optional alternate cut":"Included in selected guide"});
 const epRow=(ep,parent)=>({id:ep.id,label:parent.title+" · "+ep.label+(ep.name?" — "+ep.name:""),kind:"Episode",year:null,href:"/episode/"+ep.id,runtime:episodeFacts[ep.id]?.runtime||0,episodes:[],parent:ep.parentId,classification:"Included episode reference"});
 export const orderModes=[["release","Release order"],["chronological","Story order"],["recommended","Recommended starting route"],["films","Films only"],["custom","Custom route"]];
 export function orderRows(g,mode){
