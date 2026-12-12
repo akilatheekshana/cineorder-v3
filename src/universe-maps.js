@@ -17,3 +17,7 @@ export function timelineEvidence(g,mode){
 export function sequenceLinks(rows){
  return rows.slice(1).map((r,i)=>({from:rows[i].id,to:r.id,kind:"viewing-next",canon:"not-certified"}));
 }
+
+export function evidenceLevelLabel(level){
+ return ({page:"Retrieved-page evidence (limited scope)",mixed:"Mixed retrieved-page and indexed evidence",indexed:"Indexed excerpts; direct verification incomplete"})[level]||"Source evidence level not established";
+}

@@ -1,0 +1,26 @@
+{
+  "checkpoint": "05-D.2 / R116",
+  "baseline": "86c000dc27a7297ac33d5936d6eff0135e522748",
+  "verifiedR115": {
+    "build": "d468cc32-6f0b-466a-b268-246fd0e55925",
+    "tests": 277,
+    "passed": 274,
+    "failed": 2,
+    "skipped": 1,
+    "failures": "R114 cast list and R115 cast qualifiers: double-escaped word-boundary regex; map and timeline tests passed."
+  },
+  "changes": [
+    "Replace escaped cast regex with simple prefix helper; positive/negative helper checked in JavaScript tool before commit.",
+    "Stable anchors for static and custom route entries, position-only jump to next unwatched, native progress meter with unknown imported entry counts and storage unavailable handling.",
+    "Collapse next-title and chronology disclosure by default; add studio and relationship navigation, evidence level labels and mobile connector layouts."
+  ],
+  "decisions": [
+    "Progress denominator includes retained unknown custom IDs, never silently drops them; next known unwatched position skips unknown IDs. Existing tracking semantics and source notes retained.",
+    "Native controls, no external libraries or new localStorage keys; spoilers remain possible in other metadata."
+  ],
+  "limits": [
+    "R116 CI pending; cast full-route tests not yet confirmed; R113 last successful staging until new deployment verified. No real browser or screen reader testing.",
+    "All prior Phase03/04 requirements retained; no new canon evidence or rights clearance, production changes, paid services, catalogue ID or progress schema changes."
+  ],
+  "next": "05-E.1 verify R116 before homepage/discovery work; fix any failures."
+}

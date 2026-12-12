@@ -10,3 +10,5 @@ export function nearbyTitles(guide,id){
  return [n.previous,n.next].filter(Boolean);
 }
 export function castNames(value){return Array.isArray(value)?value.filter(v=>typeof v==="string"&&v.trim()):[];}
+
+export function isCastLabel(label){return typeof label==="string"&&["Selected cast","Selected season cast","Selected episode cast"].some(prefix=>label===prefix||label.startsWith(prefix+" ("));}
