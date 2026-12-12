@@ -1,0 +1,131 @@
+{
+  "checkpoint": "04-B.4 / R101",
+  "baseline": "2d4d86654040445abe16a6f5b20e0667878ac7c5",
+  "verifiedR100": {
+    "build": "717b8193-2abc-4117-bda7-c38e8143de1b",
+    "version": "79e1b6ed-b4fc-4fd7-8c18-c025855292d1",
+    "tests": 243,
+    "passed": 243,
+    "failed": 0,
+    "sourceCounts": {
+      "unreviewed": 200,
+      "conditional": 551,
+      "reference-only": 1330
+    },
+    "fieldCounts": {
+      "total": 5921,
+      "explicit": 1591,
+      "recordOnly": 4330,
+      "restrictedEvidence": 757,
+      "restrictedRecordReferences": 5813,
+      "unreviewedRecordReferences": 2129,
+      "openIdentifierCorroboration": 6
+    }
+  },
+  "newPolicies": [
+    {
+      "id": "afi",
+      "name": "American Film Institute",
+      "hosts": [
+        "afi.com"
+      ],
+      "status": "reference-only",
+      "license": "Personal noncommercial site use",
+      "terms": "https://www.afi.com/terms-of-use/",
+      "rule": "No catalogue text, images or bulk reuse approved; individual factual references require provenance review."
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "hosts": [
+        "netflix.com"
+      ],
+      "status": "reference-only",
+      "license": "Consumer use noncommercial; press assets separately controlled",
+      "terms": "https://help.netflix.com/en/node/633853347904100",
+      "rule": "No streaming, media or data feed approved. Professional press access is not automatic permission to republish."
+    },
+    {
+      "id": "legendary",
+      "name": "Legendary",
+      "hosts": [
+        "legendary.com"
+      ],
+      "status": "reference-only",
+      "license": "Site-content rights reserved",
+      "terms": "https://www.legendary.com/about/terms/",
+      "rule": "No artwork, text or bulk content reuse approved."
+    },
+    {
+      "id": "amblin",
+      "name": "Amblin",
+      "hosts": [
+        "amblin.com"
+      ],
+      "status": "reference-only",
+      "license": "Site-content rights reserved",
+      "terms": "https://amblin.com/terms-of-use/",
+      "rule": "External references only; no copies of films, illustrations or site content."
+    },
+    {
+      "id": "sony-pictures",
+      "name": "Sony Pictures",
+      "hosts": [
+        "sonypictures.com"
+      ],
+      "status": "reference-only",
+      "license": "Site-content rights reserved",
+      "terms": "https://www.sonypictures.com/corp/tos.html",
+      "rule": "No extraction, framing or copying of content approved; retain only existing reference links."
+    },
+    {
+      "id": "au-classification",
+      "name": "Australian Classification",
+      "hosts": [
+        "classification.gov.au"
+      ],
+      "status": "reference-only",
+      "license": "Public database reuse licence not established",
+      "terms": "https://www.classification.gov.au/portalterms",
+      "rule": "Portal terms are not a general public database licence; no classification marks, bulk database or copied text approved. Review record-specific rights."
+    }
+  ],
+  "corroboration": {
+    "james-bond-1": {
+      "value": "tt0055928",
+      "source": "https://www.wikidata.org/wiki/Q102754",
+      "q": "Q102754",
+      "checked": "2026-12-12",
+      "method": "Title-matched Wikidata page includes the same IMDb identifier; upstream source independence and reuse rights not certified."
+    },
+    "james-bond-2": {
+      "value": "tt0057076",
+      "source": "https://www.wikidata.org/wiki/Q106571",
+      "q": "Q106571",
+      "checked": "2026-12-12",
+      "method": "Title-matched Wikidata page includes the same IMDb identifier; upstream source independence and reuse rights not certified."
+    },
+    "star-wars-7": {
+      "value": "tt2488496",
+      "source": "https://www.wikidata.org/wiki/Q6074",
+      "q": "Q6074",
+      "checked": "2026-12-12",
+      "method": "Title-matched Wikidata page includes the same IMDb identifier; upstream source independence and reuse rights not certified."
+    },
+    "star-wars-8": {
+      "value": "tt3748528",
+      "source": "https://www.wikidata.org/wiki/Q19590955",
+      "q": "Q19590955",
+      "checked": "2026-12-12",
+      "method": "Title-matched Wikidata page includes the same IMDb identifier; upstream source independence and reuse rights not certified."
+    }
+  },
+  "limits": [
+    "No exact 007.com terms confirmed; retain unreviewed status.",
+    "Australian Classification portal terms are not evidence of a licence for the public title database.",
+    "Four additional corroborations are not commercial clearance or replacement of restricted facts. No upstream independence asserted.",
+    "Canonical reference denominator unchanged, separate corroboration ledger. R101 CI pending.",
+    "No production, paid service, catalogue ID or progress changes."
+  ],
+  "next": "04-C asset inventory, per-asset licence evidence and fallback review; B remains open for unresolved field/source rights."
+}

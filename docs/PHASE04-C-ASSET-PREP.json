@@ -1,0 +1,40 @@
+{
+  "checkpoint": "04-C preparation",
+  "status": "not started; proposed acceptance checklist",
+  "inventoryCandidates": [
+    {
+      "path": "src/cinematic-art.js",
+      "kind": "runtime original vector illustrations",
+      "evidence": "Source inspected; header claims original geometry. Verify creator ownership, motif inventory, trademark risks."
+    },
+    {
+      "path": "src/foundation-css.js",
+      "kind": "CSS fonts and decoration",
+      "evidence": "Inspect system font stack, external imports and icons."
+    },
+    {
+      "path": "src/worker.js",
+      "kind": "served static routes and favicon",
+      "evidence": "Inspect exact rendered resources and external media requests."
+    },
+    {
+      "path": "src/catalogue.js",
+      "kind": "legacy cover references",
+      "evidence": "Audit inherited paths separately from rendered assets."
+    },
+    {
+      "path": "package.json",
+      "kind": "dependencies",
+      "evidence": "Verify lockfile, shipped code and licence obligations."
+    }
+  ],
+  "requirements": [
+    "Record source, creator, licence URL, attribution, changes, permitted commercial use and evidence for each asset.",
+    "Do not import authentic posters without documented individual rights.",
+    "Keep original abstract fallback for all missing artwork.",
+    "Review fonts, icons, brand marks and third-party dependency obligations.",
+    "Add enforceable media approval checks and regression tests; no paid APIs or production deployment."
+  ],
+  "phase03CarryForward": "Six missing verified trailers, factual and chronology validation, browser/device QA.",
+  "phase04BCarryForward": "Unreviewed sources, field-level source mapping, restricted data and rights obligations."
+}

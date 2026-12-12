@@ -260,6 +260,72 @@ export const sourcePolicies=[
     "license": "No commercial site-content reuse approved",
     "terms": "https://www.illumination.com/homepage/terms-and-conditions/",
     "rule": "No artwork, synopsis or data import approved."
+  },
+  {
+    "id": "afi",
+    "name": "American Film Institute",
+    "hosts": [
+      "afi.com"
+    ],
+    "status": "reference-only",
+    "license": "Personal noncommercial site use",
+    "terms": "https://www.afi.com/terms-of-use/",
+    "rule": "No catalogue text, images or bulk reuse approved; individual factual references require provenance review."
+  },
+  {
+    "id": "netflix",
+    "name": "Netflix",
+    "hosts": [
+      "netflix.com"
+    ],
+    "status": "reference-only",
+    "license": "Consumer use noncommercial; press assets separately controlled",
+    "terms": "https://help.netflix.com/en/node/633853347904100",
+    "rule": "No streaming, media or data feed approved. Professional press access is not automatic permission to republish."
+  },
+  {
+    "id": "legendary",
+    "name": "Legendary",
+    "hosts": [
+      "legendary.com"
+    ],
+    "status": "reference-only",
+    "license": "Site-content rights reserved",
+    "terms": "https://www.legendary.com/about/terms/",
+    "rule": "No artwork, text or bulk content reuse approved."
+  },
+  {
+    "id": "amblin",
+    "name": "Amblin",
+    "hosts": [
+      "amblin.com"
+    ],
+    "status": "reference-only",
+    "license": "Site-content rights reserved",
+    "terms": "https://amblin.com/terms-of-use/",
+    "rule": "External references only; no copies of films, illustrations or site content."
+  },
+  {
+    "id": "sony-pictures",
+    "name": "Sony Pictures",
+    "hosts": [
+      "sonypictures.com"
+    ],
+    "status": "reference-only",
+    "license": "Site-content rights reserved",
+    "terms": "https://www.sonypictures.com/corp/tos.html",
+    "rule": "No extraction, framing or copying of content approved; retain only existing reference links."
+  },
+  {
+    "id": "au-classification",
+    "name": "Australian Classification",
+    "hosts": [
+      "classification.gov.au"
+    ],
+    "status": "reference-only",
+    "license": "Public database reuse licence not established",
+    "terms": "https://www.classification.gov.au/portalterms",
+    "rule": "Portal terms are not a general public database licence; no classification marks, bulk database or copied text approved. Review record-specific rights."
   }
 ];
 export function classifySource(value){
