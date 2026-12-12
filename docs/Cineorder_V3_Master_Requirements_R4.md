@@ -699,6 +699,12 @@ R66 verified: 205/205 tests, zero failures/skips, build 039cb2bb-b7d8-4d4b-85fd-
 
 ---
 
+## R4.68 — Individually matched film identifiers and first attributed trailer links
+
+R67 verified: build 595eb53a-b004-4087-8372-e6383fa6b602, 206/206 tests, zero failures/skips, version e183d9c8-0588-4fe7-9fac-02fecf236483, gzip upload 172.82 KiB, 58 ms startup. Detailed baseline: 184 directors, 163 selected cast, 142 genres, 140 age ratings, 92 IMDb identifiers, zero trailers/languages. R68 directly retrieved 32 title-specific Box Office Mojo pages via TinyFish with matching titles: 11 Star Wars, 11 Wizarding World, 3 Avatar, 7 Jurassic films. IMDb list direct extraction unavailable; these are identifier matches, not independent IMDb destination verification. Adds three direct YouTube trailer links with attribution notes for Avatar: The Way of Water (indexed publisher 20th Century Studios UK), Avatar: Fire and Ash (official franchise announcement plus credited independent reporting), Jurassic World Rebirth (indexed video and corroborating reporting including KQED embed). Direct YouTube extraction unavailable or generic; playback/region not verified. Links only, no embed/rehosting. Additional selected cast/director evidence for Fire and Ash and Rebirth; preserve earlier selected fields. R67 historical snapshot pinned; R68 tests expected 124 IDs and three attributed trailer links, 207 total tests, CI pending. No production, DNS, billing or paid changes; full Phase 03 acceptance and source rights remain open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
