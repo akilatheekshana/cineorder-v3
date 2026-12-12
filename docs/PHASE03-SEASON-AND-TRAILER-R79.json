@@ -1,0 +1,276 @@
+{
+  "checkpoint": "R79",
+  "baseline": "b736fe698cde5477ea57ae613f3de5f9250c9b91",
+  "verifiedR78": {
+    "build": "3e0ea090-c7ff-496e-a487-e01a5df58184",
+    "version": "263c0cb1-c817-4cf4-96c6-e7ba8b77ffde",
+    "tests": 217,
+    "passed": 217,
+    "failed": 0,
+    "stagingHttp": 200,
+    "populated": 6716,
+    "total": 7165
+  },
+  "seasonCandidates": [
+    {
+      "id": "star-wars-cw1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_the_clone_wars/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-cw2",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_the_clone_wars/s02/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-cw3",
+      "ordinal": 3,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_the_clone_wars/s03/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-cw4",
+      "ordinal": 4,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_the_clone_wars/s04/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-cw5",
+      "ordinal": 5,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_the_clone_wars/s05/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-cw6",
+      "ordinal": 6,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_the_clone_wars/s06/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-cw7",
+      "ordinal": 7,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_the_clone_wars/s07/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-reb1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_rebels/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-reb2",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_rebels/s02/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-reb3",
+      "ordinal": 3,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_rebels/s03/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-reb4",
+      "ordinal": 4,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_rebels/s04/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-res1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_resistance/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-res2",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_resistance/s02/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-bad1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_the_bad_batch/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-bad2",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_the_bad_batch/s02/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-bad3",
+      "ordinal": 3,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_the_bad_batch/s03/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-mando1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/the_mandalorian/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-mando2",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/the_mandalorian/s02/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-mando3",
+      "ordinal": 3,
+      "source": "https://www.rottentomatoes.com/tv/the_mandalorian/s03/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-andor1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/andor/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-andor2",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/andor/s02/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "star-wars-maul1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/star_wars_maul_shadow_lord/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "middle-earth-rings1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/the_lord_of_the_rings_the_rings_of_power/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "middle-earth-rings2",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/the_lord_of_the_rings_the_rings_of_power/s02/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "monsterverse-monarch1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/monarch_legacy_of_monsters/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "monsterverse-monarch2",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/monarch_legacy_of_monsters/s02/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "monsterverse-skull",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/skull_island/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "the-batman-2",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/the_penguin/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "dcu-1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/creature_commandos/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "dune-3",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/dune_prophecy/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "dcu-3",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/peacemaker_2022/s02/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    },
+    {
+      "id": "dc-extended-universe-peace1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/peacemaker_2022/s01/cast-and-crew",
+      "scope": "HTTP 200, exact season listing; selected named credit/genre/classification facts; not exhaustive."
+    }
+  ],
+  "excludedSeasonSources": [
+    {
+      "id": "star-wars-ahsoka1",
+      "status": 404
+    }
+  ],
+  "trailerCandidates": [
+    {
+      "id": "jurassic-camp1",
+      "url": "https://www.youtube.com/watch?v=q9kQy5rvtdo",
+      "source": "https://www.dreamworks.com/shows/jurassic-world-camp-cretaceous",
+      "season": 1
+    },
+    {
+      "id": "jurassic-camp2",
+      "url": "https://www.youtube.com/watch?v=z82zNyXoR28",
+      "source": "https://www.dreamworks.com/shows/jurassic-world-camp-cretaceous",
+      "season": 2
+    },
+    {
+      "id": "jurassic-camp3",
+      "url": "https://www.youtube.com/watch?v=wbUPNklOOHM",
+      "source": "https://www.dreamworks.com/shows/jurassic-world-camp-cretaceous",
+      "season": 3
+    },
+    {
+      "id": "jurassic-camp4",
+      "url": "https://www.youtube.com/watch?v=9RjqyykC6VU",
+      "source": "https://www.dreamworks.com/shows/jurassic-world-camp-cretaceous",
+      "season": 4
+    },
+    {
+      "id": "jurassic-chaos1",
+      "url": "https://www.youtube.com/watch?v=8EOrn6rchUs",
+      "source": "https://www.dreamworks.com/shows/jurassic-world-chaos-theory",
+      "season": 1
+    },
+    {
+      "id": "jurassic-chaos2",
+      "url": "https://www.youtube.com/watch?v=uVp6QnabFIo",
+      "source": "https://www.dreamworks.com/shows/jurassic-world-chaos-theory",
+      "season": 2
+    },
+    {
+      "id": "jurassic-chaos3",
+      "url": "https://www.youtube.com/watch?v=q6UVB1o6EKE",
+      "source": "https://www.dreamworks.com/shows/jurassic-world-chaos-theory",
+      "season": 3
+    },
+    {
+      "id": "fast-and-furious-spy4",
+      "url": "https://www.youtube.com/watch?v=t-1H_S36-0Y",
+      "source": "https://www.dreamworks.com/shows/fast-and-furious-spy-racers",
+      "season": 4
+    },
+    {
+      "id": "fast-and-furious-spy5",
+      "url": "https://www.youtube.com/watch?v=-KS2qnj1E3Q",
+      "source": "https://www.dreamworks.com/shows/fast-and-furious-spy-racers",
+      "season": 5
+    }
+  ],
+  "limitations": [
+    "R79 CI pending. Actual accepted fields and exact outstanding IDs are emitted by regression test.",
+    "Generic series trailer listings, clips and promos not counted as direct official trailers.",
+    "Some season directories repeat credits; common Clone Wars directors withheld where season attribution is uncertain.",
+    "No commercial licensing claim, imported media, production change, paid service or scope reduction."
+  ]
+}
