@@ -5,7 +5,7 @@ import {readFileSync,mkdtempSync,rmSync,statSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {buildReviewSnapshot,canonicalJSON,sha256} from "../scripts/catalogue-export.js";
-import {importCatalogue,normalizeSnapshot,runOfflineImport} from "../scripts/catalogue-import.js";
+import {importCatalogue,normalizeSnapshot,runOfflineImport,checkRows} from "../scripts/catalogue-import.js";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const record=JSON.parse(read("docs/PHASE06-B2-IMPORT-R128.json")),prior=JSON.parse(read("docs/PHASE06-B1-SCHEMA-R127.json"));
 const snapshot=buildReviewSnapshot(record.baseline.commit);
@@ -66,6 +66,13 @@ test("R128 interrupted writes rollback and mismatched existing rows are rejected
  for(const t of ["catalogue_entities","guides","titles","episodes","metadata_fields","catalogue_revisions"])assert.equal(db.prepare("SELECT count(*) n FROM "+t).get().n,0);
  db.exec("PRAGMA max_page_count=1073741823");
  const r=importCatalogue(db,snapshot);assert.equal(r.mode,"imported");
+ // R137: input order is irrelevant, but row multiplicity and exact values are not.
+ const rows=normalizeSnapshot(snapshot),reversed=Object.fromEntries(Object.entries(rows).map(([t,a])=>[t,[...a].reverse()]));
+ assert.equal(checkRows(db,reversed).parityHash,r.parityHash);
+ const duplicate=[...rows.titles];duplicate[0]=duplicate[1];
+ assert.throws(()=>checkRows(db,{...rows,titles:duplicate}),/Parity discrepancy: titles/);
+ assert.throws(()=>checkRows(db,{...rows,titles:rows.titles.slice(1)}),/Parity discrepancy: titles/);
+ assert.throws(()=>checkRows(db,{...rows,titles:[...rows.titles,rows.titles[0]]}),/Parity discrepancy: titles/);
  db.exec("UPDATE titles SET title='synthetic discrepancy' WHERE id=(SELECT id FROM titles LIMIT 1)");
  assert.throws(()=>importCatalogue(db,snapshot),/Parity discrepancy: titles/);
  assert.equal(db.prepare("SELECT count(*) n FROM titles WHERE title='synthetic discrepancy'").get().n,1);

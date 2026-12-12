@@ -1,0 +1,582 @@
+{
+  "format": "cineorder-historical-dependency-evidence-v1",
+  "purpose": "offline review only; not a lockfile, current inventory, licence approval or publication authorization",
+  "source": {
+    "provider": "Cloudflare Workers Builds",
+    "commit": "f23ed2b832ceddbc8013bc5525d3c04edd0dceb0",
+    "build": "60596055-94c0-46c4-bbdf-4959f5614d74",
+    "packageManagerLog": "bun install v1.4.4 (38afee6c8)",
+    "lockfileGenerated": true,
+    "lockfileRetrieved": false,
+    "passLines": [
+      "ok 194 - R108 nested licence notice evidence from installed packages",
+      "ok 210 - R106 installed dependency licence inventory in installed build environment"
+    ]
+  },
+  "inventory": {
+    "count": 54,
+    "missingLicense": 0,
+    "errors": [],
+    "direct": [
+      {
+        "name": "cf",
+        "expected": "1.0.0",
+        "version": "1.0.0",
+        "license": "MIT OR Apache-2.0",
+        "noticeFiles": [
+          "LICENSE-APACHE",
+          "LICENSE-MIT"
+        ]
+      },
+      {
+        "name": "@cloudflare/vite-plugin",
+        "expected": "2.0.0",
+        "version": "2.0.0",
+        "license": "MIT",
+        "noticeFiles": []
+      },
+      {
+        "name": "vite",
+        "expected": "8.0.0",
+        "version": "8.0.0",
+        "license": "MIT",
+        "noticeFiles": [
+          "LICENSE.md"
+        ]
+      }
+    ]
+  },
+  "packages": [
+    {
+      "name": "@cloudflare/build-output-utils",
+      "version": "1.0.0",
+      "license": "MIT",
+      "notices": []
+    },
+    {
+      "name": "@cloudflare/config",
+      "version": "1.0.0",
+      "license": "MIT",
+      "notices": []
+    },
+    {
+      "name": "@cloudflare/runtime-types",
+      "version": "1.0.0",
+      "license": "MIT",
+      "notices": []
+    },
+    {
+      "name": "@cloudflare/unenv-preset",
+      "version": "2.16.2",
+      "license": "MIT OR Apache-2.0",
+      "notices": []
+    },
+    {
+      "name": "@cloudflare/vite-plugin",
+      "version": "2.0.0",
+      "license": "MIT",
+      "notices": []
+    },
+    {
+      "name": "@cloudflare/workerd-linux-64",
+      "version": "1.20261207.1",
+      "license": "Apache-2.0",
+      "notices": []
+    },
+    {
+      "name": "@cloudflare/workers-types",
+      "version": "5.20261207.1",
+      "license": "MIT OR Apache-2.0",
+      "notices": []
+    },
+    {
+      "name": "@cspotcode/source-map-support",
+      "version": "0.8.1",
+      "license": "MIT",
+      "notices": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "@img/colour",
+      "version": "1.1.0",
+      "license": "MIT",
+      "notices": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "@img/sharp-libvips-linux-x64",
+      "version": "1.3.4",
+      "license": "LGPL-3.0-or-later",
+      "notices": []
+    },
+    {
+      "name": "@img/sharp-linux-x64",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@jridgewell/resolve-uri",
+      "version": "3.1.3",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@jridgewell/trace-mapping",
+      "version": "0.3.9",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@oxc-project/runtime",
+      "version": "0.115.0",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@oxc-project/types",
+      "version": "0.115.0",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@poppinss/colors",
+      "version": "4.1.6",
+      "license": "MIT",
+      "notices": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "@poppinss/dumper",
+      "version": "0.6.5",
+      "license": "MIT",
+      "notices": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "@poppinss/exception",
+      "version": "1.2.3",
+      "license": "MIT",
+      "notices": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.0.0-rc.9",
+      "license": "MIT",
+      "notices": []
+    },
+    {
+      "name": "@rolldown/pluginutils",
+      "version": "1.0.0-rc.9",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@sindresorhus/is",
+      "version": "7.2.0",
+      "license": "MIT",
+      "notices": [
+        "license"
+      ]
+    },
+    {
+      "name": "@speed-highlight/core",
+      "version": "1.2.24",
+      "license": "CC0-1.0",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@types/node",
+      "version": "26.6.12",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "@types/ws",
+      "version": "8.5.10",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "cf",
+      "version": "1.0.0",
+      "license": "MIT OR Apache-2.0",
+      "notices": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "cookie",
+      "version": "1.1.1",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "license": "Apache-2.0",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "error-stack-parser-es",
+      "version": "1.0.5",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "kleur",
+      "version": "4.1.5",
+      "license": "MIT",
+      "notices": [
+        "license"
+      ]
+    },
+    {
+      "name": "lightningcss",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "miniflare",
+      "version": "5.20261207.0",
+      "license": "MIT",
+      "notices": []
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.20",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "pathe",
+      "version": "2.0.3",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "license": "ISC",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.35",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "rolldown",
+      "version": "1.0.0-rc.9",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "license": "ISC",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "sharp",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "license": "BSD-3-Clause",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "supports-color",
+      "version": "10.2.2",
+      "license": "MIT",
+      "notices": [
+        "license"
+      ]
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "undici",
+      "version": "7.30.2",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "undici-types",
+      "version": "8.9.0",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "unenv",
+      "version": "2.0.0-rc.24",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "vite",
+      "version": "8.0.0",
+      "license": "MIT",
+      "notices": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "workerd",
+      "version": "1.20261207.1",
+      "license": "Apache-2.0",
+      "notices": []
+    },
+    {
+      "name": "ws",
+      "version": "8.23.1",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "youch",
+      "version": "4.1.0-beta.10",
+      "license": "MIT",
+      "notices": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "youch-core",
+      "version": "0.3.3",
+      "license": "MIT",
+      "notices": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "zod",
+      "version": "4.6.6",
+      "license": "MIT",
+      "notices": [
+        "LICENSE"
+      ]
+    }
+  ],
+  "nestedNoticeScan": {
+    "count": 54,
+    "missing": [
+      {
+        "name": "@cloudflare/build-output-utils",
+        "version": "1.0.0",
+        "truncated": false
+      },
+      {
+        "name": "@cloudflare/config",
+        "version": "1.0.0",
+        "truncated": false
+      },
+      {
+        "name": "@cloudflare/runtime-types",
+        "version": "1.0.0",
+        "truncated": false
+      },
+      {
+        "name": "@cloudflare/unenv-preset",
+        "version": "2.16.2",
+        "truncated": false
+      },
+      {
+        "name": "@cloudflare/vite-plugin",
+        "version": "2.0.0",
+        "truncated": false
+      },
+      {
+        "name": "@cloudflare/workerd-linux-64",
+        "version": "1.20261207.1",
+        "truncated": false
+      },
+      {
+        "name": "@cloudflare/workers-types",
+        "version": "5.20261207.1",
+        "truncated": false
+      },
+      {
+        "name": "@img/sharp-libvips-linux-x64",
+        "version": "1.3.4",
+        "truncated": false
+      },
+      {
+        "name": "@rolldown/binding-linux-x64-gnu",
+        "version": "1.0.0-rc.9",
+        "truncated": false
+      },
+      {
+        "name": "miniflare",
+        "version": "5.20261207.0",
+        "truncated": true
+      },
+      {
+        "name": "workerd",
+        "version": "1.20261207.1",
+        "truncated": false
+      }
+    ],
+    "bounded": [
+      "miniflare",
+      "unenv",
+      "zod"
+    ],
+    "previousTopLevelMissing": [
+      {
+        "name": "@cloudflare/build-output-utils",
+        "files": []
+      },
+      {
+        "name": "@cloudflare/config",
+        "files": []
+      },
+      {
+        "name": "@cloudflare/runtime-types",
+        "files": []
+      },
+      {
+        "name": "@cloudflare/unenv-preset",
+        "files": []
+      },
+      {
+        "name": "@cloudflare/vite-plugin",
+        "files": []
+      },
+      {
+        "name": "@cloudflare/workerd-linux-64",
+        "files": []
+      },
+      {
+        "name": "@cloudflare/workers-types",
+        "files": []
+      },
+      {
+        "name": "@img/sharp-libvips-linux-x64",
+        "files": []
+      },
+      {
+        "name": "@rolldown/binding-linux-x64-gnu",
+        "files": []
+      },
+      {
+        "name": "miniflare",
+        "files": []
+      },
+      {
+        "name": "workerd",
+        "files": []
+      }
+    ],
+    "errors": []
+  },
+  "limitations": [
+    "Log metadata does not include all resolved dependency edges or integrity digests.",
+    "Historical installed Linux packages may differ from current or Windows installs.",
+    "Missing or bounded notice scans are not a conclusion of legal compliance.",
+    "Actual package bytes, exact historical lockfile, redistribution obligations and independent review remain outstanding."
+  ],
+  "commercialClearance": false,
+  "publicationAuthorized": false
+}
