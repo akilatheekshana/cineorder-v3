@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
-import {mkdtempSync,readFileSync,writeFileSync,rmSync,symlinkSync} from "node:fs";
+import {mkdtempSync,readFileSync,writeFileSync,rmSync,symlinkSync,existsSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
@@ -15,7 +15,7 @@ test("R107 runtime enforces approval evidence, canonical licence and profile as 
  assert.deepEqual(await validatePublicationRegistry(approvedMedia),{count:0,bytes:0});
 });
 const python=spawnSync("python3",["-c","import PIL"],{encoding:"utf8"});
-test("R107 real offline preparation and CLI packaging, with invalid input rejection",{skip:python.status!==0},async()=>{
+test("R107 real offline preparation and CLI packaging, with invalid input rejection",{skip:python.status!==0?"python3 with Pillow unavailable":false},async(t)=>{
  const root=mkdtempSync(path.join(tmpdir(),"cine-review-"));
  const prep=fileURLToPath(new URL("../scripts/prepare-background.py",import.meta.url)),pack=fileURLToPath(new URL("../scripts/package-approved-media.js",import.meta.url));
  const run=(cmd,args)=>spawnSync(cmd,args,{cwd:root,encoding:"utf8",timeout:30000});
@@ -36,8 +36,14 @@ test("R107 real offline preparation and CLI packaging, with invalid input reject
   assert.equal((await validatePublicationRegistry(entries)).count,3);
   const v=manifest.variants[0];const args=[pack,"media-review/synthetic.json","media-review/approval-mobile.json","original.png",v.path,"media-review/package-invalid.js"];
   const original=readFileSync(path.join(root,v.path));const corrupted=Buffer.from(original);corrupted[corrupted.length-1]^=1;writeFileSync(path.join(root,v.path),corrupted);assert.notEqual(run(process.execPath,args).status,0);writeFileSync(path.join(root,v.path),original);
-  symlinkSync("original.png",path.join(root,"linked.png"));args[3]="linked.png";assert.notEqual(run(process.execPath,args).status,0);
   assert.equal(approvedMedia.length,0);
   console.log("R107 offline CLI tested",JSON.stringify({variants:entries.length,bytes:entries.reduce((n,e)=>n+e.bytes,0)}));
+  await t.test("R107 symbolic-link original rejection (requires OS symlink capability)",st=>{
+   try{symlinkSync("original.png",path.join(root,"linked.png"),"file");}
+   catch(e){if(process.platform==="win32"&&["EPERM","EACCES"].includes(e.code)){st.skip("Windows file symlink creation denied: "+e.code);return;}throw e;}
+   args[3]="linked.png";const result=run(process.execPath,args);
+   assert.notEqual(result.status,0);assert.match(result.stderr,/original must be a bounded regular file/);
+   assert.equal(existsSync(path.join(root,args[5])),false);
+  });
  }finally{rmSync(root,{recursive:true,force:true});}
 });

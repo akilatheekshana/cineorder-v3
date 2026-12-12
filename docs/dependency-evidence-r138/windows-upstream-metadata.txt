@@ -1,0 +1,123 @@
+{
+  "name": "@cloudflare/build-output-utils",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "url": "git+https://github.com/cloudflare/workers-sdk.git",
+    "type": "git",
+    "directory": "packages/build-output-utils"
+  },
+  "dist.integrity": "sha512-xhImRDZSyBr1KqzxipIo325NjysfaX9NMEqVX6FQmUc9N5iYb5U6zwv9IBigngzZNDgUCl0fbH3eHjjENUtGnA=="
+}
+{
+  "name": "@cloudflare/config",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "url": "git+https://github.com/cloudflare/workers-sdk.git",
+    "type": "git",
+    "directory": "packages/config"
+  },
+  "dist.integrity": "sha512-Fhy/BF5n7LzJ3TPwFkZzfAa3yp+h0MasTJGW5aJVhL7M3NfdhJSEtUQHTFqxiAYRbnD+hClBes4WsLNsBj/oVQ=="
+}
+{
+  "name": "@cloudflare/runtime-types",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "url": "git+https://github.com/cloudflare/workers-sdk.git",
+    "type": "git",
+    "directory": "packages/runtime-types"
+  },
+  "dist.integrity": "sha512-99MyExP3IKEmwXwJP2tlpb8dV96OnYo55OAn9TffZiXgpo+eAWYVROncbHNCNvEcWeNSHX84/ozHwdWeck4lrQ=="
+}
+{
+  "name": "@cloudflare/unenv-preset",
+  "version": "2.16.2",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "url": "git+https://github.com/cloudflare/workers-sdk.git",
+    "type": "git",
+    "directory": "packages/unenv-preset"
+  },
+  "dist.integrity": "sha512-JBP1+Z7ZSNG/d4mRP+y8VC5dka3tZVMLEZRvS+rzQ4DGV1EoxRFQckcJTTkXbHSQiTj0DtNI01Zwb/V2fX0mvQ=="
+}
+{
+  "name": "@cloudflare/vite-plugin",
+  "version": "2.0.0",
+  "license": "MIT",
+  "repository": {
+    "url": "git+https://github.com/cloudflare/workers-sdk.git",
+    "type": "git",
+    "directory": "packages/vite-plugin-cloudflare"
+  },
+  "dist.integrity": "sha512-kZgN7J3L9AJ9QKHniCLV63rqJRbmKzIoqy3TCGOH7KqHsYQakHbo6d2Zcb/ZtKW0tcJvVZnK51r+tsPLU9s2Bg=="
+}
+{
+  "name": "@cloudflare/workerd-windows-64",
+  "version": "1.20261207.1",
+  "license": "Apache-2.0",
+  "repository": {
+    "url": "git+https://github.com/cloudflare/workerd.git",
+    "type": "git"
+  },
+  "gitHead": "39a8328857fc2ae9eee64e9f8301861d4098cab8",
+  "dist.integrity": "sha512-0YR5+B8FxK+f6sM9XqSHB0mlS+51pCVfWnnX+wOk2rElwDjU/NbrMX6ftuRsBErup/nFnpQpqhgxGSR7o76oIA=="
+}
+{
+  "name": "@cloudflare/workers-types",
+  "version": "5.20261207.1",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "url": "git+https://github.com/cloudflare/workerd.git",
+    "type": "git"
+  },
+  "gitHead": "39a8328857fc2ae9eee64e9f8301861d4098cab8",
+  "dist.integrity": "sha512-VTDKl/dJDuNCBNEu95D1CPEV+y69Ak3lFw2xdgVyv29zHjGPYJrPbVN0fKqtPx6rUUjOhWVcOOZhN9ieixLq3Q=="
+}
+{
+  "name": "@rolldown/binding-win32-x64-msvc",
+  "version": "1.0.0-rc.9",
+  "license": "MIT",
+  "repository": {
+    "url": "git+https://github.com/rolldown/rolldown.git",
+    "type": "git",
+    "directory": "packages/rolldown"
+  },
+  "gitHead": "00f9fa1d47335aacbb9becc527fd920169bdf0cf",
+  "dist.integrity": "sha512-G0oA4+w1iY5AGi5HcDTxWsoxF509hrFIPB2rduV5aDqS9FtDg1CAfa7V34qImbjfhIcA8C+RekocJZA96EarwQ=="
+}
+{
+  "name": "miniflare",
+  "version": "5.20261207.0",
+  "license": "MIT",
+  "repository": {
+    "url": "git+https://github.com/cloudflare/workers-sdk.git",
+    "type": "git",
+    "directory": "packages/miniflare"
+  },
+  "dist.integrity": "sha512-3y9//Uy7zv87kvpmaZ1uenv0lpKrohsoYNYo/yHshHwZcdII359NPcnir+9iKGrEm4/2X5e3Coh8EO4ptweXQQ=="
+}
+{
+  "name": "workerd",
+  "version": "1.20261207.1",
+  "license": "Apache-2.0",
+  "repository": {
+    "url": "git+https://github.com/cloudflare/workerd.git",
+    "type": "git"
+  },
+  "gitHead": "39a8328857fc2ae9eee64e9f8301861d4098cab8",
+  "dist.integrity": "sha512-vOuf9okxAHmCPuWjlH1sb/iM/1K/GWMOv9IKXujErf8fSoZ/Gt7MEHmTBG8cMQImEVECo4yd9jPfaCgm3lRZwA=="
+}
+{
+  "name": "@img/sharp-win32-x64",
+  "version": "0.35.5",
+  "license": "Apache-2.0 AND LGPL-3.0-or-later",
+  "repository": {
+    "url": "git+https://github.com/lovell/sharp.git",
+    "type": "git",
+    "directory": "npm/win32-x64"
+  },
+  "gitHead": "51a990faa26ade5586a4934ac9673c98d8893326",
+  "dist.integrity": "sha512-x76eH0vEiHlcMQu8Y8IenntaACtddpT6W0wmXtWrnKcnKI7ME5DdgqhAD6SEWOEl1v2zDvkZDhFA9KnURwpfqg=="
+}

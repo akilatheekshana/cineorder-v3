@@ -12,7 +12,7 @@ const r=JSON.parse(readFileSync(new URL("../docs/PHASE06-C2-WORKSPACE-R131.json"
 const prior=JSON.parse(readFileSync(new URL("../docs/PHASE06-C1-ADMIN-R130.json",import.meta.url),"utf8"));
 const snapshot=buildReviewSnapshot(prior.verifiedR129.sourceCommit);
 const principals=[{id:"editor-a",role:"editor"},{id:"reviewer-a",role:"reviewer"},{id:"owner-a",role:"owner"},{id:"audit-a",role:"auditor"}];
-test("R131 persistent private workspace, expanded validation, audit replay and sealed restore",()=>{
+test("R131 persistent private workspace, expanded validation, audit replay and sealed restore",{skip:process.platform==="win32"?"Positive persistence requires POSIX; Windows rejection tested separately":false},()=>{
  const dir=mkdtempSync(join(tmpdir(),"cine-r131-")),path=join(dir,"workspace"),backup=join(dir,"backup"),restored=join(dir,"restored");let h;
  try{
  h=createOfflineAdmin(snapshot,principals,{path,create:true});

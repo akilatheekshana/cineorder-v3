@@ -12,7 +12,7 @@ import {canonicalCandidateJSON,candidateDigest} from "../scripts/catalogue-candi
 import {buildOfflineCandidate,verifyOfflineCandidate,rollbackOfflineCandidate,saveOfflineCandidateReceipt,verifyOfflineCandidateReceipt} from "../scripts/offline-catalogue-candidate.js";
 const prior=JSON.parse(readFileSync(new URL("../docs/PHASE06-C2-WORKSPACE-R131.json",import.meta.url),"utf8"));
 const principals=[{id:"editor-a",role:"editor"},{id:"reviewer-a",role:"reviewer"},{id:"owner-a",role:"owner"},{id:"audit-a",role:"auditor"}];
-test("R132 real persistent workspace candidate and rollback preserve catalogue parity and identities",()=>{
+test("R132 real persistent workspace candidate and rollback preserve catalogue parity and identities",{skip:process.platform==="win32"?"Positive persistence requires POSIX; Windows rejection tested separately":false},()=>{
  const snapshot=buildReviewSnapshot(prior.verifiedR129.sourceCommit),rows=normalizeSnapshot(snapshot);
  assert.equal(canonicalCandidateJSON(rows),canonicalJSON(rows));
  const linked=rows.field_sources.find(r=>r[1]==="summary"&&r[2]==="editorial"&&r[3]===0&&rows.catalogue_entities.some(e=>e[0]===r[0]&&["title","episode"].includes(e[1])));
