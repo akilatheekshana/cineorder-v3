@@ -1,0 +1,29 @@
+{
+  "checkpoint": "05-B.2 / R112",
+  "baseline": "9b61d55ae5cb1fc2e88d473b7c8ac4d5e1897e0f",
+  "verifiedR111": {
+    "build": "1bef7f54-56a5-4ef3-b8ae-d49d664be602",
+    "version": "9c4d53f7-ce40-4872-b614-372be28289be",
+    "tests": 267,
+    "passed": 266,
+    "failed": 0,
+    "skipped": 1,
+    "gzipKiB": 258.03
+  },
+  "master": "R4 UX-01/02/03/05; all Phase03/04 blockers retained",
+  "implementation": {
+    "titleVariants": 328,
+    "episodeVariants": 910,
+    "generatedRecords": 1238,
+    "method": "Deterministic ID-derived atmospheric geometry using existing universe palette and scene direction, native portrait canvas; no external assets or requests.",
+    "cards": "Release/chronology guide rows receive compact art and responsive layout, with existing IDs, labels and controls retained.",
+    "hero": "Individual title and episode artwork replaces repeated universe poster. Text-first mobile, bounded portrait dimensions.",
+    "rights": "Separate generated artwork register, original 294-entry inventory unchanged; no commercial approval. Phase04 gate updated."
+  },
+  "limits": [
+    "R112 CI pending. Uniqueness and all-route assertions newly added, not yet verified in CI. No real browser or visual/device testing in this turn.",
+    "Decorative generative variations do not represent actual plots, actors or authentic posters. Similarity and ownership remain unresolved. Design decisions proposed, no external images/fonts imported.",
+    "No progress or catalogue identity changes; no production, DNS, paid services or billing changes. Prior Phase03 and Phase04 limitations retained."
+  ],
+  "next": "05-C.1 title browsing poster grid/list, preserve order and progress; verify R112 before further changes."
+}
