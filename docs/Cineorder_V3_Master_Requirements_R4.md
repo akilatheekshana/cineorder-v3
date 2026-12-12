@@ -693,6 +693,12 @@ R65 verified: Cloudflare build 444537d3-1e0e-4598-bf39-d23a5a451229, 204/204 tes
 
 ---
 
+## R4.67 — Detailed title links and coverage
+
+R66 verified: 205/205 tests, zero failures/skips, build 039cb2bb-b7d8-4d4b-85fd-0745aebf0e57, version 5a5d73c4-a8df-489b-a934-eefd8bf89a2b, 170.20 KiB upload gzip, startup 59 ms. Primary fields complete in presence only; historical disagreements persist. R67 derives 92 distinct IMDb identifiers from previously selected title-specific Box Office Mojo or IMDb references in R56–R63; no bulk API, ratings import or fresh independent validation of every destination. Direct title links are explicitly source-matched, not certified reachable. Five MonsterVerse films receive additive director, selected cast and genre evidence from Legendary and title-specific credits listings. Existing selections preserved. Separate detailed field coverage panel for global, guide and title drilldowns; missing director, cast, genre, rating, IMDb, trailer and language fields are exposed without implying universal applicability. Direct official YouTube link validation helper requires a source; two studio-linked trailer embed attempts failed direct retrieval, so no new trailer asserted. Source rights and playback remain unverified. R63 historical snapshot pinned. Expected 206 tests; CI pending. No production, DNS, billing or paid changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

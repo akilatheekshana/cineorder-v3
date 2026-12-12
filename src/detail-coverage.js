@@ -1,0 +1,6 @@
+// Separate primary completeness from detailed field presence.
+export const detailFields=[["director","Director"],["cast","Selected cast"],["genres","Genres"],["rating","Age rating"],["imdbId","IMDb title identifier"],["trailerUrl","Direct official trailer"],["language","Original language"]];
+export function imdbUrl(f){return /^tt[0-9]{7,}$/.test(f?.imdbId||"")?"https://www.imdb.com/title/"+f.imdbId+"/":null;}
+export function officialTrailerUrl(f){try{const u=new URL(f?.trailerUrl);return u.protocol==="https:"&&u.hostname==="www.youtube.com"&&u.pathname==="/watch"&&/^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get("v")||"")&&f.trailerSource?u.href:null;}catch{return null;}}
+export function detailFlags(f){const filled=k=>Array.isArray(f?.[k])?f[k].length>0:typeof f?.[k]==="string"&&!!f[k].trim();return Object.fromEntries(detailFields.map(([k])=>[k,k==="imdbId"?!!imdbUrl(f):k==="trailerUrl"?!!officialTrailerUrl(f):filled(k)]));}
+export function detailedCoverage(entries,details){const out={total:entries.length,...Object.fromEntries(detailFields.map(([k])=>[k,0]))};for(const e of entries){const flags=detailFlags(details[e.id]);for(const [k] of detailFields)if(flags[k])out[k]++;}return out;}
