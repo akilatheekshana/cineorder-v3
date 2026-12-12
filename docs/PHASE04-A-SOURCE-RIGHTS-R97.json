@@ -1,0 +1,150 @@
+{
+  "checkpoint": "Phase04-A / R97",
+  "baseline": "44c1dceafdd07c9d8586ed876a098625871c1485",
+  "reviewDate": "2026-12-12",
+  "ownerDecision": "Proceed to Phase 04; does not waive or certify remaining Phase 03 issues.",
+  "verifiedR96": {
+    "build": "eaac443b-af3a-4131-b505-35762b5130d2",
+    "version": "a4b66318-488f-401c-8bd7-b04477c8ba29",
+    "tests": 235,
+    "passed": 235,
+    "failed": 0,
+    "releaseDateComparisonFlags": 0,
+    "metadata": {
+      "populated": 7159,
+      "total": 7165,
+      "remaining": 6,
+      "percent": 99.92
+    }
+  },
+  "policies": [
+    {
+      "id": "wikidata",
+      "name": "Wikidata structured data",
+      "hosts": [
+        "wikidata.org"
+      ],
+      "status": "conditional",
+      "license": "CC0 1.0",
+      "terms": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "rule": "Structured statements only; retain provenance. Images and non-structured text require separate review."
+    },
+    {
+      "id": "tvmaze",
+      "name": "TVmaze public API",
+      "hosts": [
+        "tvmaze.com"
+      ],
+      "status": "conditional",
+      "license": "CC BY-SA (public API)",
+      "terms": "https://www.tvmaze.com/api",
+      "rule": "Attribute TVmaze, link the licence and identify changes; review ShareAlike for any adapted data before commercial release. Do not infer poster rights."
+    },
+    {
+      "id": "tmdb",
+      "name": "TMDB",
+      "hosts": [
+        "themoviedb.org",
+        "tmdb.org"
+      ],
+      "status": "blocked",
+      "license": "Free API non-commercial",
+      "terms": "https://developer.themoviedb.org/docs/faq",
+      "rule": "No API data or image integration without separate commercial permission."
+    },
+    {
+      "id": "imdb",
+      "name": "IMDb",
+      "hosts": [
+        "imdb.com"
+      ],
+      "status": "reference-only",
+      "license": "No dataset reuse approved",
+      "terms": "https://developer.imdb.com/",
+      "rule": "Retain matched title identifiers and outbound links as references; no ratings feed, bulk dataset or copied media approved."
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "hosts": [
+        "youtube.com",
+        "youtu.be"
+      ],
+      "status": "reference-only",
+      "license": "External publisher video links",
+      "terms": "https://developers.google.com/youtube/terms/developer-policies",
+      "rule": "Link out to publisher videos only; no downloaded video, scraped thumbnails, API integration or embedding approved by this checkpoint."
+    },
+    {
+      "id": "commons",
+      "name": "Wikimedia Commons",
+      "hosts": [
+        "commons.wikimedia.org",
+        "upload.wikimedia.org"
+      ],
+      "status": "conditional",
+      "license": "File-specific",
+      "terms": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+      "rule": "Check each file, author, licence, attribution, modifications, territorial and other rights before import."
+    }
+  ],
+  "assetInventory": [
+    {
+      "kind": "Generated universe SVG art",
+      "path": "src/cinematic-art.js",
+      "status": "provisional original fallback",
+      "review": "Geometric illustrations; no external media claimed by source header. Owner rights and franchise trademark review pending."
+    },
+    {
+      "kind": "Styles, fonts and icons",
+      "path": "src/foundation-css.js",
+      "status": "inventory pending",
+      "review": "System fonts retained; inspect all decorative and favicon code and dependency licences before release."
+    },
+    {
+      "kind": "Inherited cover path strings",
+      "path": "src/catalogue.js",
+      "status": "not approved for deployment",
+      "review": "Do not assume inherited asset filenames imply permission or actual deployed images."
+    },
+    {
+      "kind": "Trailer links",
+      "path": "src/editorial*.js",
+      "status": "reference only",
+      "review": "No playback or embedding rights established; six missing exact official trailers."
+    }
+  ],
+  "gates": [
+    {
+      "id": "04-A",
+      "status": "implementation pending CI",
+      "scope": "Preliminary provider register, deterministic canonical source URL inventory, public source explanation."
+    },
+    {
+      "id": "04-B",
+      "status": "open",
+      "scope": "Review every distinct provider, field provenance, attribution and ShareAlike implications; identify restricted data."
+    },
+    {
+      "id": "04-C",
+      "status": "open",
+      "scope": "Per-asset register, creator/licence evidence and artwork/trademark review; free authentic poster coverage unconfirmed."
+    },
+    {
+      "id": "04-D",
+      "status": "open",
+      "scope": "Implement enforceable approved-source/asset ingestion and attribution workflow; no unapproved imports."
+    },
+    {
+      "id": "04-E",
+      "status": "open",
+      "scope": "Validate licence obligations, dependency inventory, commercial readiness and explicit owner acceptance."
+    }
+  ],
+  "carryForward": [
+    "Six trailer gaps; independent factual, chronology, episode-source and regional verification; final browser/device QA."
+  ],
+  "limits": [
+    "No paid API, account, billing, DNS, production or user-data changes. No third-party assets imported. Public provider policies checked, not legal certification. Unreviewed domains are not approved."
+  ]
+}
