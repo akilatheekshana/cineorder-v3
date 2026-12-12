@@ -1,0 +1,730 @@
+{
+  "checkpoint": "05-G.3 / R124",
+  "date": "2026-12-12",
+  "master": "docs/Cineorder_V3_Master_Requirements_R4.md",
+  "scope": "Technical reconciliation only; no owner acceptance, deferral, or production authorization",
+  "verifiedR123": {
+    "commit": "c50a39698657815299380341fd598c47def9a96a",
+    "tree": "2e3a0cbdf80faf1585f0142f6aedfe4accadbff6",
+    "build": "55b752f8-172d-4996-9084-b26365204821",
+    "version": "d5077e8e-e0d3-44e5-9213-0b23acc857b5",
+    "tests": 299,
+    "passed": 298,
+    "failed": 0,
+    "skipped": 1,
+    "gzipKiB": 273.68,
+    "skippedScope": "Optional Python/Pillow integration",
+    "evidence": "Cloudflare build logs; no independent live HTTP/browser verification"
+  },
+  "preservation": {
+    "from": "c9b73ed10e8e2d4a5502638d2ddef0a37730ba68",
+    "to": "c50a39698657815299380341fd598c47def9a96a",
+    "method": "Direct GitHub tree blob SHA comparison; selected protected paths only; not a certification of all client behavior",
+    "unchangedFiles": 90,
+    "changedFiles": 0,
+    "files": [
+      {
+        "path": "cloudflare.config.ts",
+        "gitBlob": "1672904ac103e2ec06e1686278b4c695545680ae",
+        "baselineBlob": "1672904ac103e2ec06e1686278b4c695545680ae"
+      },
+      {
+        "path": "package.json",
+        "gitBlob": "6e4ff938effacfeccf45620db5a5b494862b6de9",
+        "baselineBlob": "6e4ff938effacfeccf45620db5a5b494862b6de9"
+      },
+      {
+        "path": "src/approved-media-registry.js",
+        "gitBlob": "0f2bfc2355917a0224589f959f51fa095f6c5174",
+        "baselineBlob": "0f2bfc2355917a0224589f959f51fa095f6c5174"
+      },
+      {
+        "path": "src/approved-media.js",
+        "gitBlob": "3a879f6ed5c1498b5ac73cb0e2cfe09a439e8677",
+        "baselineBlob": "3a879f6ed5c1498b5ac73cb0e2cfe09a439e8677"
+      },
+      {
+        "path": "src/catalogue.js",
+        "gitBlob": "c85b1793b79764584c186ff6bc36a582c7f78613",
+        "baselineBlob": "c85b1793b79764584c186ff6bc36a582c7f78613"
+      },
+      {
+        "path": "src/detail-coverage.js",
+        "gitBlob": "d71aa440d41cf1232a2728ef0a9a193edba2c7fa",
+        "baselineBlob": "d71aa440d41cf1232a2728ef0a9a193edba2c7fa"
+      },
+      {
+        "path": "src/editorial-12-11-b.js",
+        "gitBlob": "9a5840bd8acfb92541241a761c251206fec9a39c",
+        "baselineBlob": "9a5840bd8acfb92541241a761c251206fec9a39c"
+      },
+      {
+        "path": "src/editorial-12-11-c.js",
+        "gitBlob": "95c61f2c5336dd84915cf063b2744838e252a2a5",
+        "baselineBlob": "95c61f2c5336dd84915cf063b2744838e252a2a5"
+      },
+      {
+        "path": "src/editorial-12-11.js",
+        "gitBlob": "a9e3e00d5b0a32bbceb0b2d90d8ce9d56f1b4772",
+        "baselineBlob": "a9e3e00d5b0a32bbceb0b2d90d8ce9d56f1b4772"
+      },
+      {
+        "path": "src/editorial-12-12-a.js",
+        "gitBlob": "4be1fa94c20a041a1609fc6b8faa2bf0829b4c0b",
+        "baselineBlob": "4be1fa94c20a041a1609fc6b8faa2bf0829b4c0b"
+      },
+      {
+        "path": "src/editorial-12-12-b.js",
+        "gitBlob": "8812dd0a65905bb9e8f53276e3fc4d02aae6e73d",
+        "baselineBlob": "8812dd0a65905bb9e8f53276e3fc4d02aae6e73d"
+      },
+      {
+        "path": "src/editorial-12-12-c.js",
+        "gitBlob": "1e37769f64e90717ecc7cee8e59a111f11f5fa10",
+        "baselineBlob": "1e37769f64e90717ecc7cee8e59a111f11f5fa10"
+      },
+      {
+        "path": "src/editorial-12-13.js",
+        "gitBlob": "0b44a7fc1b507ab57a9196ef50b4361ae64ac4c7",
+        "baselineBlob": "0b44a7fc1b507ab57a9196ef50b4361ae64ac4c7"
+      },
+      {
+        "path": "src/editorial-12-14-a.js",
+        "gitBlob": "c4914782d3403a7284690674476c2581ac37ae25",
+        "baselineBlob": "c4914782d3403a7284690674476c2581ac37ae25"
+      },
+      {
+        "path": "src/editorial-12-14-b.js",
+        "gitBlob": "a8776165a5adbd1ef210bf9b10ccdbfde71e9777",
+        "baselineBlob": "a8776165a5adbd1ef210bf9b10ccdbfde71e9777"
+      },
+      {
+        "path": "src/editorial-12-14-c.js",
+        "gitBlob": "ef9cabfd0d2b124015e88e781f5ee3514dc994d0",
+        "baselineBlob": "ef9cabfd0d2b124015e88e781f5ee3514dc994d0"
+      },
+      {
+        "path": "src/editorial-12-14-d.js",
+        "gitBlob": "dec306854d815b5b6999bd3ea5a3a70929914aca",
+        "baselineBlob": "dec306854d815b5b6999bd3ea5a3a70929914aca"
+      },
+      {
+        "path": "src/editorial-12-14-d2.js",
+        "gitBlob": "05a30dce9071dd2a442ca4905d3a9e3137d9ebba",
+        "baselineBlob": "05a30dce9071dd2a442ca4905d3a9e3137d9ebba"
+      },
+      {
+        "path": "src/editorial-12-14-e.js",
+        "gitBlob": "8ef00b0c3b89a96d6536394fb43656d084f95322",
+        "baselineBlob": "8ef00b0c3b89a96d6536394fb43656d084f95322"
+      },
+      {
+        "path": "src/editorial-12-14-f.js",
+        "gitBlob": "414d43c20c5c775af943f8927bf562e57abfc5d9",
+        "baselineBlob": "414d43c20c5c775af943f8927bf562e57abfc5d9"
+      },
+      {
+        "path": "src/editorial-12-15-b1.js",
+        "gitBlob": "430187eba4bbae26c49d434343403385365c4111",
+        "baselineBlob": "430187eba4bbae26c49d434343403385365c4111"
+      },
+      {
+        "path": "src/editorial-12-15-b10.js",
+        "gitBlob": "872bf89e01b39703ac25bc1b67ef6853aaebd183",
+        "baselineBlob": "872bf89e01b39703ac25bc1b67ef6853aaebd183"
+      },
+      {
+        "path": "src/editorial-12-15-b11.js",
+        "gitBlob": "8205bf2101ca045eec1d150f7b65e3e2bd6fba81",
+        "baselineBlob": "8205bf2101ca045eec1d150f7b65e3e2bd6fba81"
+      },
+      {
+        "path": "src/editorial-12-15-b12.js",
+        "gitBlob": "c8e4fdc3a3c3842f59c6c5415253b77f0fd0b97c",
+        "baselineBlob": "c8e4fdc3a3c3842f59c6c5415253b77f0fd0b97c"
+      },
+      {
+        "path": "src/editorial-12-15-b13.js",
+        "gitBlob": "415f8c572df8f4f1c10e94a66c59bbba91c14a0f",
+        "baselineBlob": "415f8c572df8f4f1c10e94a66c59bbba91c14a0f"
+      },
+      {
+        "path": "src/editorial-12-15-b2.js",
+        "gitBlob": "032cc1d0775292a2bdf4c43dc136d89af068bd4f",
+        "baselineBlob": "032cc1d0775292a2bdf4c43dc136d89af068bd4f"
+      },
+      {
+        "path": "src/editorial-12-15-b3.js",
+        "gitBlob": "671d4645534cc44d2187d3465340531f93d5f63a",
+        "baselineBlob": "671d4645534cc44d2187d3465340531f93d5f63a"
+      },
+      {
+        "path": "src/editorial-12-15-b4.js",
+        "gitBlob": "908f0e0bc487c3315b05f9868817029e85f8acd1",
+        "baselineBlob": "908f0e0bc487c3315b05f9868817029e85f8acd1"
+      },
+      {
+        "path": "src/editorial-12-15-b5.js",
+        "gitBlob": "85b7a0af96593c51457a0a9315edf9ba84be3b02",
+        "baselineBlob": "85b7a0af96593c51457a0a9315edf9ba84be3b02"
+      },
+      {
+        "path": "src/editorial-12-15-b6.js",
+        "gitBlob": "506e0eb3ebec6eeee535cb1e6b1530fc84a95506",
+        "baselineBlob": "506e0eb3ebec6eeee535cb1e6b1530fc84a95506"
+      },
+      {
+        "path": "src/editorial-12-15-b7.js",
+        "gitBlob": "a6ed43dbc99b6fb5a56675f43207040f7f6e8fa8",
+        "baselineBlob": "a6ed43dbc99b6fb5a56675f43207040f7f6e8fa8"
+      },
+      {
+        "path": "src/editorial-12-15-b8.js",
+        "gitBlob": "86810f8ceac80e7af69d80579afb533a3ca089bf",
+        "baselineBlob": "86810f8ceac80e7af69d80579afb533a3ca089bf"
+      },
+      {
+        "path": "src/editorial-12-15-b9.js",
+        "gitBlob": "f0546551fae9487ee63de52c21f09aff135b8f6a",
+        "baselineBlob": "f0546551fae9487ee63de52c21f09aff135b8f6a"
+      },
+      {
+        "path": "src/editorial-12-15-c1.js",
+        "gitBlob": "ad5407183cc55064a5b3621b9ecd0044c63635af",
+        "baselineBlob": "ad5407183cc55064a5b3621b9ecd0044c63635af"
+      },
+      {
+        "path": "src/editorial-12-15-c2.js",
+        "gitBlob": "c05c46cd03c7f1eb091b08941aac36383efc9cd0",
+        "baselineBlob": "c05c46cd03c7f1eb091b08941aac36383efc9cd0"
+      },
+      {
+        "path": "src/editorial-12-15-c3.js",
+        "gitBlob": "3b79ed53268f01c87a06c40eb2c3ccbbf4699bbd",
+        "baselineBlob": "3b79ed53268f01c87a06c40eb2c3ccbbf4699bbd"
+      },
+      {
+        "path": "src/editorial-12-15-c4.js",
+        "gitBlob": "3607657babd1c18dc3f4839cf95f7d689de52757",
+        "baselineBlob": "3607657babd1c18dc3f4839cf95f7d689de52757"
+      },
+      {
+        "path": "src/editorial-12-15-c5.js",
+        "gitBlob": "f01019de10fe6533e56e65dc72e88f06147fb9e8",
+        "baselineBlob": "f01019de10fe6533e56e65dc72e88f06147fb9e8"
+      },
+      {
+        "path": "src/editorial-12-15-c6.js",
+        "gitBlob": "6256813a048a5bb2492041f05dbb0fdb03abad53",
+        "baselineBlob": "6256813a048a5bb2492041f05dbb0fdb03abad53"
+      },
+      {
+        "path": "src/editorial-12-15-e2.js",
+        "gitBlob": "b5190ec34fd437e94ec83c6acc7d928162aaf6c2",
+        "baselineBlob": "b5190ec34fd437e94ec83c6acc7d928162aaf6c2"
+      },
+      {
+        "path": "src/editorial-12-15-e3.js",
+        "gitBlob": "4b489f4ba636bcc4e144e46a52a1379fe0560586",
+        "baselineBlob": "4b489f4ba636bcc4e144e46a52a1379fe0560586"
+      },
+      {
+        "path": "src/editorial-12-15-e4.js",
+        "gitBlob": "cf45b2e37bf510a8d6e4a9fbbcc01530826b16ae",
+        "baselineBlob": "cf45b2e37bf510a8d6e4a9fbbcc01530826b16ae"
+      },
+      {
+        "path": "src/editorial-12-15-e5.js",
+        "gitBlob": "7f7b5fb3c56457c3c9268bb7b84f462e545db565",
+        "baselineBlob": "7f7b5fb3c56457c3c9268bb7b84f462e545db565"
+      },
+      {
+        "path": "src/editorial-expansion.js",
+        "gitBlob": "85126fa312f873e4f27d134b5dae1f680a08c528",
+        "baselineBlob": "85126fa312f873e4f27d134b5dae1f680a08c528"
+      },
+      {
+        "path": "src/editorial-r53.js",
+        "gitBlob": "dd0aa25e361cb23b6bd1c669a0832485108ac448",
+        "baselineBlob": "dd0aa25e361cb23b6bd1c669a0832485108ac448"
+      },
+      {
+        "path": "src/editorial-r55.js",
+        "gitBlob": "b4418caa96db3df354e3f1394ff1bfccb4f48e63",
+        "baselineBlob": "b4418caa96db3df354e3f1394ff1bfccb4f48e63"
+      },
+      {
+        "path": "src/editorial-r56.js",
+        "gitBlob": "485c1aa54f92b2a5741566d73894d2cfdca90d00",
+        "baselineBlob": "485c1aa54f92b2a5741566d73894d2cfdca90d00"
+      },
+      {
+        "path": "src/editorial-r57.js",
+        "gitBlob": "46aaf11a36ede9771b0fbe615e6c5e773e2f6934",
+        "baselineBlob": "46aaf11a36ede9771b0fbe615e6c5e773e2f6934"
+      },
+      {
+        "path": "src/editorial-r58.js",
+        "gitBlob": "7e8982b87b83eae060eb4efc88b94d16cbfbff1a",
+        "baselineBlob": "7e8982b87b83eae060eb4efc88b94d16cbfbff1a"
+      },
+      {
+        "path": "src/editorial-r59.js",
+        "gitBlob": "65ddfc090ea18b0bf290e7e002ca6a1dcb4c0b9a",
+        "baselineBlob": "65ddfc090ea18b0bf290e7e002ca6a1dcb4c0b9a"
+      },
+      {
+        "path": "src/editorial-r60.js",
+        "gitBlob": "40f56d93d252f5cd02c600d691932e417547be6f",
+        "baselineBlob": "40f56d93d252f5cd02c600d691932e417547be6f"
+      },
+      {
+        "path": "src/editorial-r61.js",
+        "gitBlob": "89b1dc458400de4db0bfd87c1b62ea2a8859258c",
+        "baselineBlob": "89b1dc458400de4db0bfd87c1b62ea2a8859258c"
+      },
+      {
+        "path": "src/editorial-r62.js",
+        "gitBlob": "8ecd9aa9b4060e72a4e810b8762666a71a1ae5b0",
+        "baselineBlob": "8ecd9aa9b4060e72a4e810b8762666a71a1ae5b0"
+      },
+      {
+        "path": "src/editorial-r63.js",
+        "gitBlob": "9a52dcf57ac17852438a3ab378518f4122caa412",
+        "baselineBlob": "9a52dcf57ac17852438a3ab378518f4122caa412"
+      },
+      {
+        "path": "src/editorial-r64.js",
+        "gitBlob": "2d3365ef854c4de80b299e3cbf64e403036bbc2b",
+        "baselineBlob": "2d3365ef854c4de80b299e3cbf64e403036bbc2b"
+      },
+      {
+        "path": "src/editorial-r65.js",
+        "gitBlob": "714a14e62be4790c6084cfb0c0c5c05b49bd37de",
+        "baselineBlob": "714a14e62be4790c6084cfb0c0c5c05b49bd37de"
+      },
+      {
+        "path": "src/editorial-r66.js",
+        "gitBlob": "8cedbfebb70e29910a0f8e0b8669302567bfe164",
+        "baselineBlob": "8cedbfebb70e29910a0f8e0b8669302567bfe164"
+      },
+      {
+        "path": "src/editorial-r67.js",
+        "gitBlob": "5fa89cca533c695311797fd21b47119e9da323fb",
+        "baselineBlob": "5fa89cca533c695311797fd21b47119e9da323fb"
+      },
+      {
+        "path": "src/editorial-r68.js",
+        "gitBlob": "87f5edb4da04a1f04823182d4b235cf700985bc4",
+        "baselineBlob": "87f5edb4da04a1f04823182d4b235cf700985bc4"
+      },
+      {
+        "path": "src/editorial-r69.js",
+        "gitBlob": "f41ce88cc565bdacac47ccd9c91b7cc46d7ea24d",
+        "baselineBlob": "f41ce88cc565bdacac47ccd9c91b7cc46d7ea24d"
+      },
+      {
+        "path": "src/editorial-r70.js",
+        "gitBlob": "293cccea8181b2ec28890d6d00ec7f019259bff1",
+        "baselineBlob": "293cccea8181b2ec28890d6d00ec7f019259bff1"
+      },
+      {
+        "path": "src/editorial-r71.js",
+        "gitBlob": "e98fdc3e5c7139c98b2e6645f9a63ff89a8970f0",
+        "baselineBlob": "e98fdc3e5c7139c98b2e6645f9a63ff89a8970f0"
+      },
+      {
+        "path": "src/editorial-r72.js",
+        "gitBlob": "87e6e72dfbfe90c806f4b4312c5f5b740da5280c",
+        "baselineBlob": "87e6e72dfbfe90c806f4b4312c5f5b740da5280c"
+      },
+      {
+        "path": "src/editorial-r73.js",
+        "gitBlob": "e58988d21db55afe0f586a5145a698b6d9d6020c",
+        "baselineBlob": "e58988d21db55afe0f586a5145a698b6d9d6020c"
+      },
+      {
+        "path": "src/editorial-r74-season.js",
+        "gitBlob": "57f80010cebcbcc6c2eaf814d04f1e6288f91514",
+        "baselineBlob": "57f80010cebcbcc6c2eaf814d04f1e6288f91514"
+      },
+      {
+        "path": "src/editorial-r74.js",
+        "gitBlob": "9aeb32df50dc2c5a3c651d3b0d1d123b5eafc3ce",
+        "baselineBlob": "9aeb32df50dc2c5a3c651d3b0d1d123b5eafc3ce"
+      },
+      {
+        "path": "src/editorial-r75-credits.js",
+        "gitBlob": "3883e7fb745f1ac675cc11daf3008225b424d8c9",
+        "baselineBlob": "3883e7fb745f1ac675cc11daf3008225b424d8c9"
+      },
+      {
+        "path": "src/editorial-r75.js",
+        "gitBlob": "814f73f5a88809ec9608dc73ee98e3e953b033e5",
+        "baselineBlob": "814f73f5a88809ec9608dc73ee98e3e953b033e5"
+      },
+      {
+        "path": "src/editorial-r76.js",
+        "gitBlob": "68066a119764e8330ebbebbe27d2da9b0f6ec04a",
+        "baselineBlob": "68066a119764e8330ebbebbe27d2da9b0f6ec04a"
+      },
+      {
+        "path": "src/editorial-r77.js",
+        "gitBlob": "0941a6594a0d93165c87a8110cb9a7ee913d8196",
+        "baselineBlob": "0941a6594a0d93165c87a8110cb9a7ee913d8196"
+      },
+      {
+        "path": "src/editorial-r78.js",
+        "gitBlob": "e910920b7cefed6aa7d5fee08924c0cee6d45397",
+        "baselineBlob": "e910920b7cefed6aa7d5fee08924c0cee6d45397"
+      },
+      {
+        "path": "src/editorial-r79.js",
+        "gitBlob": "650ee2e659678ee574f7858c01a43a8eb8c7430c",
+        "baselineBlob": "650ee2e659678ee574f7858c01a43a8eb8c7430c"
+      },
+      {
+        "path": "src/editorial-r80.js",
+        "gitBlob": "46fbe8e32beb722a4d4bf241643426d0b49e2160",
+        "baselineBlob": "46fbe8e32beb722a4d4bf241643426d0b49e2160"
+      },
+      {
+        "path": "src/editorial-r81.js",
+        "gitBlob": "5dbb0e09781532ea98b1d15c6ffd2a1e080fd3f3",
+        "baselineBlob": "5dbb0e09781532ea98b1d15c6ffd2a1e080fd3f3"
+      },
+      {
+        "path": "src/editorial-r82.js",
+        "gitBlob": "6324db5573a80be94775950430814252d519f495",
+        "baselineBlob": "6324db5573a80be94775950430814252d519f495"
+      },
+      {
+        "path": "src/editorial-r83.js",
+        "gitBlob": "47cd99596b2d83c516c39b31f4001285c99b21b9",
+        "baselineBlob": "47cd99596b2d83c516c39b31f4001285c99b21b9"
+      },
+      {
+        "path": "src/editorial-r84.js",
+        "gitBlob": "1e2fe0a99dddb141a3744e93776ce4a654a0d518",
+        "baselineBlob": "1e2fe0a99dddb141a3744e93776ce4a654a0d518"
+      },
+      {
+        "path": "src/editorial-r85.js",
+        "gitBlob": "3d1635b297555ef699bd2b510a1ad1e43c1489b9",
+        "baselineBlob": "3d1635b297555ef699bd2b510a1ad1e43c1489b9"
+      },
+      {
+        "path": "src/editorial-r86.js",
+        "gitBlob": "7b483ade24643a14133d16138c4dab7f2bdbf688",
+        "baselineBlob": "7b483ade24643a14133d16138c4dab7f2bdbf688"
+      },
+      {
+        "path": "src/editorial-r87.js",
+        "gitBlob": "105ca6fb21c0f323326901c38e7505c78c271f0a",
+        "baselineBlob": "105ca6fb21c0f323326901c38e7505c78c271f0a"
+      },
+      {
+        "path": "src/editorial-r88.js",
+        "gitBlob": "40b435b7203ddb9436d5c72625a58d7a928f4f53",
+        "baselineBlob": "40b435b7203ddb9436d5c72625a58d7a928f4f53"
+      },
+      {
+        "path": "src/editorial-r89.js",
+        "gitBlob": "05327f8aa754fdfc0fd54cb3a200f9205dadf195",
+        "baselineBlob": "05327f8aa754fdfc0fd54cb3a200f9205dadf195"
+      },
+      {
+        "path": "src/editorial-r90.js",
+        "gitBlob": "8a4e887dc22aa5410d2ecca86f5bd0cc93a839bb",
+        "baselineBlob": "8a4e887dc22aa5410d2ecca86f5bd0cc93a839bb"
+      },
+      {
+        "path": "src/editorial-r91.js",
+        "gitBlob": "7923d8444c78c34b81da67329688523dbcb33131",
+        "baselineBlob": "7923d8444c78c34b81da67329688523dbcb33131"
+      },
+      {
+        "path": "src/editorial-r92.js",
+        "gitBlob": "b8d6244fe2a9f8522c30f3ab9ba046f7af1dbc06",
+        "baselineBlob": "b8d6244fe2a9f8522c30f3ab9ba046f7af1dbc06"
+      },
+      {
+        "path": "src/editorial.js",
+        "gitBlob": "4cc4c8b63a6d7c249546b453dd27f023c29db7fa",
+        "baselineBlob": "4cc4c8b63a6d7c249546b453dd27f023c29db7fa"
+      },
+      {
+        "path": "src/episode-quality.js",
+        "gitBlob": "8b186401cc6afdb6ab1f1408516e3a0b71e5bee9",
+        "baselineBlob": "8b186401cc6afdb6ab1f1408516e3a0b71e5bee9"
+      },
+      {
+        "path": "src/metadata-ingestion.js",
+        "gitBlob": "3b12de90c681ebbc59d56fe13fdd67791810d0bc",
+        "baselineBlob": "3b12de90c681ebbc59d56fe13fdd67791810d0bc"
+      },
+      {
+        "path": "src/progress-source.js",
+        "gitBlob": "b499011b3ffac45a3450f707ab95e923435a6e35",
+        "baselineBlob": "b499011b3ffac45a3450f707ab95e923435a6e35"
+      },
+      {
+        "path": "src/watch-orders.js",
+        "gitBlob": "f1aa01f46ff75a571279393d84bec011daea1986",
+        "baselineBlob": "f1aa01f46ff75a571279393d84bec011daea1986"
+      }
+    ],
+    "scope": {
+      "localGuides": 39,
+      "externalGuides": 1,
+      "titles": 328,
+      "episodes": 910,
+      "trackedMetadataPresent": 7159,
+      "trackedMetadataTotal": 7165
+    }
+  },
+  "milestones": [
+    {
+      "id": "05-A",
+      "status": "implemented_staging_verified",
+      "evidence": "R110 design system; 41 theme palettes and common controls",
+      "open": [
+        "owner design approval",
+        "rendered theme review"
+      ]
+    },
+    {
+      "id": "05-B",
+      "status": "implemented_staging_verified",
+      "evidence": "R111–R112 41 world compositions and 1238 distinct generated title/episode artwork variants",
+      "open": [
+        "actual visual quality and rights"
+      ]
+    },
+    {
+      "id": "05-C",
+      "status": "implemented_staging_verified",
+      "evidence": "R113 156 guide/order/layout combinations; R114 cast correction verified by R116",
+      "open": [
+        "full browser and metadata acceptance",
+        "comprehensive spoilers"
+      ]
+    },
+    {
+      "id": "05-D",
+      "status": "implemented_staging_verified",
+      "evidence": "R115–R121 relationship and timeline code; R121 CI verified runtime harness",
+      "open": [
+        "actual browser focus and interaction",
+        "source/canon certification"
+      ]
+    },
+    {
+      "id": "05-E",
+      "status": "implemented_staging_verified",
+      "evidence": "R117–R118 homepage, local recent-activity discovery and six release announcements",
+      "open": [
+        "official release-source rechecks",
+        "regional availability",
+        "full device review"
+      ]
+    },
+    {
+      "id": "05-F",
+      "status": "partial",
+      "evidence": "R119–R121 36 base/492 modeled gradient checks, local fixture only, synthetic progress and focus tests",
+      "open": [
+        "full 231-check actual browser runner",
+        "200% text and 400% zoom, actual contrast, screen readers and physical devices"
+      ]
+    },
+    {
+      "id": "05-G",
+      "status": "proposal_verified_acceptance_open",
+      "evidence": "R122–R123 375 unapproved proposal records, 369 sharing SVGs, 3 logo directions, 9 derived favicon sizes, 4 representative PNGs previously reported",
+      "open": [
+        "owner decision",
+        "trademark and rights",
+        "full 381-image export and platform previews",
+        "final visual QA"
+      ]
+    }
+  ],
+  "phase05": {
+    "status": "partial",
+    "technicalCheckpoint": "reconciled",
+    "gates": [
+      {
+        "id": "UX-01",
+        "status": "partial",
+        "evidence": "41 differentiated theme compositions and original fallback; R111 and subsequent regressions",
+        "open": [
+          "owner theme/design approval",
+          "full browser/device visual and motion review"
+        ]
+      },
+      {
+        "id": "UX-02",
+        "status": "blocked",
+        "evidence": "Original decorative fallback and approved-media gate; zero commercially cleared assets",
+        "open": [
+          "Phase 04 rights evidence",
+          "authentic artwork where commercially cleared",
+          "responsive image/lazy-loading/missing-image acceptance"
+        ]
+      },
+      {
+        "id": "UX-03",
+        "status": "partial",
+        "evidence": "328 title and 910 episode pages, 156 guide order/layout combinations, branch maps and timeline controls; R121 runtime checks",
+        "open": [
+          "actual browser/device interactions",
+          "verified relationship scope and complete spoiler protection review"
+        ]
+      },
+      {
+        "id": "UX-04",
+        "status": "partial",
+        "evidence": "Local recent-activity discovery, six selected release records with freshness handling, empty states",
+        "open": [
+          "release source freshness and regional availability review",
+          "complete discovery/device verification"
+        ]
+      },
+      {
+        "id": "UX-05",
+        "status": "partial",
+        "evidence": "36 base and 492 modeled gradient contrast checks; isolated runtime tests; representative fixture only",
+        "open": [
+          "112 actual route browser cases and 112 resize cases plus seven interactions",
+          "400% zoom/reflow",
+          "rendered contrast and all states",
+          "screen reader, keyboard and physical device tests",
+          "mobile timeline priority review"
+        ]
+      },
+      {
+        "id": "UX-06",
+        "status": "partial",
+        "evidence": "Three logo candidates, favicon variants and 369 sharing SVG proposals; active brand unchanged",
+        "open": [
+          "explicit owner logo, palette, themes and sharing-style approval",
+          "commercial/trademark review",
+          "full raster batch and platform validation",
+          "final visual QA"
+        ]
+      }
+    ],
+    "ownerApproved": false,
+    "productionAuthorized": false,
+    "waivers": []
+  },
+  "carryForward": [
+    {
+      "id": "03-CAT-ORD",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE03-ACCEPTANCE-E7.json",
+        "docs/PHASE03-R95-VERIFICATION.json",
+        "docs/PHASE03-R96-RELEASE-AUDIT.json"
+      ],
+      "open": [
+        "7159/7165 tracked field slots populated; six trailer references not established",
+        "field presence is not factual certification; historical episode evidence gaps require reconciliation against later revisions",
+        "independent chronology/canon, source retrieval and regional facts",
+        "external Marvel decision and frozen catalogue scope",
+        "real-browser acceptance"
+      ]
+    },
+    {
+      "id": "04-RIGHTS",
+      "status": "blocked_partial",
+      "evidence": [
+        "docs/PHASE04-E2-RECONCILIATION-R109.json",
+        "src/phase04-acceptance.js"
+      ],
+      "open": [
+        "136 unreviewed canonical URL records; 4330 record-only field mappings; 758 restricted explicit-evidence fields (R109 historical register)",
+        "294 original records + 1238 generated title/episode records + 375 brand proposals; zero commercial clearance recorded",
+        "11 dependency notice gaps and three bounded scans; actual obligations review",
+        "provider terms, attribution, caching/redistribution, trademark and fallback ownership review",
+        "R109 records provider rechecks; not independently revalidated in R124",
+        "owner rights and scope acceptance"
+      ]
+    },
+    {
+      "id": "05-QA",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE05-F3-ACCESSIBILITY-RECONCILIATION-R121.json",
+        "docs/PHASE05-OWNER-APPROVAL-R123.md"
+      ],
+      "open": [
+        "actual 112 standard +112 resize +7 interaction browser checks; physical devices and screen readers",
+        "rendered contrast and 400% zoom/reflow",
+        "logo and design choice, full raster and social preview validation"
+      ]
+    },
+    {
+      "id": "09-CAT06",
+      "status": "partial",
+      "evidence": [
+        "docs/PHASE05-E2-RELEASE-RADAR-R118.json"
+      ],
+      "open": [
+        "comprehensive release calendar, delay history, source rechecks and regional availability"
+      ]
+    },
+    {
+      "id": "12-13-OWN",
+      "status": "open",
+      "evidence": [
+        "docs/Cineorder_V3_Master_Requirements_R4.md"
+      ],
+      "open": [
+        "full final QA, migration and rollback proof, actual free-plan and quota evidence",
+        "explicit owner acceptance and separate production approval"
+      ]
+    }
+  ],
+  "phase06": {
+    "name": "Database and administration",
+    "requirements": [
+      "TECH-01",
+      "TECH-02"
+    ],
+    "preparationItem": "05 Backend/Supabase",
+    "status": "open",
+    "readiness": "research_and_local_design_only",
+    "providerSelected": false,
+    "provisioningAuthorized": false,
+    "ownerApprovalRequired": true,
+    "freeQuotaVerified": false,
+    "allowedNext": [
+      "Compare version-controlled catalogue baseline, Cloudflare D1 and Supabase Free or other lawful $0 alternatives using current official documentation",
+      "Design canonical schema with stable IDs, field provenance, rights status, uncertain values and separate release references",
+      "Plan immutable import snapshots, migrations, admin authorization, audit logs, backup and rollback, caching and free-quota guardrails",
+      "Evaluate Phase07 interface boundary without accounts or sync implementation"
+    ],
+    "blockedUntilApproval": [
+      "Create database or project, add bindings or credentials, alter billing or enable paid features",
+      "Move canonical data or user progress into cloud storage",
+      "Enable live admin writes or production routing",
+      "Mark any earlier acceptance gate complete or waived"
+    ],
+    "constraints": [
+      "No new provider selected by this checkpoint",
+      "Do not infer free quota entitlement from successful Worker build",
+      "Existing local progress remains authoritative; preserve unknown imported IDs, preferences and migration behavior",
+      "Existing commercial rights gates remain default-deny; no unapproved ingestion",
+      "Phase07 accounts/sync remains separate and requires approval"
+    ]
+  },
+  "r124": {
+    "changes": "Documentation and regression tests only; runtime/config/catalogue unchanged",
+    "ci": "pending",
+    "productionChanges": false,
+    "newPaidServices": false,
+    "ownerApproval": false
+  }
+}

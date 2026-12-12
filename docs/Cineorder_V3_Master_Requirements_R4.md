@@ -1760,3 +1760,7 @@ page left top website name always create as a "Cineorder.Top" this is full of na
 
 ---
 End of R3. Use Sections 0–10 as the active register.
+
+
+## R4 continuation — Phase 05 technical handoff (R124, 2026-12-12)
+R123 staging build `55b752f8-172d-4996-9084-b26365204821` for `c50a39698657815299380341fd598c47def9a96a` succeeded: 298/299 passed, zero failed, one optional Python/Pillow skip; Worker version `d5077e8e-e0d3-44e5-9213-0b23acc857b5`, 273.68 KiB gzip. R124 records the final bounded Phase 05 technical checkpoint in `docs/PHASE05-G3-HANDOFF-R124.json` and `docs/PHASE05-G3-HANDOFF-R124.md`. Phase 05 remains PARTIAL, all UX-01–06 gates open; no owner acceptance or waiver. 90 selected protected Git blobs unchanged R109–R123; no catalogue or progress schema changes in R124. All earlier evidence, rights, accessibility, QA, cost and production gates retained. Phase 06 (TECH-01/02, preparation 05) remains OPEN; next proposed action is read-only architecture/free-quota comparison and local design, not resource creation. No provider chosen or provisioning authorized. Phase 07 remains separate. R124 CI pending; no production, DNS, billing or paid changes.
