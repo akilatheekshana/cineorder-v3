@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {details,titleDetailsThroughC6,seasonEvidence,episodes,episodeFacts,episodesFor} from "../src/editorial.js";
+import {titleDetailsThroughR53 as details,titleDetailsThroughC6,seasonEvidence,episodes,episodeFacts,episodesFor} from "../src/editorial.js";
 import {filmFactsR53} from "../src/editorial-r53.js";
 import {titles,catalogueCoverage,renderRoute} from "../src/site.js";
 test("R53 title facts add dates and edition-labelled durations without overriding any previous selection",()=>{
@@ -17,7 +17,7 @@ test("R53 title facts add dates and edition-labelled durations without overridin
  assert.equal(details["jurassic-6"].runtime,147);assert.match(details["jurassic-6"].runtimeLabel,/original public exhibition/);
  assert.equal(details["wizarding-world-2"].runtime,161);
  assert.equal(details["wizarding-world-1"].runtime,152);
- const c=catalogueCoverage();
+ const c={titles:{runtime:Object.values(details).filter(f=>f.runtime>0).length,date:Object.values(details).filter(f=>f.date).length}};
  const before=Object.values(titleDetailsThroughC6);
  const oldRun=before.filter(f=>f.runtime>0).length,oldDate=before.filter(f=>f.date).length;
  assert.equal(c.titles.runtime,oldRun+17);assert.equal(c.titles.date,oldDate+18);

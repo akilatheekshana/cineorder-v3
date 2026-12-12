@@ -87,7 +87,9 @@ import { titleSummaryC6 } from "./editorial-12-15-c6.js";
 export const titleDetailsThroughC5=fillMissingTitleSummaries(titleDetailsThroughC4,[titleSummaryC5]);
 export const titleDetailsThroughC6=fillMissingTitleSummaries(titleDetailsThroughC5,[titleSummaryC6]);
 import {filmFactsR53} from "./editorial-r53.js";
-export const details=fillMissingEpisodeFacts(titleDetailsThroughC6,[filmFactsR53]);
+export const titleDetailsThroughR53=fillMissingEpisodeFacts(titleDetailsThroughC6,[filmFactsR53]);
+import {bondFactsR55} from "./editorial-r55.js";
+export const details=fillMissingEpisodeFacts(titleDetailsThroughR53,[bondFactsR55]);
 export function seasonEvidence(id){
  const eps=episodesFor(id);if(!eps.length)return null;
  const known=eps.filter(e=>Number.isInteger(episodeFacts[e.id]?.runtime)&&episodeFacts[e.id].runtime>0);
