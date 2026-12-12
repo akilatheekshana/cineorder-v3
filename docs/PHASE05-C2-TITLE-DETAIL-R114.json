@@ -1,0 +1,36 @@
+{
+  "checkpoint": "05-C.2 / R114",
+  "baseline": "2ff9252a737208adf68a2f15d2a7330ed865bf4a",
+  "master": "R4 UX-03/05 and CAT-04 (presentation only)",
+  "verifiedR113": {
+    "build": "1440d3a2-5d92-401d-87bf-5ba3d5781372",
+    "version": "116aeb58-46aa-4b23-a666-64e1e501bd7c",
+    "tests": 271,
+    "passed": 270,
+    "failed": 0,
+    "skipped": 1,
+    "guideCases": 156,
+    "gzipKiB": 260.22
+  },
+  "implementation": {
+    "scope": "328 title and 910 episode routes; 83 existing seasons with episode lists",
+    "changes": [
+      "Native collapsed story overview disclosure, explicit possible spoiler warning",
+      "Selected cast list presentation with previous provenance labels retained",
+      "On-page information, episode, related navigation and source anchors",
+      "Adjacent title navigation in inherited release sequence; no inferred sequel or canon claim",
+      "Previous and next episode in same parent list; explicit DVD ordering exception retained; episode index and boundary states",
+      "Responsive layouts and forced-colors fallback"
+    ],
+    "tests": "Three regression tests covering every title and episode route, metadata and tracking preservation, disclosure structure and adjacency boundaries."
+  },
+  "decisions": [
+    "Spoiler protection defaults closed per page, no new browser preference; text remains in HTML and can be seen via page source, search or assistive technology behavior depending on browser; not a complete spoiler filter. Names, cast, links and other metadata may spoil.",
+    "Nearby titles are guide neighbours only. No new metadata, posters, cast photos or external imports."
+  ],
+  "limitations": [
+    "R114 CI pending; actual browser keyboard and screen reader behavior, visual QA and complete accessibility review outstanding.",
+    "No Phase03 factual corrections or Phase04 commercial clearance claimed; all earlier requirements remain open. No production, DNS, billing, paid service, catalogue IDs or storage changes."
+  ],
+  "next": "05-D.1 interactive universe relationship map and timeline; verify R114 and preserve distinction between sourced relationships, editorial viewing order and unknown canon."
+}
