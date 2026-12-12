@@ -1,10 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {episodes,episodeFacts,episodeFactsThroughR64} from "../src/editorial.js";
+import {episodes,episodeFactsThroughR65 as episodeFacts,episodeFactsThroughR64} from "../src/editorial.js";
 import {episodeFactsR65} from "../src/editorial-r65.js";
 import {collectSources} from "../scripts/episode-source-check.js";
-import {phase03Audit} from "../scripts/phase03-audit-r58.js";
 import {renderRoute} from "../src/site.js";
 test("R65 adds all remaining summaries and two durations, retaining facts and exact source mappings",()=>{
  const report=JSON.parse(readFileSync(new URL("../docs/PHASE03-EPISODE-RECHECK-R65.json",import.meta.url),"utf8"));
@@ -17,8 +16,6 @@ test("R65 adds all remaining summaries and two durations, retaining facts and ex
  for(const [k,v] of Object.entries(added))if(k!=="sources"){assert.equal(old[k],undefined);assert.equal(now[k],v);}
  assert.ok(old.sources.every(u=>now.sources.includes(u)));assert.ok(added.sources.every(u=>now.sources.includes(u)));
  const page=renderRoute("/episode/"+e.id);assert.equal(page.status,200);assert.match(page.html,/Story overview/);assert.ok(page.html.includes('data-episode-watch="'+e.id+'"'));assert.doesNotMatch(page.html,/<h2>Pending metadata<\/h2>/);}
- const a=phase03Audit();assert.deepEqual(a.counts.episodes,{total:910,summary:910,runtime:895,date:899,source:910});
- assert.equal(a.episodeGaps.length,26);assert.deepEqual(a.episodeGaps.map(x=>x.episodeId+":"+x.field).sort(),report.remainingFields.map(x=>x.episodeId+":"+x.field).sort());
- assert.ok(a.episodeGaps.every(x=>x.parentId==="planet-classic-6"||x.parentId==="planet-classic-7"));
- console.log("R65 coverage",JSON.stringify(a.counts));
+ const gaps=episodes.flatMap(e=>["summary","runtime","date"].filter(k=>!episodeFacts[e.id]?.[k]).map(k=>e.id+":"+k));assert.equal(gaps.length,26);assert.deepEqual(gaps.sort(),report.remainingFields.map(x=>x.episodeId+":"+x.field).sort());
+ assert.equal(episodes.filter(e=>episodeFacts[e.id]?.runtime).length,895);assert.equal(episodes.filter(e=>episodeFacts[e.id]?.summary).length,910);assert.equal(episodes.filter(e=>episodeFacts[e.id]?.date).length,899);
 });

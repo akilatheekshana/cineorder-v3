@@ -35,7 +35,7 @@ test("R53 all 83 season evidence panels reconcile exactly to episode runtimes wi
   allMinutes+=a.minutes;allKnown+=a.known;
   const page=renderRoute("/title/"+id);assert.equal(page.status,200);assert.match(page.html,/Season runtime evidence/);
  }
- assert.equal(allKnown,895);assert.equal(allMinutes,episodes.reduce((n,e)=>n+(episodeFacts[e.id]?.runtime||0),0));
+ assert.equal(allKnown,910);assert.equal(allMinutes,episodes.reduce((n,e)=>n+(episodeFacts[e.id]?.runtime||0),0));
  assert.equal(seasonEvidence("avatar-1"),null);
  assert.match(renderRoute("/catalogue-coverage").html,/Non-season titles \(runtime-applicable\)/);
 });

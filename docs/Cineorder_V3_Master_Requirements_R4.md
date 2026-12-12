@@ -687,6 +687,12 @@ R64 build 830496cf-9ee2-485f-999d-4c1405ddd9a3 failed 201/203 tests; R64 audit i
 
 ---
 
+## R4.66 — Historical episode reference completeness
+
+R65 verified: Cloudflare build 444537d3-1e0e-4598-bf39-d23a5a451229, 204/204 tests, zero failures/skips, 169.44 KiB upload gzip, startup 65 ms, staging version edb08fcf-0597-410d-8a22-e0b50d25004c. R66 adds 15 source-specific durations and 11 reported dates across 23 episode records. Télé Star title-matched French listings provide 47 minutes for the 13 remaining live-action episodes, distinguished from 60-minute slots and unknown cut. The Liberator uses reported January 12 1975 UK transmission, explicitly not certified first airing; disputed December 6 1974 US listing preserved in label. Animated TVmaze title-matched dates selected with each differing TV Guide date explicitly displayed in label; no claim that either is definitive. TheTVDB individual listings provide 25 minutes for Trail to the Unknown and Mission of Mercy; the latter direct open unavailable, indexed content supports reference value only. No assumed broadcast numbering. Preserve prior facts and IDs. R65 snapshot pinned; live coverage and exception checks updated. Expected 910/910 episode summary/runtime/date/source field presence, 205 tests, CI pending. Historical accuracy conflicts remain in docs/PHASE03-EPISODE-RECHECK-R66.json, as do prior source review limitations, detailed metadata, chronology, rights and browser acceptance. No production, billing, DNS or paid changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

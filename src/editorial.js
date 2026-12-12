@@ -55,7 +55,9 @@ export const episodeFactsThroughE5=fillMissingEpisodeFacts(episodeFactsThroughE4
 import {episodeFactsR64} from "./editorial-r64.js";
 export const episodeFactsThroughR64=fillMissingEpisodeFacts(episodeFactsThroughE5,[episodeFactsR64]);
 import {episodeFactsR65} from './editorial-r65.js';
-export const episodeFacts=fillMissingEpisodeFacts(episodeFactsThroughR64,[episodeFactsR65]);
+export const episodeFactsThroughR65=fillMissingEpisodeFacts(episodeFactsThroughR64,[episodeFactsR65]);
+import {episodeFactsR66} from './editorial-r66.js';
+export const episodeFacts=fillMissingEpisodeFacts(episodeFactsThroughR65,[episodeFactsR66]);
 export const episodesFor=id=>episodes.filter(e=>e.parentId===id).sort((a,b)=>a.number-b.number);
 export const episodeById=id=>episodes.find(e=>e.id===id);
 const baseDetails={

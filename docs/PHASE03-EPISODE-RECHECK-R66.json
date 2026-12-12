@@ -1,0 +1,389 @@
+{
+  "checkpoint": "R66",
+  "baselineCommit": "1947a1976055b49b9c2ae1c7e01409604c3dbe11",
+  "reviewDate": "2026-12-12",
+  "resolved": [
+    {
+      "episodeId": "planet-classic-6-ep10",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep11",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep12",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep13",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/",
+        "https://www.clivebanks.co.uk/POTA%20Timeline.htm",
+        "https://garnsguides.com/shows/planet-of-the-apes.html",
+        "https://www.epguides.com/PlanetoftheApes/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep14",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep2",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep3",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep4",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep5",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep6",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep7",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep8",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep9",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 47,
+      "label": "Runtime (Télé Star French title-matched programme listing; cut not established; TV Guide lists 60-minute slots)",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-6-ep13",
+      "parentId": "planet-classic-6",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": "1975-01-12",
+      "label": "Reported UK transmission (Clive Banks and Garn's Guides); US December 6, 1974 listing disputed, not certified first worldwide airing",
+      "sources": [
+        "https://www.telestar.fr/programme-tv/fiche-serie/107448394/la-planete-des-singes/S01",
+        "https://www.tvguide.com/tvshows/planet-of-the-apes/episodes-season-1/1000204399/",
+        "https://www.clivebanks.co.uk/POTA%20Timeline.htm",
+        "https://garnsguides.com/shows/planet-of-the-apes.html",
+        "https://www.epguides.com/PlanetoftheApes/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-7-ep11",
+      "parentId": "planet-classic-7",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 25,
+      "label": "Runtime (TheTVDB title-specific reference; edition not established; TV Guide lists 30-minute slot)",
+      "sources": [
+        "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes/episodeguide",
+        "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/",
+        "https://www.thetvdb.com/series/return-to-the-planet-of-the-apes/episodes/11032"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-7-ep9",
+      "parentId": "planet-classic-7",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": 25,
+      "label": "Runtime (TheTVDB title-specific reference; edition not established; TV Guide lists 30-minute slot)",
+      "sources": [
+        "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes/episodeguide",
+        "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/",
+        "https://www.thetvdb.com/series/return-to-the-planet-of-the-apes/episodes/11030"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-7-ep10",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": "1975-11-08",
+      "label": "Reported airdate (TVmaze title-matched listing; disputed: TV Guide lists 1975-10-25; original transmission not certified)",
+      "sources": [
+        "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes/episodeguide",
+        "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-7-ep11",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": "1975-11-15",
+      "label": "Reported airdate (TVmaze title-matched listing; disputed: TV Guide lists 1975-11-01; original transmission not certified)",
+      "sources": [
+        "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes/episodeguide",
+        "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/",
+        "https://www.thetvdb.com/series/return-to-the-planet-of-the-apes/episodes/11032"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-7-ep12",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": "1975-11-22",
+      "label": "Reported airdate (TVmaze title-matched listing; disputed: TV Guide lists 1975-11-01; original transmission not certified)",
+      "sources": [
+        "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes/episodeguide",
+        "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-7-ep13",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": "1975-11-29",
+      "label": "Reported airdate (TVmaze title-matched listing; disputed: TV Guide lists 1975-11-08; original transmission not certified)",
+      "sources": [
+        "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes/episodeguide",
+        "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-7-ep3",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": "1975-09-20",
+      "label": "Reported airdate (TVmaze title-matched listing; disputed: TV Guide lists 1975-10-04; original transmission not certified)",
+      "sources": [
+        "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes/episodeguide",
+        "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-7-ep5",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": "1975-10-04",
+      "label": "Reported airdate (TVmaze title-matched listing; disputed: TV Guide lists 1975-09-20; original transmission not certified)",
+      "sources": [
+        "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes/episodeguide",
+        "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-7-ep6",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": "1975-10-10",
+      "label": "Reported airdate (TVmaze title-matched listing; disputed: TV Guide lists 1975-11-22; original transmission not certified)",
+      "sources": [
+        "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes/episodeguide",
+        "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-7-ep7",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": "1975-10-18",
+      "label": "Reported airdate (TVmaze title-matched listing; disputed: TV Guide lists 1975-11-29; original transmission not certified)",
+      "sources": [
+        "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes/episodeguide",
+        "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-7-ep8",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": "1975-10-25",
+      "label": "Reported airdate (TVmaze title-matched listing; disputed: TV Guide lists 1975-10-10; original transmission not certified)",
+      "sources": [
+        "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes/episodeguide",
+        "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/"
+      ]
+    },
+    {
+      "episodeId": "planet-classic-7-ep9",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "selected_qualified_reference",
+      "value": "1975-11-01",
+      "label": "Reported airdate (TVmaze title-matched listing; disputed: TV Guide lists 1975-10-18; original transmission not certified)",
+      "sources": [
+        "https://www.tvmaze.com/shows/6688/return-to-the-planet-of-the-apes/episodeguide",
+        "https://www.tvguide.com/tvshows/return-to-the-planet-of-the-apes/episodes-season-1/1030033252/",
+        "https://www.thetvdb.com/series/return-to-the-planet-of-the-apes/episodes/11030"
+      ]
+    }
+  ],
+  "remainingFields": [],
+  "limitations": [
+    "All fields populated with source-specific selections; unresolved historical discrepancies remain. Not certification of original broadcasts or cuts.",
+    "Télé Star individual listings all specify 47 minutes, not a measurement; US TV Guide lists 60 minutes.",
+    "Animated TVmaze and TV Guide disagree on all ten selected dates; both alternatives retained in labels. TheTVDB individual runtimes indexed; Mission of Mercy direct open unavailable.",
+    "The Liberator UK transmission date supported by indexed specialist guides; disputed US broadcast remains open.",
+    "No source rights clearance or playback verification. Earlier source recovery limitations persist."
+  ]
+}
