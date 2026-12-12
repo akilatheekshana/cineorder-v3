@@ -723,6 +723,12 @@ R70 verified: Cloudflare build ee42faa5-18aa-4e5b-b5a1-6726b7ecd900, 209/209 tes
 
 ---
 
+## R4.72 — Complete reference-link field coverage and explicit outstanding detail status
+
+R71 verified: build 761ca1e0-9a86-40fb-9e6b-0978a0e2c985, 210/210 tests, zero failures/skips, version e5c09201-b3b3-42b8-a403-568c32b4e6bd, 178.77 KiB upload gzip, startup 107 ms. Measured field presence 5762/7165 = 80.42%; no official weighted phase percent defined. R72 adds 72 remaining season reference URLs, matched from indexed individual series references; series IDs reused with distinct season selectors, no claim of unique season IDs or direct destination verification. Penguin duplicate indexed title resolved by selecting tt15435876 episode guide, duplicate noted. Historical Apes DVD sequence differs from IMDb ordering. Adds 12 source-qualified original-audio fields from directly retrieved six Apple TV series pages (series-level, not per-episode verification), and two official publisher-attributed YouTube trailer links from verified Warner Bros. and Star Wars indexed video metadata. No playback, embedding, rehosting or availability certification. All title pages expose missing tracked detail fields explicitly; existing selections, IDs and progress remain unchanged. Expected 328/328 IMDb reference URLs, 13/328 language, 8/328 trailer, 211 tests. Expected measured slots 5848/7165 = 81.62%; field slots counted equally, not all are applicable. Full Phase 03 acceptance NOT completed; user requested 100% but unresolved scope, detailed metadata, chronology certification, source retrieval, live browser testing and commercial rights cannot honestly be waived. Preserve current requirements and no production, billing, DNS or paid changes. CI pending.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
