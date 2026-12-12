@@ -1,0 +1,200 @@
+{
+  "checkpoint": "R82",
+  "baseline": "4601e8d6a706b76bd2b3cfc126ebecf9983ec8fd",
+  "verifiedR81": {
+    "build": "c188652b-448d-47d6-96ef-c920119ce0a2",
+    "version": "873c365b-a8c9-4e11-87b3-ec5203d3125d",
+    "tests": 220,
+    "passed": 220,
+    "populated": 6863,
+    "total": 7165
+  },
+  "additions": [
+    {
+      "id": "avatar-1",
+      "source": "https://www.20thcenturystudios.com/movies/avatar",
+      "video": "https://www.youtube.com/watch?v=5PSNL1qE6VY",
+      "http": 200
+    },
+    {
+      "id": "planet-of-the-apes-2",
+      "source": "https://www.20thcenturystudios.com/movies/dawn-of-the-planet-of-the-apes",
+      "video": "https://www.youtube.com/watch?v=3sHMCRaS3ao",
+      "http": 200
+    },
+    {
+      "id": "planet-of-the-apes-3",
+      "source": "https://www.20thcenturystudios.com/movies/war-for-the-planet-of-the-apes",
+      "video": "https://www.youtube.com/watch?v=uq-aNhH_A2E",
+      "http": 200
+    },
+    {
+      "id": "planet-of-the-apes-4",
+      "source": "https://www.20thcenturystudios.com/movies/kingdom-of-the-planet-of-the-apes",
+      "video": "https://www.youtube.com/watch?v=XtFI7SNtVpY",
+      "http": 200
+    },
+    {
+      "id": "alien-1",
+      "source": "https://www.20thcenturystudios.com/movies/alien",
+      "video": "https://www.youtube.com/watch?v=OjfRhwn-4fw",
+      "http": 200
+    },
+    {
+      "id": "alien-5",
+      "source": "https://www.20thcenturystudios.com/movies/prometheus",
+      "video": "https://www.youtube.com/watch?v=pyz9ktII0dM",
+      "http": 200
+    },
+    {
+      "id": "alien-6",
+      "source": "https://www.20thcenturystudios.com/movies/alien-covenant",
+      "video": "https://www.youtube.com/watch?v=svnAD0TApb8",
+      "http": 200
+    },
+    {
+      "id": "predator-1",
+      "source": "https://www.20thcenturystudios.com/movies/predator",
+      "video": "https://www.youtube.com/watch?v=Vo3FmkleTEQ",
+      "http": 200
+    },
+    {
+      "id": "predator-2",
+      "source": "https://www.20thcenturystudios.com/movies/predator-2",
+      "video": "https://www.youtube.com/watch?v=kZdXKTBy00M",
+      "http": 200
+    },
+    {
+      "id": "predator-3",
+      "source": "https://www.20thcenturystudios.com/movies/predators",
+      "video": "https://www.youtube.com/watch?v=uzqYqoVoU74",
+      "http": 200
+    },
+    {
+      "id": "predator-4",
+      "source": "https://www.20thcenturystudios.com/movies/the-predator",
+      "video": "https://www.youtube.com/watch?v=WaG1KZqrLvM",
+      "http": 200
+    },
+    {
+      "id": "predator-5",
+      "source": "https://www.20thcenturystudios.com/movies/prey",
+      "video": "https://www.youtube.com/watch?v=wZ7LytagKlc",
+      "http": 200
+    },
+    {
+      "id": "x-men-13",
+      "source": "https://www.20thcenturystudios.com/movies/the-new-mutants",
+      "video": "https://www.youtube.com/watch?v=W_vJhUAOFpI",
+      "http": 200
+    },
+    {
+      "id": "x-men-2",
+      "source": "https://www.20thcenturystudios.com/movies/x2",
+      "video": "https://www.youtube.com/watch?v=KNIdceH7XOw",
+      "http": 200
+    },
+    {
+      "id": "x-men-3",
+      "source": "https://www.20thcenturystudios.com/movies/x-men-the-last-stand",
+      "video": "https://www.youtube.com/watch?v=YlCEtoMusjY",
+      "http": 200
+    },
+    {
+      "id": "x-men-4",
+      "source": "https://www.20thcenturystudios.com/movies/x-men-origins-wolverine",
+      "video": "https://www.youtube.com/watch?v=kd6zYnHwQWA",
+      "http": 200
+    },
+    {
+      "id": "x-men-5",
+      "source": "https://www.20thcenturystudios.com/movies/x-men-first-class",
+      "video": "https://www.youtube.com/watch?v=UrbHykKUfTM",
+      "http": 200
+    },
+    {
+      "id": "x-men-8",
+      "source": "https://www.20thcenturystudios.com/movies/deadpool",
+      "video": "https://www.youtube.com/watch?v=9vN6DHB6bJc",
+      "http": 200
+    },
+    {
+      "id": "x-men-10",
+      "source": "https://www.20thcenturystudios.com/movies/logan",
+      "video": "https://www.youtube.com/watch?v=Div0iP65aZo",
+      "http": 200
+    },
+    {
+      "id": "x-men-11",
+      "source": "https://www.20thcenturystudios.com/movies/deadpool-2",
+      "video": "https://www.youtube.com/watch?v=D86RtevtfrA",
+      "http": 200
+    },
+    {
+      "id": "x-men-12",
+      "source": "https://www.20thcenturystudios.com/movies/dark-phoenix",
+      "video": "https://www.youtube.com/watch?v=1-q8C_c-nlM",
+      "http": 200
+    },
+    {
+      "id": "alien-3",
+      "source": "https://www.20thcenturystudios.com/movies/alien-3",
+      "video": "https://www.youtube.com/watch?v=TtOBa2SMSPs",
+      "http": 200
+    },
+    {
+      "id": "alien-4",
+      "source": "https://www.20thcenturystudios.com/movies/alien-resurrection",
+      "video": "https://www.youtube.com/watch?v=vu1tVYGsJ1Q",
+      "http": 200
+    },
+    {
+      "id": "predator-6",
+      "source": "https://www.20thcenturystudios.com/movies/predator-killer-of-killers",
+      "video": "https://www.youtube.com/watch?v=fbddYji1F8s",
+      "http": 200
+    },
+    {
+      "id": "planet-classic-2",
+      "source": "https://www.20thcenturystudios.com/movies/beneath-the-planet-of-the-apes",
+      "video": "https://www.youtube.com/watch?v=8dJvL1vlMXA",
+      "http": 200
+    },
+    {
+      "id": "planet-classic-3",
+      "source": "https://www.20thcenturystudios.com/movies/escape-from-the-planet-of-the-apes",
+      "video": "https://www.youtube.com/watch?v=pTPxcQlf_uI",
+      "http": 200
+    },
+    {
+      "id": "planet-classic-4",
+      "source": "https://www.20thcenturystudios.com/movies/conquest-of-the-planet-of-the-apes",
+      "video": "https://www.youtube.com/watch?v=lKoE0v-YMA8",
+      "http": 200
+    },
+    {
+      "id": "planet-classic-5",
+      "source": "https://www.20thcenturystudios.com/movies/battle-for-the-planet-of-the-apes",
+      "video": "https://www.youtube.com/watch?v=HBksGv_agGU",
+      "http": 200
+    },
+    {
+      "id": "star-wars-cw-film",
+      "source": "https://www.rottentomatoes.com/m/clone_wars/cast-and-crew",
+      "video": null,
+      "http": 200
+    }
+  ],
+  "expected": {
+    "populated": 6892,
+    "total": 7165,
+    "remaining": 273,
+    "cast": 328,
+    "trailerUrl": 124
+  },
+  "limitations": [
+    "R82 CI and deployment pending at commit time.",
+    "Official studio links directly retrieved and title matched; trailer playback, source licensing and manual device acceptance not certified.",
+    "No media copied, no production, scope or paid service changes."
+  ]
+}
