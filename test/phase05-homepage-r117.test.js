@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import vm from "node:vm";
+import catalogue from "../src/catalogue.js";
+import {featuredGuideIds,featuredGuides} from "../src/homepage-design.js";
+import {local,titles,renderRoute} from "../src/site.js";
+import {episodes} from "../src/editorial.js";
+import {phase03Audit} from "../scripts/phase03-audit-r58.js";
+import client from "../src/foundation-client.js";
+import source from "../src/progress-source.js";
+import css from "../src/foundation-css.js";
+import worker from "../src/worker.js";
+test("R117 cinematic homepage renders a diverse editorial selection, real catalogue counts and accessible navigation",async()=>{
+ const h=renderRoute("/").html;
+ assert.equal(renderRoute("/index.html").html,h);
+ assert.match(h,/class="hero home-hero home-cinema"/);assert.match(h,/id="home-heading"/);
+ assert.match(h,/39<\/strong> local universes/);assert.match(h,/328<\/strong> titles/);assert.match(h,/910<\/strong> episode records/);
+ const section=h.slice(h.indexOf('class="home-featured"'),h.indexOf('class="home-tools"'));
+ assert.deepEqual(featuredGuides(catalogue).map(g=>g.id),[...featuredGuideIds]);
+ assert.equal(new Set(featuredGuideIds).size,6);
+ for(const id of featuredGuideIds)assert.ok(section.includes('/guides/'+id+'.html'));
+ assert.match(section,/not a popularity or availability ranking/);
+ for(const href of ["/universes","/watch-orders","/watchlist","/data-vault","/search"])assert.ok(h.includes('"'+href+'"'));
+ assert.match(h,/id="home-progress-status" role="status"/);assert.match(h,/Waiting for browser progress/);assert.match(h,/<noscript>/);
+ assert.doesNotMatch(h,/<(?:img|iframe|video)\b/);
+ assert.match(css,/\.home-personal-grid/);assert.match(css,/min-height:44px/);assert.match(css,/forced-colors:active/);
+ const response=await worker.fetch(new Request("https://staging.invalid/"));assert.equal(response.headers.get("X-Robots-Tag"),"noindex, nofollow");
+ assert.equal(local.length,39);assert.equal(titles.length,328);assert.equal(episodes.length,910);assert.equal(phase03Audit().counts.trackedMetadata.populated,7159);
+});
+test("R117 homepage personalization counts actual local completion, handles empty and invalid storage without writes",()=>{
+ class El{constructor(dataset={}){this.dataset=dataset;this.children=[];this.textContent="";}addEventListener(){}replaceChildren(){this.children=[];this.textContent="";}append(...x){this.children.push(...x);}}
+ const P=vm.runInNewContext(source),rows=[{id:"avatar-1",guide:"avatar",label:"Avatar",universe:"Avatar",episodes:[]},{id:"avatar-2",guide:"avatar",label:"The Way of Water",universe:"Avatar",episodes:[]}];
+ const nodes={"#home-discovery":new El({catalogue:JSON.stringify(rows)}),"#home-progress-status":new El(),"#home-continue":new El(),"#home-suggestions":new El(),"#global-storage-note":new El()};
+ let raw=JSON.stringify(P.empty()),writes=0;const listeners={},document={querySelector:s=>nodes[s]||null,querySelectorAll:()=>[],createElement:()=>new El(),documentElement:{dataset:{}}};
+ vm.runInNewContext(client,{document,localStorage:{getItem:k=>k===P.key?raw:null,setItem(){writes++},removeItem(){writes++}},navigator:{},window:{addEventListener:(k,f)=>listeners[k]=f},URL,matchMedia:()=>({matches:false})});
+ assert.match(nodes["#home-progress-status"].textContent,/0 of 2/);assert.match(nodes["#home-continue"].children[0].textContent,/Mark a title/);assert.match(nodes["#home-suggestions"].children[0].textContent,/Save a guide/);
+ raw=JSON.stringify({watched:["avatar-1"],saved:["avatar"],orders:{}});listeners.storage({key:P.key});
+ assert.match(nodes["#home-progress-status"].textContent,/1 of 2.*1 saved/);assert.equal(nodes["#home-suggestions"].children[0].children[0].href,"/title/avatar-2");assert.match(nodes["#home-suggestions"].children[0].children[1].textContent,/Saved guide/);
+ raw=JSON.stringify({watched:["avatar-1","avatar-2"],saved:["avatar"],orders:{}});listeners.storage({key:P.key});assert.match(nodes["#home-suggestions"].children[0].textContent,/No untracked titles/);
+ raw="{bad";listeners.storage({key:P.key});assert.match(nodes["#home-progress-status"].textContent,/unavailable/);assert.equal(writes,0);
+});

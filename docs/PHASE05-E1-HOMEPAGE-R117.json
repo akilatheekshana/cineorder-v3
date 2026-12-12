@@ -1,0 +1,31 @@
+{
+  "checkpoint": "05-E.1 / R117",
+  "baseline": "b02c5747f94bce624bc40064c49fb0ab6c5dc6d8",
+  "master": "R4 UX-04 and UX-05; all unresolved Phase03/04 requirements retained",
+  "verifiedR116": {
+    "build": "e5cf7d04-5d9d-4eb3-9a1a-7696c9766b9d",
+    "version": "87fc1286-7e26-42a8-869f-6c15ba8d6425",
+    "tests": 280,
+    "passed": 279,
+    "failed": 0,
+    "skipped": 1,
+    "gzipKiB": 263.87,
+    "castFailuresResolved": true
+  },
+  "implementation": [
+    "Cinematic homepage hero with three existing original decorative world illustrations, accurate catalogue counters and entry points.",
+    "Six explicitly editorial featured guides spanning genres; not a popularity or availability ranking.",
+    "Continue watching and suggestions in separate responsive shelves with device-local completion summary, explained suggestions, empty and invalid-storage states.",
+    "Resume links avoid episode story names; follow existing listed sequence including DVD exception; no playback-position claim.",
+    "Mobile navigation CSS, no added storage key, no external media or paid dependencies."
+  ],
+  "decisions": [
+    "Featured guide choice is editorial, not owner-approved final selection.",
+    "No new upcoming release claims; R4 UX-04 upcoming-release feature remains open for source/date review in 05-E.2."
+  ],
+  "limitations": [
+    "R117 CI pending; no live screenshot or actual browser/device accessibility test in this turn.",
+    "All factual, chronology, source and asset rights blockers retained. No production, DNS, billing, catalogue IDs or progress schema changes."
+  ],
+  "next": "05-E.2 verify R117, implement source-labelled featured upcoming release/radar and refine discovery with no unverified date or availability assertions."
+}
