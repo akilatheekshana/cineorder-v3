@@ -1,0 +1,234 @@
+{
+  "checkpoint": "R80",
+  "baseline": "2b1e31954087a14495d70f06153b0f89d0e92dcb",
+  "previousVerified": {
+    "build": "2c3b432e-7df5-493d-b346-8f694a373564",
+    "version": "59ad52dd-a0cb-4ec0-8de8-c61d98d6d6d9",
+    "tests": 218,
+    "passed": 218,
+    "populated": 6786,
+    "total": 7165
+  },
+  "additions": [
+    {
+      "id": "james-bond-1",
+      "source": "https://www.007.com/the-films/dr-no/",
+      "video": "https://www.youtube.com/watch?v=H8u0962-baU",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-2",
+      "source": "https://www.007.com/the-films/from-russia-with-love/",
+      "video": "https://www.youtube.com/watch?v=XbYsb9sThaY",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-3",
+      "source": "https://www.007.com/the-films/goldfinger/",
+      "video": "https://www.youtube.com/watch?v=aXBjz4-oEqk",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-4",
+      "source": "https://www.007.com/the-films/thunderball/",
+      "video": "https://www.youtube.com/watch?v=Y7XtbjNdWWI",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-5",
+      "source": "https://www.007.com/the-films/you-only-live-twice/",
+      "video": "https://www.youtube.com/watch?v=iDWRdRMnUFc",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-6",
+      "source": "https://www.007.com/the-films/on-her-majestys-secret-service/",
+      "video": "https://www.youtube.com/watch?v=rbeOmrpmIp0",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-7",
+      "source": "https://www.007.com/the-films/diamonds-are-forever/",
+      "video": "https://www.youtube.com/watch?v=M5xtULTukaQ",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-8",
+      "source": "https://www.007.com/the-films/live-and-let-die/",
+      "video": "https://www.youtube.com/watch?v=uLgmsh15mew",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-9",
+      "source": "https://www.007.com/the-films/the-man-with-the-golden-gun/",
+      "video": "https://www.youtube.com/watch?v=tiR2MwsPgQE",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-10",
+      "source": "https://www.007.com/the-films/the-spy-who-loved-me/",
+      "video": "https://www.youtube.com/watch?v=Ve7v5kL3MeE",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-11",
+      "source": "https://www.007.com/the-films/moonraker/",
+      "video": "https://www.youtube.com/watch?v=iVgRdvGUy3o",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-12",
+      "source": "https://www.007.com/the-films/for-your-eyes-only/",
+      "video": "https://www.youtube.com/watch?v=DO2ntHC9jJM",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-13",
+      "source": "https://www.007.com/the-films/octopussy/",
+      "video": "https://www.youtube.com/watch?v=cwH3E4fNTzw",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-14",
+      "source": "https://www.007.com/the-films/a-view-to-a-kill/",
+      "video": "https://www.youtube.com/watch?v=ZyvHssV3A68",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-15",
+      "source": "https://www.007.com/the-films/the-living-daylights/",
+      "video": "https://www.youtube.com/watch?v=kYnFd-0ewUg",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-16",
+      "source": "https://www.007.com/the-films/licence-to-kill/",
+      "video": "https://www.youtube.com/watch?v=GlyacuZs5kM",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-17",
+      "source": "https://www.007.com/the-films/goldeneye/",
+      "video": "https://www.youtube.com/watch?v=tF8t5iheM5M",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-18",
+      "source": "https://www.007.com/the-films/tomorrow-never-dies/",
+      "video": "https://www.youtube.com/watch?v=ETAYpg0MFPw",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-19",
+      "source": "https://www.007.com/the-films/the-world-is-not-enough/",
+      "video": "https://www.youtube.com/watch?v=a3y2jD57KRo",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-20",
+      "source": "https://www.007.com/the-films/die-another-day/",
+      "video": "https://www.youtube.com/watch?v=W43YPzQIHT0",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-21",
+      "source": "https://www.007.com/the-films/casino-royale/",
+      "video": "https://www.youtube.com/watch?v=l_c4uGxMdws",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-22",
+      "source": "https://www.007.com/the-films/quantum-of-solace/",
+      "video": "https://www.youtube.com/watch?v=RmFipSJxJD4",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-23",
+      "source": "https://www.007.com/the-films/skyfall/",
+      "video": "https://www.youtube.com/watch?v=HWWe4wm7JcE",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "james-bond-24",
+      "source": "https://www.007.com/the-films/spectre/",
+      "video": "https://www.youtube.com/watch?v=jDwXkDSuxBY",
+      "evidence": "Official James Bond title page returned HTTP 200 and explicitly embeds this video under Trailer. Playback and regional availability not checked."
+    },
+    {
+      "id": "star-wars-1",
+      "source": "https://www.starwars.com/video/episode-iv-teaser-trailer",
+      "video": "https://www.starwars.com/video/episode-iv-teaser-trailer",
+      "evidence": "Official StarWars.com teaser trailer page retrieved HTTP 200; title matched and linked from the official catalogue. Playback and regional availability not checked."
+    },
+    {
+      "id": "star-wars-2",
+      "source": "https://www.starwars.com/video/episode-v-trailer",
+      "video": "https://www.starwars.com/video/episode-v-trailer",
+      "evidence": "Official StarWars.com trailer page retrieved HTTP 200; title matched and linked from the official catalogue. Playback and regional availability not checked."
+    },
+    {
+      "id": "star-wars-3",
+      "source": "https://www.starwars.com/video/star-wars-episode-vi-return-of-the-jedi-trailer",
+      "video": "https://www.starwars.com/video/star-wars-episode-vi-return-of-the-jedi-trailer",
+      "evidence": "Official StarWars.com teaser trailer page retrieved HTTP 200; title matched and linked from the official catalogue. Playback and regional availability not checked."
+    },
+    {
+      "id": "star-wars-4",
+      "source": "https://www.starwars.com/video/episode-i-trailer",
+      "video": "https://www.starwars.com/video/episode-i-trailer",
+      "evidence": "Official StarWars.com release trailer page retrieved HTTP 200; title matched and linked from the official catalogue. Playback and regional availability not checked."
+    },
+    {
+      "id": "star-wars-cw-film",
+      "source": "https://www.starwars.com/video/the-clone-wars-theatrical-trailer",
+      "video": "https://www.starwars.com/video/the-clone-wars-theatrical-trailer",
+      "evidence": "Official StarWars.com theatrical trailer page retrieved HTTP 200; title matched and linked from the official catalogue. Playback and regional availability not checked."
+    },
+    {
+      "id": "star-wars-8",
+      "source": "https://www.starwars.com/video/rogue-one-a-star-wars-story-trailer",
+      "video": "https://www.starwars.com/video/rogue-one-a-star-wars-story-trailer",
+      "evidence": "Official StarWars.com official trailer page retrieved HTTP 200; title matched and linked from the official catalogue. Playback and regional availability not checked."
+    },
+    {
+      "id": "star-wars-10",
+      "source": "https://www.starwars.com/video/official-trailer-solo-a-star-wars-story",
+      "video": "https://www.starwars.com/video/official-trailer-solo-a-star-wars-story",
+      "evidence": "Official StarWars.com official trailer page retrieved HTTP 200; title matched and linked from the official catalogue. Playback and regional availability not checked."
+    },
+    {
+      "id": "star-wars-res2",
+      "source": "https://www.starwars.com/video/disneyxd-season-2-trailer-star-wars-resistance",
+      "video": "https://www.starwars.com/video/disneyxd-season-2-trailer-star-wars-resistance",
+      "evidence": "Official StarWars.com season 2 trailer page retrieved HTTP 200; title matched and linked from the official catalogue. Playback and regional availability not checked."
+    },
+    {
+      "id": "star-wars-tales-jedi",
+      "source": "https://www.starwars.com/video/tales-of-the-jedi-official-trailer-disney",
+      "video": "https://www.starwars.com/video/tales-of-the-jedi-official-trailer-disney",
+      "evidence": "Official StarWars.com official trailer page retrieved HTTP 200; title matched and linked from the official catalogue. Playback and regional availability not checked."
+    },
+    {
+      "id": "star-wars-tales-empire",
+      "source": "https://www.starwars.com/video/tales-of-the-empire-official-trailer",
+      "video": "https://www.starwars.com/video/tales-of-the-empire-official-trailer",
+      "evidence": "Official StarWars.com official trailer page retrieved HTTP 200; title matched and linked from the official catalogue. Playback and regional availability not checked."
+    },
+    {
+      "id": "star-wars-andor2",
+      "source": "https://www.starwars.com/video/season-2-trailer-andor",
+      "video": "https://www.starwars.com/video/season-2-trailer-andor",
+      "evidence": "Official StarWars.com season 2 trailer page retrieved HTTP 200; title matched and linked from the official catalogue. Playback and regional availability not checked."
+    }
+  ],
+  "expected": {
+    "populated": 6821,
+    "total": 7165,
+    "remaining": 344
+  },
+  "limitations": [
+    "R80 CI and deployment not verified at commit time.",
+    "Teaser trailers labelled explicitly as such by official sources; unrelated clips not included.",
+    "No video copying, commercial rights claims, paid services or production changes."
+  ]
+}
