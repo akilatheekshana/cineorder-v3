@@ -24,6 +24,8 @@ try:
                 context = b.new_context(viewport={"width":width,"height":900},color_scheme=mode,reduced_motion="reduce")
                 for i, route in enumerate(ROUTES):
                     page = context.new_page()
+                    errors = []
+                    page.on("pageerror", lambda error: errors.append(str(error)))
                     response = page.goto(origin + route, wait_until="load", timeout=20000)
                     page.keyboard.press("Tab")
                     first = page.evaluate("document.activeElement.className")
@@ -35,16 +37,64 @@ try:
                         unnamedControls: [...document.querySelectorAll('input:not([type=hidden]),select,button')].filter(x=>!x.disabled&&!x.getAttribute('aria-label')&&!x.getAttribute('aria-labelledby')&&!x.labels?.length&&!x.textContent.trim()&&!x.title).map(x=>x.id||x.outerHTML.slice(0,120))
                     })""")
                     item = dict(route=route,mode=mode,width=width,status=response.status if response else None,first=first,focus=focus,**metrics)
-                    item["pass"] = item["status"]==200 and first=="skip" and focus=="main" and metrics["overflow"]<=1 and all(x>=43.9 for x in metrics["watchTargets"]) and not metrics["unnamedControls"]
+                    item["pageErrors"] = errors.copy()
+                    item["pass"] = item["status"]==200 and first=="skip" and focus=="main" and metrics["overflow"]<=1 and all(x>=43.9 for x in metrics["watchTargets"]) and not metrics["unnamedControls"] and not errors
                     results.append(item)
                     if width in (390,1440) and (i in (0,3,5,7,11) or not item["pass"]):
                         page.screenshot(path=str(OUT / f"{mode}-{width}-{i}.png"))
+                    # Text-only enlargement, distinct from browser zoom and OS scaling.
+                    page.evaluate("document.documentElement.style.fontSize='200%'")
+                    resize = page.evaluate("""() => ({
+                        rootFont: parseFloat(getComputedStyle(document.documentElement).fontSize),
+                        overflow: Math.max(0, document.documentElement.scrollWidth-innerWidth),
+                        clipped: [...document.querySelectorAll('main h1,main h2,main h3,button,label.watch')].filter(x=>x.getClientRects().length&&x.scrollWidth>x.clientWidth+2).map(x=>x.textContent.slice(0,80))
+                    })""")
+                    item["resize200"] = resize
+                    item["resizePass"] = resize["rootFont"]>=31.9 and resize["overflow"]<=1 and not resize["clipped"]
+                    if not item["resizePass"]:
+                        page.screenshot(path=str(OUT / f"{mode}-{width}-{i}-200.png"))
                     page.close()
                 context.close()
+        # Isolated localhost context; only synthetic browser progress is modified.
+        interaction = b.new_context(viewport={"width":390,"height":900})
+        page = interaction.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        interactions = {}
+        try:
+            page.goto(origin + "/watch-orders/avatar?mode=release", wait_until="load")
+            box = page.locator("[data-watch]").first
+            box.wait_for()
+            box.focus()
+            page.keyboard.press("Space")
+            page.wait_for_function("document.querySelector('[data-watch]').checked && !document.querySelector('[data-watch]').disabled")
+            page.get_by_role("checkbox",name="Hide completed entries").check()
+            interactions["staticTimeline"] = page.locator("[data-route-item]").first.is_hidden()
+            page.goto(origin + "/watch-orders/avatar?mode=custom", wait_until="load")
+            page.locator("#route-seed-release").click()
+            move = page.get_by_role("button",name="Move Avatar down",exact=True)
+            move.wait_for()
+            move.focus()
+            page.keyboard.press("Enter")
+            page.wait_for_function("document.querySelector('#route-feedback').textContent.includes('saved')")
+            interactions["customFocus"] = page.evaluate("!!document.activeElement.dataset.routeFocus || document.activeElement.id==='route-feedback'")
+            theme = page.get_by_role("button",name="Theme:",exact=False)
+            theme.click()
+            interactions["themeName"] = "Switch to" in theme.get_attribute("aria-label")
+            page.goto(origin + "/title/avatar-1", wait_until="load")
+            spoiler = page.locator(".spoiler-panel summary")
+            spoiler.focus()
+            page.keyboard.press("Enter")
+            interactions["spoilerKeyboard"] = page.locator(".spoiler-panel").get_attribute("open") is not None
+            interactions["noPageErrors"] = not errors
+        except Exception as exc:
+            interactions["error"] = str(exc)
+        interaction.close()
+        (OUT / "interactions.json").write_text(json.dumps(interactions,indent=2),encoding="utf-8")
         b.close()
 finally:
     proc.terminate()
     proc.wait(timeout=10)
     (OUT / "results.json").write_text(json.dumps(results,indent=2),encoding="utf-8")
 print(json.dumps({"cases":len(results),"passed":sum(r["pass"] for r in results),"failed":sum(not r["pass"] for r in results)},indent=2))
-sys.exit(0 if len(results)==len(ROUTES)*8 and all(r["pass"] for r in results) else 1)
+sys.exit(0 if len(results)==len(ROUTES)*8 and all(r["pass"] and r["resizePass"] for r in results) and len(interactions)==5 and all(v is True for v in interactions.values()) else 1)

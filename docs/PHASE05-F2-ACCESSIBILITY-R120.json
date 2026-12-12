@@ -1,0 +1,37 @@
+{
+  "checkpoint": "05-F.2 / R120",
+  "baseline": "f79a649d40598376b4034be1d832ea239013b3b3",
+  "verifiedR119": {
+    "build": "ffe49e50-7088-4a7f-b7c4-016236fe7421",
+    "version": "bae68cfc-f807-4286-bf5c-8c493613c7af",
+    "tests": 287,
+    "passed": 286,
+    "failed": 0,
+    "skipped": 1,
+    "gzipKiB": 268.09
+  },
+  "browser": {
+    "attempt": "Local Chromium/Playwright available; git ls-remote failed DNS for github.com. Private repo not materialized in container, actual 112-case matrix blocked. No paid remote browser or GitHub Actions enabled.",
+    "runner": "Expanded existing optional localhost audit to record page errors, 200% root text-size reflow metrics and synthetic isolated progress/keyboard interactions. Full matrix and interaction results pending."
+  },
+  "findings": [
+    "Static timeline attempted to iterate querySelector single element rather than querySelectorAll; throws during initialization. Fixed and regression tested with DOM collection contract.",
+    "Invalid storage could retain hidden rows and stale completion labels; restore visible rows and mark unavailable.",
+    "Custom route operations rebuild focused controls; capture and restore focus using stable ID/action pairs, fall back to route feedback for removed item.",
+    "Theme control previously enabled without JS and no current-theme announcement; disable until initialization, report current mode and next action.",
+    "Fixed 16px root size overrides browser default preferences; use 100%, improve header and wrapping."
+  ],
+  "gradient": {
+    "worlds": 41,
+    "schemes": 3,
+    "pairs": 492,
+    "minText": 5.23887806530975,
+    "minControl": 3.4359210332782313,
+    "scope": "Conservative sRGB envelope with 13% combined tint bound; not rendered pixel, all states or actual assistive-tech certification."
+  },
+  "limits": [
+    "R120 CI pending; full actual browser test, keyboard operation focus tests in browser, zoom/text resize, forced colors and screen-reader/device verification remain open. Regression focus structure test is not actual browser proof.",
+    "No new storage keys/schema or catalogue changes; no production, DNS, paid services or billing. Preserve Phase03/04 and Phase09 blockers."
+  ],
+  "next": "05-F.3 verify R120, perform actual browser matrix from authorized local repository if possible, address remaining measured issues; otherwise carry open gates into 05-G."
+}
