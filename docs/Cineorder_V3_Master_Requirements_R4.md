@@ -627,6 +627,12 @@ Added deterministic field inventory script: node scripts/print-phase03-audit-r58
 
 ---
 
+## R4.58 verification — engineering checkpoint passed
+
+Cloudflare build 4f99ea4e-9ce9-4f69-b55e-674f1a8f3a7b for 483fc6eea38b684d4794b5eed57ce2a56b8e9124 passed 197/197 tests, zero failures/skips; staging version 34e115f5-bfde-4a6f-aded-7a940e29c587, 164.51 KiB gzip, 37 ms startup. The final dynamic inventory confirmed 195/328 title dates, 146/245 applicable runtimes, all 83 season first-episode dates/schedules and the 37 episode field exceptions. Independent content extraction confirmed five R58 staging routes, no reported extraction errors; not a device/interaction matrix. Updated handoff and machine-readable verification record. Bounded Phase 03 engineering checkpoint VERIFIED; full editorial acceptance OPEN: 133 title dates, 99 applicable runtimes, 37 episode fields, 27 unresolved source URLs, chronology/canon and further detailed field/link evidence. No owner waiver inferred. This documentation-only checkpoint is not a new code deployment; previous verified version remains evidence. No production, billing or DNS changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

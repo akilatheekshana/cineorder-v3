@@ -1,0 +1,67 @@
+{
+  "checkpoint": "R58",
+  "commit": "483fc6eea38b684d4794b5eed57ce2a56b8e9124",
+  "build": "4f99ea4e-9ce9-4f69-b55e-674f1a8f3a7b",
+  "version": "34e115f5-bfde-4a6f-aded-7a940e29c587",
+  "outcome": "success",
+  "tests": 197,
+  "passed": 197,
+  "failed": 0,
+  "skipped": 0,
+  "gzipKiB": 164.51,
+  "startupMs": 37,
+  "scope": {
+    "localGuides": 39,
+    "titles": 328,
+    "seasons": 83,
+    "nonSeasonEntries": 245,
+    "episodes": 910
+  },
+  "counts": {
+    "titles": {
+      "total": 328,
+      "summary": 328,
+      "runtime": 146,
+      "date": 195,
+      "source": 328
+    },
+    "episodes": {
+      "total": 910,
+      "summary": 907,
+      "runtime": 887,
+      "date": 899,
+      "source": 910
+    },
+    "runtimeApplicable": 245,
+    "runtimeApplicablePresent": 146,
+    "seasonFirstEpisodeDates": 83
+  },
+  "externalSmoke": {
+    "method": "Independent fresh TinyFish content extraction; not raw HTTP or device interaction test",
+    "date": "2026-12-12",
+    "errors": 0,
+    "checks": [
+      {
+        "path": "/health",
+        "observed": "status ok, environment staging"
+      },
+      {
+        "path": "/title/transformers-1",
+        "observed": "2007-07-03 and 144 min"
+      },
+      {
+        "path": "/title/matrix-3",
+        "observed": "2003-06-03 worldwide DVD/VHS label, runtime absent"
+      },
+      {
+        "path": "/title/james-bond-25",
+        "observed": "163 min, reference runtime label"
+      },
+      {
+        "path": "/catalogue-coverage",
+        "observed": "328 titles, 245 non-season entries, 910 episodes, 37 withheld fields across 32 episodes and nine seasons"
+      }
+    ]
+  },
+  "status": "engineering_checkpoint_verified; full_phase03_acceptance_open"
+}
