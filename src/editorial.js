@@ -203,7 +203,10 @@ import {seasonFactsR79,trailerFactsR79} from './editorial-r79.js';
 export const seasonSelectedR79=selectSeasonListingsR78(titleDetailsThroughR78,seasonFactsR79);
 export const titleDetailsThroughR79=fillMissingEpisodeFacts(titleDetailsThroughR78,[seasonSelectedR79,trailerFactsR79]);
 import {titleFactsR80} from './editorial-r80.js';
-export const details=fillMissingEpisodeFacts(titleDetailsThroughR79,[titleFactsR80]);
+export const titleDetailsThroughR80=fillMissingEpisodeFacts(titleDetailsThroughR79,[titleFactsR80]);
+import {filmFactsR81,seasonFactsR81} from './editorial-r81.js';
+export const seasonSelectedR81=selectSeasonListingsR78(titleDetailsThroughR80,seasonFactsR81);
+export const details=fillMissingEpisodeFacts(titleDetailsThroughR80,[seasonSelectedR81,filmFactsR81]);
 export function seasonEvidence(id){
  const eps=episodesFor(id);if(!eps.length)return null;
  const known=eps.filter(e=>Number.isInteger(episodeFacts[e.id]?.runtime)&&episodeFacts[e.id].runtime>0);

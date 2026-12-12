@@ -1,0 +1,186 @@
+{
+  "checkpoint": "R81",
+  "baseline": "706ad839ad2ffee6b4d69e54cdf7d5197262cdc6",
+  "verifiedR80": {
+    "build": "dd574a6d-d69c-4c74-9a36-4fc567c82b17",
+    "version": "27801271-de77-42e7-b943-0be4f2e1d9c4",
+    "tests": 219,
+    "passed": 219,
+    "populated": 6821,
+    "total": 7165
+  },
+  "filmCandidates": [
+    {
+      "id": "middle-earth-rohirrim",
+      "url": "https://www.rottentomatoes.com/m/the_lord_of_the_rings_the_war_of_the_rohirrim/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "matrix-3",
+      "url": "https://www.rottentomatoes.com/m/the_animatrix/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "shrek-3",
+      "url": "https://www.rottentomatoes.com/m/shrek_the_third/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "shrek-4",
+      "url": "https://www.rottentomatoes.com/m/shrek_forever_after/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "shrek-puss-2",
+      "url": "https://www.rottentomatoes.com/m/puss_in_boots_the_last_wish/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "how-to-train-your-dragon-animated-1",
+      "url": "https://www.rottentomatoes.com/m/how_to_train_your_dragon/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "how-to-train-your-dragon-animated-2",
+      "url": "https://www.rottentomatoes.com/m/how_to_train_your_dragon_2/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "kung-fu-panda-3",
+      "url": "https://www.rottentomatoes.com/m/kung_fu_panda_3/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "despicable-me-1",
+      "url": "https://www.rottentomatoes.com/m/despicable_me/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "despicable-me-2",
+      "url": "https://www.rottentomatoes.com/m/despicable_me_2/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "despicable-me-3",
+      "url": "https://www.rottentomatoes.com/m/despicable_me_3/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "despicable-me-minions-2",
+      "url": "https://www.rottentomatoes.com/m/minions_the_rise_of_gru/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "despicable-me-4",
+      "url": "https://www.rottentomatoes.com/m/despicable_me_4/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "despicable-me-minions-3",
+      "url": "https://www.rottentomatoes.com/m/minions_and_monsters/cast-and-crew",
+      "http": 200
+    },
+    {
+      "id": "predator-1",
+      "url": "https://www.rottentomatoes.com/m/predator/cast-and-crew",
+      "http": 200
+    }
+  ],
+  "seasonCandidates": [
+    {
+      "id": "star-wars-ahsoka1",
+      "url": "https://www.rottentomatoes.com/tv/star_wars_ahsoka/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    },
+    {
+      "id": "star-wars-acolyte",
+      "url": "https://www.rottentomatoes.com/tv/star_wars_the_acolyte/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    },
+    {
+      "id": "star-wars-skeleton",
+      "url": "https://www.rottentomatoes.com/tv/star_wars_skeleton_crew/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    },
+    {
+      "id": "star-wars-tales-jedi",
+      "url": "https://www.rottentomatoes.com/tv/star_wars_tales_of_the_jedi/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    },
+    {
+      "id": "star-wars-tales-empire",
+      "url": "https://www.rottentomatoes.com/tv/star_wars_tales_of_the_empire/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    },
+    {
+      "id": "star-wars-tales-underworld",
+      "url": "https://www.rottentomatoes.com/tv/star_wars_tales_of_the_underworld/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    },
+    {
+      "id": "star-wars-obi",
+      "url": "https://www.rottentomatoes.com/tv/obi_wan_kenobi/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    },
+    {
+      "id": "john-wick-continental",
+      "url": "https://www.rottentomatoes.com/tv/the_continental_from_the_world_of_john_wick/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    },
+    {
+      "id": "alien-8",
+      "url": "https://www.rottentomatoes.com/tv/alien_earth/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    },
+    {
+      "id": "percy-jackson-s1",
+      "url": "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    },
+    {
+      "id": "percy-jackson-s2",
+      "url": "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s02/cast-and-crew",
+      "http": 200,
+      "ordinal": 2
+    },
+    {
+      "id": "percy-jackson-s3",
+      "url": "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03/cast-and-crew",
+      "http": 200,
+      "ordinal": 3
+    },
+    {
+      "id": "dcu-5",
+      "url": "https://www.rottentomatoes.com/tv/lanterns/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    },
+    {
+      "id": "planet-classic-6",
+      "url": "https://www.rottentomatoes.com/tv/planet_of_the_apes/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    },
+    {
+      "id": "planet-classic-7",
+      "url": "https://www.rottentomatoes.com/tv/return_to_the_planet_of_the_apes/s01/cast-and-crew",
+      "http": 200,
+      "ordinal": 1
+    }
+  ],
+  "limitations": [
+    "Only selected factual credit names and content classifications from matching pages; not exhaustive and commercial permissions not certified.",
+    "Previously selected fields preserved; season candidates are admitted only when matching IMDb season ordinal.",
+    "R81 CI and exact selected field count pending at commit time. No production, paid service, DNS or scope changes."
+  ]
+}
