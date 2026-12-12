@@ -1,0 +1,28 @@
+{
+  "checkpoint": "05-D.1 / R115",
+  "baseline": "26ccc3f7a109bac6cf49e0a3ac5be04221628440",
+  "verifiedR114": {
+    "build": "cd0b86b6-9f1b-4fb7-b1d8-4571d043753e",
+    "tests": 274,
+    "passed": 272,
+    "failed": 1,
+    "skipped": 1,
+    "defect": "Cast renderer tested prefix Selected cast, excluding Selected season cast and Selected episode cast. R115 corrects matcher; original full-route test retained."
+  },
+  "implementation": {
+    "branchGuides": 12,
+    "branches": 26,
+    "relationshipGroups": 4,
+    "timelines": "39 local studio guides, existing sequence rows, visual connectors, evidence labels, jump navigation and existing custom route functionality",
+    "spoiler": "Branch member titles default collapsed; existing title disclosure retained; guide/branch names, other metadata and existing chronology notes can reveal spoilers."
+  },
+  "decisions": [
+    "CSS diagrams and native disclosure instead of JS graph engine; keyboard and no-JS support by design. Connections indicate membership or viewing order only; official Clone Wars sequence separate; source-reviewed story contexts not edge-level canon verification.",
+    "No new sources or canon relationships inferred. Existing scope and chronology references retained."
+  ],
+  "limitations": [
+    "R115 CI pending, including R114 failure recheck. Last successful staging R113 until new deployment verified. No live browser/device verification.",
+    "All Phase03/04 blockers retained; no production, DNS, billing, paid services, catalogue or progress storage changes. No complete spoiler filter or legal clearance."
+  ],
+  "next": "05-D.2 verify R115, refine timeline navigation and source-evidence distinctions, improve accessibility and mobile usability."
+}
