@@ -665,6 +665,14 @@ R62 adds 8 film dates and 11 applicable runtimes across 14 films using public we
 
 ---
 
+## R4.63 — Remaining title date/runtime evidence and R62 regression repair
+
+R62 build fe611af5-0770-4e9a-b72f-265a72633ce7 failed 200/201 tests: an older test required Clone Wars S1 source array to contain only its chronology link, despite the newly added episode-date evidence. Repair assertion to preserve original link and require added evidence. R62 data audit confirmed 324/328 dates, 236/245 applicable runtimes and exact remaining gaps. R62 historical coverage regression scoped to snapshot; R63 tests current totals and preserved facts/IDs.
+
+R63 fills the 12 remaining title records: four dates (Battle at Big Rock FX premiere, Turbo Charged Prelude US DVD, Los Bandoleros US DVD/Blu-ray, Clayface North American theatrical); nine runtimes (Clayface Singapore listing, Animatrix Region 4 PAL DVD documented by Indiana University library and corroborating Australian DVD listing; seven BBFC UK cinema entries with exact seconds in labels and integer minutes rounded nearest). For three Bond titles the cinema classification explicitly indicates cuts; other editions differ. No universal runtime claim. Original sources and prior fields preserved. Sources retrieved via public web search and opened pages where accessible; library catalogue direct open unavailable but indexed metadata and corroborating edition listing support selection. Expected 328/328 title date/schedule fields and 245/245 applicable runtimes, 202 tests, CI pending. This is presence, not full factual certification. All 37 episode gaps and 27 unresolved episode source URLs remain open, as do detailed metadata, chronology, commercial rights and real-browser checks. No production, billing, DNS or paid changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

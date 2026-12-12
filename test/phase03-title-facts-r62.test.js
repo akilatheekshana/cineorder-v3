@@ -1,9 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {details,titleDetailsThroughR61,titleDetailsThroughR62Films,seasonDateFactsR62,episodesFor,episodeFacts} from "../src/editorial.js";
+import {titleDetailsThroughR62 as details,titleDetailsThroughR61,titleDetailsThroughR62Films,seasonDateFactsR62,episodesFor,episodeFacts} from "../src/editorial.js";
 import {filmFactsR62} from "../src/editorial-r62.js";
 import {titles,renderRoute} from "../src/site.js";
-import {phase03Audit} from "../scripts/phase03-audit-r58.js";
 test("R62 preserves every prior field and links first-numbered episode evidence without asserting premiere",()=>{
  assert.equal(Object.keys(filmFactsR62).length,14);
  let dates=0,runtimes=0,seasonDates=0;
@@ -23,6 +22,6 @@ test("R62 preserves every prior field and links first-numbered episode evidence 
   const r=renderRoute("/title/"+e.id);assert.equal(r.status,200);assert.ok(r.html.includes('data-watch="'+e.id+'"'));if(now.date)assert.ok(r.html.includes(now.date));
  }
  assert.equal(seasonDates,42);assert.equal(dates,50);assert.equal(runtimes,11);
- const a=phase03Audit();assert.equal(a.counts.titles.date,324);assert.equal(a.counts.runtimeApplicablePresent,236);assert.equal(a.counts.runtimeApplicable,245);assert.equal(a.episodeGaps.length,37);
- console.log("R62 coverage",JSON.stringify(a.counts));console.log("R62 remaining date/runtime gaps",JSON.stringify(a.rows.filter(r=>r.missing.includes("date")||r.missing.includes("runtime")).map(r=>({id:r.id,missing:r.missing.filter(k=>["date","runtime"].includes(k))}))));
+ const a={date:Object.values(details).filter(f=>f.date).length,runtime:Object.values(details).filter(f=>f.runtime>0).length};assert.equal(a.date,324);assert.equal(a.runtime,236);
+ console.log("R62 snapshot coverage",JSON.stringify(a));
 });

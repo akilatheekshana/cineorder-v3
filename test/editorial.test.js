@@ -20,7 +20,8 @@ test("pilot metadata is source-labelled and missing fields remain explicit",()=>
  const h=renderRoute("/title/star-wars-4").html;assert.match(h,/1999-05-19/);assert.match(h,/136 min/);assert.match(h,/Selected fields source-checked/);assert.match(h,/data-watch="star-wars-4"/);
  assert.match(renderRoute("/title/planet-classic-7").html,/Selected fields source-checked/);
  assert.match(renderRoute("/title/planet-classic-7").html,/Unlisted facts/);
- assert.deepEqual(details["star-wars-cw1"].sources,[cloneSource]);
+ assert.ok(details["star-wars-cw1"].sources.includes(cloneSource));
+ assert.ok(details["star-wars-cw1"].sources.length>1);
  assert.match(renderRoute("/title/star-wars-cw1").html,/Unlisted facts/);
  assert.match(renderRoute("/title/star-wars-obi").html,/\/episode\/star-wars-obi-ep6/);
 });

@@ -119,7 +119,9 @@ export function firstEpisodeDateFacts(base){
  return additions;
 }
 export const seasonDateFactsR62=firstEpisodeDateFacts(titleDetailsThroughR62Films);
-export const details=fillMissingEpisodeFacts(titleDetailsThroughR62Films,[seasonDateFactsR62]);
+export const titleDetailsThroughR62=fillMissingEpisodeFacts(titleDetailsThroughR62Films,[seasonDateFactsR62]);
+import {filmFactsR63} from './editorial-r63.js';
+export const details=fillMissingEpisodeFacts(titleDetailsThroughR62,[filmFactsR63]);
 export function seasonEvidence(id){
  const eps=episodesFor(id);if(!eps.length)return null;
  const known=eps.filter(e=>Number.isInteger(episodeFacts[e.id]?.runtime)&&episodeFacts[e.id].runtime>0);
