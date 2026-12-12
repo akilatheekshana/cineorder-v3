@@ -183,7 +183,9 @@ export function selectEpisodeCredits(base,candidates){
 export const episodeCreditsSelectedR75=selectEpisodeCredits(titleDetailsThroughR74,episodeCreditFactsR75);
 export const titleDetailsThroughR75=fillMissingEpisodeFacts(titleDetailsThroughR74,[episodeCreditsSelectedR75,titleFactsR75]);
 import {titleFactsR76} from './editorial-r76.js';
-export const details=fillMissingEpisodeFacts(titleDetailsThroughR75,[titleFactsR76]);
+export const titleDetailsThroughR76=fillMissingEpisodeFacts(titleDetailsThroughR75,[titleFactsR76]);
+import {titleFactsR77} from './editorial-r77.js';
+export const details=fillMissingEpisodeFacts(titleDetailsThroughR76,[titleFactsR77]);
 export function seasonEvidence(id){
  const eps=episodesFor(id);if(!eps.length)return null;
  const known=eps.filter(e=>Number.isInteger(episodeFacts[e.id]?.runtime)&&episodeFacts[e.id].runtime>0);

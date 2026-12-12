@@ -1,0 +1,65 @@
+{
+  "checkpoint": "R77",
+  "baseline": "51d2ae95338ccea92d4e4447bc1039c5305dc7bd",
+  "R76": {
+    "build": "d30d9e4b-d592-4da3-bcac-dbae4cad19a6",
+    "version": "caccc3c0-9680-4b0a-a22e-b0d813fe60b8",
+    "tests": 215,
+    "passed": 215,
+    "failed": 0,
+    "stagingHttp": 200,
+    "verifiedPopulated": 6652
+  },
+  "additions": [
+    {
+      "id": "wizarding-world-1",
+      "title": "Philosopher's Stone",
+      "source": "https://www.youtube.com/watch?v=l91Km49W9qI",
+      "publisher": "Official Harry Potter channel"
+    },
+    {
+      "id": "wizarding-world-2",
+      "title": "Chamber of Secrets",
+      "source": "https://www.youtube.com/watch?v=nE11U5iBnH0",
+      "publisher": "Official Harry Potter channel"
+    },
+    {
+      "id": "wizarding-world-3",
+      "title": "Prisoner of Azkaban",
+      "source": "https://www.youtube.com/watch?v=cK2WNlj6kR0",
+      "publisher": "Official Harry Potter channel"
+    },
+    {
+      "id": "wizarding-world-4",
+      "title": "Goblet of Fire",
+      "source": "https://www.youtube.com/watch?v=80kuiBq95So",
+      "publisher": "Official Harry Potter channel"
+    },
+    {
+      "id": "wizarding-world-5",
+      "title": "Order of the Phoenix",
+      "source": "https://www.youtube.com/watch?v=LLAaW1EgyY8",
+      "publisher": "Official Harry Potter channel"
+    },
+    {
+      "id": "wizarding-world-6",
+      "title": "Half-Blood Prince",
+      "source": "https://www.youtube.com/watch?v=RiAmoT8R4Ic",
+      "publisher": "Official Harry Potter channel"
+    },
+    {
+      "id": "wizarding-world-8",
+      "title": "Deathly Hallows Part 2",
+      "source": "https://www.youtube.com/watch?v=kwM3kN8PNOc",
+      "publisher": "Official Harry Potter channel"
+    }
+  ],
+  "expectedPopulated": 6659,
+  "total": 7165,
+  "remaining": 506,
+  "limitations": [
+    "R77 CI pending",
+    "Indexed trailer titles and publisher evidence, not playback or regional availability",
+    "No change to scope, original records, production or paid services."
+  ]
+}
