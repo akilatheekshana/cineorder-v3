@@ -6,6 +6,7 @@ import {join,resolve,dirname,relative,isAbsolute,sep} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {execFileSync} from "node:child_process";
 import {canonicalJSON as json,sha256,buildReviewSnapshot,verifyReviewSnapshot} from "./catalogue-export.js";
+import {candidateDigest} from "./catalogue-candidate-core.js";
 import {titleFields,episodeFields} from "../src/field-provenance.js";
 import {orderModes} from "../src/watch-orders.js";
 const schema=readFileSync(new URL("../database/migrations/001-catalogue.sql",import.meta.url),"utf8");
@@ -128,7 +129,9 @@ export function checkRows(db,expected){
  const counts={},hashes={};
  for(const t of Object.keys(columns)){
   const k=keys(t),actual=db.prepare("SELECT "+k.join(",")+" FROM "+t).all().map(row=>k.map(x=>row[x]));
-  const a=sortRows(actual),b=sortRows(expected[t]);equal(a,b,t);counts[t]=a.length;hashes[t]=sha256(json(a));
+  const a=sortRows(actual),b=sortRows(expected[t]);
+  if(a.length!==b.length||a.some((row,i)=>row!==b[i]))throw Error("Parity discrepancy: "+t);
+  counts[t]=a.length;hashes[t]=candidateDigest(a);
  }
  const integrity=db.prepare("PRAGMA integrity_check").all();
  if(integrity.length!==1||integrity[0].integrity_check!=="ok"||db.prepare("PRAGMA foreign_key_check").all().length)throw Error("SQLite integrity failure");

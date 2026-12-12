@@ -25,6 +25,9 @@ test("R132 real persistent workspace candidate and rollback preserve catalogue p
   h.actors["reviewer-a"].review(proposal.proposal_id,1,"Synthetic independent review");
   h.actors["owner-a"].approve(proposal.proposal_id,2,"Synthetic offline approval only");
   const anchor=h.verifyBaseline(),checkpoint={descriptor:workspaceDescriptor(snapshot,principals),audit:anchor.audit},selection=[{proposalId:proposal.proposal_id,version:3}];
+  assert.throws(()=>h.candidateInputs("editor-a",anchor.audit),/Separate offline auditor/);
+  const detached=h.candidateInputs("audit-a",anchor.audit);detached.rows.catalogue_entities[0][0]="mutated";detached.proposals[0].state="draft";detached.principals[0].role="owner";
+  assert.deepEqual(h.verifyBaseline(),anchor);assert.equal(h.actors["audit-a"].dashboard().proposals[0].state,"approved");
   h.close();h=null;
   const before=readFileSync(join(path,"catalogue.sqlite"));
   const c=buildOfflineCandidate(snapshot,principals,path,checkpoint,selection);

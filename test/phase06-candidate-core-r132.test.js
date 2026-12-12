@@ -81,3 +81,13 @@ test("R134 receipt refuses non-private parent and unsafe ancestor",{skip:process
   chmodSync(shared,0o777);assert.throws(()=>verifyReceipt(dir,c,c.seal),/Unsafe storage ancestor/);
  }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test("R136 reused digests match full recomputation; rollback results remain detached",()=>{
+ const f=fixture(),c=projectCandidate(f),saved=json(c),baseline=json(f.rows);
+ assert.deepEqual(c.manifest.projected,tableIntegrity(c.projection));
+ assert.deepEqual(c.manifest.baseline,tableIntegrity(f.rows));
+ const r=rollbackProjection(c,c.seal,f);r.restored.orders[0][0]="mutated";r.restored.metadata_fields[0][5]='"mutated"';
+ assert.equal(json(c),saved);assert.equal(json(f.rows),baseline);
+ const copy=verifyProjection(c,c.seal,f);copy.projection.orders[0][0]="changed";assert.equal(json(c),saved);assert.equal(json(f.rows),baseline);
+ c.projection.orders[0][0]="forged";assert.throws(()=>rollbackProjection(c,c.seal,f),/tampering/);
+});

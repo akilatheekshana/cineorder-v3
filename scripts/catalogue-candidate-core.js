@@ -86,8 +86,11 @@ export function projectCandidate({rows,descriptor,audit,principals,proposals,sel
   diffs.push({entityId:d.entityId,field:d.field,proposalId:p.proposal_id,version:p.version,before:clone(before),after:clone(after),reason:d.reason,review:{editor:d.creator,reviewer:e.reviewer,owner:e.approver,reviewNote:e.reviewNote,approvalNote:e.approvalNote,identityAuthenticated:false},evidence,proposedValueVerified:false,commercialClearance:false});
  }
  diffs.sort((a,b)=>{const x=key(a.entityId,a.field),y=key(b.entityId,b.field);return x<y?-1:x>y?1:0;});
- const projected=tableIntegrity(projection);
- for(const t of Object.keys(base.tables))if(t!=="metadata_fields"&&!eq(base.tables[t],projected.tables[t]))fail("Unrelated table changed");
+ // Reuse a table digest only after exact deep comparison with the freshly verified input.
+ const tables=structuredClone(base.tables);
+ for(const t of Object.keys(tables))if(t!=="metadata_fields"&&!isDeepStrictEqual(projection[t],rows[t]))fail("Unrelated table changed");
+ tables.metadata_fields=tableIntegrity({metadata_fields:projection.metadata_fields}).tables.metadata_fields;
+ const projected={tables,parity:hash(Object.fromEntries(Object.entries(tables).map(([t,r])=>[t,r.sha256])))};
  if(base.tables.metadata_fields.count!==projected.tables.metadata_fields.count)fail("Metadata row count changed");
  const manifest={format:"cineorder-offline-candidate-v1",purpose:"private-blocked-review-projection-not-importable",descriptor:clone(descriptor),audit:clone(audit),selection:diffs.map(d=>({proposalId:d.proposalId,version:d.version})),baseline:base,projected,diffSha256:hash(diffs),projectionSha256:hash(projection),validation:{status:"blocked",structuralChecksPassed:true,proposedValueVerified:false,commercialClearance:false,independentOfflineWorkflow:true,realIdentityVerified:false,publicationAuthorized:false},publicationAuthorized:false};
  return {manifest,seal:hash(manifest),diffs,projection};
@@ -101,7 +104,7 @@ export function verifyProjection(candidate,expectedSeal,inputs){
  return expected;
 }
 export function rollbackProjection(candidate,expectedSeal,inputs){
- const checked=verifyProjection(candidate,expectedSeal,inputs),restored=structuredClone(checked.projection);
+ const checked=verifyProjection(candidate,expectedSeal,inputs),restored=checked.projection; // Freshly regenerated, not the caller's candidate.
  const positions=new Map(restored.metadata_fields.map((r,i)=>[rowKey(r),i]));
  for(const d of checked.diffs){const i=positions.get(key(d.entityId,d.field));if(!eq(restored.metadata_fields[i],d.after))fail("Rollback field mismatch");restored.metadata_fields[i]=clone(d.before);}
  if(!isDeepStrictEqual(restored,inputs.rows)||!eq(tableIntegrity(restored),checked.manifest.baseline))fail("Rollback parity mismatch");

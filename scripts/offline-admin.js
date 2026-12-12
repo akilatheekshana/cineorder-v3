@@ -3,6 +3,7 @@
 import {DatabaseSync} from "node:sqlite";
 import {randomUUID} from "node:crypto";
 import {canonicalJSON as json,sha256} from "./catalogue-export.js";
+import {tableIntegrity} from "./catalogue-candidate-core.js";
 import {normalizeSnapshot,importCatalogue} from "./catalogue-import.js";
 import {migrateIndexes,verifyDatabase} from "./catalogue-recovery-audit.js";
 import {acquireWorkspace,workspaceDescriptor,writeWorkspaceBackup,copyVerifiedBackup} from "./offline-workspace-files.js";
@@ -33,8 +34,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
   db.exec("PRAGMA foreign_keys=ON");
   if(!lease||options.create){initialParity=importCatalogue(db,snapshot).parityHash;migrateIndexes(db,rows);}
   else {
-   const hashes=Object.fromEntries(Object.entries(rows).map(([t,a])=>[t,sha256(json(a.map(r=>json(r)).sort()))]));
-   initialParity=sha256(json(hashes));
+   initialParity=tableIntegrity(rows).parity;
   }
   base=db.prepare("SELECT revision_id FROM catalogue_revisions").get()?.revision_id;
   if(base!=="review:"+snapshot.manifestSha256)fail("Workspace baseline revision mismatch");
@@ -175,15 +175,21 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  function verifyBaseline(){
   ensure();
   const observed={...rows,review_queue:db.prepare("SELECT proposal_id,base_revision,proposed_diff_json,evidence_rights_json,state,version,reviewer_reference FROM review_queue").all().map(r=>Object.values(r)),audit_events:db.prepare("SELECT event_id,actor_ref,occurred_at,action,target_ref,previous_hash,new_hash,result FROM audit_events").all().map(r=>Object.values(r))};
-  verifyDatabase(db,observed,2);
-  const untouched={...observed,review_queue:[],audit_events:[]};
-  // Hash original table rows with identical algorithm; queue and audit are the only mutable tables.
-  const hashes=Object.fromEntries(Object.entries(untouched).map(([t,a])=>[t,sha256(json(a.map(r=>json(r)).sort()))]));
+  const verified=verifyDatabase(db,observed,2);
+  // Exact row comparison already verified every table. Replace only the two mutable table hashes.
+  const emptyHash=sha256(json([])),hashes={...verified.hashes,review_queue:emptyHash,audit_events:emptyHash};
   if(sha256(json(hashes))!==initialParity)fail("Original catalogue changed");
   return {parity:initialParity,originalCatalogueUnchanged:true,publicationAuthorized:false,audit:verifyHistory()};
  }
  try{verifyBaseline();}catch(e){try{db.close();}finally{lease?.release();}throw e;}
- return Object.freeze({actors:Object.freeze(handles),verifyBaseline,verifyHistory,backup(path){ensure();if(!lease)fail("Persistent workspace required");const result=verifyBaseline();return writeWorkspaceBackup(db,path,descriptor,result.audit);},close(){if(!closed){try{db.close();}finally{closed=true;lease?.release();}}}});
+ function candidateInputs(auditorId,externalAudit){
+  const auditor=registry.get(auditorId);ensure();if(auditor?.role!=="auditor")fail("Separate offline auditor required");
+  const checked=verifyBaseline();if(json(checked.audit)!==json(externalAudit))fail("External audit checkpoint mismatch");
+  // A fresh verified read, detached from session-owned rows. No cache across requests.
+  const proposals=db.prepare("SELECT * FROM review_queue ORDER BY proposal_id").all().map(r=>parse(asRow(r)));
+  return {rows:structuredClone(rows),descriptor:structuredClone(descriptor),audit:checked.audit,principals:[...registry.values()].map(p=>({...p})),proposals};
+ }
+ return Object.freeze({actors:Object.freeze(handles),verifyBaseline,verifyHistory,candidateInputs,backup(path){ensure();if(!lease)fail("Persistent workspace required");const result=verifyBaseline();return writeWorkspaceBackup(db,path,descriptor,result.audit);},close(){if(!closed){try{db.close();}finally{closed=true;lease?.release();}}}});
 }
 export function restoreOfflineAdmin(snapshot,principals,backup,destination,seal){
  const descriptor=workspaceDescriptor(snapshot,principals),m=copyVerifiedBackup(backup,destination,descriptor,seal);
