@@ -1,4 +1,5 @@
 // Original geometric illustrations created for Cineorder V3; no external media or logos.
+import {sceneGeometry} from "./world-compositions.js";
 const motifs = {
   "default": [
     "#e3c17d",
@@ -13,7 +14,7 @@ const motifs = {
   "wizarding-world": [
     "#d2b1ff",
     "#2d2048",
-    "M180 22L270 170H90Z M180 55L231 146H129Z M180 12V192 M90 170Q180 238 270 170 M63 105L80 89L97 105L80 121Z M263 105L280 89L297 105L280 121Z"
+    "M0 210Q88 16 180 210 M80 210Q170 -22 270 210 M168 210Q260 26 360 210 M0 214H360"
   ],
   "middle-earth": [
     "#bad49c",
@@ -88,12 +89,12 @@ const motifs = {
   "the-batman": [
     "#ff929d",
     "#4b202b",
-    "M180 15L180 210 M50 45L155 90L180 134L205 90L310 45L270 166L180 210L90 166Z M35 193H325 M90 166L180 134L270 166"
+    "M0 220V119H45V220H66V75H112V220H154V137H201V220H236V98H278V220H302V152H360 M10 5L75 112 M98 0L163 107 M224 0L289 107"
   ],
   "dcu": [
     "#94cbff",
     "#20394e",
-    "M180 15L315 113L180 211L45 113Z M180 47L270 113L180 179L90 113Z M180 79L225 113L180 147L135 113Z M0 113H45 M315 113H360"
+    "M0 190Q90 158 180 190T360 190 M0 215H360 M15 176L110 55 M100 176L245 17 M245 176L350 62"
   ],
   "pacific-rim": [
     "#86dcd2",
@@ -103,7 +104,7 @@ const motifs = {
   "x-men": [
     "#d2b1fa",
     "#34254c",
-    "M180 113L90 23 M180 113L270 23 M180 113L90 203 M180 113L270 203 M180 23A90 90 0 1 1 180 203A90 90 0 1 1 180 23 M180 77A36 36 0 1 1 180 149A36 36 0 1 1 180 77"
+    "M-15 190L108 20 M38 226L190 0 M146 226L318 0 M212 226L375 18 M0 196H360"
   ],
   "defenders": [
     "#f0a0a8",
@@ -123,12 +124,12 @@ const motifs = {
   "alien": [
     "#aed0ad",
     "#20352e",
-    "M180 16C107 28 104 105 137 175Q180 225 223 175C256 105 253 28 180 16Z M180 16V204 M130 91Q180 125 230 91 M126 136Q180 171 234 136"
+    "M0 226L55 0 M86 226L113 0 M200 226L189 0 M300 226L270 0 M0 54H360 M0 188H360"
   ],
   "predator": [
     "#d6df95",
     "#343c23",
-    "M180 26L288 199H72Z M180 55L247 172H113Z M180 85V151 M126 172L180 85L234 172 M28 113H92 M268 113H332"
+    "M18 226Q12 85 80 0 M85 226Q122 80 165 0 M202 226Q240 64 285 0 M304 226Q324 93 360 20 M0 190Q90 166 180 190T360 190"
   ],
   "conjuring": [
     "#e7bbce",
@@ -140,26 +141,78 @@ const motifs = {
     "#173b2b",
     "M35 0V226 M75 0V226 M115 0V226 M155 0V226 M195 0V226 M235 0V226 M275 0V226 M315 0V226 M35 42H75 M115 82H155 M195 125H235 M275 164H315 M75 195H115 M235 25H275"
   ],
-  "percy-jackson": ["#e9cb82","#153f55","M180 30V173 M150 30V73Q180 96 210 73V30 M180 30V88 M-10 188Q35 166 80 188T170 188T260 188T350 188 M-10 209Q35 187 80 209T170 209T260 209T350 209 M62 157V110H106V157 M254 157V110H298V157 M50 110L84 78L118 110 M242 110L276 78L310 110 M145 173H215"],
-  "back-to-the-future": ["#f2b66c","#25374e","M180 22A91 91 0 1 1 179 22 M180 45V113L230 80 M25 170H335 M25 190H335 M85 165L115 138H235L275 165"],
-  "the-mummy": ["#e9c383","#493524","M12 185L108 58L204 185Z M135 185L245 34L348 185Z M0 201H360 M65 165H150 M201 145H290 M245 34V185"],
-  "narnia": ["#c2dfac","#253b39","M100 202V32H260V202Z M180 32V202 M115 52H165V185H115Z M195 52H245V185H195Z M25 202L55 110L85 202 M275 202L305 110L335 202"],
-  "terminator": ["#e6a29a","#382b34","M80 35H280V190H80Z M180 35V190 M105 85H155V115H105Z M205 85H255V115H205Z M130 152H230 M45 60H80 M280 60H315 M45 165H80 M280 165H315"],
-  "ghostbusters": ["#b5e4c9","#263a40","M180 28C105 28 92 104 106 151L86 185L141 172L180 195L219 172L274 185L254 151C268 104 255 28 180 28Z M145 94H160 M200 94H215 M168 130Q180 140 192 130 M35 205H325"],
-  "james-bond": ["#c9c9d6","#242d3a","M38 55H322 M38 171H322 M180 27L282 113L180 199L78 113Z M180 57L248 113L180 169L112 113Z M25 113H335"],
-  "sonic": ["#78c7ff","#172f57","M55 160Q55 65 150 65H305 M30 186Q30 39 160 39H330 M180 82A48 48 0 1 1 179 82 M14 200H145 M212 147H342"],
-  "shrek": ["#b9db91","#30402c","M15 198Q80 145 150 198T345 198 M130 172V89L180 44L230 89V172 M151 172V124H209V172 M100 155Q43 110 75 75 M260 155Q317 110 285 75"],
-  "how-to-train-your-dragon": ["#92d5ec","#243c4c","M0 200L70 115L120 160L190 58L262 170L320 110L360 200 M65 68Q127 23 180 94Q235 23 295 68 M180 94V146 M145 116L180 94L215 116"],
-  "kung-fu-panda": ["#ecc078","#492e2b","M180 28A85 85 0 1 1 179 28 M180 28Q100 73 180 113T180 198 M15 208H345 M60 194V38 M300 194V38 M60 70L89 48 M300 70L271 48"],
-  "despicable-me": ["#f8d96c","#323d4a","M180 22A48 48 0 1 1 179 22 M60 195L145 90 M300 195L215 90 M110 188V148H250V188 M125 148V122H235V148 M150 148V188 M210 148V188"],
+  "percy-jackson": [
+    "#e9cb82",
+    "#153f55",
+    "M0 154Q45 126 90 154T180 154T270 154T360 154 M0 184Q45 156 90 184T180 184T270 184T360 184 M0 213Q45 185 90 213T180 213T270 213T360 213"
+  ],
+  "back-to-the-future": [
+    "#f2b66c",
+    "#25374e",
+    "M180 22A91 91 0 1 1 179 22 M180 45V113L230 80 M25 170H335 M25 190H335 M85 165L115 138H235L275 165"
+  ],
+  "the-mummy": [
+    "#e9c383",
+    "#493524",
+    "M12 185L108 58L204 185Z M135 185L245 34L348 185Z M0 201H360 M65 165H150 M201 145H290 M245 34V185"
+  ],
+  "narnia": [
+    "#c2dfac",
+    "#253b39",
+    "M100 202V32H260V202Z M180 32V202 M115 52H165V185H115Z M195 52H245V185H195Z M25 202L55 110L85 202 M275 202L305 110L335 202"
+  ],
+  "terminator": [
+    "#e6a29a",
+    "#382b34",
+    "M0 185H360 M30 0V226 M106 0V226 M238 0V226 M319 0V226 M30 58H106 M106 140H238 M238 86H319"
+  ],
+  "ghostbusters": [
+    "#b5e4c9",
+    "#263a40",
+    "M-20 174Q60 100 140 174T300 174T460 174 M-20 195Q60 132 140 195T300 195T460 195 M45 170V78 M135 170V95 M278 170V57"
+  ],
+  "james-bond": [
+    "#c9c9d6",
+    "#242d3a",
+    "M38 55H322 M38 171H322 M180 27L282 113L180 199L78 113Z M180 57L248 113L180 169L112 113Z M25 113H335"
+  ],
+  "sonic": [
+    "#78c7ff",
+    "#172f57",
+    "M55 160Q55 65 150 65H305 M30 186Q30 39 160 39H330 M180 82A48 48 0 1 1 179 82 M14 200H145 M212 147H342"
+  ],
+  "shrek": [
+    "#b9db91",
+    "#30402c",
+    "M15 198Q80 145 150 198T345 198 M130 172V89L180 44L230 89V172 M151 172V124H209V172 M100 155Q43 110 75 75 M260 155Q317 110 285 75"
+  ],
+  "how-to-train-your-dragon": [
+    "#92d5ec",
+    "#243c4c",
+    "M0 200L70 115L120 160L190 58L262 170L320 110L360 200 M65 68Q127 23 180 94Q235 23 295 68 M180 94V146 M145 116L180 94L215 116"
+  ],
+  "kung-fu-panda": [
+    "#ecc078",
+    "#492e2b",
+    "M180 28A85 85 0 1 1 179 28 M180 28Q100 73 180 113T180 198 M15 208H345 M60 194V38 M300 194V38 M60 70L89 48 M300 70L271 48"
+  ],
+  "despicable-me": [
+    "#f8d96c",
+    "#323d4a",
+    "M0 190L90 115H155L230 54H360 M0 213H360 M45 190V146 M166 190V104 M281 190V74 M22 32H108 M220 32H338"
+  ],
   "marvel": [
     "#ffa5ab",
     "#4b232b",
-    "M45 45H315V181H45Z M75 75H285V151H75Z M45 45L75 75 M315 45L285 75 M45 181L75 151 M315 181L285 151"
+    "M0 53H235 M90 82H360 M0 123H270 M120 154H360 M0 193H218"
   ]
 };
 export const worldArtIds=Object.freeze(Object.keys(motifs));
 export function worldArt(id,variant="banner") {
- const [ink,base,path]=motifs[id]||motifs.default;
- return '<div class="world-art '+(variant==="poster"?'art-poster':'art-banner')+'" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 226" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="360" height="226" fill="'+base+'"/><circle cx="180" cy="113" r="105" fill="'+ink+'" opacity=".06"/><circle cx="180" cy="113" r="91" fill="none" stroke="'+ink+'" opacity=".13"/><path d="M0 29H360M0 197H360M28 0V226M332 0V226" fill="none" stroke="'+ink+'" opacity=".14"/><path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="10" opacity=".07"/><circle cx="28" cy="29" r="3" fill="'+ink+'"/><circle cx="332" cy="197" r="3" fill="'+ink+'"/></svg></div>';
+ const key=Object.hasOwn(motifs,id)?id:"default";
+ const [ink,base,path]=motifs[key],poster=variant==="poster",layer=sceneGeometry(key);
+ // A true portrait canvas keeps the central scene in frame rather than cropping a landscape.
+ const view=poster?"0 0 240 360":"0 0 360 226",w=poster?240:360,h=poster?360:226;
+ const scene=poster?' transform="translate(0 104) scale(.666667)"':"";
+ return '<div class="world-art '+(poster?'art-poster':'art-banner')+'" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" preserveAspectRatio="xMidYMid meet" focusable="false"><rect width="'+w+'" height="'+h+'" fill="'+base+'"/><g'+scene+'><path d="'+layer+'" fill="none" stroke="'+ink+'" stroke-width="18" opacity=".075"/><path d="'+layer+'" fill="none" stroke="'+ink+'" stroke-width="1.5" opacity=".28"/><path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".075"/><path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".86"/></g>'+(poster?'<path d="M22 28H218M22 332H218" stroke="'+ink+'" opacity=".3"/><path d="M22 48H100M140 312H218" stroke="'+ink+'" opacity=".22"/>':'')+'</svg></div>';
 }

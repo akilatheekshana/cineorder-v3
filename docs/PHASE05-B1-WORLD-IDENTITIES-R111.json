@@ -1,0 +1,452 @@
+{
+  "checkpoint": "05-B.1 / R111",
+  "baseline": "960f111015bac0f936c3261cc486f6d49a6af2e7",
+  "master": "R4 UX-01/02/05; existing Phase03/04 obligations carried forward",
+  "verifiedR110": {
+    "build": "187fe360-5e0c-49f6-bf64-ac94f7266b25",
+    "version": "706dbf46-8663-4fd0-8206-8e62a61b5491",
+    "tests": 265,
+    "passed": 264,
+    "failed": 0,
+    "skipped": 1
+  },
+  "implementation": {
+    "individualRecords": 41,
+    "localGuides": 39,
+    "externalMarvel": 1,
+    "default": 1,
+    "sceneDirections": {
+      "default": {
+        "label": "Cinema horizons",
+        "x": 78,
+        "y": 22,
+        "angle": 132,
+        "spacing": 48,
+        "radius": 24,
+        "ratio": 1.35,
+        "layer": "horizon"
+      },
+      "star-wars": {
+        "label": "Distant orbital dawn",
+        "x": 84,
+        "y": 15,
+        "angle": 118,
+        "spacing": 64,
+        "radius": 28,
+        "ratio": 1.55,
+        "layer": "orbit"
+      },
+      "alien": {
+        "label": "Quiet industrial depths",
+        "x": 92,
+        "y": 72,
+        "angle": 154,
+        "spacing": 28,
+        "radius": 8,
+        "ratio": 1.12,
+        "layer": "industrial"
+      },
+      "predator": {
+        "label": "Layered forest shadows",
+        "x": 18,
+        "y": 78,
+        "angle": 162,
+        "spacing": 36,
+        "radius": 12,
+        "ratio": 1.32,
+        "layer": "canopy"
+      },
+      "pacific-rim": {
+        "label": "Storm-lit ocean horizon",
+        "x": 76,
+        "y": 83,
+        "angle": 102,
+        "spacing": 32,
+        "radius": 18,
+        "ratio": 1.45,
+        "layer": "waves"
+      },
+      "transformers": {
+        "label": "Machined architectural layers",
+        "x": 95,
+        "y": 12,
+        "angle": 138,
+        "spacing": 46,
+        "radius": 9,
+        "ratio": 1.21,
+        "layer": "industrial"
+      },
+      "wizarding-world": {
+        "label": "Luminous atmospheric arches",
+        "x": 14,
+        "y": 18,
+        "angle": 108,
+        "spacing": 58,
+        "radius": 30,
+        "ratio": 1.08,
+        "layer": "arches"
+      },
+      "middle-earth": {
+        "label": "Distant mountain valleys",
+        "x": 87,
+        "y": 74,
+        "angle": 152,
+        "spacing": 70,
+        "radius": 26,
+        "ratio": 1.52,
+        "layer": "ridge"
+      },
+      "narnia": {
+        "label": "Winter woodland light",
+        "x": 22,
+        "y": 7,
+        "angle": 174,
+        "spacing": 42,
+        "radius": 20,
+        "ratio": 1.18,
+        "layer": "canopy"
+      },
+      "percy-jackson": {
+        "label": "Sunlight over water",
+        "x": 78,
+        "y": 8,
+        "angle": 96,
+        "spacing": 56,
+        "radius": 21,
+        "ratio": 1.42,
+        "layer": "waves"
+      },
+      "how-to-train-your-dragon": {
+        "label": "Wind across coastal cliffs",
+        "x": 68,
+        "y": 90,
+        "angle": 119,
+        "spacing": 66,
+        "radius": 29,
+        "ratio": 1.6,
+        "layer": "ridge"
+      },
+      "monsterverse": {
+        "label": "Immense storm silhouettes",
+        "x": 88,
+        "y": 62,
+        "angle": 164,
+        "spacing": 37,
+        "radius": 13,
+        "ratio": 1.48,
+        "layer": "ridge"
+      },
+      "jurassic": {
+        "label": "Dense tropical canopy",
+        "x": 8,
+        "y": 12,
+        "angle": 143,
+        "spacing": 27,
+        "radius": 19,
+        "ratio": 1.28,
+        "layer": "canopy"
+      },
+      "avatar": {
+        "label": "Luminous tidal landscape",
+        "x": 91,
+        "y": 35,
+        "angle": 107,
+        "spacing": 44,
+        "radius": 32,
+        "ratio": 1.44,
+        "layer": "waves"
+      },
+      "dune": {
+        "label": "Desert horizon and sun",
+        "x": 79,
+        "y": 84,
+        "angle": 168,
+        "spacing": 82,
+        "radius": 7,
+        "ratio": 1.72,
+        "layer": "horizon"
+      },
+      "planet-of-the-apes": {
+        "label": "Weathered urban horizon",
+        "x": 85,
+        "y": 68,
+        "angle": 151,
+        "spacing": 49,
+        "radius": 12,
+        "ratio": 1.37,
+        "layer": "skyline"
+      },
+      "planet-classic": {
+        "label": "Retro celestial landscape",
+        "x": 25,
+        "y": 20,
+        "angle": 125,
+        "spacing": 61,
+        "radius": 17,
+        "ratio": 1.25,
+        "layer": "orbit"
+      },
+      "pirates": {
+        "label": "Open sea at twilight",
+        "x": 72,
+        "y": 76,
+        "angle": 157,
+        "spacing": 55,
+        "radius": 25,
+        "ratio": 1.58,
+        "layer": "waves"
+      },
+      "john-wick": {
+        "label": "Neon-lit urban lines",
+        "x": 95,
+        "y": 50,
+        "angle": 112,
+        "spacing": 24,
+        "radius": 8,
+        "ratio": 1.19,
+        "layer": "skyline"
+      },
+      "mission-impossible": {
+        "label": "Precision architectural lines",
+        "x": 89,
+        "y": 9,
+        "angle": 135,
+        "spacing": 31,
+        "radius": 10,
+        "ratio": 1.33,
+        "layer": "industrial"
+      },
+      "james-bond": {
+        "label": "Restrained metallic horizons",
+        "x": 80,
+        "y": 18,
+        "angle": 121,
+        "spacing": 68,
+        "radius": 6,
+        "ratio": 1.26,
+        "layer": "horizon"
+      },
+      "dark-knight": {
+        "label": "Night city architecture",
+        "x": 97,
+        "y": 84,
+        "angle": 141,
+        "spacing": 23,
+        "radius": 5,
+        "ratio": 1.09,
+        "layer": "skyline"
+      },
+      "the-batman": {
+        "label": "Rain-washed city lights",
+        "x": 12,
+        "y": 87,
+        "angle": 166,
+        "spacing": 18,
+        "radius": 9,
+        "ratio": 1.16,
+        "layer": "skyline"
+      },
+      "defenders": {
+        "label": "Street-level night lights",
+        "x": 89,
+        "y": 93,
+        "angle": 115,
+        "spacing": 34,
+        "radius": 11,
+        "ratio": 1.23,
+        "layer": "skyline"
+      },
+      "conjuring": {
+        "label": "Fog and distant architecture",
+        "x": 13,
+        "y": 36,
+        "angle": 176,
+        "spacing": 43,
+        "radius": 14,
+        "ratio": 1.06,
+        "layer": "arches"
+      },
+      "fast-and-furious": {
+        "label": "Roadside motion trails",
+        "x": 91,
+        "y": 80,
+        "angle": 126,
+        "spacing": 20,
+        "radius": 8,
+        "ratio": 1.68,
+        "layer": "speed"
+      },
+      "back-to-the-future": {
+        "label": "Retro illuminated horizons",
+        "x": 73,
+        "y": 14,
+        "angle": 117,
+        "spacing": 57,
+        "radius": 16,
+        "ratio": 1.53,
+        "layer": "speed"
+      },
+      "terminator": {
+        "label": "Industrial heat and steel",
+        "x": 84,
+        "y": 94,
+        "angle": 147,
+        "spacing": 26,
+        "radius": 6,
+        "ratio": 1.24,
+        "layer": "industrial"
+      },
+      "matrix": {
+        "label": "Digital light columns",
+        "x": 8,
+        "y": 55,
+        "angle": 179,
+        "spacing": 19,
+        "radius": 5,
+        "ratio": 1.11,
+        "layer": "industrial"
+      },
+      "sonic": {
+        "label": "Bright flowing motion trails",
+        "x": 93,
+        "y": 29,
+        "angle": 105,
+        "spacing": 38,
+        "radius": 27,
+        "ratio": 1.62,
+        "layer": "speed"
+      },
+      "hunger-games": {
+        "label": "Embers above a rugged horizon",
+        "x": 90,
+        "y": 6,
+        "angle": 159,
+        "spacing": 41,
+        "radius": 13,
+        "ratio": 1.31,
+        "layer": "ridge"
+      },
+      "indiana-jones": {
+        "label": "Warm archaeological landscape",
+        "x": 81,
+        "y": 77,
+        "angle": 123,
+        "spacing": 62,
+        "radius": 15,
+        "ratio": 1.46,
+        "layer": "ridge"
+      },
+      "the-mummy": {
+        "label": "Ancient desert dusk",
+        "x": 12,
+        "y": 85,
+        "angle": 149,
+        "spacing": 74,
+        "radius": 9,
+        "ratio": 1.54,
+        "layer": "horizon"
+      },
+      "ghostbusters": {
+        "label": "Fog and illuminated streets",
+        "x": 85,
+        "y": 46,
+        "angle": 113,
+        "spacing": 33,
+        "radius": 18,
+        "ratio": 1.27,
+        "layer": "skyline"
+      },
+      "shrek": {
+        "label": "Soft woodland hills",
+        "x": 20,
+        "y": 81,
+        "angle": 156,
+        "spacing": 53,
+        "radius": 31,
+        "ratio": 1.38,
+        "layer": "canopy"
+      },
+      "kung-fu-panda": {
+        "label": "Mountain sunrise",
+        "x": 78,
+        "y": 17,
+        "angle": 161,
+        "spacing": 72,
+        "radius": 23,
+        "ratio": 1.4,
+        "layer": "ridge"
+      },
+      "despicable-me": {
+        "label": "Playful industrial light",
+        "x": 92,
+        "y": 19,
+        "angle": 137,
+        "spacing": 35,
+        "radius": 28,
+        "ratio": 1.2,
+        "layer": "industrial"
+      },
+      "dc-extended-universe": {
+        "label": "Monumental city horizons",
+        "x": 87,
+        "y": 10,
+        "angle": 145,
+        "spacing": 45,
+        "radius": 12,
+        "ratio": 1.49,
+        "layer": "skyline"
+      },
+      "dcu": {
+        "label": "Open sky and architectural light",
+        "x": 77,
+        "y": 4,
+        "angle": 101,
+        "spacing": 67,
+        "radius": 16,
+        "ratio": 1.43,
+        "layer": "horizon"
+      },
+      "x-men": {
+        "label": "Intersecting beams of light",
+        "x": 18,
+        "y": 12,
+        "angle": 129,
+        "spacing": 29,
+        "radius": 10,
+        "ratio": 1.17,
+        "layer": "speed"
+      },
+      "marvel": {
+        "label": "Layered cinematic light bars",
+        "x": 90,
+        "y": 57,
+        "angle": 139,
+        "spacing": 25,
+        "radius": 7,
+        "ratio": 1.39,
+        "layer": "industrial"
+      }
+    },
+    "saferReplacements": [
+      "wizarding-world",
+      "the-batman",
+      "x-men",
+      "dcu",
+      "alien",
+      "terminator",
+      "ghostbusters",
+      "marvel",
+      "predator",
+      "percy-jackson",
+      "despicable-me"
+    ],
+    "portrait": "Native 240x360 canvas; landscape scene preserved with surrounding decorative framing.",
+    "accessibility": "Decorative SVG hidden from assistive tech, no focusable media, neutral text surfaces, forced-colors fallback; no motion added."
+  },
+  "limits": [
+    "R111 CI pending. No live screenshot or device verification performed; no claim of finalized designs or contrast compliance.",
+    "11 replacements reduce direct emblem resemblance but do not certify non-infringement, ownership or trademark clearance. Historical Phase04 review records retained and asset register updated. No external media or fonts.",
+    "Individual compositions are proposed design choices, still need owner and visual review. All Phase03 and Phase04 open requirements remain. No production, paid services, DNS, catalogue IDs or progress storage changes."
+  ],
+  "next": "05-B.2 verify R111, refine title-specific decorative poster variation, card presentation and visual QA; no official poster claims."
+}

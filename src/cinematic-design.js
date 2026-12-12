@@ -1,3 +1,4 @@
+import {worldCompositionCSS} from "./world-compositions.js";
 // Phase 05-A: centrally authored, no external fonts, images or scripts.
 export const cinematicFamilies={
   "orbital": {
@@ -271,5 +272,5 @@ export function cinematicThemeCSS(){
  return Object.entries(universeThemes).map(([id,t])=>{
  const f=cinematicFamilies[t.family];
  return '[data-universe="'+id+'"]{--scene-ink:'+t.ink+';--scene-base:'+t.base+';--scene-composition:'+f.composition+';--scene-texture:'+f.texture+';--scene-radius:'+f.radius+';--scene-art-ratio:'+f.art+';--scene-heading:'+f.heading+';--scene-timeline:'+f.timeline+'}';
- }).join("\n");
+ }).join("\n")+"\n"+worldCompositionCSS();
 }
