@@ -21,10 +21,15 @@ function dimensions(b){
 export async function verifiedMedia(entry){
  try{
   if(!entry||!isCommercialAssetApproved(entry)||entry.kind!=="photo"||!nonempty(entry.title)||entry.format!=="webp"||!entry.localPath.endsWith(".webp")||!Object.hasOwn(imageProfiles,entry.profile)||entry.offlineDecodeVerified!==true)return null;
+  // Runtime must enforce the same declared approval and source-hash requirements as packaging.
+  if(entry.ownerApproval!==true||!nonempty(entry.approvalRef)||typeof entry.originalSha256!=="string"||!/^[a-f0-9]{64}$/.test(entry.originalSha256)||!entry.localPath.endsWith("-"+entry.profile+".webp"))return null;
+  // Initial allowlist intentionally excludes NC, ND, unresolved SA and unreviewed public-domain claims.
+  const licencePairs={"CC0":"https://creativecommons.org/publicdomain/zero/1.0/","CC0-1.0":"https://creativecommons.org/publicdomain/zero/1.0/","CC-BY-4.0":"https://creativecommons.org/licenses/by/4.0/"};
+  if(!Object.hasOwn(licencePairs,entry.license)||licencePairs[entry.license]!==entry.licenseUrl)return null;
   const p=imageProfiles[entry.profile];
   if(!Number.isInteger(entry.bytes)||entry.bytes<=0||entry.bytes>p.maxBytes||typeof entry.base64!=="string"||entry.base64.length>Math.ceil(p.maxBytes/3)*4||!/^[A-Za-z0-9+/]+={0,2}$/.test(entry.base64)||entry.base64.length%4!==0)return null;
   const bytes=Uint8Array.from(atob(entry.base64),c=>c.charCodeAt(0));
-  if(bytes.length!==entry.bytes)return null;
+  if(bytes.length!==entry.bytes||btoa(Array.from(bytes,c=>String.fromCharCode(c)).join(""))!==entry.base64)return null;
   const dim=dimensions(bytes);
   if(!dim||dim.width!==entry.width||dim.height!==entry.height||dim.width>p.width||dim.height>p.maxHeight)return null;
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
@@ -36,6 +41,7 @@ export async function approvedMediaResponse(request,send,entries=approvedMedia){
  const path=new URL(request.url).pathname;
  const missing=()=>send("Not found","text/plain; charset=utf-8",404);
  if(!["GET","HEAD"].includes(request.method))return send("Method not allowed","text/plain; charset=utf-8",405,{"Allow":"GET, HEAD"});
+ if(!Array.isArray(entries)||entries.length>60||entries.some(e=>!e||!Number.isInteger(e.bytes)||e.bytes<=0)||entries.reduce((n,e)=>n+e.bytes,0)>2000000)return missing();
  if(path==="/media-credits"){
   const records=[];
   for(const item of entries){if(!item||entries.filter(e=>e?.localPath===item.localPath||e?.id===item.id).length!==1)continue;const v=await verifiedMedia(item);if(v)records.push(v.entry);}

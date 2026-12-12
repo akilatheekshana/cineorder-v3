@@ -1,0 +1,69 @@
+{
+  "checkpoint": "Phase04-E preparation / R107",
+  "baseline": "cf6356adc380e6186bec09635fc4ed0cc802bf2b",
+  "verifiedR106": {
+    "build": "bf3f8cb7-7dc9-42b2-afea-1bf718f3fc66",
+    "version": "67101efc-d11b-4d3a-b37a-778648118607",
+    "tests": 255,
+    "passed": 255,
+    "failed": 0
+  },
+  "localOfflineRun": {
+    "scope": "R106 CLI and preparation logic copied from retrieved source into isolated local harness; imported functions extracted without unrelated catalogue/route code, Node 22.16.0 and Pillow 12.3.0.",
+    "variants": [
+      {
+        "profile": "mobile",
+        "bytes": 616
+      },
+      {
+        "profile": "tablet",
+        "bytes": 1190
+      },
+      {
+        "profile": "desktop",
+        "bytes": 2994
+      }
+    ],
+    "totalBytes": 4800,
+    "registryValidation": {
+      "count": 3,
+      "bytes": 4800
+    },
+    "syntheticOnly": true
+  },
+  "gates": [
+    {
+      "id": "04-A",
+      "status": "verified",
+      "evidence": "Source register implementation"
+    },
+    {
+      "id": "04-B",
+      "status": "open",
+      "evidence": "136 unreviewed canonical URLs at R101; field provenance and reuse unresolved"
+    },
+    {
+      "id": "04-C",
+      "status": "open",
+      "evidence": "294 asset records; no commercially approved photos; ownership, notices and marks unresolved"
+    },
+    {
+      "id": "04-D",
+      "status": "partial",
+      "evidence": "R106 tested; R107 runtime approval parity and CLI hardening pending CI; no actual production media"
+    },
+    {
+      "id": "04-E",
+      "status": "open",
+      "evidence": "Final acceptance and owner approvals not obtained"
+    }
+  ],
+  "decisions": [
+    "Initial runtime photo licence allowlist: CC0/CC0-1.0 with canonical CC0 URL and CC-BY-4.0 with canonical CC BY URL. Other forms, public-domain assertions and ShareAlike remain pending separate review.",
+    "Reject symlinked original and review directory, bound review file sizes. Preserve 60 variants/2MB limit.",
+    "New optional end-to-end regression skips explicitly if Python/Pillow not installed in CI."
+  ],
+  "blockers": [
+    "No actual commercial asset approvals, metadata licence clearance, shipped dependency notices or final browser/device acceptance. Phase03 exceptions remain. R107 CI pending. No production, paid services, ID or storage changes."
+  ]
+}
