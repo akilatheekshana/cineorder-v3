@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {details,titleDetailsThroughR57} from "../src/editorial.js";
+import {titleDetailsThroughR58 as details,titleDetailsThroughR57} from "../src/editorial.js";
 import {filmFactsR58} from "../src/editorial-r58.js";
 import {titles,catalogueCoverage,renderRoute} from "../src/site.js";
 test("R58 film facts are additive and preserve stable routes",()=>{
  assert.equal(Object.keys(filmFactsR58).length,34);
+ const snapshotCoverage={date:Object.values(details).filter(f=>f.date).length,runtime:Object.values(details).filter(f=>f.runtime>0).length};
  let dates=0,runtimes=0;
  for(const {e} of titles){
   const old=titleDetailsThroughR57[e.id],now=details[e.id],added=filmFactsR58[e.id];
@@ -20,7 +21,7 @@ test("R58 film facts are additive and preserve stable routes",()=>{
   if(added.date)assert.ok(r.html.includes(now.date));if(added.runtime)assert.ok(r.html.includes(now.runtime+" min"));
  }
  assert.equal(dates,14);assert.equal(runtimes,22);
- assert.equal(catalogueCoverage().titles.date,195);
- assert.equal(catalogueCoverage().titles.runtime,146);
- console.log("R58 title coverage",JSON.stringify(catalogueCoverage().titles));
+ assert.equal(snapshotCoverage.date,195);
+ assert.equal(snapshotCoverage.runtime,146);
+ console.log("R58 title coverage",JSON.stringify(snapshotCoverage));
 });

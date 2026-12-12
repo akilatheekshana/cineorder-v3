@@ -633,6 +633,14 @@ Cloudflare build 4f99ea4e-9ce9-4f69-b55e-674f1a8f3a7b for 483fc6eea38b684d4794b5
 
 ---
 
+## R4.59 — Six franchise film metadata batch
+
+Continued Phase 03 after the verified R58 handoff. Reviewed 28 individual Box Office Mojo title pages via public web retrieval for Middle-earth (seven films), MonsterVerse (five films), Dark Knight (three), Pacific Rim (two), Terminator (six), and Ghostbusters (five). Add 21 missing earliest listed theatrical dates (regions/market counts explicitly labelled), 28 missing reference runtimes, and US MPAA ratings when listed and missing. Preserve already selected dates and other facts, all catalogue identities and previous source references. Runtime edition not independently established; extended cuts must not be conflated. Factual values only, no copied summaries, artwork, bulk API integration, or licensing claim. These are staging records, subject to Phase 04 commercial source review. R58 regression assertions now scoped to R58 snapshot. New R59 tests check additive data, labels, rendered routes, 245 runtime-applicable entries and unchanged episode exceptions.
+
+Expected 216/328 title dates and 174/245 applicable runtimes (21 and 28 more than R58). 198 tests expected, CI pending. The prior R58 handoff is a historical checkpoint; current remaining title gaps expected 112 dates and 71 applicable runtimes. Episode, source, detailed metadata, chronology and real-browser acceptance gates remain open. No production, DNS, billing or paid changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
