@@ -609,6 +609,14 @@ R56 adds 13 source-specific theatrical dates, six missing runtimes, US ratings f
 
 ---
 
+## R4.57 — Back to the Future, Pirates and Hunger Games film facts
+
+R56 verified by Cloudflare build e72f49af-c46b-415f-8684-79c91df2a81e: 194/194 tests passed, zero failed/skipped, staging version b4232067-0468-4ae0-b101-42a8225d0752, 163.02 KiB gzip; 171 title dates and 120 runtimes confirmed.
+
+R57 adds 10 exact dates and four runtimes across 13 titles: AFI theatrical release dates for the Back to the Future trilogy; Disney Movies and D23 for Pirates, including D23's 151-minute Dead Man's Chest (Movies Anywhere lists 150, so explicitly label chosen source); Box Office Mojo domestic dates for all six Hunger Games films, with Lionsgate's announced North American date corroborating Sunrise on the Reaping. Its runtime remains unverified. No imported images, third-party descriptions, bulk API or commercial rights claims. Preserve all previously selected metadata and stable title IDs; scope R56 historical assertions to its snapshot. Expected 181/328 dates and 124/328 runtimes, 195 tests, CI pending. No production, DNS or paid service changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
