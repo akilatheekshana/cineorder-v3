@@ -1784,3 +1784,7 @@ R127 verified 309/310 passed, zero failed, one optional skip. Added offline sche
 
 ## R4 continuation — Phase 06-B.3 (R129, 2026-12-12)
 R128 verified 313/314, 54,005 rows, 31,518,720 bytes, zero discrepancies and repeat writes. R129 adds offline physical schema v2 index candidate, nine query-plan measurements, independent backup/restore and rollback checks, portable SQL probe; CI pending. Snapshot format v1 and runtime remain unchanged. No hosted D1 certification, no cloud database/binding/account/billing/production changes. All unresolved requirements retained. See docs/PHASE06-B3-RECOVERY-R129.md and .json.
+
+
+## R4 continuation — Phase 06-C.1 (R130, 2026-12-12)
+R129 verified 316/317, 54,005 rows, compacted V2 32,100,352 bytes, identical parity and independent backup recovery. R130 adds private in-memory offline proposal workflow, role and version checks, audit and text dashboard foundation; no public admin route, no real authentication or publication. Conditional Cloudflare Access recommendation, no activation. CI pending. All Phase03/04/05, account and production gates remain open. See docs/PHASE06-C1-ADMIN-R130.md and .json.
