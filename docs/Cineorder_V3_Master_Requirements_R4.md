@@ -717,6 +717,12 @@ R69 verified: Cloudflare build a570b175-8ba4-41e3-b0fa-b5170c01af28, 208/208 tes
 
 ---
 
+## R4.71 — Final non-season identifiers and first season-specific links
+
+R70 verified: Cloudflare build ee42faa5-18aa-4e5b-b5a1-6726b7ecd900, 209/209 tests, no failures/skips, version f903b068-dd41-47c9-bda1-f58332fe34c8, 177.72 KiB upload gzip, 50 ms startup. Baseline tracked field presence = (4869 primary field slots + 861 detailed slots) / (4869 + 2296) = 5730/7165 = 79.97%. Equal weight per slot, not phase acceptance or all field applicability. R71 matches all 20 remaining non-season identifiers (11 direct title/year headings and nine indexed or cross-referenced title records). AFI directly links the anthology Animatrix to tt0328832; IMDb direct click returns robot verification. AFI English/Japanese language listing distinguished from Apple TV US English original audio. Select Supergirl tt8814476 supported by Box Office Mojo despite duplicate IMDb result. Introduce shared series identifier and season selector for seven Clone Wars and four Rebels entries based on indexed series episode guides; not unique season title IDs or independently verified individual destination availability. Render source-qualified language and season link labels. Expected 245/245 non-season identifiers, 11/83 season references, 256/328 total, 1 language, six trailers; 5762/7165 = 80.42% measured slots if CI passes. Historical R70 snapshot pinned; 210 tests expected. Phase acceptance remains open (chronology, scope, link/source verification, credits, release status, browser and commercial rights). No production, billing, DNS or paid changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
