@@ -7,6 +7,8 @@ export function officialTrailerUrl(f){try{const u=new URL(f?.trailerUrl);if(u.pr
  if(u.hostname==="www.starwars.com"&&/^\/video\/[a-z0-9-]*trailer[a-z0-9-]*$/.test(u.pathname))return u.href;
  // Only directly inspected, exact publisher trailer pages; no generic title or arbitrary external URLs.
  if(["https://video.disney.com/watch/pirates-of-the-caribbean-dead-man-s-chest-4bcc50dca8a9e22413f9939c","https://video.disney.com/watch/pirates-of-the-caribbean-at-world-s-end-trailer-4be1103c5c70e42f7f3ce022","https://www.marvel.com/watch/trailers-and-extras/marvel-s-luke-cage-season-2-trailer"].includes(u.href))return u.href;
+ // Exact inspected Apple TV distributor clip URLs only; no arbitrary Apple TV pages.
+ if(["https://tv.apple.com/gb/clip/pirates-of-the-caribbean-the-curse-of-the-black-pearl/umc.cmc.6pwdqahix3grue9myroosanrf","https://tv.apple.com/us/clip/planet-of-the-apes/umc.cmc.nvk3i4emw1k3w3k5grss01ac","https://tv.apple.com/us/clip/matrix-revoluciones/umc.cmc.52ciyj2wp8r8ixy6mouq7efkg","https://tv.apple.com/us/clip/shrek-2/umc.cmc.3068szv23uc23qdzhxi3a8bd2","https://tv.apple.com/om/clip/shrek-the-third/umc.cmc.3t5bytz1z79by0ifydd0ord6q","https://tv.apple.com/au/clip/the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe/umc.cmc.1m1bzfyk0087n6hzlr77m7419","https://tv.apple.com/us/clip/the-mummy-tomb-of-the-dragon-emperor/umc.cmc.4fyp2knard8qtx04chmkdyb4x","https://tv.apple.com/us/clip/x-men/umc.cmc.4n490d2qbyl954hbfkhqf99q1"].includes(u.href))return u.href;
  if(u.hostname==="www.superman.com"&&u.pathname==="/trailer/")return u.href;
  if(u.hostname==="www.fastxmovie.com"&&u.pathname==="/trailer")return u.href;
  if(u.hostname==="www.lionsgate.com"&&/^\/videos\/[a-z0-9-]+official-trailer[a-z0-9-]*$/.test(u.pathname))return u.href;
