@@ -1,0 +1,364 @@
+{
+  "checkpoint": "06-C.2 / R131",
+  "date": "2026-12-12",
+  "verifiedR129": {
+    "commit": "25298c79eb4b78d16098e0322dd69f438a4e30a6",
+    "build": "2019780b-a21e-4078-898b-147e82732f24",
+    "version": "9dc15793-4609-49dc-8d4d-4093be4f07b0",
+    "tests": 317,
+    "passed": 316,
+    "failed": 0,
+    "skipped": 1,
+    "sourceCommit": "d2fdd971e1e093641a703f85ab04fc3fd1ca670b",
+    "rows": 54005,
+    "counts": {
+      "catalogue_entities": 1278,
+      "guides": 40,
+      "titles": 328,
+      "episodes": 910,
+      "order_sets": 182,
+      "order_items": 1483,
+      "metadata_fields": 11768,
+      "sources": 2183,
+      "field_sources": 31774,
+      "rights_records": 4052,
+      "release_announcements": 6,
+      "catalogue_revisions": 1,
+      "review_queue": 0,
+      "audit_events": 0
+    },
+    "parity": "f9429a23fed6b94cc2e0980b236af1dd155c7dd6d9310b7fbe2e28b622d87ae9",
+    "originalBytes": 31518720,
+    "indexedBytes": 36130816,
+    "compactedBytes": 32100352,
+    "rollback": {
+      "physicalSchema": 1,
+      "parity": "f9429a23fed6b94cc2e0980b236af1dd155c7dd6d9310b7fbe2e28b622d87ae9",
+      "bytes": 30052352
+    },
+    "restored": {
+      "physicalSchema": 2,
+      "parity": "f9429a23fed6b94cc2e0980b236af1dd155c7dd6d9310b7fbe2e28b622d87ae9",
+      "bytes": 32100352
+    },
+    "queryResults": [
+      {
+        "id": "guide-titles",
+        "beforeMs": 0.031750099999999296,
+        "afterMs": 0.047681999999986145,
+        "resultHash": "613ff4f75e6ae724cfed899086423720afe12c3f13288e20d8e048c65f7793d1",
+        "identical": true
+      },
+      {
+        "id": "season-episodes",
+        "beforeMs": 0.021022000000039044,
+        "afterMs": 0.0203880000000936,
+        "resultHash": "08c96d9d95260d2b7e3f94f2ba3abb5c748aed9ced5eb8cf58ad19fccdfb5bd7",
+        "identical": true
+      },
+      {
+        "id": "title-metadata",
+        "beforeMs": 0.018790999999964697,
+        "afterMs": 0.022467999999935272,
+        "resultHash": "8fb1778e28e61270fd427e705328376e8011e0ba3ea0ef04a1dd45244a8d1198",
+        "identical": true
+      },
+      {
+        "id": "missing-trailers",
+        "beforeMs": 0.8846477999999933,
+        "afterMs": 0.014911999999822002,
+        "resultHash": "503da0efb5d9018928fb1372e96576d5ff961971bf5ba51f582c066b46993f31",
+        "identical": true
+      },
+      {
+        "id": "present-runtimes",
+        "beforeMs": 2.0684096999999837,
+        "afterMs": 0.3070481999999174,
+        "resultHash": "aaf6bd10585945a58b66db1023a7eacff0e73a407ceb9429969567c56227a209",
+        "identical": true
+      },
+      {
+        "id": "source-provenance",
+        "beforeMs": 0.3164173000000119,
+        "afterMs": 0.17796720000005734,
+        "resultHash": "77f91a986cdfd2c9eab2bf2af593ac19b39a5779c2bc16e368d976427404988f",
+        "identical": true
+      },
+      {
+        "id": "route-items",
+        "beforeMs": 0.05876499999999396,
+        "afterMs": 0.04633109999995213,
+        "resultHash": "067ec7c88d85a58677745ed393968323af997787b576e65dd0d5626c0017ced8",
+        "identical": true
+      },
+      {
+        "id": "rights-subject",
+        "beforeMs": 0.013414000000011583,
+        "afterMs": 0.013203999999859661,
+        "resultHash": "17954b0477c66c88e97f3502525d14b0fa32da85e71f7ad273553b964fc07c40",
+        "identical": true
+      },
+      {
+        "id": "release-schedule",
+        "beforeMs": 0.009589000000005399,
+        "afterMs": 0.008946999999898253,
+        "resultHash": "4792f60c9f0bb280e362354dc234a35865d7a7853cf93082b8919f45c6f59c50",
+        "identical": true
+      }
+    ],
+    "portable": {
+      "statements": 31,
+      "maxStatementBytes": 960,
+      "sqliteReplay": true,
+      "hostedD1Verified": false,
+      "localEmulatorVerified": false,
+      "excluded": [
+        "top-level BEGIN/COMMIT/ROLLBACK",
+        "PRAGMA user_version",
+        "VACUUM INTO",
+        "dbstat",
+        "file-copy and Node SQLite APIs"
+      ]
+    },
+    "corruptBackupRejected": true,
+    "rehashedBackupRejected": true
+  },
+  "r130": {
+    "commit": "a600579f4b2af9ab2a08c302b82e73cc13c157f2",
+    "build": "5496b396-ebf5-461b-892a-527764636864",
+    "tests": 319,
+    "passed": 317,
+    "failed": 1,
+    "skipped": 1,
+    "failedTest": 257,
+    "location": "test/phase06-admin-r130.test.js:42",
+    "cause": "Missing proposal_id exclusion bind in conflict query",
+    "correction": "Bind base and before.proposal_id; retain original failing regression."
+  },
+  "approval": {
+    "architectureApproved": true,
+    "providerSelected": true,
+    "selected": "Cloudflare D1 for future editorial administration; immutable Git public snapshots; offline SQLite; browser-local progress",
+    "reference": "Owner's explicit approval in current conversation, 2026-12-12",
+    "scope": "Architecture and offline development only",
+    "provisioningAuthorized": false,
+    "cloudBindingAuthorized": false,
+    "productionAuthorized": false,
+    "paidAuthorized": false,
+    "waivers": [],
+    "preProvisionChecklist": [
+      "Read-only dashboard confirmation of Workers Free (not zone plan) and no paid Workers/D1 subscription or expected incremental charge.",
+      "Account-wide UTC Worker requests, D1 database count/aggregate and per-DB storage, read/write counters, billed monthly build minutes and applicable free plan evidence; recheck current official terms and limits.",
+      "Verify authorized identity/least-privilege access and applicable service terms for commercial intent; review no credit-card or paid activation requirement for selected flow.",
+      "Complete offline dry run, actual storage and query sizing, restore and data preservation checks.",
+      "Explicitly authorize exact isolated staging database creation/binding as a separate action; no production, paid service, account or billing change."
+    ]
+  },
+  "account": {
+    "actualPlanVerified": false,
+    "actualRemainingQuotaVerified": false,
+    "d1InventoryVerified": false,
+    "billedBuildMinutesVerified": false,
+    "analyticsRetrieved": true,
+    "conditionalHeadroomOnly": true
+  },
+  "carryForward": [
+    {
+      "id": "03-CAT-ORD",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE03-ACCEPTANCE-E7.json",
+        "docs/PHASE03-R95-VERIFICATION.json",
+        "docs/PHASE03-R96-RELEASE-AUDIT.json"
+      ],
+      "open": [
+        "7159/7165 tracked field slots populated; six trailer references not established",
+        "field presence is not factual certification; historical episode evidence gaps require reconciliation against later revisions",
+        "independent chronology/canon, source retrieval and regional facts",
+        "external Marvel decision and frozen catalogue scope",
+        "real-browser acceptance"
+      ]
+    },
+    {
+      "id": "04-RIGHTS",
+      "status": "blocked_partial",
+      "evidence": [
+        "docs/PHASE04-E2-RECONCILIATION-R109.json",
+        "src/phase04-acceptance.js"
+      ],
+      "open": [
+        "136 unreviewed canonical URL records; 4330 record-only field mappings; 758 restricted explicit-evidence fields (R109 historical register)",
+        "294 original records + 1238 generated title/episode records + 375 brand proposals; zero commercial clearance recorded",
+        "11 dependency notice gaps and three bounded scans; actual obligations review",
+        "provider terms, attribution, caching/redistribution, trademark and fallback ownership review",
+        "R109 records provider rechecks; not independently revalidated in R124",
+        "owner rights and scope acceptance"
+      ]
+    },
+    {
+      "id": "05-QA",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE05-F3-ACCESSIBILITY-RECONCILIATION-R121.json",
+        "docs/PHASE05-OWNER-APPROVAL-R123.md"
+      ],
+      "open": [
+        "actual 112 standard +112 resize +7 interaction browser checks; physical devices and screen readers",
+        "rendered contrast and 400% zoom/reflow",
+        "logo and design choice, full raster and social preview validation"
+      ]
+    },
+    {
+      "id": "09-CAT06",
+      "status": "partial",
+      "evidence": [
+        "docs/PHASE05-E2-RELEASE-RADAR-R118.json"
+      ],
+      "open": [
+        "comprehensive release calendar, delay history, source rechecks and regional availability"
+      ]
+    },
+    {
+      "id": "12-13-OWN",
+      "status": "open",
+      "evidence": [
+        "docs/Cineorder_V3_Master_Requirements_R4.md"
+      ],
+      "open": [
+        "full final QA, migration and rollback proof, actual free-plan and quota evidence",
+        "explicit owner acceptance and separate production approval"
+      ]
+    }
+  ],
+  "phase05": {
+    "status": "partial",
+    "technicalCheckpoint": "reconciled",
+    "gates": [
+      {
+        "id": "UX-01",
+        "status": "partial",
+        "evidence": "41 differentiated theme compositions and original fallback; R111 and subsequent regressions",
+        "open": [
+          "owner theme/design approval",
+          "full browser/device visual and motion review"
+        ]
+      },
+      {
+        "id": "UX-02",
+        "status": "blocked",
+        "evidence": "Original decorative fallback and approved-media gate; zero commercially cleared assets",
+        "open": [
+          "Phase 04 rights evidence",
+          "authentic artwork where commercially cleared",
+          "responsive image/lazy-loading/missing-image acceptance"
+        ]
+      },
+      {
+        "id": "UX-03",
+        "status": "partial",
+        "evidence": "328 title and 910 episode pages, 156 guide order/layout combinations, branch maps and timeline controls; R121 runtime checks",
+        "open": [
+          "actual browser/device interactions",
+          "verified relationship scope and complete spoiler protection review"
+        ]
+      },
+      {
+        "id": "UX-04",
+        "status": "partial",
+        "evidence": "Local recent-activity discovery, six selected release records with freshness handling, empty states",
+        "open": [
+          "release source freshness and regional availability review",
+          "complete discovery/device verification"
+        ]
+      },
+      {
+        "id": "UX-05",
+        "status": "partial",
+        "evidence": "36 base and 492 modeled gradient contrast checks; isolated runtime tests; representative fixture only",
+        "open": [
+          "112 actual route browser cases and 112 resize cases plus seven interactions",
+          "400% zoom/reflow",
+          "rendered contrast and all states",
+          "screen reader, keyboard and physical device tests",
+          "mobile timeline priority review"
+        ]
+      },
+      {
+        "id": "UX-06",
+        "status": "partial",
+        "evidence": "Three logo candidates, favicon variants and 369 sharing SVG proposals; active brand unchanged",
+        "open": [
+          "explicit owner logo, palette, themes and sharing-style approval",
+          "commercial/trademark review",
+          "full raster batch and platform validation",
+          "final visual QA"
+        ]
+      }
+    ],
+    "ownerApproved": false,
+    "productionAuthorized": false,
+    "waivers": []
+  },
+  "auth": {
+    "selected": false,
+    "activated": false,
+    "recommendation": "Cloudflare Access for private admin, conditional on free entitlement, MFA, authenticated identity mapping, separate owner decision and deployment approval; no user accounts now",
+    "options": [
+      {
+        "name": "Cloudflare Access",
+        "free": "up to 50 users",
+        "sources": [
+          "https://www.cloudflare.com/sase/products/access/",
+          "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/",
+          "https://developers.cloudflare.com/cloudflare-one/access-controls/policies/mfa-requirements/"
+        ],
+        "limits": "Account eligibility, policy and MFA feature availability not verified. Verify signature, issuer, audience, expiry, identity and server-side role on every protected action; no public origin bypass."
+      },
+      {
+        "name": "Supabase Auth",
+        "free": "50,000 MAU published Free plan",
+        "sources": [
+          "https://supabase.com/pricing",
+          "https://supabase.com/docs/guides/auth/auth-smtp",
+          "https://supabase.com/docs/guides/auth/rate-limits"
+        ],
+        "limits": "Default SMTP team addresses only and 2 emails/hour; separate project and auth decision, no activation."
+      },
+      {
+        "name": "GitHub OAuth",
+        "free": "No separate OAuth app fee identified in reviewed documentation; entitlement not certified",
+        "sources": [
+          "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+          "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app"
+        ],
+        "limits": "App registration, state/PKCE, secure token and callback, identity allowlist, separate MFA requirements."
+      },
+      {
+        "name": "Offline local process",
+        "free": "Existing Node SQLite; no hosted service",
+        "limits": "Local trusted OS/process only, no real auth boundary."
+      }
+    ],
+    "checked": "2026-12-12"
+  },
+  "workspace": {
+    "status": "implemented; CI pending",
+    "storage": "Local private SQLite file, explicit create/reopen, exclusive lock, outside repository, 0700 directory/0600 files on POSIX",
+    "limits": "500 proposals, 2000 events, 100 MiB database, five allowed metadata fields",
+    "audit": "Per-proposal previous/new row hash plus previous event hash and replay of full after state; replay role and transition checks, reconstruct queue, verify baseline; no claim of tamper-proofing",
+    "backup": "VACUUM INTO independent private folder, SHA-256 database and separately retained manifest seal; new destination only; revalidate trusted baseline and replay checkpoint",
+    "dashboard": "Static offline HTML renderer, escaped fields, no form/script/network, no Worker routes; no actual browser QA yet",
+    "limitations": [
+      "Trusted local OS/process only, no real authentication or encryption; permissions and ACLs on Windows require owner verification. No hostile concurrent OS-user protection, no automatic stale lock removal, no automatic crash-journal recovery.",
+      "Audit history hash chain without independent checkpoint cannot detect a fully recomputed or truncated coherent history. Backup seal must be stored separately. Backup artifacts are private; CI temporary files not retained.",
+      "No live publication or data edits; source references are not factual evidence or rights approval. Denied actions not persisted. No legacy R130 persistent workspace existed."
+    ]
+  },
+  "singleOwner": {
+    "approved": false,
+    "proposal": "One owner may draft and perform automated structural checks, then request independent factual/rights review. If no independent reviewer is available, keep proposals in draft/review-pending; no impersonated identities or unilateral approval. Later explicit ADR can distinguish low-risk editorial corrections from factual/rights changes with documented owner-only risk acceptance, fresh evidence, delayed review, separate approval and rollback; must not label self-review independent or waive existing gates. Current three-person role policy unchanged."
+  },
+  "productionChanges": false,
+  "additionalCost": 0,
+  "ci": "pending"
+}

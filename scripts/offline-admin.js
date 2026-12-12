@@ -1,12 +1,13 @@
-// PRIVATE OFFLINE HARNESS ONLY. No HTTP, authentication provider, filesystem writes or publication.
+// PRIVATE OFFLINE HARNESS ONLY. No HTTP, authentication provider or publication.
 // Trusted local process chooses the test principals. Handles are NOT real authenticated sessions.
 import {DatabaseSync} from "node:sqlite";
 import {randomUUID} from "node:crypto";
 import {canonicalJSON as json,sha256} from "./catalogue-export.js";
 import {normalizeSnapshot,importCatalogue} from "./catalogue-import.js";
 import {migrateIndexes,verifyDatabase} from "./catalogue-recovery-audit.js";
+import {acquireWorkspace,workspaceDescriptor,writeWorkspaceBackup,copyVerifiedBackup} from "./offline-workspace-files.js";
 const roles=Object.freeze({editor:["dashboard","record","create","amend"],reviewer:["dashboard","record","review","reject"],owner:["dashboard","record","approve","reject"],auditor:["dashboard","record"]});
-const allowedFields=Object.freeze(["summary","runtime"]);
+const allowedFields=Object.freeze(["summary","runtime","date","language","genres"]);
 const fail=message=>{throw Error(message);};
 const plain=(v,keys)=>{
  if(!v||Object.getPrototypeOf(v)!==Object.prototype||Object.keys(v).sort().join("|")!==[...keys].sort().join("|")||Object.getOwnPropertySymbols(v).length)fail("Invalid request shape");
@@ -16,31 +17,43 @@ const idOK=v=>typeof v==="string"&&/^[a-z0-9][a-z0-9-]{0,63}$/.test(v);
 const asRow=r=>r?{...r}:null;
 const rowHash=r=>sha256(json(r));
 const parse=r=>({...r,change:JSON.parse(r.proposed_diff_json),evidence:JSON.parse(r.evidence_rights_json)});
-export function createOfflineAdmin(snapshot,principals){
+export function createOfflineAdmin(snapshot,principals,options=null){
  if(!Array.isArray(principals)||principals.length<1||principals.length>16)fail("Trusted offline principals required");
  const registry=new Map();
  for(const p of principals){
   plain(p,["id","role"]);if(!idOK(p.id)||!Object.hasOwn(roles,p.role)||registry.has(p.id))fail("Invalid or duplicate principal");
   registry.set(p.id,Object.freeze({...p}));
  }
- const rows=normalizeSnapshot(snapshot),db=new DatabaseSync(":memory:");
- let closed=false,base,initialParity;
+ const rows=normalizeSnapshot(snapshot),descriptor=workspaceDescriptor(snapshot,[...registry.values()]);
+ if(options!==null){plain(options,["path","create"]);if(typeof options.create!=="boolean")fail("Invalid workspace mode");}
+ const lease=options?acquireWorkspace(options.path,options.create,descriptor):null;
+ let db,closed=false,base,initialParity;
  try{
-  initialParity=importCatalogue(db,snapshot).parityHash;migrateIndexes(db,rows);
-  base=db.prepare("SELECT revision_id FROM catalogue_revisions").get().revision_id;
- }catch(e){db.close();throw e;}
+  db=new DatabaseSync(lease?lease.dbPath:":memory:");
+  db.exec("PRAGMA foreign_keys=ON");
+  if(!lease||options.create){initialParity=importCatalogue(db,snapshot).parityHash;migrateIndexes(db,rows);}
+  else {
+   const hashes=Object.fromEntries(Object.entries(rows).map(([t,a])=>[t,sha256(json(a.map(r=>json(r)).sort()))]));
+   initialParity=sha256(json(hashes));
+  }
+  base=db.prepare("SELECT revision_id FROM catalogue_revisions").get()?.revision_id;
+  if(base!=="review:"+snapshot.manifestSha256)fail("Workspace baseline revision mismatch");
+ }catch(e){try{db?.close();}finally{lease?.release();}throw e;}
  const ensure=()=>{if(closed)fail("Offline session closed");};
  const gate=(p,action)=>{ensure();if(!roles[p.role].includes(action))fail("Permission denied");};
- const tx=fn=>{db.exec("BEGIN IMMEDIATE");try{const r=fn();db.exec("COMMIT");return r;}catch(e){db.exec("ROLLBACK");throw e;}};
+ const tx=fn=>{db.exec("BEGIN IMMEDIATE");try{const r=fn();db.exec("COMMIT");return r;}catch(e){try{db.exec("ROLLBACK");}catch{}throw e;}};
  const queue=id=>asRow(db.prepare("SELECT * FROM review_queue WHERE proposal_id=?").get(id));
  const audit=(p,action,id,before,after)=>{
-  db.prepare("INSERT INTO audit_events(event_id,actor_ref,occurred_at,action,target_ref,previous_hash,new_hash,result) VALUES(?,?,?,?,?,?,?,?)").run(randomUUID(),p.id,new Date().toISOString(),action,id,before?rowHash(before):null,rowHash(after),"offline-proposal-only");
+  const last=asRow(db.prepare("SELECT * FROM audit_events ORDER BY rowid DESC LIMIT 1").get());
+  if(db.prepare("SELECT count(*) n FROM audit_events").get().n>=2000)fail("Workspace audit capacity reached");
+  const envelope={format:"offline-proposal-event-v1",previousEventHash:last?rowHash(last):null,after,publicationAuthorized:false};
+  db.prepare("INSERT INTO audit_events(event_id,actor_ref,occurred_at,action,target_ref,previous_hash,new_hash,result) VALUES(?,?,?,?,?,?,?,?)").run(randomUUID(),p.id,new Date().toISOString(),action,id,before?rowHash(before):null,rowHash(after),json(envelope));
  };
  function record(p,id){
   gate(p,"record");
   const e=asRow(db.prepare("SELECT id,entity_kind,guide_id,parent_id FROM catalogue_entities WHERE id=?").get(id));
   if(!e||!["title","episode"].includes(e.entity_kind))fail("Unsupported entity");
-  const fields=db.prepare("SELECT field_key,presence,value_json,evidence_state FROM metadata_fields WHERE entity_id=? AND qualifier_key='editorial' AND ordinal=0 AND field_key IN ('summary','runtime') ORDER BY field_key").all(id).map(asRow);
+  const fields=db.prepare("SELECT field_key,presence,value_json,evidence_state FROM metadata_fields WHERE entity_id=? AND qualifier_key='editorial' AND ordinal=0 AND field_key IN ('summary','runtime','date','language','genres') ORDER BY field_key").all(id).map(asRow);
   const references=db.prepare("SELECT DISTINCT f.source_id,s.original_url,f.relation_kind FROM field_sources f JOIN sources s ON s.source_id=f.source_id WHERE f.entity_id=? ORDER BY f.source_id,f.relation_kind").all(id).map(asRow);
   return {entity:e,fields,references,baseRevision:base,publicationAuthorized:false};
  }
@@ -51,8 +64,14 @@ export function createOfflineAdmin(snapshot,principals){
   if(!clean(input.reason,500))fail("Invalid reason");
   if(input.field==="summary"&&!clean(input.value,2000))fail("Invalid summary");
   if(input.field==="runtime"&&(!Number.isInteger(input.value)||input.value<1||input.value>1440))fail("Invalid runtime");
+  if(input.field==="date"){
+   const v=input.value;
+   if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v||Number(v.slice(0,4))<1888)fail("Invalid exact date");
+  }
+  if(input.field==="language"&&!clean(input.value,80))fail("Invalid language");
+  if(input.field==="genres"&&(!Array.isArray(input.value)||input.value.length<1||input.value.length>12||Object.keys(input.value).length!==input.value.length||input.value.some(v=>!clean(v,60))||new Set(input.value.map(v=>v.trim().toLowerCase())).size!==input.value.length))fail("Invalid genres");
   const r=record(p,input.entityId),f=r.fields.find(x=>x.field_key===input.field);
-  if(!f)fail("Field not applicable");
+  if(!f||(["language","genres"].includes(input.field)&&r.entity.entity_kind!=="title"))fail("Field not applicable");
   if(f.presence==="present"&&f.value_json===json(input.value))fail("No change");
   if(!Array.isArray(input.sourceIds)||input.sourceIds.length<1||input.sourceIds.length>5||new Set(input.sourceIds).size!==input.sourceIds.length||input.sourceIds.some(id=>typeof id!=="string"||!r.references.some(s=>s.source_id===id)))fail("Evidence references must belong to entity");
   return {change:{entityId:input.entityId,field:input.field,previous:{presence:f.presence,valueJSON:f.value_json},proposed:input.value,reason:input.reason,creator:p.id},evidence:{sourceIds:[...input.sourceIds].sort(),classification:"existing-reference-only; factual review required",rightsClearance:false,publicationAuthorized:false}};
@@ -60,6 +79,7 @@ export function createOfflineAdmin(snapshot,principals){
  function create(p,input){
   gate(p,"create");const v=validateChange(p,input);
   return tx(()=>{
+   if(db.prepare("SELECT count(*) n FROM review_queue").get().n>=500)fail("Workspace proposal capacity reached");
    const id=randomUUID();
    db.prepare("INSERT INTO review_queue(proposal_id,base_revision,proposed_diff_json,evidence_rights_json,state,version) VALUES(?,?,?,?,'draft',1)").run(id,base,json(v.change),json(v.evidence));
    const after=queue(id);audit(p,"create",id,null,after);return parse(after);
@@ -95,7 +115,7 @@ export function createOfflineAdmin(snapshot,principals){
    }
    if(action==="approve"){
     if(before.state!=="reviewed"||!e.reviewer||e.reviewer===p.id)fail("Independent review required");
-    const conflicts=db.prepare("SELECT proposed_diff_json FROM review_queue WHERE state='approved' AND base_revision=? AND proposal_id<>?").all(base).some(r=>{const x=JSON.parse(r.proposed_diff_json);return x.entityId===d.entityId&&x.field===d.field;});
+    const conflicts=db.prepare("SELECT proposed_diff_json FROM review_queue WHERE state='approved' AND base_revision=? AND proposal_id<>?").all(base,before.proposal_id).some(r=>{const x=JSON.parse(r.proposed_diff_json);return x.entityId===d.entityId&&x.field===d.field;});
     if(conflicts)fail("Conflicting approved proposal");
     return changeRow(p,before,d,{...e,approvalNote:note,approver:p.id,publicationAuthorized:false},"approved",e.reviewer,action);
    }
@@ -115,6 +135,43 @@ export function createOfflineAdmin(snapshot,principals){
   handles[id]=Object.freeze({dashboard:()=>dashboard(p),record:id=>record(p,id),create:input=>create(p,input),amend:(id,v,input)=>amend(p,id,v,input),review:(id,v,note)=>transition(p,"review",id,v,note),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
  }
  // Privileged harness verification only. Never expose this factory or handles over HTTP.
+ function verifyHistory(){
+  ensure();
+  const events=db.prepare("SELECT * FROM audit_events ORDER BY rowid").all().map(asRow);
+  const currentRows=db.prepare("SELECT * FROM review_queue ORDER BY proposal_id").all().map(asRow);
+  if(events.length>2000||currentRows.length>500)fail("Workspace capacity exceeded");
+  const state=new Map();let tip=null;
+  for(const event of events){
+   const p=registry.get(event.actor_ref),previous=state.get(event.target_ref),env=JSON.parse(event.result),after=env.after;
+   if(!p||!roles[p.role].includes(event.action)||!["create","amend","review","approve","reject"].includes(event.action)||!Number.isFinite(Date.parse(event.occurred_at))||env.format!=="offline-proposal-event-v1"||env.previousEventHash!==tip||env.publicationAuthorized!==false||!after||after.proposal_id!==event.target_ref||after.base_revision!==base||event.previous_hash!==(previous?rowHash(previous):null)||event.new_hash!==rowHash(after)||after.version!==(previous?previous.version+1:1))fail("Audit chain mismatch");
+   const d=parse(after),old=previous?parse(previous):null;
+   if(d.evidence.rightsClearance!==false||d.evidence.publicationAuthorized!==false)fail("Audit approval boundary");
+   if(event.action==="create"||event.action==="amend"){
+    if(event.action==="create"?previous||after.state!=="draft":!previous||previous.state!=="draft"||old.change.creator!==p.id||after.state!=="draft"||d.change.entityId!==old.change.entityId||d.change.field!==old.change.field)fail("Audit draft transition mismatch");
+    const expected=validateChange(p,{baseRevision:base,entityId:d.change.entityId,field:d.change.field,value:d.change.proposed,sourceIds:d.evidence.sourceIds,reason:d.change.reason});
+    if(json(d.change)!==json(expected.change)||json(d.evidence)!==json(expected.evidence)||after.reviewer_reference!==null)fail("Audit draft data mismatch");
+   }else{
+    if(!old||d.change.creator===p.id||json(d.change)!==json(old.change))fail("Audit decision mismatch");
+    let expected,stateName,reviewer;
+    if(event.action==="review"){
+     if(previous.state!=="draft"||!clean(d.evidence.reviewNote,500))fail("Audit review mismatch");
+     stateName="reviewed";reviewer=p.id;expected={...old.evidence,reviewNote:d.evidence.reviewNote,reviewer:p.id};
+    }else if(event.action==="approve"){
+     if(previous.state!=="reviewed"||!old.evidence.reviewer||old.evidence.reviewer===p.id||!clean(d.evidence.approvalNote,500))fail("Audit independent approval mismatch");
+     if([...state.values()].some(r=>{const x=parse(r);return r.proposal_id!==after.proposal_id&&r.state==="approved"&&x.change.entityId===d.change.entityId&&x.change.field===d.change.field;}))fail("Audit conflicting approval");
+     stateName="approved";reviewer=old.evidence.reviewer;expected={...old.evidence,approvalNote:d.evidence.approvalNote,approver:p.id,publicationAuthorized:false};
+    }else{
+     if(!["draft","reviewed"].includes(previous.state)||!clean(d.evidence.rejectionNote,500))fail("Audit rejection mismatch");
+     stateName="rejected";reviewer=previous.reviewer_reference;expected={...old.evidence,rejectionNote:d.evidence.rejectionNote,rejectedBy:p.id};
+    }
+    if(after.state!==stateName||after.reviewer_reference!==reviewer||json(d.evidence)!==json(expected))fail("Audit decision data mismatch");
+   }
+   state.set(event.target_ref,after);tip=rowHash(event);
+  }
+  const expected=[...state.values()].sort((a,b)=>a.proposal_id<b.proposal_id?-1:a.proposal_id>b.proposal_id?1:0);
+  if(json(currentRows)!==json(expected))fail("Audit queue mismatch");
+  return {events:events.length,proposals:currentRows.length,tip,baseline:initialParity,publicationAuthorized:false};
+ }
  function verifyBaseline(){
   ensure();
   const observed={...rows,review_queue:db.prepare("SELECT proposal_id,base_revision,proposed_diff_json,evidence_rights_json,state,version,reviewer_reference FROM review_queue").all().map(r=>Object.values(r)),audit_events:db.prepare("SELECT event_id,actor_ref,occurred_at,action,target_ref,previous_hash,new_hash,result FROM audit_events").all().map(r=>Object.values(r))};
@@ -123,9 +180,15 @@ export function createOfflineAdmin(snapshot,principals){
   // Hash original table rows with identical algorithm; queue and audit are the only mutable tables.
   const hashes=Object.fromEntries(Object.entries(untouched).map(([t,a])=>[t,sha256(json(a.map(r=>json(r)).sort()))]));
   if(sha256(json(hashes))!==initialParity)fail("Original catalogue changed");
-  return {parity:initialParity,originalCatalogueUnchanged:true,publicationAuthorized:false};
+  return {parity:initialParity,originalCatalogueUnchanged:true,publicationAuthorized:false,audit:verifyHistory()};
  }
- return Object.freeze({actors:Object.freeze(handles),verifyBaseline,close(){if(!closed){db.close();closed=true;}}});
+ try{verifyBaseline();}catch(e){try{db.close();}finally{lease?.release();}throw e;}
+ return Object.freeze({actors:Object.freeze(handles),verifyBaseline,verifyHistory,backup(path){ensure();if(!lease)fail("Persistent workspace required");const result=verifyBaseline();return writeWorkspaceBackup(db,path,descriptor,result.audit);},close(){if(!closed){try{db.close();}finally{closed=true;lease?.release();}}}});
+}
+export function restoreOfflineAdmin(snapshot,principals,backup,destination,seal){
+ const descriptor=workspaceDescriptor(snapshot,principals),m=copyVerifiedBackup(backup,destination,descriptor,seal);
+ const session=createOfflineAdmin(snapshot,principals,{path:destination,create:false});
+ try{if(json(session.verifyHistory())!==json(m.audit))fail("Restored audit checkpoint mismatch");return session;}catch(e){session.close();throw e;}
 }
 // Static accessible text dashboard foundation; no executable markup or server.
 export function dashboardText(model){

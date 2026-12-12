@@ -1,0 +1,16 @@
+# R131 — Persistent offline editorial workspace
+
+R130 failed 1 of 319 tests (317 pass, 1 skip). Conflict lookup used two SQL placeholders but bound only base revision. Bind both parameters; original regression retained. R129 remains last verified deployment until CI succeeds. No runtime or configuration changes.
+
+## Workspace usage
+Use trusted local Node 22 process importing createOfflineAdmin(snapshot, principals, {path: absoluteNewPrivateDirectory, create:true}); reopen with create:false and same source snapshot/principal registry. Close session to release lock. This is a privileged offline factory, not a login/session API. No HTTP listener. Private directory outside Git, explicit permissions on POSIX, no existing destination overwrite, symlink/hardlink checks, exclusive lock. Windows ACLs require separate verification. Stale locks or journals require manual recovery, not silent override. Store no personal progress, secrets or real authentication tokens. Max 500 proposals, 2000 events, 100 MiB database on reopen. No encryption or protection against privileged OS users.
+
+Five proposal fields: summary, runtime, exact date, language, genres. Date is syntactically valid exact day only; no claim of real schedule accuracy. All proposals must be applicable to existing entity and source-linked, evidence remains review-required. ID, source and rights edits blocked. Approval does not apply changes. Independent reviewer and owner checks unchanged. Audit replay verifies per-proposal previous/new row hashes, global event links, role, state/version, evidence and final queue against baseline. Not tamper-proof: coherent history rewrite/truncation can evade local hashes without an independently stored checkpoint.
+
+## Backup and dashboard
+Call session.backup(absoluteNewPrivateDirectory), retain returned seal separately. restoreOfflineAdmin(snapshot, principals, backupPath, newDestination, seal) checks file hashes, source/principal binding, schema, all baseline rows and audit replay. Never overwrite existing workspace. Failed restore may leave isolated destination for diagnosis. Keep backups private; separate retention/ACL/operational testing remains required. Static renderPrivateDashboard(session.actors[trustedId].dashboard()) returns escaped no-network HTML. Write only to private local files if desired, never public web hosting. Layout is a preview; actual browser/accessibility review pending.
+
+## Single-owner evaluation
+One owner may draft and perform automated structural checks, then request independent factual/rights review. If no independent reviewer is available, keep proposals in draft/review-pending; no impersonated identities or unilateral approval. Later explicit ADR can distinguish low-risk editorial corrections from factual/rights changes with documented owner-only risk acceptance, fresh evidence, delayed review, separate approval and rollback; must not label self-review independent or waive existing gates. Current three-person role policy unchanged.
+
+All prior Phase03/04/05 gates, no provisioning, no auth activation and no production authorization retained. R131 CI pending.

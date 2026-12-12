@@ -1788,3 +1788,7 @@ R128 verified 313/314, 54,005 rows, 31,518,720 bytes, zero discrepancies and rep
 
 ## R4 continuation — Phase 06-C.1 (R130, 2026-12-12)
 R129 verified 316/317, 54,005 rows, compacted V2 32,100,352 bytes, identical parity and independent backup recovery. R130 adds private in-memory offline proposal workflow, role and version checks, audit and text dashboard foundation; no public admin route, no real authentication or publication. Conditional Cloudflare Access recommendation, no activation. CI pending. All Phase03/04/05, account and production gates remain open. See docs/PHASE06-C1-ADMIN-R130.md and .json.
+
+
+## R4 continuation — Phase 06-C.2 (R131, 2026-12-12)
+R130 failed conflict-approval regression (317 pass, 1 fail, 1 skip); corrected missing SQL bind, retained regression. R131 adds persistent isolated offline SQLite workspace, bounded metadata proposal validation, audit replay, sealed independent backup/restore and private static dashboard. No single-owner waiver or authentication activation. CI pending. All earlier acceptance and account gates retained, no public admin routes, data/progress/config/billing/production changes. See docs/PHASE06-C2-WORKSPACE-R131.md and .json.
