@@ -1,0 +1,44 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {canonicalCandidateJSON as json,tableIntegrity,projectCandidate,verifyProjection,rollbackProjection} from "../scripts/catalogue-candidate-core.js";
+const hash=v=>createHash("sha256").update(json(v)).digest("hex");
+function fixture(){
+ const principals=[{id:"editor",role:"editor"},{id:"owner",role:"owner"},{id:"reviewer",role:"reviewer"}],manifest="a".repeat(64),base="review:"+manifest;
+ const descriptor={format:"cineorder-private-workspace-v1",manifest,sourceCommit:"b".repeat(40),principalsHash:hash(principals),publicationAuthorized:false};
+ const rows={catalogue_entities:[["t","title","g","g","guide"]],catalogue_revisions:[[base]],metadata_fields:[["t","summary","editorial",0,"present",'"old"',null,"record-reference-only",'{"old":true}'],["t","runtime","editorial",0,"present","90",null,"record-reference-only","{}"]],sources:[["s","https://example.invalid/",null,null,"unreviewed",null,"reference-only","{}"]],field_sources:[["t","summary","editorial",0,"s","record-reference-only",0,null,null,"{}"],["t","runtime","editorial",0,"s","explicit-evidence-review-required",0,null,null,"{}"]],rights_records:[["r","source","s","reference",null,null,"unreviewed",null,0,"[]","{}"]],review_queue:[],audit_events:[],orders:[["t"]]};
+ const proposal=(id,field,value,old)=>({proposal_id:id,base_revision:base,state:"approved",version:3,reviewer_reference:"reviewer",change:{entityId:"t",field,creator:"editor",reason:"Synthetic fixture",previous:{presence:"present",valueJSON:old},proposed:value},evidence:{sourceIds:["s"],reviewer:"reviewer",approver:"owner",reviewNote:"Synthetic review",approvalNote:"Synthetic approval",rightsClearance:false,publicationAuthorized:false}});
+ const proposals=[proposal("p1","summary","new",'"old"'),proposal("p2","runtime",95,"90")];
+ return {rows,descriptor,principals,proposals,selection:[{proposalId:"p1",version:3},{proposalId:"p2",version:3}],audit:{tip:"c".repeat(64),baseline:tableIntegrity(rows).parity,publicationAuthorized:false,events:6,proposals:2}};
+}
+test("R132 deterministic candidate, exact diff, blocked rights and zero-write rollback",()=>{
+ const f=fixture(),before=json(f.rows),c=projectCandidate(f);
+ assert.equal(c.manifest.validation.status,"blocked");assert.equal(c.manifest.validation.commercialClearance,false);assert.equal(c.manifest.publicationAuthorized,false);
+ assert.equal(c.diffs[1].before[5],'"old"');assert.equal(c.diffs[1].after[5],'"new"');assert.equal(c.diffs[1].after[7],"unreviewed");assert.equal(c.diffs[1].after[8],"{}");
+ assert.deepEqual(c.projection.catalogue_entities,f.rows.catalogue_entities);assert.deepEqual(c.projection.field_sources,f.rows.field_sources);
+ assert.equal(c.diffs[0].evidence[0].rightsStatus,"not-cleared");assert.equal(c.diffs[0].evidence[0].proposedValueVerified,false);
+ assert.equal(projectCandidate({...f,selection:[...f.selection].reverse()}).seal,c.seal);
+ assert.deepEqual(verifyProjection(c,c.seal,f),c);const restored=rollbackProjection(c,c.seal,f);assert.deepEqual(restored.restored,f.rows);assert.equal(restored.writes,0);assert.equal(json(f.rows),before);
+});
+test("R132 rejects stale selection, baseline and conflicting fields",()=>{
+ let f=fixture();f.selection[0].version=2;assert.throws(()=>projectCandidate(f),/Stale proposal/);
+ f=fixture();f.proposals[0].change.previous.valueJSON='"stale"';assert.throws(()=>projectCandidate(f),/Stale field/);
+ f=fixture();f.proposals[1].change=structuredClone(f.proposals[0].change);assert.throws(()=>projectCandidate(f),/Conflicting/);
+ f=fixture();f.rows.orders.push(["bad"]);assert.throws(()=>projectCandidate(f),/Baseline parity/);
+ f=fixture();f.selection.push(f.selection[0]);assert.throws(()=>projectCandidate(f),/duplicate/);
+});
+test("R132 rejects non-independent decisions, wrong-field sources, invalid values and rights escalation",()=>{
+ let f=fixture();f.proposals[0].state="draft";assert.throws(()=>projectCandidate(f),/Independent/);
+ f=fixture();f.proposals[0].evidence.approver="reviewer";assert.throws(()=>projectCandidate(f),/Independent/);
+ f=fixture();f.proposals[0].evidence.rightsClearance=true;assert.throws(()=>projectCandidate(f),/Independent/);
+ f=fixture();f.rows.field_sources.shift();f.audit.baseline=tableIntegrity(f.rows).parity;assert.throws(()=>projectCandidate(f),/exact field/);
+ f=fixture();f.proposals[1].change.proposed=-5;assert.throws(()=>projectCandidate(f),/Invalid candidate field/);
+ f=fixture();f.rows.rights_records[0][8]=1;f.audit.baseline=tableIntegrity(f.rows).parity;assert.throws(()=>projectCandidate(f),/Unexpected rights/);
+ f=fixture();f.rows.rights_records=[];f.audit.baseline=tableIntegrity(f.rows).parity;assert.equal(projectCandidate(f).diffs[0].evidence[0].rightsStatus,"missing-rights-record");
+});
+test("R132 rejects tampering including coherently resealed content and stale audit tip",()=>{
+ const f=fixture(),c=projectCandidate(f);assert.throws(()=>verifyProjection(c,"0".repeat(64),f),/seal/);
+ let bad=structuredClone(c);bad.projection.metadata_fields[0][5]='"forged"';assert.throws(()=>verifyProjection(bad,c.seal,f),/tampering/);
+ bad=structuredClone(c);bad.manifest.validation.commercialClearance=true;bad.seal=hash(bad.manifest);assert.throws(()=>verifyProjection(bad,bad.seal,f),/tampering/);
+ const stale={...f,audit:{...f.audit,tip:"d".repeat(64)}};assert.throws(()=>rollbackProjection(c,c.seal,stale),/stale checkpoint/);
+});

@@ -1,0 +1,98 @@
+// Offline candidate projection only. No filesystem, database, network or publication API.
+import {createHash} from "node:crypto";
+export function canonicalCandidateJSON(value){
+ const stack=new Set();
+ function encode(v){
+  if(v===null||typeof v==="string"||typeof v==="boolean")return JSON.stringify(v);
+  if(typeof v==="number"){if(!Number.isFinite(v)||Object.is(v,-0))throw Error("Non-JSON number");return JSON.stringify(v);}
+  if(!v||typeof v!=="object"||stack.has(v))throw Error("Unsupported or cyclic JSON value");
+  stack.add(v);let result;
+  if(Array.isArray(v)){
+   if(Object.keys(v).length!==v.length||Object.getOwnPropertySymbols(v).length)throw Error("Sparse or non-JSON array");
+   result="["+Array.from(v,encode).join(",")+"]";
+  }else{
+   if(![Object.prototype,null].includes(Object.getPrototypeOf(v))||Object.getOwnPropertySymbols(v).length)throw Error("Non-JSON object");
+   result="{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+encode(v[k])).join(",")+"}";
+  }
+  stack.delete(v);return result;
+ }
+ return encode(value);
+}
+const json=canonicalCandidateJSON,hash=v=>createHash("sha256").update(json(v),"utf8").digest("hex"),clone=v=>JSON.parse(json(v));
+const fail=m=>{throw Error(m);},eq=(a,b)=>json(a)===json(b),hex=v=>typeof v==="string"&&/^[a-f0-9]{64}$/.test(v);
+const key=(id,field)=>json([id,field,"editorial",0]);
+const rowKey=r=>json(r.slice(0,4));
+const fields=["summary","runtime","date","language","genres"];
+const clean=(v,max)=>typeof v==="string"&&v.trim().length>0&&v.length<=max&&!/[\u0000-\u001f\u007f<>]/u.test(v);
+function valueOK(field,v){
+ if(field==="summary")return clean(v,2000);
+ if(field==="language")return clean(v,80);
+ if(field==="runtime")return Number.isInteger(v)&&v>=1&&v<=1440;
+ if(field==="date")return typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v&&Number(v.slice(0,4))>=1888;
+ return field==="genres"&&Array.isArray(v)&&v.length>=1&&v.length<=12&&Object.keys(v).length===v.length&&v.every(x=>clean(x,60))&&new Set(v.map(x=>x.trim().toLowerCase())).size===v.length;
+}
+export function tableIntegrity(rows){
+ const tables=Object.fromEntries(Object.keys(rows).sort().map(t=>[t,{count:rows[t].length,sha256:hash(rows[t].map(r=>json(r)).sort())}]));
+ return {tables,parity:hash(Object.fromEntries(Object.entries(tables).map(([t,r])=>[t,r.sha256])))};
+}
+// Internal projection helper: inputs MUST come from verified offline workspace replay.
+// It is not an authentication boundary or a way to attest evidence/rights.
+export function projectCandidate({rows,descriptor,audit,principals,proposals,selection}){
+ if(!hex(descriptor.manifest)||!hex(descriptor.principalsHash)||!hex(audit.tip)||audit.publicationAuthorized!==false||descriptor.publicationAuthorized!==false||!Array.isArray(selection)||selection.length<1||selection.length>50)fail("Invalid candidate checkpoint or selection");
+ if(!/^[a-f0-9]{40}$/.test(descriptor.sourceCommit))fail("Invalid source commit");
+ const principalHash=hash([...principals].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0));
+ if(principalHash!==descriptor.principalsHash)fail("Principal registry mismatch");
+ const base=tableIntegrity(rows),revision="review:"+descriptor.manifest;
+ if(base.parity!==audit.baseline||rows.catalogue_revisions.length!==1||rows.catalogue_revisions[0][0]!==revision||rows.review_queue.length||rows.audit_events.length)fail("Baseline parity or revision mismatch");
+ const roles=new Map(principals.map(p=>[p.id,p.role])),byId=new Map(proposals.map(p=>[p.proposal_id,p])),selected=new Set(),targets=new Set(),diffs=[];
+ const original=new Map(rows.metadata_fields.map((r,i)=>[rowKey(r),{r,i}]));
+ const identities=new Map(rows.catalogue_entities.map(r=>[r[0],r]));
+ const sources=new Map(rows.sources.map(r=>[r[0],r]));
+ const projection=clone(rows);
+ for(const pick of selection){
+  if(!pick||!eq(Object.keys(pick).sort(),["proposalId","version"])||typeof pick.proposalId!=="string"||!Number.isSafeInteger(pick.version)||selected.has(pick.proposalId))fail("Invalid or duplicate proposal selection");
+  selected.add(pick.proposalId);const p=byId.get(pick.proposalId);
+  if(!p||p.version!==pick.version||p.base_revision!==revision)fail("Stale proposal revision");
+  const d=p.change,e=p.evidence;
+  if(p.state!=="approved"||!d||!e||roles.get(d.creator)!=="editor"||roles.get(e.reviewer)!=="reviewer"||roles.get(e.approver)!=="owner"||new Set([d.creator,e.reviewer,e.approver]).size!==3||p.reviewer_reference!==e.reviewer||!clean(e.reviewNote,500)||!clean(e.approvalNote,500)||e.rightsClearance!==false||e.publicationAuthorized!==false)fail("Independent offline review and approval required");
+  const k=key(d.entityId,d.field),entry=original.get(k),entity=identities.get(d.entityId);
+  if(!entry||!entity||!["title","episode"].includes(entity[1])||!fields.includes(d.field)||(["language","genres"].includes(d.field)&&entity[1]!=="title")||!valueOK(d.field,d.proposed)||!clean(d.reason,500))fail("Invalid candidate field");
+  if(targets.has(k))fail("Conflicting candidate field");targets.add(k);
+  const before=entry.r;
+  if(!eq(d.previous,{presence:before[4],valueJSON:before[5]})||(before[4]==="present"&&before[5]===json(d.proposed)))fail("Stale field revision or no change");
+  if(!Array.isArray(e.sourceIds)||e.sourceIds.length<1||e.sourceIds.length>5||new Set(e.sourceIds).size!==e.sourceIds.length)fail("Invalid candidate sources");
+  const evidence=e.sourceIds.slice().sort().map(id=>{
+   const source=sources.get(id),links=rows.field_sources.filter(r=>rowKey(r)===k&&r[4]===id&&["record-reference-only","explicit-evidence-review-required"].includes(r[5]));
+   if(!source||!links.length)fail("Source is not linked to exact field");
+   const rights=rows.rights_records.filter(r=>r[1]==="source"&&r[2]===id).sort((a,b)=>json(a)<json(b)?-1:json(a)>json(b)?1:0);
+   if(rights.some(r=>r[8]!==0))fail("Unexpected rights clearance; separate policy review required");
+   return {sourceId:id,url:source[1],sourceRightsState:source[6],baselineFieldLinks:clone(links),baselineRightsRecords:clone(rights),rightsStatus:rights.length?"not-cleared":"missing-rights-record",proposedValueVerified:false,commercialClearance:false};
+  });
+  // Only the candidate projection gets a new field value. Old evidence is not carried
+  // forward as evidence for that value. The source/link tables remain baseline reference data.
+  const after=[...before];after[4]="present";after[5]=json(d.proposed);after[6]=null;after[7]="unreviewed";after[8]="{}";
+  projection.metadata_fields[entry.i]=after;
+  diffs.push({entityId:d.entityId,field:d.field,proposalId:p.proposal_id,version:p.version,before:clone(before),after:clone(after),reason:d.reason,review:{editor:d.creator,reviewer:e.reviewer,owner:e.approver,reviewNote:e.reviewNote,approvalNote:e.approvalNote,identityAuthenticated:false},evidence,proposedValueVerified:false,commercialClearance:false});
+ }
+ diffs.sort((a,b)=>{const x=key(a.entityId,a.field),y=key(b.entityId,b.field);return x<y?-1:x>y?1:0;});
+ const projected=tableIntegrity(projection);
+ for(const t of Object.keys(base.tables))if(t!=="metadata_fields"&&!eq(base.tables[t],projected.tables[t]))fail("Unrelated table changed");
+ if(base.tables.metadata_fields.count!==projected.tables.metadata_fields.count)fail("Metadata row count changed");
+ const manifest={format:"cineorder-offline-candidate-v1",purpose:"private-blocked-review-projection-not-importable",descriptor:clone(descriptor),audit:clone(audit),selection:diffs.map(d=>({proposalId:d.proposalId,version:d.version})),baseline:base,projected,diffSha256:hash(diffs),projectionSha256:hash(projection),validation:{status:"blocked",structuralChecksPassed:true,proposedValueVerified:false,commercialClearance:false,independentOfflineWorkflow:true,realIdentityVerified:false,publicationAuthorized:false},publicationAuthorized:false};
+ return {manifest,seal:hash(manifest),diffs,projection};
+}
+// Require an external seal AND replay against the current trusted inputs; a self-rehashed
+// candidate is not accepted. Rollback is a checked in-memory reconstruction, never a write.
+export function verifyProjection(candidate,expectedSeal,inputs){
+ if(!hex(expectedSeal)||candidate?.seal!==expectedSeal||hash(candidate.manifest)!==expectedSeal)fail("Candidate seal mismatch");
+ const expected=projectCandidate(inputs);
+ if(expected.seal!==expectedSeal||!eq(candidate,expected))fail("Candidate tampering or stale checkpoint");
+ return expected;
+}
+export function rollbackProjection(candidate,expectedSeal,inputs){
+ const checked=verifyProjection(candidate,expectedSeal,inputs),restored=clone(checked.projection);
+ const positions=new Map(restored.metadata_fields.map((r,i)=>[rowKey(r),i]));
+ for(const d of checked.diffs){const i=positions.get(key(d.entityId,d.field));if(!eq(restored.metadata_fields[i],d.after))fail("Rollback field mismatch");restored.metadata_fields[i]=clone(d.before);}
+ if(!eq(restored,inputs.rows)||!eq(tableIntegrity(restored),checked.manifest.baseline))fail("Rollback parity mismatch");
+ return {restored,parity:checked.manifest.baseline.parity,publicationAuthorized:false,writes:0};
+}

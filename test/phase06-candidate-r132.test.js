@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtempSync,rmSync,readFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {buildReviewSnapshot,canonicalJSON} from "../scripts/catalogue-export.js";
+import {normalizeSnapshot} from "../scripts/catalogue-import.js";
+import {createOfflineAdmin} from "../scripts/offline-admin.js";
+import {workspaceDescriptor} from "../scripts/offline-workspace-files.js";
+import {canonicalCandidateJSON} from "../scripts/catalogue-candidate-core.js";
+import {buildOfflineCandidate,verifyOfflineCandidate,rollbackOfflineCandidate} from "../scripts/offline-catalogue-candidate.js";
+const prior=JSON.parse(readFileSync(new URL("../docs/PHASE06-C2-WORKSPACE-R131.json",import.meta.url),"utf8"));
+const principals=[{id:"editor-a",role:"editor"},{id:"reviewer-a",role:"reviewer"},{id:"owner-a",role:"owner"},{id:"audit-a",role:"auditor"}];
+test("R132 real persistent workspace candidate and rollback preserve catalogue parity and identities",()=>{
+ const snapshot=buildReviewSnapshot(prior.verifiedR129.sourceCommit),rows=normalizeSnapshot(snapshot);
+ assert.equal(canonicalCandidateJSON(rows),canonicalJSON(rows));
+ const linked=rows.field_sources.find(r=>r[1]==="summary"&&r[2]==="editorial"&&r[3]===0&&rows.catalogue_entities.some(e=>e[0]===r[0]&&["title","episode"].includes(e[1])));
+ assert.ok(linked,"Expected a field-specific reference");
+ const dir=mkdtempSync(join(tmpdir(),"cine-r132-")),path=join(dir,"workspace");let h;
+ try{
+  h=createOfflineAdmin(snapshot,principals,{path,create:true});
+  const editor=h.actors["editor-a"],record=editor.record(linked[0]);
+  const proposal=editor.create({baseRevision:record.baseRevision,entityId:linked[0],field:"summary",value:"Synthetic R132 regression, never a catalogue fact.",sourceIds:[linked[4]],reason:"Offline fixture only"});
+  h.actors["reviewer-a"].review(proposal.proposal_id,1,"Synthetic independent review");
+  h.actors["owner-a"].approve(proposal.proposal_id,2,"Synthetic offline approval only");
+  const anchor=h.verifyBaseline(),checkpoint={descriptor:workspaceDescriptor(snapshot,principals),audit:anchor.audit},selection=[{proposalId:proposal.proposal_id,version:3}];
+  h.close();h=null;
+  const before=readFileSync(join(path,"catalogue.sqlite"));
+  const c=buildOfflineCandidate(snapshot,principals,path,checkpoint,selection);
+  assert.equal(c.manifest.baseline.parity,prior.verifiedR129.parity);assert.equal(c.manifest.validation.status,"blocked");
+  assert.equal(c.diffs.length,1);assert.equal(c.diffs[0].entityId,linked[0]);assert.equal(c.diffs[0].evidence[0].sourceId,linked[4]);
+  assert.equal(c.manifest.baseline.tables.catalogue_entities.sha256,c.manifest.projected.tables.catalogue_entities.sha256);
+  assert.equal(c.manifest.baseline.tables.order_items.sha256,c.manifest.projected.tables.order_items.sha256);
+  assert.equal(verifyOfflineCandidate(snapshot,principals,path,checkpoint,selection,c,c.seal).seal,c.seal);
+  const restored=rollbackOfflineCandidate(snapshot,principals,path,checkpoint,selection,c,c.seal);
+  assert.equal(restored.parity,anchor.parity);assert.deepEqual(restored.restored,rows);assert.equal(restored.writes,0);
+  assert.deepEqual(readFileSync(join(path,"catalogue.sqlite")),before);
+  assert.throws(()=>buildOfflineCandidate(snapshot,principals,path,{...checkpoint,audit:{...checkpoint.audit,tip:"0".repeat(64)}},selection),/External audit checkpoint/);
+  h=createOfflineAdmin(snapshot,principals,{path,create:false});assert.deepEqual(h.verifyBaseline(),anchor);h.close();h=null;
+ }finally{h?.close();rmSync(dir,{recursive:true,force:true});}
+});

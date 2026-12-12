@@ -1,0 +1,22 @@
+# R132 — Offline catalogue candidate projections (Phase 06-C.3)
+
+Status: implementation on isolated development branch; full repository integration test and full suite not yet executed. Do not merge to main or deploy. Base: R131 f23ed2b832ceddbc8013bc5525d3c04edd0dceb0, verified Cloudflare 320 pass / 0 fail / 1 skip.
+
+## Boundaries
+No canonical catalogue changes, network operations, candidate import, public routes, authentication activation, real identity assertions, billing changes, resource creation, single-owner waiver or publication. Existing Phase 03, 04, 05 and approval gates carry forward unchanged. No production or staging deployment. Existing user progress and catalogue IDs are not written.
+
+## Local usage
+Trusted Node 22 process only. Create and review proposals in the R131 private workspace; retain the descriptor (workspaceDescriptor(snapshot, principals)) and audit checkpoint (session.verifyBaseline().audit) separately, at the time of independent review, then close the session. Select explicit proposal IDs and exact versions (1–50 approved proposals). Independent editor, reviewer, owner and a separate auditor role are required. The local registry is not real authentication.
+
+Use buildOfflineCandidate(snapshot, principals, absoluteWorkspacePath, {descriptor,audit}, [{proposalId,version}]) from scripts/offline-catalogue-candidate.js. It reopens the existing workspace under its exclusive lock, verifies all baseline rows and audit replay, and creates only an in-memory projection. No output-file or database writer. Keep the returned seal separately from the candidate; candidate content is private. The exact before/after normalized field rows and selected source links and rights records are returned. The candidate is intentionally NOT a normal importable snapshot. Original source-link tables are baseline reference data, not evidence for the proposed value.
+
+Only summary, runtime, exact date, language and genres for applicable existing title/episode fields are accepted. No identity changes, new entities, unrelated source links, deletion, rights escalation or conflicting same-field updates. A source must be linked to the exact existing field; a record-reference-only link and even an explicit existing evidence link do not establish the new value. Absent fields without exact links are blocked. Current ledger does not confer commercial clearance. All candidates are structurally reviewed but factually and commercially blocked. There is no path to elevate clearance or publication in this module. Separate policy, factual verification and real independent review remain necessary.
+
+verifyOfflineCandidate(...same inputs, candidate, externalSeal) regenerates the entire projection under the current verified workspace and checks exact equality and the external seal. Any audit-tip change, including an unrelated later event, is treated conservatively as stale. rollbackOfflineCandidate(...same inputs, candidate, externalSeal) reverses exact rows in memory and checks full baseline parity. It never restores over any actual database, modifies source files or publishes. Retain R131 sealed backups independently; stale workspaces require a new review checkpoint or separately verified recovery, not a bypass. These are integrity checks, not signatures or protection from a compromised privileged OS process. No candidate persistence/CLI is provided.
+
+## Verification
+Local Node 22.16.0: four synthetic core regression groups passed, zero failures or skips. Integration wrapper and real catalogue regression parsed with node --check. Real repository checkout not available in local execution environment (GitHub DNS unavailable); the real persistent-workspace integration test is added but unexecuted. No cloud CI trigger requested: main auto-deploys, this branch must remain isolated. No .github workflow directory in baseline tree.
+
+R107 skip traced to test/phase04-publication-r107.test.js: spawnSync python3 -c "import PIL"; skip if exit status is nonzero. Local Python has Pillow 12.3.0; full R107 CLI regression still unverified at this checkpoint. Keep skip visible; do not remove coverage or install paid services. Full suite and R107 require offline checkout validation with Node 22 and available Pillow.
+
+R132 acceptance remains open until the real integration regression, original R130/R131 regressions, R107 and full suite are verified without publication.
