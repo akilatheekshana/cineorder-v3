@@ -1,0 +1,306 @@
+{
+  "checkpoint": "06-B.1 / R127",
+  "date": "2026-12-12",
+  "master": "docs/Cineorder_V3_Master_Requirements_R4.md",
+  "baseline": {
+    "commit": "c8cce7a60ff8e2dc195c05931cf0840f9483336a",
+    "tree": "1f620ca22f0176aa2dce7563badb0625ae414c35",
+    "scope": {
+      "localGuides": 39,
+      "externalGuides": 1,
+      "titles": 328,
+      "episodes": 910,
+      "trackedMetadataPresent": 7159,
+      "trackedMetadataTotal": 7165
+    },
+    "verifiedR126": {
+      "build": "bc486060-35ce-4f10-97a5-0c494029198a",
+      "version": "6cea4405-6f0c-4189-8a4f-9967d5812b80",
+      "tests": 305,
+      "passed": 304,
+      "failed": 0,
+      "skipped": 1,
+      "gzipKiB": 273.68
+    }
+  },
+  "approval": {
+    "architectureApproved": true,
+    "providerSelected": true,
+    "selected": "Cloudflare D1 for future editorial administration; immutable Git public snapshots; offline SQLite; browser-local progress",
+    "reference": "Owner's explicit approval in current conversation, 2026-12-12",
+    "scope": "Architecture and offline development only",
+    "provisioningAuthorized": false,
+    "cloudBindingAuthorized": false,
+    "productionAuthorized": false,
+    "paidAuthorized": false,
+    "waivers": [],
+    "preProvisionChecklist": [
+      "Read-only dashboard confirmation of Workers Free (not zone plan) and no paid Workers/D1 subscription or expected incremental charge.",
+      "Account-wide UTC Worker requests, D1 database count/aggregate and per-DB storage, read/write counters, billed monthly build minutes and applicable free plan evidence; recheck current official terms and limits.",
+      "Verify authorized identity/least-privilege access and applicable service terms for commercial intent; review no credit-card or paid activation requirement for selected flow.",
+      "Complete offline dry run, actual storage and query sizing, restore and data preservation checks.",
+      "Explicitly authorize exact isolated staging database creation/binding as a separate action; no production, paid service, account or billing change."
+    ]
+  },
+  "account": {
+    "actualPlanVerified": false,
+    "actualRemainingQuotaVerified": false,
+    "d1InventoryVerified": false,
+    "billedBuildMinutesVerified": false,
+    "analyticsRetrieved": true,
+    "conditionalHeadroomOnly": true
+  },
+  "decision": {
+    "id": "ADR-006",
+    "status": "proposed_awaiting_owner",
+    "recommendation": "D1 editorial authority with immutable Git public snapshots; offline SQLite/Git until authorized",
+    "rationale": "Native Worker integration, relational constraints, inspectable SQL and source/rights review; no D1 queries required for normal public browse/search; published snapshots reproducible and recoverable.",
+    "alternatives": [
+      {
+        "id": "D1-editorial+Git-public",
+        "ratings": [
+          5,
+          5,
+          4,
+          5,
+          5
+        ],
+        "score": 96
+      },
+      {
+        "id": "Git-only",
+        "ratings": [
+          5,
+          5,
+          2,
+          5,
+          5
+        ],
+        "score": 88
+      },
+      {
+        "id": "local-SQLite+Git",
+        "ratings": [
+          5,
+          5,
+          3,
+          4,
+          4
+        ],
+        "score": 87
+      },
+      {
+        "id": "D1-live-read",
+        "ratings": [
+          4,
+          2,
+          4,
+          5,
+          4
+        ],
+        "score": 73
+      },
+      {
+        "id": "Supabase-live-read",
+        "ratings": [
+          4,
+          2,
+          5,
+          3,
+          3
+        ],
+        "score": 69
+      },
+      {
+        "id": "KV-only",
+        "ratings": [
+          4,
+          3,
+          1,
+          5,
+          3
+        ],
+        "score": 64
+      }
+    ],
+    "authority": {
+      "now": "Git-backed source remains canonical; local SQLite dry run is derived only.",
+      "afterApprovedMigration": "One editorial D1 authority; immutable approved exports are read-only publication artifacts. Git commits only through validated export, not competing edits.",
+      "public": "Last accepted snapshot serves public static assets and bounded dynamic search from same revision. Never query draft DB or private audit data from visitor request.",
+      "progress": "Existing browser-local progress untouched; Phase07 separate."
+    },
+    "deployment": "Existing staging Worker unchanged. Later separate admin Worker/binding only if explicitly approved and verified free; no public admin routes or bindings now.",
+    "tradeoffs": [
+      "Editorial DB downtime blocks edits, not existing snapshot browsing.",
+      "Publishing requires CI and review; not instant, but recoverable.",
+      "D1 SQLite dialect and 500 MB limit require measured migration and indexes.",
+      "Actual quota, legal and identity checks block activation."
+    ]
+  },
+  "schema": {
+    "version": 1,
+    "path": "database/migrations/001-catalogue.sql",
+    "tableCount": 14,
+    "localTestSha256": "9c1e115c2f15716e398ec26210131d0a37eca14e3d2a45b0fd3475f21bdf4cbd",
+    "localTest": "Node 22.16 built-in SQLite, in-memory synthetic fixture; 14 tables, six negative SQL statements rejected, integrity and FK checks passed. No network.",
+    "fullImportVerified": false,
+    "hostedDialectVerified": false,
+    "notes": [
+      "Foreign keys enabled per connection; immutable identity registry and typed parent relationships; validate full subtype completeness and contiguous order positions at import.",
+      "Provenance evidence labels never imply rights clearance. SQL clearance prerequisites are structural only, existing application rights gate remains authoritative.",
+      "Release availability remains unverified; separate IDs. Revision and audit triggers prevent ordinary application updates/deletes, not malicious privileged administration.",
+      "Version 1 is initial offline migration, deliberately fails if reapplied to same schema. Idempotent import logic and later migration runner are Phase 06-B.2 work."
+    ]
+  },
+  "export": {
+    "path": "scripts/catalogue-export.js",
+    "format": "cineorder-offline-review-v1",
+    "algorithm": "UTF-8 JSON, object keys sorted by code unit; arrays in original order; reject undefined, nonfinite, negative zero, sparse arrays, cycles, nonplain objects; SHA-256 per section and manifest. Clean Git checkout CLI only.",
+    "sections": 18,
+    "scope": "Raw catalogue/editorial payloads, derived identities and orders, provenance, source/rights inventories, original and derived artwork proposals, approved-media registry, release radar. No user progress or credentials.",
+    "status": "Implemented; complete repository export and CI pending",
+    "publicationAuthorized": false
+  },
+  "carryForward": [
+    {
+      "id": "03-CAT-ORD",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE03-ACCEPTANCE-E7.json",
+        "docs/PHASE03-R95-VERIFICATION.json",
+        "docs/PHASE03-R96-RELEASE-AUDIT.json"
+      ],
+      "open": [
+        "7159/7165 tracked field slots populated; six trailer references not established",
+        "field presence is not factual certification; historical episode evidence gaps require reconciliation against later revisions",
+        "independent chronology/canon, source retrieval and regional facts",
+        "external Marvel decision and frozen catalogue scope",
+        "real-browser acceptance"
+      ]
+    },
+    {
+      "id": "04-RIGHTS",
+      "status": "blocked_partial",
+      "evidence": [
+        "docs/PHASE04-E2-RECONCILIATION-R109.json",
+        "src/phase04-acceptance.js"
+      ],
+      "open": [
+        "136 unreviewed canonical URL records; 4330 record-only field mappings; 758 restricted explicit-evidence fields (R109 historical register)",
+        "294 original records + 1238 generated title/episode records + 375 brand proposals; zero commercial clearance recorded",
+        "11 dependency notice gaps and three bounded scans; actual obligations review",
+        "provider terms, attribution, caching/redistribution, trademark and fallback ownership review",
+        "R109 records provider rechecks; not independently revalidated in R124",
+        "owner rights and scope acceptance"
+      ]
+    },
+    {
+      "id": "05-QA",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE05-F3-ACCESSIBILITY-RECONCILIATION-R121.json",
+        "docs/PHASE05-OWNER-APPROVAL-R123.md"
+      ],
+      "open": [
+        "actual 112 standard +112 resize +7 interaction browser checks; physical devices and screen readers",
+        "rendered contrast and 400% zoom/reflow",
+        "logo and design choice, full raster and social preview validation"
+      ]
+    },
+    {
+      "id": "09-CAT06",
+      "status": "partial",
+      "evidence": [
+        "docs/PHASE05-E2-RELEASE-RADAR-R118.json"
+      ],
+      "open": [
+        "comprehensive release calendar, delay history, source rechecks and regional availability"
+      ]
+    },
+    {
+      "id": "12-13-OWN",
+      "status": "open",
+      "evidence": [
+        "docs/Cineorder_V3_Master_Requirements_R4.md"
+      ],
+      "open": [
+        "full final QA, migration and rollback proof, actual free-plan and quota evidence",
+        "explicit owner acceptance and separate production approval"
+      ]
+    }
+  ],
+  "phase05": {
+    "status": "partial",
+    "technicalCheckpoint": "reconciled",
+    "gates": [
+      {
+        "id": "UX-01",
+        "status": "partial",
+        "evidence": "41 differentiated theme compositions and original fallback; R111 and subsequent regressions",
+        "open": [
+          "owner theme/design approval",
+          "full browser/device visual and motion review"
+        ]
+      },
+      {
+        "id": "UX-02",
+        "status": "blocked",
+        "evidence": "Original decorative fallback and approved-media gate; zero commercially cleared assets",
+        "open": [
+          "Phase 04 rights evidence",
+          "authentic artwork where commercially cleared",
+          "responsive image/lazy-loading/missing-image acceptance"
+        ]
+      },
+      {
+        "id": "UX-03",
+        "status": "partial",
+        "evidence": "328 title and 910 episode pages, 156 guide order/layout combinations, branch maps and timeline controls; R121 runtime checks",
+        "open": [
+          "actual browser/device interactions",
+          "verified relationship scope and complete spoiler protection review"
+        ]
+      },
+      {
+        "id": "UX-04",
+        "status": "partial",
+        "evidence": "Local recent-activity discovery, six selected release records with freshness handling, empty states",
+        "open": [
+          "release source freshness and regional availability review",
+          "complete discovery/device verification"
+        ]
+      },
+      {
+        "id": "UX-05",
+        "status": "partial",
+        "evidence": "36 base and 492 modeled gradient contrast checks; isolated runtime tests; representative fixture only",
+        "open": [
+          "112 actual route browser cases and 112 resize cases plus seven interactions",
+          "400% zoom/reflow",
+          "rendered contrast and all states",
+          "screen reader, keyboard and physical device tests",
+          "mobile timeline priority review"
+        ]
+      },
+      {
+        "id": "UX-06",
+        "status": "partial",
+        "evidence": "Three logo candidates, favicon variants and 369 sharing SVG proposals; active brand unchanged",
+        "open": [
+          "explicit owner logo, palette, themes and sharing-style approval",
+          "commercial/trademark review",
+          "full raster batch and platform validation",
+          "final visual QA"
+        ]
+      }
+    ],
+    "ownerApproved": false,
+    "productionAuthorized": false,
+    "waivers": []
+  },
+  "limitations": [
+    "Full catalogue import, lossless normalized table mapping and round-trip comparison, SQLite byte sizing, query plan measurement, backup restore and D1 dialect compatibility not verified in this revision.",
+    "CI runs Node 22.24 with built-in node:sqlite; local schema fixture used Node 22.16. Complete actual snapshot generation is a CI test, not claimed to have run locally.",
+    "No database resource, account, binding, package, runtime, catalogue, progress, billing or production changes."
+  ]
+}
