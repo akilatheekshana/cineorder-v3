@@ -99,7 +99,9 @@ export const titleDetailsThroughR58=fillMissingEpisodeFacts(titleDetailsThroughR
 import {filmFactsR59} from "./editorial-r59.js";
 export const titleDetailsThroughR59=fillMissingEpisodeFacts(titleDetailsThroughR58,[filmFactsR59]);
 import {filmFactsR60} from "./editorial-r60.js";
-export const details=fillMissingEpisodeFacts(titleDetailsThroughR59,[filmFactsR60]);
+export const titleDetailsThroughR60=fillMissingEpisodeFacts(titleDetailsThroughR59,[filmFactsR60]);
+import {filmFactsR61} from "./editorial-r61.js";
+export const details=fillMissingEpisodeFacts(titleDetailsThroughR60,[filmFactsR61]);
 export function seasonEvidence(id){
  const eps=episodesFor(id);if(!eps.length)return null;
  const known=eps.filter(e=>Number.isInteger(episodeFacts[e.id]?.runtime)&&episodeFacts[e.id].runtime>0);

@@ -649,6 +649,14 @@ R60 adds expected 27 dates and 18 runtimes across 29 existing titles. Box Office
 
 ---
 
+## R4.61 — Animated and remaining franchise film metadata
+
+R60 build db31e732-ad9d-412a-814f-948a1d6fe468 succeeded: 199/199 tests, no failures or skips, 166.21 KiB gzip, 49 ms startup, staging version d4ee0ce9-5c8b-4fbf-81e6-1701ebea9358. Confirmed 243/328 title dates and 192/245 applicable runtimes; previous historical test fixes deployed.
+
+R61 reviews domestic franchise tables and individual Box Office Mojo title or domestic release pages (direct web retrieval and TinyFish). Adds 31 dates and 33 missing durations expected across 43 existing records: Shrek/Puss in Boots (6 dates/5 durations), How to Train Your Dragon (4/3), Kung Fu Panda (4/2), Despicable Me/Minions (7/7), The Mummy (3/0), Narnia (0/2), Conjuring (7/6), Fast & Furious (0/8). Existing values retained even where alternate sources report different durations (e.g. Kung Fu Panda 2, The Hidden World, The Mummy). The selected source duration is not universal across cuts; no new artwork, summaries or API integration, commercial source rights remain Phase 04. R60 regression is snapshot-scoped and R61 tests current field totals. Expected 274/328 dates, 225/245 applicable durations, 200 tests; CI pending. Outstanding title date gaps 54, applicable durations 20; episode, source, chronology, full detail, rights and browser gates remain open. No production, billing, DNS or paid changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
