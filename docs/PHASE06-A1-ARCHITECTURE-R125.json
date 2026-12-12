@@ -1,0 +1,533 @@
+{
+  "checkpoint": "06-A.1 / R125",
+  "date": "2026-12-12",
+  "master": "docs/Cineorder_V3_Master_Requirements_R4.md",
+  "handoff": "docs/PHASE05-G3-HANDOFF-R124.json",
+  "verifiedR124": {
+    "commit": "4251642d65f69b1cff76a7fd9151bda7efa8fd65",
+    "build": "7a317d1b-aec4-4629-8131-0fe67decf3a0",
+    "version": "a5c587f4-54c5-4f72-ba17-e20683aafa66",
+    "tests": 301,
+    "passed": 300,
+    "failed": 0,
+    "skipped": 1,
+    "gzipKiB": 273.68
+  },
+  "scope": {
+    "localGuides": 39,
+    "externalGuides": 1,
+    "titles": 328,
+    "episodes": 910,
+    "trackedMetadataPresent": 7159,
+    "trackedMetadataTotal": 7165
+  },
+  "baseline": {
+    "worker": "cineorder-v3-staging",
+    "databaseBindingInSource": false,
+    "publicMethods": [
+      "GET",
+      "HEAD"
+    ],
+    "cache": "no-store",
+    "canonical": "Git-backed JS catalogue",
+    "progress": "browser-local",
+    "actualPlanVerified": false,
+    "actualRemainingQuotaVerified": false,
+    "previousBillingRead": "403 per R4; not repeated"
+  },
+  "sources": [
+    {
+      "id": "CF-D1-price",
+      "url": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "finding": "5m rows read/day, 100k rows written/day, 5 GB account total; free operations fail at limit, no D1 egress charges; dashboard and imports count; paid overages billed.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "CF-D1-limits",
+      "url": "https://developers.cloudflare.com/d1/platform/limits/",
+      "finding": "10 free databases, 500 MB each, 50 queries per Worker invocation, 100 bound parameters, 100 KB statement, 2 MB row, 7-day Time Travel.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "CF-D1-recovery",
+      "url": "https://developers.cloudflare.com/d1/reference/time-travel/",
+      "finding": "7 days on Free; export independent backups, no reliance on provider restore alone.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "CF-D1-export",
+      "url": "https://developers.cloudflare.com/d1/best-practices/import-export-data/",
+      "finding": "SQL import/export workflow; validate on local copy first.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "CF-D1-security",
+      "url": "https://developers.cloudflare.com/d1/reference/data-security/",
+      "finding": "Automatic encryption at rest, TLS in transit; application authorization still necessary.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "CF-D1-prepare",
+      "url": "https://developers.cloudflare.com/d1/worker-api/prepared-statements/",
+      "finding": "Prepared statement binding supported.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "CF-worker",
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "finding": "100k requests/day, 10ms CPU/request, 128 MB memory, 3 MB compressed script; daily limit error 1027.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "CF-assets",
+      "url": "https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/",
+      "finding": "Direct static-asset requests free and unlimited; Worker invocations still counted. 20k files/version, 25 MiB/file on Free per Workers limits.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "CF-build",
+      "url": "https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/",
+      "finding": "3000 build minutes/month, one concurrent build, 20-minute timeout on Free.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "CF-terms",
+      "url": "https://www.cloudflare.com/terms/",
+      "finding": "Self-serve service access conditional; no resale of access, infringement or card data collection on free-served property; free service may terminate. Not a content license.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "CF-specific",
+      "url": "https://www.cloudflare.com/service-specific-terms-developer-platform/",
+      "finding": "Developer Platform terms retrieved; full clause-by-clause review before provisioning.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "CF-KV",
+      "url": "https://developers.cloudflare.com/kv/platform/pricing/",
+      "finding": "1 GB, 100k key reads/day, 1000 writes/deletes/lists per day each; errors at limits. Not relational.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "SB-price",
+      "url": "https://supabase.com/pricing",
+      "finding": "$0, 500 MB database, 50k MAU, 5 GB egress + separate 5 GB cached egress, 1 GB file storage, two active projects, pause after one week inactivity; unlimited API requests not unlimited resources.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "SB-billing",
+      "url": "https://supabase.com/docs/guides/platform/billing-on-supabase",
+      "finding": "Free projects across owner/admin organizations; organization-level plan; paid plans have compute/usage charges.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "SB-cost",
+      "url": "https://supabase.com/docs/guides/platform/cost-control",
+      "finding": "Free tier not charged; restrictions on excess. Pro spend cap applies only to some usage items.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "SB-size",
+      "url": "https://supabase.com/docs/guides/platform/database-size",
+      "finding": "Free projects become read-only above 500 MB; organization fair-use restrictions possible; base overhead ~40–60 MB.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "SB-backup",
+      "url": "https://supabase.com/docs/guides/platform/backups",
+      "finding": "Daily accessible provider backups on paid plans; Free should make independent dumps.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "SB-RLS",
+      "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+      "finding": "Postgres row level security; explicit grants and policies needed, no public secret key.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "SB-terms",
+      "url": "https://supabase.com/terms",
+      "finding": "Business-purpose access language and restrictions on redistribution of service and infringement; confirm exact order/plan terms for public monetized application; not a content license.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "SB-changes",
+      "url": "https://supabase.com/changelog",
+      "finding": "HTML changelog retrieved (markdown unavailable); visible change notes include explicit Data API exposure, SMTP limits, client version changes. Refresh if chosen.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "Git-plan",
+      "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+      "finding": "Free private repos supported; 2000 Actions minutes/month for personal free account, not an authorization to enable Actions.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "Git-limits",
+      "url": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github",
+      "finding": "Normal Git files blocked above 100 MiB; warning above 50 MiB; avoid using repository as media or personal-data store.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "Git-terms",
+      "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+      "finding": "Terms, acceptable use, privacy and copyright responsibilities apply.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "SQLite-license",
+      "url": "https://www.sqlite.org/copyright.html",
+      "finding": "Core deliverable public domain, commercial use allowed, jurisdiction caveats; extensions separate.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "SQLite-backup",
+      "url": "https://www.sqlite.org/backup.html",
+      "finding": "Online backup API supports consistent copies; local storage/host durability responsibility.",
+      "retrieved": "official_page",
+      "checked": "2026-12-12",
+      "freshness": "Retrieved page snapshot; many snapshots cached approximately four months; recheck terms and quotas at authorization."
+    },
+    {
+      "id": "Neon-price",
+      "url": "https://neon.com/pricing",
+      "retrieved": "unavailable",
+      "checked": "2026-12-12",
+      "finding": "Official pricing and plan pages (including neon.tech alternative) could not be retrieved; current quota, overage and commercial-use eligibility not verified; not shortlisted for selection."
+    }
+  ],
+  "decision": {
+    "status": "proposed_not_approved",
+    "recommendation": "D1-editorial+Git-public",
+    "fallback": "local-SQLite+Git or Git-only until authorization",
+    "weights": {
+      "zeroCostControl": 30,
+      "publicResilience": 25,
+      "adminCapability": 20,
+      "integration": 15,
+      "recovery": 10
+    },
+    "matrix": [
+      {
+        "id": "D1-editorial+Git-public",
+        "ratings": [
+          5,
+          5,
+          4,
+          5,
+          5
+        ],
+        "score": 96
+      },
+      {
+        "id": "Git-only",
+        "ratings": [
+          5,
+          5,
+          2,
+          5,
+          5
+        ],
+        "score": 88
+      },
+      {
+        "id": "local-SQLite+Git",
+        "ratings": [
+          5,
+          5,
+          3,
+          4,
+          4
+        ],
+        "score": 87
+      },
+      {
+        "id": "D1-live-read",
+        "ratings": [
+          4,
+          2,
+          4,
+          5,
+          4
+        ],
+        "score": 73
+      },
+      {
+        "id": "Supabase-live-read",
+        "ratings": [
+          4,
+          2,
+          5,
+          3,
+          3
+        ],
+        "score": 69
+      },
+      {
+        "id": "KV-only",
+        "ratings": [
+          4,
+          3,
+          1,
+          5,
+          3
+        ],
+        "score": 64
+      }
+    ],
+    "scoreExplanation": "Subjective 1–5 engineering ratings; not measured benchmarks or proof of eligibility. Higher = better. Conditional on verified free entitlement; no provider selected."
+  },
+  "models": {
+    "assumptions": "30 days/month, illustrative 3 Worker requests/view (HTML + CSS + JS), 20 indexed rows read/view vs 1238 title+episode scan, 25 kB uncached backend response/view; not observed traffic; decimal GB",
+    "scenarios": [
+      {
+        "pageviews": 10000,
+        "workerRequestsIf3PerView": 30000,
+        "rowsReadIf20PerView": 200000,
+        "rowsReadIf1238PerView": 12380000,
+        "monthlyEgressGBIf25KBPerView": 7.5
+      },
+      {
+        "pageviews": 50000,
+        "workerRequestsIf3PerView": 150000,
+        "rowsReadIf20PerView": 1000000,
+        "rowsReadIf1238PerView": 61900000,
+        "monthlyEgressGBIf25KBPerView": 37.5
+      },
+      {
+        "pageviews": 100000,
+        "workerRequestsIf3PerView": 300000,
+        "rowsReadIf20PerView": 2000000,
+        "rowsReadIf1238PerView": 123800000,
+        "monthlyEgressGBIf25KBPerView": 75
+      }
+    ],
+    "guardrails": {
+      "warningFraction": 0.6,
+      "stopOptionalWorkFraction": 0.8,
+      "workerRequestsWarning": 60000,
+      "workerRequestsStopOptional": 80000,
+      "d1ReadsWarning": 3000000,
+      "d1ReadsStopOptional": 4000000,
+      "d1WritesWarning": 60000,
+      "d1WritesStopOptional": 80000,
+      "d1DatabaseStorageWarningMB": 300,
+      "d1DatabaseStorageStopOptionalMB": 400,
+      "buildMinutesWarning": 1800,
+      "buildMinutesStopOptional": 2400,
+      "notes": "Account-wide quotas and independent Worker limits apply. Proposed thresholds not implemented; no auto-upgrade, no extra services; static public assets independent of DB but dynamic Worker quota still applies."
+    }
+  },
+  "migration": [
+    "Freeze R124 snapshot and hash exact guide/title/episode IDs, parent associations, release/story/branch order, URLs, source maps, uncertainties and rights records. Preserve all 90 protected blobs and legacy migration fixtures.",
+    "Design portable SQLite-compatible schema offline: guides, titles, episodes, order_sets/order_items, metadata_fields, sources/field_sources, rights, separate release_announcements, revisions, review_queue, audit_events. TEXT stable existing IDs, foreign keys, unique sequence per route; nullable unknowns, regional/edition qualifiers and evidence state.",
+    "Offline export/import dry run; immutable manifest, hashes and row-by-row equality, idempotency, transactional import, deliberate rejection of duplicates/orphans; compare full SSR and search results. Do not move user progress.",
+    "After explicit owner approval and actual free quota/terms verification only, provision isolated staging editorial DB with least privilege, no public DB endpoint. Use prepared statements, limits, server authorization, role separation, audit and review/publish workflow; require source/rights checks.",
+    "Use approved revision export as immutable Git snapshot; CI renders static guide/title/episode assets where safe and tests dynamic search/SSR against identical snapshot. Keep staging noindex and no-store until approved changes; avoid Worker invocation for direct static asset requests when configured. No dual mutable authority.",
+    "Retain prior snapshot on failed migration or quota/outage; freeze editorial writes, export SQL and manifest independently; test restore offline and rollback staging code/snapshot together. D1 seven-day recovery is supplemental, not sole backup. Never roll back browser progress.",
+    "Phase07 separate architecture decision: opt-in accounts/sync, conflict tests, privacy/deletion/export and auth/email quotas; no real user data collected in Phase06."
+  ],
+  "approval": {
+    "ownerApproved": false,
+    "providerSelected": false,
+    "provisioningAuthorized": false,
+    "productionAuthorized": false,
+    "waivers": [],
+    "requires": [
+      "owner selects architecture",
+      "actual Workers Free plan and remaining shared limits verified",
+      "confirm applicable service terms and account costs",
+      "authorize only isolated staging DB creation if needed"
+    ]
+  },
+  "carryForward": [
+    {
+      "id": "03-CAT-ORD",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE03-ACCEPTANCE-E7.json",
+        "docs/PHASE03-R95-VERIFICATION.json",
+        "docs/PHASE03-R96-RELEASE-AUDIT.json"
+      ],
+      "open": [
+        "7159/7165 tracked field slots populated; six trailer references not established",
+        "field presence is not factual certification; historical episode evidence gaps require reconciliation against later revisions",
+        "independent chronology/canon, source retrieval and regional facts",
+        "external Marvel decision and frozen catalogue scope",
+        "real-browser acceptance"
+      ]
+    },
+    {
+      "id": "04-RIGHTS",
+      "status": "blocked_partial",
+      "evidence": [
+        "docs/PHASE04-E2-RECONCILIATION-R109.json",
+        "src/phase04-acceptance.js"
+      ],
+      "open": [
+        "136 unreviewed canonical URL records; 4330 record-only field mappings; 758 restricted explicit-evidence fields (R109 historical register)",
+        "294 original records + 1238 generated title/episode records + 375 brand proposals; zero commercial clearance recorded",
+        "11 dependency notice gaps and three bounded scans; actual obligations review",
+        "provider terms, attribution, caching/redistribution, trademark and fallback ownership review",
+        "R109 records provider rechecks; not independently revalidated in R124",
+        "owner rights and scope acceptance"
+      ]
+    },
+    {
+      "id": "05-QA",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE05-F3-ACCESSIBILITY-RECONCILIATION-R121.json",
+        "docs/PHASE05-OWNER-APPROVAL-R123.md"
+      ],
+      "open": [
+        "actual 112 standard +112 resize +7 interaction browser checks; physical devices and screen readers",
+        "rendered contrast and 400% zoom/reflow",
+        "logo and design choice, full raster and social preview validation"
+      ]
+    },
+    {
+      "id": "09-CAT06",
+      "status": "partial",
+      "evidence": [
+        "docs/PHASE05-E2-RELEASE-RADAR-R118.json"
+      ],
+      "open": [
+        "comprehensive release calendar, delay history, source rechecks and regional availability"
+      ]
+    },
+    {
+      "id": "12-13-OWN",
+      "status": "open",
+      "evidence": [
+        "docs/Cineorder_V3_Master_Requirements_R4.md"
+      ],
+      "open": [
+        "full final QA, migration and rollback proof, actual free-plan and quota evidence",
+        "explicit owner acceptance and separate production approval"
+      ]
+    }
+  ],
+  "phase05": {
+    "status": "partial",
+    "technicalCheckpoint": "reconciled",
+    "gates": [
+      {
+        "id": "UX-01",
+        "status": "partial",
+        "evidence": "41 differentiated theme compositions and original fallback; R111 and subsequent regressions",
+        "open": [
+          "owner theme/design approval",
+          "full browser/device visual and motion review"
+        ]
+      },
+      {
+        "id": "UX-02",
+        "status": "blocked",
+        "evidence": "Original decorative fallback and approved-media gate; zero commercially cleared assets",
+        "open": [
+          "Phase 04 rights evidence",
+          "authentic artwork where commercially cleared",
+          "responsive image/lazy-loading/missing-image acceptance"
+        ]
+      },
+      {
+        "id": "UX-03",
+        "status": "partial",
+        "evidence": "328 title and 910 episode pages, 156 guide order/layout combinations, branch maps and timeline controls; R121 runtime checks",
+        "open": [
+          "actual browser/device interactions",
+          "verified relationship scope and complete spoiler protection review"
+        ]
+      },
+      {
+        "id": "UX-04",
+        "status": "partial",
+        "evidence": "Local recent-activity discovery, six selected release records with freshness handling, empty states",
+        "open": [
+          "release source freshness and regional availability review",
+          "complete discovery/device verification"
+        ]
+      },
+      {
+        "id": "UX-05",
+        "status": "partial",
+        "evidence": "36 base and 492 modeled gradient contrast checks; isolated runtime tests; representative fixture only",
+        "open": [
+          "112 actual route browser cases and 112 resize cases plus seven interactions",
+          "400% zoom/reflow",
+          "rendered contrast and all states",
+          "screen reader, keyboard and physical device tests",
+          "mobile timeline priority review"
+        ]
+      },
+      {
+        "id": "UX-06",
+        "status": "partial",
+        "evidence": "Three logo candidates, favicon variants and 369 sharing SVG proposals; active brand unchanged",
+        "open": [
+          "explicit owner logo, palette, themes and sharing-style approval",
+          "commercial/trademark review",
+          "full raster batch and platform validation",
+          "final visual QA"
+        ]
+      }
+    ],
+    "ownerApproved": false,
+    "productionAuthorized": false,
+    "waivers": []
+  },
+  "limitations": [
+    "Official public docs retrieved, not proof of real account subscription, current remaining quotas, or future price guarantee; cached source age and incomplete legal review retained.",
+    "No Neon quota claim; no actual performance or database storage measurements, no full browser QA, no commercial rights clearance.",
+    "No new resources, bindings, database connections, billing, auth, catalogue, progress or production changes. R125 documentation/testing only, CI pending."
+  ]
+}
