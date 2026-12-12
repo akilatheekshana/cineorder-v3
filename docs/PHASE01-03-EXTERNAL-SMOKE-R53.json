@@ -1,0 +1,30 @@
+{
+  "checkpoint": "R53",
+  "verifiedCommit": "bd95a2d11e81753798c3b655c46d8b6e2f936c74",
+  "build": "d3c4b778-2366-45af-90e5-939232af9c84",
+  "version": "9f6959d6-6bf0-41e9-ae20-7578b20354e5",
+  "tests": {
+    "total": 190,
+    "pass": 190,
+    "fail": 0,
+    "skip": 0
+  },
+  "external": {
+    "method": "TinyFish read-only content retrieval; prefer live",
+    "paths": [
+      "/about.html",
+      "/faq.html",
+      "/how-to-watch.html",
+      "/privacy.html",
+      "/terms.html",
+      "/health"
+    ],
+    "errors": [],
+    "health": {
+      "status": "ok",
+      "environment": "staging"
+    },
+    "robots": "noindex,nofollow on five HTML pages",
+    "limitations": "Not raw HTTP header or interactive browser test."
+  }
+}
