@@ -1,0 +1,76 @@
+{
+  "checkpoint": "05-F.3 / R121",
+  "baseline": "64bd0da11d16b0606adb996c8ba9f6e7b196dbb7",
+  "verifiedR120": {
+    "build": "0061f4f8-f530-48f0-9d50-77945118158d",
+    "tests": 290,
+    "passed": 288,
+    "failed": 1,
+    "skipped": 1,
+    "defect": "String replacement converted $$ to $ in five expressions. R120 did not deploy; R119 last verified."
+  },
+  "precommit": {
+    "method": "Executed actual client template and actual progress-source with isolated non-iterable DOM nodes and synthetic storage, empty episode map for film-only fixture.",
+    "passed": [
+      "static hydration",
+      "hide completed",
+      "invalid storage without writes",
+      "custom move and focus",
+      "remove fallback",
+      "unknown ID preserved",
+      "cross-tab focus",
+      "existing watched/saved/extra data retained"
+    ]
+  },
+  "browser": {
+    "attempt": "Chromium and Playwright installed; git ls-remote private repo failed DNS github.com. Full checkout and live browser verification blocked. No metered service or paid workflow.",
+    "runner": "Improves accessible-name heuristic, optional aria snapshots, jump focus and removal focus/progress tests. 112 normal +112 resize +7 interaction checks planned, not executed."
+  },
+  "acceptance": [
+    {
+      "id": "UX-05",
+      "status": "partial",
+      "evidence": "R119 CI, R120 gradient checks, R121 precommit runtime harness, prior representative fixture only",
+      "open": [
+        "full browser matrix",
+        "actual 200% resize and 400% zoom/reflow",
+        "rendered contrast and states",
+        "keyboard workflows, assistive technology, physical devices and timeline priority verification"
+      ]
+    },
+    {
+      "id": "UX-06",
+      "status": "partial",
+      "open": [
+        "logo and social artwork owner approval",
+        "commercial rights",
+        "final visual QA"
+      ]
+    },
+    {
+      "id": "USR-01/04",
+      "status": "partial",
+      "evidence": "isolated synthetic writes preserve watched, saved, extra and unknown route IDs",
+      "open": [
+        "real-device migration and interaction acceptance"
+      ]
+    },
+    {
+      "id": "Phase03/04",
+      "status": "open",
+      "waived": false
+    },
+    {
+      "id": "Phase12",
+      "status": "open",
+      "waived": false
+    }
+  ],
+  "decisions": [
+    "Callback source edits preserve literal dollar signs. Focus fallback to route feedback, focusable timeline targets, nested featured headings. No schema, catalogue, external assets, production, DNS, billing or paid service changes."
+  ],
+  "limits": [
+    "R121 CI pending. Harness is not real browser or WCAG certification. No owner acceptance or waiver."
+  ],
+  "next": "05-G.1 verify R121 first; repair failures before branding; prepare original logo/social art for owner review, no commercial clearance assumption."
+}

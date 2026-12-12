@@ -34,9 +34,11 @@ try:
                     metrics = page.evaluate("""() => ({
                         overflow: Math.max(0, document.documentElement.scrollWidth-innerWidth),
                         watchTargets: [...document.querySelectorAll('label.watch')].filter(x=>x.getClientRects().length).map(x=>x.getBoundingClientRect().height),
-                        unnamedControls: [...document.querySelectorAll('input:not([type=hidden]),select,button')].filter(x=>!x.disabled&&!x.getAttribute('aria-label')&&!x.getAttribute('aria-labelledby')&&!x.labels?.length&&!x.textContent.trim()&&!x.title).map(x=>x.id||x.outerHTML.slice(0,120))
+                        unnamedControls: [...document.querySelectorAll('input:not([type=hidden]),select,button')].filter(x=>!x.disabled&&!x.getAttribute('aria-label')&&!x.getAttribute('aria-labelledby')&&!x.labels?.length&&!(x.tagName==='BUTTON'&&x.textContent.trim())&&!x.title).map(x=>x.id||x.outerHTML.slice(0,120))
                     })""")
                     item = dict(route=route,mode=mode,width=width,status=response.status if response else None,first=first,focus=focus,**metrics)
+                    if width == 390 and i in (0,3,5,7,11) and hasattr(page.locator("main"), "aria_snapshot"):
+                        (OUT / f"{mode}-{width}-{i}-aria.txt").write_text(page.locator("main").aria_snapshot(), encoding="utf-8")
                     item["pageErrors"] = errors.copy()
                     item["pass"] = item["status"]==200 and first=="skip" and focus=="main" and metrics["overflow"]<=1 and all(x>=43.9 for x in metrics["watchTargets"]) and not metrics["unnamedControls"] and not errors
                     results.append(item)
@@ -70,6 +72,11 @@ try:
             page.wait_for_function("document.querySelector('[data-watch]').checked && !document.querySelector('[data-watch]').disabled")
             page.get_by_role("checkbox",name="Hide completed entries").check()
             interactions["staticTimeline"] = page.locator("[data-route-item]").first.is_hidden()
+            page.get_by_role("checkbox",name="Hide completed entries").uncheck()
+            jump = page.locator("#route-jump-next a")
+            jump.focus()
+            page.keyboard.press("Enter")
+            interactions["jumpFocus"] = page.evaluate("document.activeElement.id.startsWith('route-entry-')")
             page.goto(origin + "/watch-orders/avatar?mode=custom", wait_until="load")
             page.locator("#route-seed-release").click()
             move = page.get_by_role("button",name="Move Avatar down",exact=True)
@@ -77,7 +84,14 @@ try:
             move.focus()
             page.keyboard.press("Enter")
             page.wait_for_function("document.querySelector('#route-feedback').textContent.includes('saved')")
-            interactions["customFocus"] = page.evaluate("!!document.activeElement.dataset.routeFocus || document.activeElement.id==='route-feedback'")
+            interactions["customFocus"] = page.evaluate("JSON.parse(document.activeElement.dataset.routeFocus || '[]')[0]==='avatar-1'")
+            before = page.evaluate("JSON.parse(localStorage.getItem('cine-progress-v1')).watched")
+            remove = page.get_by_role("button",name="Remove Avatar",exact=True)
+            remove.focus()
+            page.keyboard.press("Enter")
+            page.wait_for_function("document.activeElement.id==='route-feedback'")
+            after = page.evaluate("JSON.parse(localStorage.getItem('cine-progress-v1')).watched")
+            interactions["removeFocusAndProgress"] = before == after
             theme = page.get_by_role("button",name="Theme:",exact=False)
             theme.click()
             interactions["themeName"] = "Switch to" in theme.get_attribute("aria-label")
@@ -97,4 +111,4 @@ finally:
     proc.wait(timeout=10)
     (OUT / "results.json").write_text(json.dumps(results,indent=2),encoding="utf-8")
 print(json.dumps({"cases":len(results),"passed":sum(r["pass"] for r in results),"failed":sum(not r["pass"] for r in results)},indent=2))
-sys.exit(0 if len(results)==len(ROUTES)*8 and all(r["pass"] and r["resizePass"] for r in results) and len(interactions)==5 and all(v is True for v in interactions.values()) else 1)
+sys.exit(0 if len(results)==len(ROUTES)*8 and all(r["pass"] and r["resizePass"] for r in results) and len(interactions)==7 and all(v is True for v in interactions.values()) else 1)
