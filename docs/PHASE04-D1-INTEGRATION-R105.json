@@ -1,0 +1,48 @@
+{
+  "checkpoint": "04-D.1 / R105",
+  "baseline": "6b72a6699afe59d5fe202dab91c164d5cfd3c4ef",
+  "verifiedR104": {
+    "build": "c28ec9a0-b16e-408a-a8c7-34107ca7d584",
+    "version": "d8b9c678-b8c0-4700-8f47-404aef5a3528",
+    "tests": 251,
+    "passed": 251,
+    "failed": 0
+  },
+  "offline": {
+    "method": "Local Python 3 with Pillow 12.3.0, copied exact R104 source from GitHub retrieval, synthetic gradient PNG 1920x1080; independently decoded and rehashed files; rejected duplicate outputs, unsafe slug and wrong output folder.",
+    "outputs": [
+      {
+        "profile": "mobile",
+        "width": 640,
+        "height": 360,
+        "bytes": 2468,
+        "sha256": "48ce872ebae23d593f3ca91b121ea3a29dd8f6c1aa70a95945228f4c35ac1889"
+      },
+      {
+        "profile": "tablet",
+        "width": 960,
+        "height": 540,
+        "bytes": 4802,
+        "sha256": "28c26bb9885084dbef0d96780de6ba44742426efc5e6952304d820a454943674"
+      },
+      {
+        "profile": "desktop",
+        "width": 1600,
+        "height": 900,
+        "bytes": 10606,
+        "sha256": "0d31653753533782c285754726de40579739f06ec67dee3cb4642fa0e2d557a6"
+      }
+    ]
+  },
+  "implementation": [
+    "Default-deny local photo serving with empty explicit registry, WebP RIFF/VP8 single-chunk structural checks, dimension/byte bounds, SHA-256 verification, mandatory declared rights and attribution, media credits route and duplicate-record rejection.",
+    "New structured Wikidata CC0 proposal assessment: deny other providers and unsupported fields, require explicit review and matching source, reject conflicting existing values. No publishing or catalogue mutation.",
+    "Synthetic WebP fixture tests and optional Python offline regression test."
+  ],
+  "limitations": [
+    "R105 build pending; no real approved file included. Worker verifies structure/hash but not complete pixel decoding; offline decoder review is required. Registry evidence flags do not establish legal truth.",
+    "Metadata helper evaluates proposals only; no provider fetching or automatic ingestion or persistence wired; historical metadata remains unchanged and rights unresolved.",
+    "Phase03, Phase04-B and C owner/rights/notice obligations remain. No production, DNS, paid services, IDs or storage changes."
+  ],
+  "next": "04-D.2 verify tests and strengthen review-to-publication manifest verification and dependency audit workflow."
+}

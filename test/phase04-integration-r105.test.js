@@ -1,0 +1,33 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {approvedMedia,approvedMediaResponse,verifiedMedia} from "../src/approved-media.js";
+import {assessMetadataProposal} from "../src/metadata-ingestion.js";
+import {details} from "../src/editorial.js";
+import {renderRoute} from "../src/site.js";
+import worker from "../src/worker.js";
+import {phase03Audit} from "../scripts/phase03-audit-r58.js";
+const fixture={id:"synthetic",kind:"photo",title:"Synthetic <test>",creator:"Fixture",status:"approved",commercialClearance:true,commercialUseAllowed:true,modificationsAllowed:true,thirdPartyRightsReviewed:true,license:"CC0",licenseUrl:"https://creativecommons.org/publicdomain/zero/1.0/",source:"https://example.org/fixture",evidence:"Synthetic test only",attribution:"Fixture",changes:"None",reviewer:"Test",reviewDate:"2026-12-12",localPath:"assets/approved/synthetic.webp",format:"webp",profile:"mobile",width:4,height:3,bytes:60,offlineDecodeVerified:true,sha256:"330501e1593946e8225812690ab570a0eb245bb6250e7d0579973bb293f21af8",base64:"UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoEAAMAAUAmJZACdLoAA5gA/vdZL+rsT4T9B/3GtufrEAAA"};
+const request=(path,method="GET")=>new Request("https://staging.invalid"+path,{method});
+const serve=(path,entries,method="GET")=>approvedMediaResponse(request(path,method),(body,type,status=200,headers={})=>new Response(method==="HEAD"?null:body,{status,headers:{"Content-Type":type,...headers}}),entries);
+test("R105 local media integrity is verified against bytes, rights and attribution before serving",async()=>{
+ const valid=await verifiedMedia(fixture);assert.ok(valid);assert.equal(valid.bytes.length,60);
+ const r=await serve("/"+fixture.localPath,[fixture]);assert.equal(r.status,200);assert.equal(r.headers.get("Content-Type"),"image/webp");assert.equal(r.headers.get("Link"),'</media-credits>; rel="describedby"');assert.deepEqual(new Uint8Array(await r.arrayBuffer()),valid.bytes);
+ const head=await serve("/"+fixture.localPath,[fixture],"HEAD");assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);
+ const credits=await (await serve("/media-credits",[fixture])).text();assert.ok(credits.includes("Synthetic &lt;test&gt;"));assert.ok(credits.includes(fixture.licenseUrl));
+ for(const patch of [{sha256:"0".repeat(64)},{base64:fixture.base64.slice(0,-4)+"AAAA"},{bytes:61},{width:5},{attribution:""},{offlineDecodeVerified:false},{commercialClearance:false},{status:"candidate"},{format:"png"},{localPath:"assets/approved/../bad.webp"}])assert.equal(await verifiedMedia({...fixture,...patch}),null);
+ assert.equal((await serve("/"+fixture.localPath,[fixture,fixture])).status,404);
+ assert.equal((await serve("/"+fixture.localPath,[])).status,404);
+ assert.equal((await serve("/assets/approved/missing.webp",[fixture])).status,404);
+ assert.equal((await serve("/"+fixture.localPath,[fixture],"POST")).status,405);
+ assert.equal(approvedMedia.length,0);assert.equal((await worker.fetch(request("/assets/approved/synthetic.webp"))).status,404);
+ assert.match(await (await worker.fetch(request("/media-credits"))).text(),/No third-party photo is currently approved/);
+ assert.ok(renderRoute("/about.html").html.includes("/media-credits"));
+});
+test("R105 new metadata proposals default deny restricted sources, mismatches and overwrites",()=>{
+ const p={recordId:"a",field:"imdbId",property:"P345",value:"tt0076759",entityId:"Q17738",source:"https://www.wikidata.org/wiki/Q17738",license:"CC0-1.0",licenseUrl:"https://creativecommons.org/publicdomain/zero/1.0/",method:"structured-statement",entityMatchReviewed:true,fieldEvidenceReviewed:true,reviewer:"Test",evidence:"Exact matching statement"};
+ const old={a:{imdbId:"tt0076759"}},before=JSON.stringify(old);
+ assert.deepEqual(assessMetadataProposal(p,old),{accepted:true,reason:"eligible-corroboration",publish:false,recordId:"a",field:"imdbId"});
+ assert.equal(assessMetadataProposal(p,{a:{}}).reason,"eligible-missing-field-proposal");
+ for(const patch of [{source:"https://www.imdb.com/title/tt0076759/"},{source:"https://www.themoviedb.org/movie/11"},{source:"https://api.tvmaze.com/shows/1"},{source:"https://www.wikidata.org.evil.example/wiki/Q17738"},{source:"https://unknown.example/a"},{license:"CC BY-NC"},{entityMatchReviewed:false},{fieldEvidenceReviewed:false},{recordId:"unknown"},{field:"summary"},{value:"tt0000000"},{property:"P57"}])assert.equal(assessMetadataProposal({...p,...patch},old).accepted,false);
+ assert.equal(JSON.stringify(old),before);assert.equal(phase03Audit().counts.trackedMetadata.populated,7159);
+});
