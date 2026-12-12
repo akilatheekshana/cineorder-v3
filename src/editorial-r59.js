@@ -40,7 +40,7 @@ export const filmFactsR59={
     "runtimeLabel": "Box Office Mojo listed runtime (edition not independently established)",
     "rating": "PG-13 (US)",
     "sources": [
-      "https://www.boxofficemojo.com/title/tt0903624.htm/"
+      "https://www.boxofficemojo.com/title/tt0903624/"
     ],
     "factsReviewed": "2026-12-12"
   },

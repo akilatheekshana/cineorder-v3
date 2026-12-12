@@ -641,6 +641,14 @@ Expected 216/328 title dates and 174/245 applicable runtimes (21 and 28 more tha
 
 ---
 
+## R4.60 — R59 regression repair and additional film enrichment
+
+R59 build 5bbe58e2-18c5-4d01-b572-c1dff5b9d3fc failed: 196/198 passed; R59 data audit itself confirmed 216/328 dates, 174/245 applicable runtimes. Two historical tests asserted that Middle-earth-4 runtime and MonsterVerse-5 date must remain undefined forever. Scope absence assertions to earlier evidence and retain live positive assertions; correct malformed Hobbit source URL (directly retrieved canonical page, 169 min). Preserve prior selected factual fields. R59 exact-count regression now uses its snapshot; current R60 coverage checked separately. Last previously successful deployment is R58 documentation checkpoint.
+
+R60 adds expected 27 dates and 18 runtimes across 29 existing titles. Box Office Mojo domestic franchise table and individual title pages for all 15 DCEU theatrical films (avoid anomalous earliest-region listings); separate official March 18 streaming premiere and HBO Max Aruba 243-minute listing for Snyder Cut (other sources 242, explicitly labelled). All 11 Fast & Furious theatrical dates from domestic franchise table, no shorts dates assumed; Predator original title page gives 1987-06-12 and 107 min; Apple TV Singapore gives Deadpool & Wolverine 128 min, with regional uncertainty. Existing title fields are not overwritten. Alien films already have dates and runtimes; season metadata not assumed. All source facts for staging only; licensing remains open. Expected 243/328 dates, 192/245 applicable runtimes, 199 tests, CI pending. No production, DNS or paid changes. Remaining episode/source/chronology/detailed title and real browser requirements remain open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
