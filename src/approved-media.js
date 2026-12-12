@@ -42,6 +42,8 @@ export async function approvedMediaResponse(request,send,entries=approvedMedia){
  const missing=()=>send("Not found","text/plain; charset=utf-8",404);
  if(!["GET","HEAD"].includes(request.method))return send("Method not allowed","text/plain; charset=utf-8",405,{"Allow":"GET, HEAD"});
  if(!Array.isArray(entries)||entries.length>60||entries.some(e=>!e||!Number.isInteger(e.bytes)||e.bytes<=0)||entries.reduce((n,e)=>n+e.bytes,0)>2000000)return missing();
+ // A duplicate anywhere in the registry invalidates the entire registry, not just the requested asset.
+ if(new Set(entries.map(e=>e.id)).size!==entries.length||new Set(entries.map(e=>e.localPath)).size!==entries.length)return missing();
  if(path==="/media-credits"){
   const records=[];
   for(const item of entries){if(!item||entries.filter(e=>e?.localPath===item.localPath||e?.id===item.id).length!==1)continue;const v=await verifiedMedia(item);if(v)records.push(v.entry);}

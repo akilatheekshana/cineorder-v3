@@ -1,0 +1,35 @@
+{
+  "checkpoint": "04-E.1 / R108",
+  "baseline": "c32ed1e546aadab80efd550f85bc80b7f084adb3",
+  "verifiedR107": {
+    "build": "d7654d52-3376-434a-96e1-89bf9a4dc5ea",
+    "version": "9ddaf0b9-7b3f-47b7-a3da-2154d1aebe5f",
+    "tests": 257,
+    "passed": 256,
+    "failed": 0,
+    "skipped": 1,
+    "skip": "R107 real offline preparation and CLI packaging (Pillow unavailable in CI)"
+  },
+  "master": "docs/Cineorder_V3_Master_Requirements_R4.md, R4.7 and release gates; Phase 04 UX-02, OPS-06, CAT-04/05",
+  "dependencies": {
+    "installedAtR106": 54,
+    "missingLicenceDeclarations": 0,
+    "topLevelNoticeMissing": 11,
+    "review": [
+      "LGPL-3.0-or-later @img/sharp-libvips-linux-x64; MPL-2.0 lightningcss and binary; evaluate actual distribution scope before obligation decisions.",
+      "MPL source availability and notice obligations on distribution: https://www.mozilla.org/en-US/MPL/2.0/FAQ/",
+      "New build plugin logs emitted chunk modules and external imports, not all native/tool/vendored code. No emitted bundle results yet.",
+      "New bounded nested file scan records notice sizes and SHA-256, not actual text approval. Missing or truncated remains open."
+    ]
+  },
+  "changes": [
+    "Global duplicate registry rejection",
+    "Explicit commercial acceptance ledger and About panel",
+    "Build graph audit and nested notice scan with regression coverage"
+  ],
+  "limits": [
+    "R108 staging CI pending; no current output graph or nested notice findings claimed.",
+    "Phase 04 A register implementation exists but comprehensive licence/caching record completeness not verified. No waiver of B/C/D/E; 136 unreviewed source URLs, 758 restricted explicit evidence fields at R101, asset rights, quota proof and user acceptance open.",
+    "R107 CI skipped Python; earlier local synthetic test evidence is historical. No production, DNS, paid services, IDs or storage changes. No external asset imports."
+  ]
+}
