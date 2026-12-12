@@ -158,6 +158,7 @@ const motifs = {
     "M45 45H315V181H45Z M75 75H285V151H75Z M45 45L75 75 M315 45L285 75 M45 181L75 151 M315 181L285 151"
   ]
 };
+export const worldArtIds=Object.freeze(Object.keys(motifs));
 export function worldArt(id,variant="banner") {
  const [ink,base,path]=motifs[id]||motifs.default;
  return '<div class="world-art '+(variant==="poster"?'art-poster':'art-banner')+'" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 226" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="360" height="226" fill="'+base+'"/><circle cx="180" cy="113" r="105" fill="'+ink+'" opacity=".06"/><circle cx="180" cy="113" r="91" fill="none" stroke="'+ink+'" opacity=".13"/><path d="M0 29H360M0 197H360M28 0V226M332 0V226" fill="none" stroke="'+ink+'" opacity=".14"/><path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="10" opacity=".07"/><circle cx="28" cy="29" r="3" fill="'+ink+'"/><circle cx="332" cy="197" r="3" fill="'+ink+'"/></svg></div>';

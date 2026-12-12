@@ -1,0 +1,66 @@
+{
+  "checkpoint": "04-C.1 / R102",
+  "baseline": "aa5510bab2a060ad2da06e9ffe468eaa57979e47",
+  "reviewDate": "2026-12-12",
+  "r101Verification": {
+    "build": "a93a3eab-c567-464a-a5b9-35cca3354f71",
+    "status": "queued at last check; no test outcome yet",
+    "lastVerified": "R100 243/243"
+  },
+  "treeInspection": {
+    "standaloneImageVideoFontFiles": 0,
+    "trackedLockfile": false,
+    "motifs": 41,
+    "legacyCoverReferences": 250,
+    "localGuides": 39,
+    "titleEntries": 328,
+    "css": "system-ui,sans-serif; no @import, @font-face or url()",
+    "icons": "CSS brand mark and inline favicon; client builds text/control elements, no media loading observed",
+    "worker": "favicon SVG, CSS and JS routes; no cover or poster route; CSP img-src self",
+    "dependencies": "cf 1.0.0; @cloudflare/vite-plugin 2.0.0; vite 8.0.0; transitive package and generated lockfile audit pending"
+  },
+  "providers": [
+    {
+      "id": "commons",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+      "scope": "File-specific free licence or public domain; confirm author, licence version, attribution, adaptations and non-copyright rights.",
+      "use": "Potential photographs or genuinely public-domain historic artwork; not blanket approval for movie posters."
+    },
+    {
+      "id": "openverse",
+      "name": "Openverse",
+      "url": "https://openverse.org/about",
+      "scope": "Discovery index of open-licensed works; verify original file page and commercial-compatible licence.",
+      "use": "Search for candidate thematic photographs; reject NC and incompatible terms."
+    },
+    {
+      "id": "unsplash",
+      "name": "Unsplash (free collection)",
+      "url": "https://unsplash.com/license",
+      "scope": "Free commercial copyright licence subject to restrictions and separate depicted-person/property/brand rights.",
+      "use": "Generic landscapes, textures and atmosphere; not official franchise artwork."
+    },
+    {
+      "id": "pexels",
+      "name": "Pexels",
+      "url": "https://www.pexels.com/license/",
+      "scope": "Free commercial use subject to restrictions including endorsement, trademark and standalone distribution.",
+      "use": "Generic background photos; check each asset, not brand or poster substitution."
+    },
+    {
+      "id": "nasa",
+      "name": "NASA",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "scope": "Generally available NASA imagery with exceptions for third-party works, identifiers, people and endorsement.",
+      "use": "Space-themed imagery with credit and per-file review; avoid logos and identifiable people."
+    }
+  ],
+  "disposition": "All existing media are inventory records; zero commercially cleared under the new explicit register. Current fallback is staging-only, ownership and motif/trademark review remain. Provider candidates not approved assets. No new external media imported.",
+  "carryForward": [
+    "Phase 04-B metadata licence, field provenance and remaining unreviewed providers",
+    "Phase 03 six trailer exceptions and chronology/source/browser acceptance"
+  ],
+  "next": "04-C.2 review individual motif/mark ownership and similarity; confirm dependency licences; select candidate generic images for per-file evidence without importing unapproved assets.",
+  "limits": "No production, paid service, DNS, catalogue or storage changes; R102 CI pending."
+}
