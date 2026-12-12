@@ -209,20 +209,20 @@ export const seasonSelectedR81=selectSeasonListingsR78(titleDetailsThroughR80,se
 export const titleDetailsThroughR81=fillMissingEpisodeFacts(titleDetailsThroughR80,[seasonSelectedR81,filmFactsR81]);
 import {titleFactsR82} from './editorial-r82.js';
 export const titleDetailsThroughR82=fillMissingEpisodeFacts(titleDetailsThroughR81,[titleFactsR82]);
-import {episodeDirectorCandidatesR83,seasonGenreFactsR83,trailerFactsR83} from './editorial-r83.js';
+import {episodeDirectorCandidatesR83,seasonGenreFactsR83,trailerFactsR83,filmRatingFactsR83} from './editorial-r83.js';
 export function selectEpisodeDirectorsR83(base,candidates){
  const selected={};
- const norm=s=>s.normalize("NFKC").toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9]+/g," ").trim();
+ const norm=s=>String(s??"").normalize("NFKC").toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9]+/g," ").trim();
  for(const r of candidates){const old=base[r.id];if(!old||old.director!==undefined)continue;
  const eps=episodesFor(r.id);
- const matched=r.episodes.flatMap(x=>{const ep=eps.find(y=>norm(y.title)===norm(x.title));return ep?[{episodeId:ep.id,title:ep.title,director:x.director}]:[]});
+ const matched=r.episodes.flatMap(x=>{const ep=eps.find(y=>norm(y.name)===norm(x.title));return ep?[{episodeId:ep.id,title:ep.name,director:x.director}]:[]});
  if(!matched.length)continue;
  selected[r.id]={director:[...new Set(matched.flatMap(x=>x.director.split(", ")))].join(", "),episodeDirectorListingR83:{url:r.source,episodes:matched},sources:[r.source]};
  }return selected;
 }
 export const episodeDirectorsSelectedR83=selectEpisodeDirectorsR83(titleDetailsThroughR82,episodeDirectorCandidatesR83);
 export const seasonGenresSelectedR83=selectSeasonListingsR78(titleDetailsThroughR82,seasonGenreFactsR83);
-export const details=fillMissingEpisodeFacts(titleDetailsThroughR82,[episodeDirectorsSelectedR83,seasonGenresSelectedR83,trailerFactsR83]);
+export const details=fillMissingEpisodeFacts(titleDetailsThroughR82,[episodeDirectorsSelectedR83,seasonGenresSelectedR83,trailerFactsR83,filmRatingFactsR83]);
 export function seasonEvidence(id){
  const eps=episodesFor(id);if(!eps.length)return null;
  const known=eps.filter(e=>Number.isInteger(episodeFacts[e.id]?.runtime)&&episodeFacts[e.id].runtime>0);

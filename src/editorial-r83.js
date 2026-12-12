@@ -840,3 +840,24 @@ export const trailerFactsR83={
     ]
   }
 };
+
+export const filmRatingFactsR83={
+  "fast-and-furious-4": {
+    "rating": "PG-13 (US film classification; title listing)",
+    "sources": [
+      "https://www.rottentomatoes.com/m/fast_and_furious/cast-and-crew"
+    ]
+  },
+  "james-bond-12": {
+    "rating": "PG (US film classification; title listing)",
+    "sources": [
+      "https://www.rottentomatoes.com/m/for_your_eyes_only/cast-and-crew"
+    ]
+  },
+  "james-bond-19": {
+    "rating": "PG-13 (US film classification; title listing)",
+    "sources": [
+      "https://www.rottentomatoes.com/m/world_is_not_enough/cast-and-crew"
+    ]
+  }
+};
