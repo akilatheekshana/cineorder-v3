@@ -20,3 +20,6 @@ Cinema black #10151F; champagne gold #F2CC88; screen white #F4F5F8; silver slate
 
 ## Review workflow
 Visit /brand-review and compare candidates. Review ownership, similarity, source permissions and actual browser rendering. Record explicit owner decision before changing active mark. Separate production authorization remains mandatory. Phase 03, Phase 04 and accessibility gates are not waived.
+
+## R123 revision
+Dedicated 16px geometry, full-scene composition and adaptive heading sizes. See PHASE05-OWNER-APPROVAL-R123.md for offline export and approval gates. Existing 375 proposal records remain unapproved.
