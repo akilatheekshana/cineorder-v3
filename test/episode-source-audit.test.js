@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {episodes,episodeFacts,episodesFor} from "../src/editorial.js";
+import {episodes,episodeFactsThroughE5 as episodeFacts,episodesFor} from "../src/editorial.js";
 import {renderRoute} from "../src/site.js";
 import {collectSources,probeUrl,classifyHttp} from "../scripts/episode-source-check.js";
 const ledger=JSON.parse(readFileSync(new URL("../docs/EPISODE-SOURCE-REVIEW.json",import.meta.url),"utf8"));

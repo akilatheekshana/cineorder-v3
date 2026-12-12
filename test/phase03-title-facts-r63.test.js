@@ -16,7 +16,7 @@ test("R63 remaining title date and applicable runtime gaps filled with edition-s
   const r=renderRoute("/title/"+e.id);assert.equal(r.status,200);assert.ok(r.html.includes('data-watch="'+e.id+'"'));if(added.date)assert.ok(r.html.includes(now.date));if(added.runtime)assert.ok(r.html.includes(now.runtime+" min"));
  }
  assert.equal(dates,4);assert.equal(runtimes,9);
- const a=phase03Audit();assert.equal(a.counts.titles.date,328);assert.equal(a.counts.runtimeApplicablePresent,245);assert.equal(a.counts.runtimeApplicable,245);assert.equal(a.episodeGaps.length,37);
+ const a=phase03Audit();assert.equal(a.counts.titles.date,328);assert.equal(a.counts.runtimeApplicablePresent,245);assert.equal(a.counts.runtimeApplicable,245);assert.equal(a.episodeGaps.length,31);
  assert.equal(a.rows.filter(r=>r.missing.includes("date")||r.missing.includes("runtime")).length,0);
  console.log("R63 coverage",JSON.stringify(a.counts));
 });

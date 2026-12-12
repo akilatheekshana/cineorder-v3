@@ -8,8 +8,8 @@ test("Phase 03 handoff enumerates every title and episode gap with correct runti
  assert.equal(a.counts.runtimeApplicable,245);
  assert.equal(a.rows.filter(x=>x.missing.includes("date")).length,328-a.counts.titles.date);
  assert.equal(a.rows.filter(x=>x.missing.includes("runtime")).length,245-a.counts.runtimeApplicablePresent);
- assert.equal(a.episodeGaps.length,37);
- assert.equal(new Set(a.episodeGaps.map(x=>x.episodeId)).size,32);
+ assert.equal(a.episodeGaps.length,31);
+ assert.equal(new Set(a.episodeGaps.map(x=>x.episodeId)).size,26);
  assert.equal(a.rows.filter(x=>x.missing.includes("summary")||x.missing.includes("sources")).length,0);
  console.log("R58 final audit counts",JSON.stringify(a.counts));
 });

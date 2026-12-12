@@ -673,6 +673,14 @@ R63 fills the 12 remaining title records: four dates (Battle at Big Rock FX prem
 
 ---
 
+## R4.64 — Episode source recovery and six selected runtimes
+
+R63 verified on Cloudflare build 712c56e9-d6e1-4bb0-87de-7fa92a6e99d0, commit 6d52ef9f54655c041804ef57bee29fc85100908b, 202/202 tests, zero failures/skips, staging version bd019459-e779-42a2-a357-cfc9657fa078, 168.92 KiB upload gzip, 59 ms startup. Confirmed 328/328 title dates/schedules and 245/245 applicable title runtimes.
+
+R64 fresh TinyFish recheck of all 27 formerly unresolved active episode URLs: 26 returned content, one timed out; 14 relevant scoped content returns and 12 limited. This is not claim-by-claim certification. Exact URL, previous status, affected episode IDs, limited evidence notes and no raw HTTP status are recorded in docs/PHASE03-EPISODE-RECHECK-R64.json. Preserve original E5 ledger as historical; current mapping is its active union with six R64 runtime additions. Apple TV UK/Canada title-specific listings give Spy Racers S2E8 23, S3E8 21 and S4E1 21 minutes. TV Guide individual listings give S5E3, S5E7 and S6E10 23 minutes; TVmaze gives 24 for all six. Select source-specific durations and explicitly retain alternate value/edition uncertainty. No prior selected field or identity changed. Historical E5 tests scoped to snapshot; current tests and route checks retained. R62 derived season date evidence pinned to E5 source facts so runtime-only additions do not mutate historical title snapshots. Expected 893/910 episode runtimes, 31 missing episode fields (3 summaries, 17 durations, 11 dates), 203 tests, CI pending. Percy Jackson, split Rebels summary, historical Apes and deeper source/chronology details remain open; no production, billing, DNS or paid changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

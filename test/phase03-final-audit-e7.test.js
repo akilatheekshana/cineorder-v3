@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import worker from "../src/worker.js";
 import catalogue from "../src/catalogue.js";
-import {episodes,details,episodeFacts} from "../src/editorial.js";
+import {episodes,details,episodeFactsThroughE5 as episodeFacts} from "../src/editorial.js";
 import {orderGuides,orderRows} from "../src/watch-orders.js";
 import {catalogueCoverage} from "../src/site.js";
 const read=p=>JSON.parse(readFileSync(new URL("../docs/"+p,import.meta.url),"utf8"));
 const report=read("PHASE03-ACCEPTANCE-E7.json");
 const origin="https://cineorder-v3-staging.cineorder-top.workers.dev";
 test("E7 pinned acceptance inventory reconciles all current catalogue and source counts",()=>{
- const c=report.counts,all=orderGuides.flatMap(g=>g.entries),coverage=catalogueCoverage();
+ const c=report.counts,all=orderGuides.flatMap(g=>g.entries),coverage={episodes:Object.fromEntries(["summary","runtime","date"].map(k=>[k,episodes.filter(e=>episodeFacts[e.id]?.[k]).length]))};
  assert.equal(orderGuides.length,c.localGuides);assert.equal(catalogue.filter(g=>g.url).length,c.externalGuides);
  assert.equal(all.length,c.titles);assert.equal(new Set(all.map(e=>e.id)).size,c.titles);
  assert.equal(all.filter(e=>details[e.id]?.summary?.trim()).length,c.titleSummaries);

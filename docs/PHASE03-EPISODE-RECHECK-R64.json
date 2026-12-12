@@ -1,0 +1,731 @@
+{
+  "checkpoint": "R64",
+  "baselineCommit": "6d52ef9f54655c041804ef57bee29fc85100908b",
+  "checked": "2026-12-12",
+  "method": "Fresh TinyFish extraction, exact 27 previously unresolved URLs; relevant means returned relevant scoped content, not all linked claims verified; no raw HTTP status measured.",
+  "counts": {
+    "attempted": 27,
+    "returned": 26,
+    "timeout": 1,
+    "relevant": 14,
+    "limited": 12
+  },
+  "rechecks": [
+    {
+      "url": "https://press.wbd.com/us/brands/hbo-max/media-releases",
+      "priorStatus": "limited_content",
+      "episodeIds": [
+        "dcu-5-ep1",
+        "dcu-5-ep2",
+        "dcu-5-ep3",
+        "dcu-5-ep4",
+        "dcu-5-ep5",
+        "dcu-5-ep6",
+        "dcu-5-ep7",
+        "dcu-5-ep8"
+      ],
+      "review": "limited",
+      "note": "Pressroom index, not Lanterns episode facts.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/au/episode/stop-dragon-my-heart-around/umc.cmc.qrrhjeisfdzjptjj7so22hxe?showId=umc.cmc.29be4iil4rn1ov8vrdxhh4375",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "dc-extended-universe-peace1-ep7"
+      ],
+      "review": "relevant",
+      "note": "Peacemaker S1E7 page with 37-minute Australian listing; regional date differs.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/nz/show/ahsoka/umc.cmc.xyg7ow1z2rclag9hsewhqdls",
+      "priorStatus": "limited_content",
+      "episodeIds": [
+        "star-wars-ahsoka1-ep1",
+        "star-wars-ahsoka1-ep2",
+        "star-wars-ahsoka1-ep3",
+        "star-wars-ahsoka1-ep4",
+        "star-wars-ahsoka1-ep5",
+        "star-wars-ahsoka1-ep6"
+      ],
+      "review": "limited",
+      "note": "Ahsoka series overview, not individual episode facts.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/episode/final-approach/umc.cmc.3qb7m4n1kbk4hyi9jdzywrg66?showId=umc.cmc.3eizxzyns1h4202wjx60zj06j",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "pacific-rim-4-ep7"
+      ],
+      "review": "relevant",
+      "note": "Pacific Rim S2E7 named episode synopsis; runtime absent from extraction.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/episode/from-the-top/umc.cmc.8aktgw672cjaf6y0jb7ofytc?showId=umc.cmc.5co7rup16r8nvkfylkz4ythcu",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "sonic-prime-3-ep7"
+      ],
+      "review": "relevant",
+      "note": "Sonic Prime S3E7 named episode, 19-minute Apple listing differs from retained BBFC runtime.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/episode/fun-on-the-autobahn/umc.cmc.vd22dhetgid277ppci5q684j?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "fast-and-furious-spy6-ep4"
+      ],
+      "review": "relevant",
+      "note": "Spy Racers S6E4 named episode, 21-minute listing.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/episode/ghost-of-a-chance/umc.cmc.2eqw4o5oygow5py2fcwulmi3?showId=umc.cmc.5co7rup16r8nvkfylkz4ythcu",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "sonic-prime-2-ep8"
+      ],
+      "review": "relevant",
+      "note": "Sonic Prime S2E8 named episode, 18-minute listing.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/episode/its-cow-or-never/umc.cmc.1bsz82nn3un281y6na9jxm1xs?showId=umc.cmc.29be4iil4rn1ov8vrdxhh4375",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "dc-extended-universe-peace1-ep8"
+      ],
+      "review": "relevant",
+      "note": "Peacemaker S1E8 named episode, 39-minute listing.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/episode/the-giant-haboob/umc.cmc.2uhcw7raukdjrok1sdqv80gu?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "fast-and-furious-spy3-ep1"
+      ],
+      "review": "limited",
+      "note": "Spy Racers S3E1 title and generic series synopsis only.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/episode/the-hunt/umc.cmc.76hix0o611wytpfxl0edzkzw8?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "fast-and-furious-spy3-ep4"
+      ],
+      "review": "relevant",
+      "note": "Spy Racers S3E4 episode-specific synopsis.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/episode/the-never-never/umc.cmc.5hzl6suolxfth68rftkaem9c2?showId=umc.cmc.3eizxzyns1h4202wjx60zj06j",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "pacific-rim-4-ep2"
+      ],
+      "review": "relevant",
+      "note": "Pacific Rim S2E2 episode-specific synopsis.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/season/season-1/umc.cmc.194zm2bj5k4u6wpqpzyacurzs?showId=umc.cmc.1b5xq7ok0kvsa3uelan6roj6v",
+      "priorStatus": "limited_content",
+      "episodeIds": [
+        "defenders-1-ep1",
+        "defenders-1-ep2",
+        "defenders-1-ep3",
+        "defenders-1-ep4",
+        "defenders-1-ep5",
+        "defenders-1-ep6"
+      ],
+      "review": "limited",
+      "note": "Daredevil season overview, no individual facts in extract.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/show/alien-earth/umc.cmc.4rv9ncl211uqsyev7vzmhgnwm",
+      "priorStatus": "limited_content",
+      "episodeIds": [
+        "alien-8-ep1",
+        "alien-8-ep2",
+        "alien-8-ep3",
+        "alien-8-ep4",
+        "alien-8-ep5",
+        "alien-8-ep6",
+        "alien-8-ep7",
+        "alien-8-ep8"
+      ],
+      "review": "limited",
+      "note": "Alien Earth series overview, no individual facts in extract.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/show/lanterns/umc.cmc.13oon2dqireb1lhg9h97cudjj",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "dcu-5-ep1",
+        "dcu-5-ep2",
+        "dcu-5-ep3",
+        "dcu-5-ep4",
+        "dcu-5-ep5",
+        "dcu-5-ep6"
+      ],
+      "review": "limited",
+      "note": "Lanterns series overview, no individual facts in extract.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/show/lanterns/umc.cmc.13oon2dqireb1lhg9h97cudjj?at=10l66A&itscg=30200&itsct=tv_box_link&mttnsubad=umc.cmc.13oon2dqireb1lhg9h97cudjj",
+      "priorStatus": "limited_content",
+      "episodeIds": [
+        "dcu-5-ep1",
+        "dcu-5-ep2",
+        "dcu-5-ep3",
+        "dcu-5-ep4",
+        "dcu-5-ep5",
+        "dcu-5-ep6",
+        "dcu-5-ep7",
+        "dcu-5-ep8"
+      ],
+      "review": "limited",
+      "note": "Lanterns duplicate tracked URL, series overview only.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://tv.apple.com/us/show/peacemaker/umc.cmc.29be4iil4rn1ov8vrdxhh4375",
+      "priorStatus": "limited_content",
+      "episodeIds": [
+        "dc-extended-universe-peace1-ep1",
+        "dc-extended-universe-peace1-ep2",
+        "dc-extended-universe-peace1-ep3",
+        "dc-extended-universe-peace1-ep4",
+        "dc-extended-universe-peace1-ep5",
+        "dc-extended-universe-peace1-ep6",
+        "dc-extended-universe-peace1-ep7",
+        "dc-extended-universe-peace1-ep8"
+      ],
+      "review": "limited",
+      "note": "Peacemaker series overview only.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://www.classification.gov.au/titles/planet-apes-escape-tomorrow-gladiators-trap-good-seeds-said-be-tv-series-disc-one",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "planet-classic-6-ep1",
+        "planet-classic-6-ep2",
+        "planet-classic-6-ep3",
+        "planet-classic-6-ep4"
+      ],
+      "review": "limited",
+      "note": "Australian classification confirms multi-episode disc, no individual durations.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://www.epguides.com/MonarchLegacyofMonsters/",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "monsterverse-monarch1-ep1",
+        "monsterverse-monarch1-ep2",
+        "monsterverse-monarch1-ep3",
+        "monsterverse-monarch1-ep4",
+        "monsterverse-monarch1-ep5",
+        "monsterverse-monarch1-ep6",
+        "monsterverse-monarch1-ep7",
+        "monsterverse-monarch1-ep8",
+        "monsterverse-monarch1-ep9",
+        "monsterverse-monarch1-ep10",
+        "monsterverse-monarch2-ep1",
+        "monsterverse-monarch2-ep2",
+        "monsterverse-monarch2-ep3",
+        "monsterverse-monarch2-ep4",
+        "monsterverse-monarch2-ep5",
+        "monsterverse-monarch2-ep6",
+        "monsterverse-monarch2-ep7",
+        "monsterverse-monarch2-ep8",
+        "monsterverse-monarch2-ep9",
+        "monsterverse-monarch2-ep10"
+      ],
+      "review": "relevant",
+      "note": "Monarch dated episode guide retrieved; no individual duration certification.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://www.intanibase.com/iad_entries/entry?shortID=51830",
+      "priorStatus": "requested_no_result",
+      "episodeIds": [
+        "planet-classic-7-ep1"
+      ],
+      "review": "timeout",
+      "note": "Intanibase timed out; no claim of missing page.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://www.netflix.com/tudum/articles/sonic-prime-season-3-release-date-photos?inapp=true-65",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "sonic-prime-3-ep1",
+        "sonic-prime-3-ep2",
+        "sonic-prime-3-ep3",
+        "sonic-prime-3-ep4",
+        "sonic-prime-3-ep5",
+        "sonic-prime-3-ep6",
+        "sonic-prime-3-ep7"
+      ],
+      "review": "relevant",
+      "note": "Netflix Tudum season-three editorial article retrieved; season context, not proof of each episode runtime.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://www.paramountplus.com/au/shows/knuckles/episodes/1/",
+      "priorStatus": "limited_content",
+      "episodeIds": [
+        "sonic-knuckles-ep1",
+        "sonic-knuckles-ep2",
+        "sonic-knuckles-ep3",
+        "sonic-knuckles-ep4",
+        "sonic-knuckles-ep5",
+        "sonic-knuckles-ep6"
+      ],
+      "review": "limited",
+      "note": "Paramount Knuckles excerpt contains two named episodes; incomplete six-episode coverage.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://www.rottentomatoes.com/tv/percy_jackson_and_the_olympians/s03",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "percy-jackson-s3-ep1",
+        "percy-jackson-s3-ep2",
+        "percy-jackson-s3-ep3",
+        "percy-jackson-s3-ep4",
+        "percy-jackson-s3-ep5",
+        "percy-jackson-s3-ep6",
+        "percy-jackson-s3-ep7",
+        "percy-jackson-s3-ep8"
+      ],
+      "review": "limited",
+      "note": "Rotten Tomatoes season overview returned; episode-specific fields not established in inspected excerpt.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://www.starwars.com/news/tales-of-the-underworld-asajj-ventress-nika-futterman",
+      "priorStatus": "limited_content",
+      "episodeIds": [
+        "star-wars-tales-underworld-ep1",
+        "star-wars-tales-underworld-ep2",
+        "star-wars-tales-underworld-ep3",
+        "star-wars-tales-underworld-ep4",
+        "star-wars-tales-underworld-ep5",
+        "star-wars-tales-underworld-ep6"
+      ],
+      "review": "limited",
+      "note": "Lucasfilm Ventress interview; context, not individual episode metadata.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://www.thewrap.com/creative-content/tv-shows/percy-jackson-season-3-episode-release-schedule/",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "percy-jackson-s3-ep1",
+        "percy-jackson-s3-ep2",
+        "percy-jackson-s3-ep3",
+        "percy-jackson-s3-ep4",
+        "percy-jackson-s3-ep5",
+        "percy-jackson-s3-ep6",
+        "percy-jackson-s3-ep7",
+        "percy-jackson-s3-ep8"
+      ],
+      "review": "relevant",
+      "note": "TheWrap Percy Jackson season-three release schedule article retrieved; does not certify actual availability.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://www.tvmaze.com/seasons/117373/fast-furious-spy-racers-season-3/episodeguide",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "fast-and-furious-spy3-ep1",
+        "fast-and-furious-spy3-ep2",
+        "fast-and-furious-spy3-ep3",
+        "fast-and-furious-spy3-ep4",
+        "fast-and-furious-spy3-ep5",
+        "fast-and-furious-spy3-ep6",
+        "fast-and-furious-spy3-ep7",
+        "fast-and-furious-spy3-ep8"
+      ],
+      "review": "relevant",
+      "note": "TVmaze Spy Racers S3 episode guide returned named episodes and listed 24-minute durations.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://www.tvmaze.com/seasons/188988/percy-jackson-and-the-olympians-season-3/episodeguide",
+      "priorStatus": "indexed_direct_unavailable",
+      "episodeIds": [
+        "percy-jackson-s3-ep1",
+        "percy-jackson-s3-ep2",
+        "percy-jackson-s3-ep3",
+        "percy-jackson-s3-ep4",
+        "percy-jackson-s3-ep5",
+        "percy-jackson-s3-ep6",
+        "percy-jackson-s3-ep7",
+        "percy-jackson-s3-ep8"
+      ],
+      "review": "relevant",
+      "note": "TVmaze Percy Jackson S3 guide retrieved, but inspected excerpt did not establish E7/E8 duration or summary.",
+      "httpStatus": null
+    },
+    {
+      "url": "https://www.tvmaze.com/shows/48108/percy-jackson-and-the-olympians/episodes",
+      "priorStatus": "limited_content",
+      "episodeIds": [
+        "percy-jackson-s3-ep1",
+        "percy-jackson-s3-ep2",
+        "percy-jackson-s3-ep3",
+        "percy-jackson-s3-ep4",
+        "percy-jackson-s3-ep5",
+        "percy-jackson-s3-ep6",
+        "percy-jackson-s3-ep7",
+        "percy-jackson-s3-ep8"
+      ],
+      "review": "relevant",
+      "note": "TVmaze Percy Jackson episode list returned scheduled dates, no individual runtimes or summaries.",
+      "httpStatus": null
+    }
+  ],
+  "selectedRuntimeEvidence": [
+    {
+      "id": "fast-and-furious-spy2-ep8",
+      "title": "Tchau, Uggos",
+      "runtime": 23,
+      "provider": "Apple TV UK",
+      "url": "https://tv.apple.com/gb/episode/tchau-uggos/umc.cmc.41m9ey9zvn6jq00or1qcd3ecn?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
+      "alternate": {
+        "runtime": 24,
+        "url": "https://www.tvmaze.com/shows/42592/fast-furious-spy-racers/episodeguide"
+      },
+      "status": "selected_source_specific"
+    },
+    {
+      "id": "fast-and-furious-spy3-ep8",
+      "title": "Sirocco Fire Explosion",
+      "runtime": 21,
+      "provider": "Apple TV Canada",
+      "url": "https://tv.apple.com/ca/episode/sirocco-fire-explosion/umc.cmc.2gavnct2qomsf37ivuu2joszq?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
+      "alternate": {
+        "runtime": 24,
+        "url": "https://www.tvmaze.com/shows/42592/fast-furious-spy-racers/episodeguide"
+      },
+      "status": "selected_source_specific"
+    },
+    {
+      "id": "fast-and-furious-spy4-ep1",
+      "title": "Chasing Phantoms",
+      "runtime": 21,
+      "provider": "Apple TV UK",
+      "url": "https://tv.apple.com/gb/episode/chasing-phantoms/umc.cmc.2xbcijiqmmr1so5r7hgmzkio8?showId=umc.cmc.5e1x5o6pazhjo880lthmgkmcz",
+      "alternate": {
+        "runtime": 24,
+        "url": "https://www.tvmaze.com/shows/42592/fast-furious-spy-racers/episodeguide"
+      },
+      "status": "selected_source_specific"
+    },
+    {
+      "id": "fast-and-furious-spy5-ep3",
+      "title": "Anchors Away",
+      "runtime": 23,
+      "provider": "TV Guide individual episode listing",
+      "url": "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-5/1030779421/",
+      "alternate": {
+        "runtime": 24,
+        "url": "https://www.tvmaze.com/shows/42592/fast-furious-spy-racers/episodeguide"
+      },
+      "status": "selected_source_specific"
+    },
+    {
+      "id": "fast-and-furious-spy5-ep7",
+      "title": "The Takeover",
+      "runtime": 23,
+      "provider": "TV Guide individual episode listing",
+      "url": "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-5/1030779421/",
+      "alternate": {
+        "runtime": 24,
+        "url": "https://www.tvmaze.com/shows/42592/fast-furious-spy-racers/episodeguide"
+      },
+      "status": "selected_source_specific"
+    },
+    {
+      "id": "fast-and-furious-spy6-ep10",
+      "title": "Oil and Water",
+      "runtime": 23,
+      "provider": "TV Guide individual episode listing",
+      "url": "https://www.tvguide.com/tvshows/fast-and-furious-spy-racers/episodes-season-6/1030779421/",
+      "alternate": {
+        "runtime": 24,
+        "url": "https://www.tvmaze.com/shows/42592/fast-furious-spy-racers/episodeguide"
+      },
+      "status": "selected_source_specific"
+    }
+  ],
+  "remainingFieldCount": 31,
+  "remainingFields": [
+    {
+      "episodeId": "percy-jackson-s3-ep7",
+      "parentId": "percy-jackson-s3",
+      "field": "summary",
+      "category": "insufficient_evidence",
+      "reason": "Prior recorded schedule/date labels retained; individual story and duration evidence not established. Seek episode-specific listing.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "percy-jackson-s3-ep8",
+      "parentId": "percy-jackson-s3",
+      "field": "summary",
+      "category": "insufficient_evidence",
+      "reason": "Prior recorded schedule/date labels retained; individual story and duration evidence not established. Seek episode-specific listing.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "percy-jackson-s3-ep7",
+      "parentId": "percy-jackson-s3",
+      "field": "runtime",
+      "category": "insufficient_evidence",
+      "reason": "Prior recorded schedule/date labels retained; individual story and duration evidence not established. Seek episode-specific listing.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "percy-jackson-s3-ep8",
+      "parentId": "percy-jackson-s3",
+      "field": "runtime",
+      "category": "insufficient_evidence",
+      "reason": "Prior recorded schedule/date labels retained; individual story and duration evidence not established. Seek episode-specific listing.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep10",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep11",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep12",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep13",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep14",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep2",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep3",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep4",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep5",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep6",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep7",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep8",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep9",
+      "parentId": "planet-classic-6",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-6-ep13",
+      "parentId": "planet-classic-6",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1974 hour-long slots do not establish content duration; The Liberator initial broadcast disputed. Seek individual cut or broadcast documentation. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep11",
+      "parentId": "planet-classic-7",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep9",
+      "parentId": "planet-classic-7",
+      "field": "runtime",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep10",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep11",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep12",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep13",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep3",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep5",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep6",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep7",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep8",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "planet-classic-7-ep9",
+      "parentId": "planet-classic-7",
+      "field": "date",
+      "category": "historical_conflict",
+      "reason": "1975 DVD sequence differs from aired order; remaining dates and three durations unresolved. Seek title-matched primary disc or broadcast evidence. E4: DVD Journal supports only the live-action premiere's approximate individual runtime; TV Guide supports the animated premiere at 24 minutes. Other historical claims remain unresolved.",
+      "disposition": "withheld_pending_evidence"
+    },
+    {
+      "episodeId": "star-wars-reb1-ep2",
+      "parentId": "star-wars-reb1",
+      "field": "summary",
+      "category": "split_story",
+      "reason": "E5 official Lucasfilm retrospective establishes combined television premiere date and rescue of Wookiee captives in combined story. TheTVDB Part 2 search excerpt references that rescue but direct open failed; exact part-specific summary remains withheld.",
+      "disposition": "withheld_pending_evidence"
+    }
+  ],
+  "limitations": [
+    "No old source or field overwritten; recheck statuses are a separate overlay and not a blanket certification.",
+    "Percy Jackson final two episodes, split Rebels summary and historical Apes records remain pending.",
+    "Original E5 source ledger is a historical snapshot. Current source mappings are tested as the union of its mappings and R64 additions."
+  ]
+}
