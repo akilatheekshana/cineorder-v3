@@ -1,0 +1,311 @@
+{
+  "checkpoint": "R88",
+  "baseline": "03b8b48e22d4494d7621811330a14932679143fb",
+  "priorVerified": {
+    "build": "0ff83c13-90de-4c55-b784-93de1924ff00",
+    "version": "0b7dee48-65c7-4e67-bb88-164709c3066a",
+    "tests": 226,
+    "populated": 7083,
+    "total": 7165
+  },
+  "additions": [
+    {
+      "id": "mission-impossible-3",
+      "url": "https://www.youtube.com/watch?v=4oVva0muTE8",
+      "channel": "https://www.youtube.com/@paramountpictures",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "jurassic-1",
+      "url": "https://www.youtube.com/watch?v=_jKEqDKpJLw",
+      "channel": "https://www.youtube.com/@amblin_entertainment",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "jurassic-2",
+      "url": "https://www.youtube.com/watch?v=vtfwgaHD5_w",
+      "channel": "https://www.youtube.com/@UniPicsAtHome",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "jurassic-3",
+      "url": "https://www.youtube.com/watch?v=EwhpCA6Lsr0",
+      "channel": "https://www.youtube.com/@amblin_entertainment",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "fast-and-furious-1",
+      "url": "https://www.youtube.com/watch?v=iIU1xlDbbQk",
+      "channel": "https://www.youtube.com/@UniversalPictures",
+      "type": "anniversary re-release trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "fast-and-furious-3",
+      "url": "https://www.youtube.com/watch?v=p8HQ2JLlc4E",
+      "channel": "https://www.youtube.com/@TheFastSaga",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "fast-and-furious-4",
+      "url": "https://www.youtube.com/watch?v=BCg9R_MGZKg",
+      "channel": "https://www.youtube.com/@UniPicsAtHome",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "fast-and-furious-5",
+      "url": "https://www.youtube.com/watch?v=vcn2GOuZCKI",
+      "channel": "https://www.youtube.com/@UniversalPictures",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "fast-and-furious-6",
+      "url": "https://www.youtube.com/watch?v=oc_P11PNvRs",
+      "channel": "https://www.youtube.com/@UniversalPictures",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "pacific-rim-2",
+      "url": "https://www.youtube.com/watch?v=fUjicxMPDzs",
+      "channel": "https://www.youtube.com/@legendary",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "back-to-the-future-1",
+      "url": "https://www.youtube.com/watch?v=ez6WQ7IX72U",
+      "channel": "https://www.youtube.com/@UniversalPictures",
+      "type": "anniversary re-release trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "back-to-the-future-3",
+      "url": "https://www.youtube.com/watch?v=DTdBq1fQOBU",
+      "channel": "https://www.youtube.com/@amblin_entertainment",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "wizarding-world-7",
+      "url": "https://www.youtube.com/watch?v=Su1LOpjvdZ4",
+      "channel": "https://www.youtube.com/@WarnerBros",
+      "type": "Part 1 identified in publisher description",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "pirates-4",
+      "url": "https://www.youtube.com/watch?v=Vrk5jBHDrcw",
+      "channel": "https://www.youtube.com/@WaltDisneyStudiosPH",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "dark-knight-1",
+      "url": "https://www.youtube.com/watch?v=FiL1_5DWV7Y",
+      "channel": "https://www.youtube.com/@warnerbrosentertainment",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "back-to-the-future-2",
+      "url": "https://www.youtube.com/watch?v=5LnPaD-jHdI",
+      "channel": "https://www.youtube.com/@amblin_entertainment",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "matrix-2",
+      "url": "https://www.youtube.com/watch?v=zmYE3tg26Qc",
+      "channel": "https://www.youtube.com/@WarnerBrosRewind",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "shrek-1",
+      "url": "https://www.youtube.com/watch?v=ppDwfm6e498",
+      "channel": "https://www.youtube.com/@UniversalPictures",
+      "type": "anniversary re-release trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "shrek-4",
+      "url": "https://www.youtube.com/watch?v=tJtlzGGZWqY",
+      "channel": "https://www.youtube.com/@UniversalKids",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "how-to-train-your-dragon-animated-3",
+      "url": "https://www.youtube.com/watch?v=SkcucKDrbOI",
+      "channel": "https://www.youtube.com/@dreamworksdragons",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "kung-fu-panda-1",
+      "url": "https://www.youtube.com/watch?v=NRc-ze7Wrxw",
+      "channel": "https://www.youtube.com/@UniversalKids",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "kung-fu-panda-2",
+      "url": "https://www.youtube.com/watch?v=FQ63rqSRrEI",
+      "channel": "https://www.youtube.com/@UniversalKids",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "despicable-me-1",
+      "url": "https://www.youtube.com/watch?v=9MDVF3Hc3yg",
+      "channel": "https://www.youtube.com/@illumination",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "despicable-me-2",
+      "url": "https://www.youtube.com/watch?v=TlbnGSMJQbQ",
+      "channel": "https://www.youtube.com/@illumination",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "despicable-me-minions-1",
+      "url": "https://www.youtube.com/watch?v=P9-FCC6I7u0",
+      "channel": "https://www.youtube.com/@illumination",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "despicable-me-3",
+      "url": "https://www.youtube.com/watch?v=6DBi41reeF0",
+      "channel": "https://www.youtube.com/@illumination",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "despicable-me-minions-2",
+      "url": "https://www.youtube.com/watch?v=pN1HNkoL2QA",
+      "channel": "https://www.youtube.com/@illumination",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "despicable-me-4",
+      "url": "https://www.youtube.com/watch?v=qQlr9-rF32A",
+      "channel": "https://www.youtube.com/@illumination",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "despicable-me-minions-3",
+      "url": "https://www.youtube.com/watch?v=ZSdOwt-G49w",
+      "channel": "https://www.youtube.com/@illumination",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "middle-earth-1",
+      "url": "https://www.youtube.com/watch?v=UFNK8qznrPc",
+      "channel": "https://www.youtube.com/@WarnerBrosME",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "middle-earth-3",
+      "url": "https://www.youtube.com/watch?v=KOQSQaGgJxs",
+      "channel": "https://www.youtube.com/@WarnerBrosRewind",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "dark-knight-2",
+      "url": "https://www.youtube.com/watch?v=_PZpmTj1Q8Q",
+      "channel": "https://www.youtube.com/@WarnerBrosRewind",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "matrix-1",
+      "url": "https://www.youtube.com/watch?v=tGgCqGm_6Hs",
+      "channel": "https://www.youtube.com/@WarnerBrosRewind",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "matrix-3",
+      "url": "https://www.youtube.com/watch?v=94fPVqJqBGA",
+      "channel": "https://www.youtube.com/@WarnerBrosRewind",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "fast-and-furious-2",
+      "url": "https://www.youtube.com/watch?v=fDooSsgINLQ",
+      "channel": "https://www.youtube.com/@TheFastSaga",
+      "type": "legacy promotional trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "percy-jackson-s1",
+      "url": "https://www.youtube.com/watch?v=JTZHpPZFauY",
+      "channel": "https://www.youtube.com/@WaltDisneyStudiosCanada",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    }
+  ],
+  "expected": {
+    "populated": 7119,
+    "total": 7165,
+    "remaining": 46
+  },
+  "limitations": [
+    "Video page title, uploader and public visibility confirmed; playback, region and commercial rights not certified.",
+    "Re-release and legacy trailer variants explicitly identified; wrong-edition and third-party uploads excluded.",
+    "No production, scope or paid service changes. CI pending at commit time."
+  ]
+}
