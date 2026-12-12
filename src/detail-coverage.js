@@ -5,6 +5,8 @@ export function officialTrailerUrl(f){try{const u=new URL(f?.trailerUrl);if(u.pr
  if(u.hostname==="www.youtube.com"&&u.pathname==="/watch"&&/^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get("v")||""))return u.href;
  if(f.trailerHost!=="studio"||f.trailerSource!==f.trailerUrl||!f.trailerEvidence||u.search||u.hash)return null;
  if(u.hostname==="www.starwars.com"&&/^\/video\/[a-z0-9-]*trailer[a-z0-9-]*$/.test(u.pathname))return u.href;
+ // Only directly inspected, exact publisher trailer pages; no generic title or arbitrary external URLs.
+ if(["https://video.disney.com/watch/pirates-of-the-caribbean-dead-man-s-chest-4bcc50dca8a9e22413f9939c","https://video.disney.com/watch/pirates-of-the-caribbean-at-world-s-end-trailer-4be1103c5c70e42f7f3ce022","https://www.marvel.com/watch/trailers-and-extras/marvel-s-luke-cage-season-2-trailer"].includes(u.href))return u.href;
  if(u.hostname==="www.superman.com"&&u.pathname==="/trailer/")return u.href;
  if(u.hostname==="www.fastxmovie.com"&&u.pathname==="/trailer")return u.href;
  if(u.hostname==="www.lionsgate.com"&&/^\/videos\/[a-z0-9-]+official-trailer[a-z0-9-]*$/.test(u.pathname))return u.href;
