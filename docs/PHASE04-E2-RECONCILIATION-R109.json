@@ -1,0 +1,83 @@
+{
+  "checkpoint": "04-E.2 / R109",
+  "baseline": "7b49be3d39e36d474d32fc485e7bb03ce53be681",
+  "master": "R4.7 and phase 04 acceptance (UX-02, OPS-06, CAT-04/05, OWN-02/03)",
+  "verifiedR108": {
+    "build": "246fc6c5-ea6f-4825-9390-94c9fac18d4c",
+    "version": "fd186fb4-e055-4a97-8e83-53b434c22a85",
+    "tests": 260,
+    "passed": 259,
+    "failed": 0,
+    "skipped": 1,
+    "skip": "R107 Python/Pillow integration",
+    "installed": 54,
+    "noticesFound": 43,
+    "missingNotice": [
+      "@cloudflare/build-output-utils",
+      "@cloudflare/config",
+      "@cloudflare/runtime-types",
+      "@cloudflare/unenv-preset",
+      "@cloudflare/vite-plugin",
+      "@cloudflare/workerd-linux-64",
+      "@cloudflare/workers-types",
+      "@img/sharp-libvips-linux-x64",
+      "@rolldown/binding-linux-x64-gnu",
+      "miniflare",
+      "workerd"
+    ],
+    "bounded": [
+      "miniflare",
+      "unenv",
+      "zod"
+    ],
+    "errors": [],
+    "emitted": {
+      "chunks": 1,
+      "modules": 103,
+      "bytes": 1756530,
+      "identifiedPackages": 0,
+      "externalImports": 0
+    }
+  },
+  "requirements": [
+    {
+      "id": "04-A",
+      "status": "partial",
+      "implemented": "29 provider policies and deterministic 2081 canonical rights ledger entries, fields for rights holder, terms date, licence, commercial use, redistribution, caching, attribution, decision",
+      "blocker": "136 unreviewed URLs, missing exact rights evidence, guide-level references outside canonical scope"
+    },
+    {
+      "id": "04-B",
+      "status": "partial",
+      "implemented": "5921 field audit, 1591 explicit mappings, 10 identifier corroborations",
+      "blocker": "4330 record-only fields; 758 restricted explicit-evidence fields; no blanket clearance; TVmaze licence version/ShareAlike and provenance"
+    },
+    {
+      "id": "04-C",
+      "status": "partial",
+      "implemented": "294 asset inventory entries, six background candidates, four typography/icon candidates, attribution and asset verification",
+      "blocker": "Zero commercial asset approvals; fallback ownership, trademark/similarity, exact notices, authentic poster provider unresolved"
+    },
+    {
+      "id": "04-D",
+      "status": "partial",
+      "implemented": "Default deny media registry, offline prep/packaging, byte and declared rights validation, reviewed metadata proposal gate",
+      "blocker": "No approved photo or automated ingestion; Pillow CI skip; actual rights not verified by validators"
+    },
+    {
+      "id": "04-E",
+      "status": "open",
+      "implemented": "Acceptance dashboard, dependency inventory, emitted module audit and explicit owner acceptance gate",
+      "blocker": "11 notice gaps, 3 bounded scans; actual shipped obligation review, free quota proof, owner decisions and production authorization remain"
+    }
+  ],
+  "nextPhase": "05 Cinematic UX (R4 current roadmap); may proceed in staging only on owner direction, carrying all rights and earlier Phase03 blockers. Do not mark Phase04 accepted or interpret next-phase approval as deferral or launch approval.",
+  "decisions": [
+    "Two provider terms refreshed from official documentation; remaining terms dates deliberately null where not rechecked in R109.",
+    "Additional module classification catches relative paths and unclassified virtual modules; not proof of complete bundle rights.",
+    "Owner acceptance required in acceptance helper; no actual acceptance recorded."
+  ],
+  "limits": [
+    "R109 CI pending; no legal clearance, no production or DNS, no paid service, no IDs or storage changed. Existing artwork/metadata retained for staging only. Full notice text retrieval and bundle attribution still unresolved."
+  ]
+}
