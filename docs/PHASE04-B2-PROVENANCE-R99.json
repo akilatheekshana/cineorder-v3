@@ -1,0 +1,71 @@
+{
+  "checkpoint": "Phase04-B.2 / R99",
+  "baseline": "cd0ba32e4c559d7814a036253eaa818907472840",
+  "reviewDate": "2026-12-12",
+  "verifiedR98": {
+    "build": "e51d9c93-4392-466c-b8c7-71e9d298f1e5",
+    "version": "23edd5f4-be4d-464b-bf06-60c248a87c71",
+    "tests": 239,
+    "passed": 239,
+    "failed": 0,
+    "urls": 2081,
+    "hosts": 110,
+    "statuses": {
+      "unreviewed": 847,
+      "reference-only": 709,
+      "conditional": 525
+    }
+  },
+  "newPolicies": [
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "hosts": [
+        "wikipedia.org"
+      ],
+      "status": "conditional",
+      "license": "Generally CC BY-SA 4.0 for eligible text",
+      "terms": "https://foundation.wikimedia.org/wiki/Terms_of_Use",
+      "rule": "Distinguish independently stated facts from reused text. Check attribution, changes, ShareAlike and exceptions; no image clearance inferred."
+    },
+    {
+      "id": "bbfc",
+      "name": "BBFC",
+      "hosts": [
+        "bbfc.co.uk"
+      ],
+      "status": "reference-only",
+      "license": "Website rights reserved",
+      "terms": "https://www.bbfc.co.uk/website-terms-and-conditions",
+      "rule": "Use as a classification reference; no logos, classification symbols, copied text or bulk extraction approved."
+    },
+    {
+      "id": "justwatch",
+      "name": "JustWatch",
+      "hosts": [
+        "justwatch.com"
+      ],
+      "status": "reference-only",
+      "license": "Consumer service personal and non-commercial",
+      "terms": "https://support.justwatch.com/article/just-watchs-terms-of-use",
+      "rule": "No commercial availability feed, ratings or API import without separate permission."
+    },
+    {
+      "id": "prime-video",
+      "name": "Prime Video",
+      "hosts": [
+        "primevideo.com"
+      ],
+      "status": "reference-only",
+      "license": "Consumer digital content limited to private non-commercial viewing",
+      "terms": "https://www.primevideo.com/help?nodeId=202095490",
+      "rule": "No media or listing reuse permission established; region-specific factual references require independent review."
+    }
+  ],
+  "scope": "Field-level audit of populated canonical titles and episode summary/runtime/date fields, excluding source-presence counters. Explicit stored selected-field mappings only; generic citations are not assigned to a particular field. Counts pending build.",
+  "limitations": [
+    "No commercial clearance asserted. Existing reference-only or unknown sources remain under review; record associations are not proof of copying.",
+    "Unreviewed host and specific extraction-method review, rights/attribution obligations, and re-sourcing still open. Guide-level and exception references remain outside this canonical scope.",
+    "No metadata, progress, paid services, DNS or production changes. R99 test results pending."
+  ]
+}

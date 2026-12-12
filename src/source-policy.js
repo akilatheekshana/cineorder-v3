@@ -113,6 +113,50 @@ export const sourcePolicies=[
     "license": "Separate API/data permission required",
     "terms": "https://thetvdb.com/api-information",
     "rule": "No API, bulk data or image integration approved; no paid or subscriber key activated."
+  },
+  {
+    "id": "wikipedia",
+    "name": "Wikipedia",
+    "hosts": [
+      "wikipedia.org"
+    ],
+    "status": "conditional",
+    "license": "Generally CC BY-SA 4.0 for eligible text",
+    "terms": "https://foundation.wikimedia.org/wiki/Terms_of_Use",
+    "rule": "Distinguish independently stated facts from reused text. Check attribution, changes, ShareAlike and exceptions; no image clearance inferred."
+  },
+  {
+    "id": "bbfc",
+    "name": "BBFC",
+    "hosts": [
+      "bbfc.co.uk"
+    ],
+    "status": "reference-only",
+    "license": "Website rights reserved",
+    "terms": "https://www.bbfc.co.uk/website-terms-and-conditions",
+    "rule": "Use as a classification reference; no logos, classification symbols, copied text or bulk extraction approved."
+  },
+  {
+    "id": "justwatch",
+    "name": "JustWatch",
+    "hosts": [
+      "justwatch.com"
+    ],
+    "status": "reference-only",
+    "license": "Consumer service personal and non-commercial",
+    "terms": "https://support.justwatch.com/article/just-watchs-terms-of-use",
+    "rule": "No commercial availability feed, ratings or API import without separate permission."
+  },
+  {
+    "id": "prime-video",
+    "name": "Prime Video",
+    "hosts": [
+      "primevideo.com"
+    ],
+    "status": "reference-only",
+    "license": "Consumer digital content limited to private non-commercial viewing",
+    "terms": "https://www.primevideo.com/help?nodeId=202095490",
+    "rule": "No media or listing reuse permission established; region-specific factual references require independent review."
   }
 ];
 export function classifySource(value){
