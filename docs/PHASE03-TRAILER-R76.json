@@ -1,0 +1,73 @@
+{
+  "checkpoint": "R76",
+  "date": "2026-12-12",
+  "baseline": "97bd9552706568da27ae1fb0dd06d9d7611dea2e",
+  "scope": "Eight direct title-specific studio trailer links; selected voice cast for Kung Fu Panda 4 from official Universal trailer description",
+  "baselineLive": {
+    "populated": 6643,
+    "total": 7165,
+    "percent": 92.71
+  },
+  "expected": {
+    "populated": 6652,
+    "total": 7165,
+    "percent": 92.84,
+    "remaining": 513
+  },
+  "evidence": [
+    {
+      "id": "jurassic-4",
+      "url": "https://www.youtube.com/watch?v=RFinNxS5KN4",
+      "studio": "Universal Pictures",
+      "priorStagingTrailer": "not populated"
+    },
+    {
+      "id": "jurassic-5",
+      "url": "https://www.youtube.com/watch?v=vn9mMeWcgoM",
+      "studio": "Universal Pictures",
+      "priorStagingTrailer": "not populated"
+    },
+    {
+      "id": "jurassic-6",
+      "url": "https://www.youtube.com/watch?v=fb5ELWi-ekk",
+      "studio": "Universal Pictures",
+      "priorStagingTrailer": "not populated"
+    },
+    {
+      "id": "sonic-film-1",
+      "url": "https://www.paramountplus.com/movies/trailer/video/NtLQgXw4At8WHkewTiZia7omnD1UXLMk/",
+      "studio": "Paramount Plus",
+      "priorStagingTrailer": "not populated"
+    },
+    {
+      "id": "sonic-film-2",
+      "url": "https://www.paramountplus.com/movies/trailer/video/TMBlBEqs_ivV_iqYPfK6KhYpjXMOASpE/",
+      "studio": "Paramount Plus",
+      "priorStagingTrailer": "not populated"
+    },
+    {
+      "id": "sonic-film-3",
+      "url": "https://www.paramountplus.com/movies/trailer/video/U_Zo7Tu_QOhzsC0a_FxVjlICgRiTIcw6/",
+      "studio": "Paramount Plus",
+      "priorStagingTrailer": "not populated"
+    },
+    {
+      "id": "transformers-6",
+      "url": "https://www.paramountplus.com/movies/trailer/video/xB7hwVmXvCR3_tetmRt2vaKhajWwWX_E/",
+      "studio": "Paramount Plus",
+      "priorStagingTrailer": "not populated"
+    },
+    {
+      "id": "kung-fu-panda-4",
+      "url": "https://www.youtube.com/watch?v=_inKs4eeHiI",
+      "studio": "Universal Pictures",
+      "priorStagingTrailer": "not populated"
+    }
+  ],
+  "limitations": [
+    "Indexed source verification, not playback or regional availability.",
+    "Field presence is not complete factual or commercial-rights certification.",
+    "Build and deployment unverified at commit time.",
+    "No production changes."
+  ]
+}

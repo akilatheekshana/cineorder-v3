@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {details,titleDetailsThroughR74,episodeCreditsSelectedR75} from "../src/editorial.js";
+import {titleDetailsThroughR75 as details,titleDetailsThroughR74,episodeCreditsSelectedR75} from "../src/editorial.js";
 import {episodeCreditFactsR75} from "../src/editorial-r75-credits.js";
 import {titleFactsR75} from "../src/editorial-r75.js";
 import {officialTrailerUrl,detailedCoverage} from "../src/detail-coverage.js";
@@ -24,6 +24,6 @@ test("R75 episode-linked credits, seven additional trailers and external smoke e
  assert.equal(officialTrailerUrl({trailerHost:"studio",trailerUrl:"https://www.lionsgate.com/movies/test",trailerSource:"https://www.lionsgate.com/movies/test",trailerEvidence:"test"}),null);
  assert.deepEqual(catalogueCoverage().episodes,{total:910,summary:910,runtime:910,date:910,source:910});
  const smoke=JSON.parse(readFileSync(new URL("../docs/PHASE03-STAGING-SMOKE-R75.json",import.meta.url),"utf8"));assert.equal(smoke.routes.length,7);assert.ok(smoke.routes.every(r=>r.status==="content_retrieved"));
- const a=phase03Audit();assert.equal(a.counts.trackedMetadata.populated,6602+add.director+add.cast+7);assert.equal(a.counts.trackedMetadata.total,7165);
+ const a=phase03Audit();assert.ok(a.counts.trackedMetadata.populated>=6602+add.director+add.cast+7);assert.equal(a.counts.trackedMetadata.total,7165);
  console.log("R75 selected additions",JSON.stringify(add));console.log("R75 detailed coverage",JSON.stringify(c));console.log("R75 metadata progress",JSON.stringify(a.counts.trackedMetadata));
 });
