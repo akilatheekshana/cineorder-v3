@@ -1,0 +1,680 @@
+{
+  "checkpoint": "06-A.2 / R126",
+  "date": "2026-12-12",
+  "master": "docs/Cineorder_V3_Master_Requirements_R4.md",
+  "baseline": {
+    "commit": "7087e987334f11b31b83f42a5918d1eb833e4c9d",
+    "tree": "e972933a15eb5ca63a610471e66f2fd1abb6cf5d",
+    "verifiedR125": {
+      "build": "0defeb55-35f7-43d9-b2b4-ce607f045d4c",
+      "version": "ca7004c3-1c36-43ac-8cf1-e910e2b38929",
+      "tests": 303,
+      "passed": 302,
+      "failed": 0,
+      "skipped": 1,
+      "gzipKiB": 273.68
+    },
+    "scope": {
+      "localGuides": 39,
+      "externalGuides": 1,
+      "titles": 328,
+      "episodes": 910,
+      "trackedMetadataPresent": 7159,
+      "trackedMetadataTotal": 7165
+    },
+    "sourceConfigHasDatabaseBinding": false,
+    "activeStagingBindings": 0
+  },
+  "sources": [
+    {
+      "id": "d1-pricing",
+      "url": "https://developers.cloudflare.com/d1/platform/pricing/",
+      "fact": "Free 5,000,000 rows read/day, 100,000 rows written/day, 5 GB aggregate storage. Rows scanned and index writes count; no automatic paid upgrade authorized.",
+      "checked": "2026-12-12",
+      "retrieval": "Official page content retrieved; cached snapshots around four months old, revalidate at provisioning."
+    },
+    {
+      "id": "d1-limits",
+      "url": "https://developers.cloudflare.com/d1/platform/limits/",
+      "fact": "Free 10 DBs, 500 MB each, 50 queries per Worker call, 100 bound parameters/query, 100 KB SQL, 2 MB row. 7-day Time Travel.",
+      "checked": "2026-12-12",
+      "retrieval": "Official page content retrieved; cached snapshots around four months old, revalidate at provisioning."
+    },
+    {
+      "id": "workers-limits",
+      "url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "fact": "Free 100,000 requests/day resetting 00:00 UTC, 10 ms CPU, 128 MB memory, 3 MB Worker size; 20,000 static assets/version, 25 MiB each.",
+      "checked": "2026-12-12",
+      "retrieval": "Official page content retrieved; cached snapshots around four months old, revalidate at provisioning."
+    },
+    {
+      "id": "static-assets",
+      "url": "https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/",
+      "fact": "Direct matching asset requests free; Worker-invoked requests still count; run_worker_first can yield 429 at quota instead of static fallback.",
+      "checked": "2026-12-12",
+      "retrieval": "Official page content retrieved; cached snapshots around four months old, revalidate at provisioning."
+    },
+    {
+      "id": "builds",
+      "url": "https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/",
+      "fact": "Free 3,000 build minutes/month; one concurrent build; 20-minute timeout.",
+      "checked": "2026-12-12",
+      "retrieval": "Official page content retrieved; cached snapshots around four months old, revalidate at provisioning."
+    },
+    {
+      "id": "d1-recovery",
+      "url": "https://developers.cloudflare.com/d1/reference/time-travel/",
+      "fact": "Free 7-day recovery; keep independent dumps and Git snapshots.",
+      "checked": "2026-12-12",
+      "retrieval": "Official page content retrieved; cached snapshots around four months old, revalidate at provisioning."
+    },
+    {
+      "id": "d1-metrics",
+      "url": "https://developers.cloudflare.com/d1/observability/metrics-analytics/",
+      "fact": "Read/write rows and storage available via analytics; absent rows are not proof of inventory or billing entitlement.",
+      "checked": "2026-12-12",
+      "retrieval": "Official page content retrieved; cached snapshots around four months old, revalidate at provisioning."
+    }
+  ],
+  "accountEvidence": [
+    {
+      "id": "subscriptions",
+      "method": "GET",
+      "endpoint": "/accounts/{account_id}/subscriptions",
+      "status": "denied",
+      "http": 403,
+      "conclusion": "Plan cannot be certified."
+    },
+    {
+      "id": "billable-usage",
+      "method": "GET",
+      "endpoint": "/accounts/{account_id}/billable-usage",
+      "status": "denied",
+      "http": 403,
+      "conclusion": "Billed usage not certified."
+    },
+    {
+      "id": "workers-account",
+      "method": "GET",
+      "endpoint": "/accounts/{account_id}/workers/account-settings",
+      "status": "retrieved",
+      "value": {
+        "defaultUsageModel": "standard",
+        "greenCompute": false
+      },
+      "conclusion": "Usage model is not subscription evidence."
+    },
+    {
+      "id": "worker-usage-model",
+      "method": "GET",
+      "endpoint": "/accounts/{account_id}/workers/scripts/{script_name}/usage-model",
+      "status": "unavailable",
+      "http": 415,
+      "conclusion": "No usage-model response; no retry or permission change."
+    },
+    {
+      "id": "workers-list",
+      "method": "GET",
+      "endpoint": "/accounts/{account_id}/workers/scripts",
+      "status": "retrieved",
+      "value": {
+        "count": 2
+      }
+    },
+    {
+      "id": "staging-settings",
+      "method": "GET",
+      "endpoint": "/accounts/{account_id}/workers/scripts/{script_name}/settings",
+      "status": "retrieved",
+      "value": {
+        "bindings": 0,
+        "compatibilityDate": "2026-12-09"
+      }
+    },
+    {
+      "id": "d1-list",
+      "method": "GET",
+      "endpoint": "/accounts/{account_id}/d1/database",
+      "status": "denied",
+      "http": 401,
+      "conclusion": "Database count/size unknown. Do not infer zero."
+    },
+    {
+      "id": "analytics-introspection",
+      "method": "GET",
+      "endpoint": "/accounts/{account_id}/analytics/sql/introspection",
+      "status": "inconclusive",
+      "conclusion": "No usable dataset response."
+    },
+    {
+      "id": "graphql-workers",
+      "method": "POST (GraphQL query only, no mutation)",
+      "endpoint": "/graphql",
+      "status": "retrieved",
+      "value": {
+        "windowUtc": {
+          "start": "2026-12-05T00:00:00Z",
+          "end": "2026-12-12T12:23:56Z"
+        },
+        "completeDays": [
+          {
+            "date": "2026-12-09",
+            "requests": 22
+          },
+          {
+            "date": "2026-12-10",
+            "requests": 131
+          },
+          {
+            "date": "2026-12-11",
+            "requests": 346
+          }
+        ],
+        "partialDay": {
+          "date": "2026-12-12",
+          "throughUtc": "2026-12-12T12:23:56Z",
+          "requests": 200
+        },
+        "missingDays": "No records for Dec 5–8; do not impute zero.",
+        "freeRequestLimit": 100000,
+        "conditionalLastCompleteRemaining": 99654,
+        "conditionalPartialRemaining": 99800,
+        "scope": "Account-level workersInvocationsAdaptive sum.requests, no script filter. Reported analytics, not an invoice or a guarantee of remaining allowance."
+      }
+    },
+    {
+      "id": "graphql-d1",
+      "method": "POST (GraphQL query only, no mutation)",
+      "endpoint": "/graphql",
+      "status": "retrieved",
+      "value": {
+        "days": "2026-12-11 through 2026-12-12",
+        "groups": []
+      },
+      "conclusion": "No returned D1 usage groups; cannot establish DB inventory or certify zero usage."
+    },
+    {
+      "id": "build-history",
+      "method": "GET",
+      "endpoint": "/accounts/{account_id}/builds/workers/{worker_id}/builds",
+      "status": "retrieved",
+      "value": {
+        "pages": 2,
+        "unique": 162,
+        "completed": 162,
+        "firstCreated": "2026-12-09T15:01:41.682Z",
+        "lastCreated": "2026-12-12T12:23:56.508Z",
+        "elapsedMinutes": 163.13,
+        "sumRoundedElapsedMinutes": 232
+      },
+      "conclusion": "Staging Worker only; elapsed created-to-stopped duration, not billed minutes or account-wide headroom."
+    }
+  ],
+  "account": {
+    "actualPlanVerified": false,
+    "actualRemainingQuotaVerified": false,
+    "d1InventoryVerified": false,
+    "billedBuildMinutesVerified": false,
+    "analyticsRetrieved": true,
+    "conditionalHeadroomOnly": true
+  },
+  "decision": {
+    "id": "ADR-006",
+    "status": "proposed_awaiting_owner",
+    "recommendation": "D1 editorial authority with immutable Git public snapshots; offline SQLite/Git until authorized",
+    "rationale": "Native Worker integration, relational constraints, inspectable SQL and source/rights review; no D1 queries required for normal public browse/search; published snapshots reproducible and recoverable.",
+    "alternatives": [
+      {
+        "id": "D1-editorial+Git-public",
+        "ratings": [
+          5,
+          5,
+          4,
+          5,
+          5
+        ],
+        "score": 96
+      },
+      {
+        "id": "Git-only",
+        "ratings": [
+          5,
+          5,
+          2,
+          5,
+          5
+        ],
+        "score": 88
+      },
+      {
+        "id": "local-SQLite+Git",
+        "ratings": [
+          5,
+          5,
+          3,
+          4,
+          4
+        ],
+        "score": 87
+      },
+      {
+        "id": "D1-live-read",
+        "ratings": [
+          4,
+          2,
+          4,
+          5,
+          4
+        ],
+        "score": 73
+      },
+      {
+        "id": "Supabase-live-read",
+        "ratings": [
+          4,
+          2,
+          5,
+          3,
+          3
+        ],
+        "score": 69
+      },
+      {
+        "id": "KV-only",
+        "ratings": [
+          4,
+          3,
+          1,
+          5,
+          3
+        ],
+        "score": 64
+      }
+    ],
+    "authority": {
+      "now": "Git-backed source remains canonical; local SQLite dry run is derived only.",
+      "afterApprovedMigration": "One editorial D1 authority; immutable approved exports are read-only publication artifacts. Git commits only through validated export, not competing edits.",
+      "public": "Last accepted snapshot serves public static assets and bounded dynamic search from same revision. Never query draft DB or private audit data from visitor request.",
+      "progress": "Existing browser-local progress untouched; Phase07 separate."
+    },
+    "deployment": "Existing staging Worker unchanged. Later separate admin Worker/binding only if explicitly approved and verified free; no public admin routes or bindings now.",
+    "tradeoffs": [
+      "Editorial DB downtime blocks edits, not existing snapshot browsing.",
+      "Publishing requires CI and review; not instant, but recoverable.",
+      "D1 SQLite dialect and 500 MB limit require measured migration and indexes.",
+      "Actual quota, legal and identity checks block activation."
+    ]
+  },
+  "schema": {
+    "status": "specification_only",
+    "tables": [
+      {
+        "name": "catalogue_entities",
+        "key": "id TEXT PRIMARY KEY",
+        "fields": "entity_kind (guide/title/episode), parent_id, guide_id; typed identity index",
+        "rules": "Reject collisions across kinds before import; if found, halt and propose typed composite keys without altering legacy IDs. FK parent references, no cascading deletion."
+      },
+      {
+        "name": "guides",
+        "key": "id TEXT PRIMARY KEY REFERENCES catalogue_entities",
+        "fields": "name, category, scope, tagline, tip, external_url, original_payload_json",
+        "rules": "40 guide references: 39 local, Marvel external. Do not merge or fetch Marvel automatically."
+      },
+      {
+        "name": "titles",
+        "key": "id TEXT PRIMARY KEY REFERENCES catalogue_entities",
+        "fields": "guide_id, kind, title, year, continuity, desc, legacy_cover_reference, original_payload_json",
+        "rules": "328 titles; year is a year, not an inferred exact date. Legacy cover paths are reference-only, not served media."
+      },
+      {
+        "name": "episodes",
+        "key": "id TEXT PRIMARY KEY REFERENCES catalogue_entities",
+        "fields": "parent_title_id, episode_label, ordinal, original_payload_json",
+        "rules": "910 episodes; preserve DVD/broadcast/alternate ordering evidence and exact existing parent associations."
+      },
+      {
+        "name": "order_sets",
+        "key": "(guide_id, mode) composite PK",
+        "fields": "label, evidence_level, note, provenance, source_sequence_json",
+        "rules": "Store official Clone Wars route separately from editorial chronology; unknown canon stays unknown. Personal custom routes remain local."
+      },
+      {
+        "name": "order_items",
+        "key": "(guide_id, mode, position) composite PK",
+        "fields": "entity_id, classification",
+        "rules": "Order sequence exact, including alternative cuts and episode-level routes; foreign keys to order_set and entity. Do not de-duplicate meaningful sequence entries."
+      },
+      {
+        "name": "metadata_fields",
+        "key": "(entity_id, field_key, qualifier_key, ordinal) composite PK",
+        "fields": "typed value_json, precision, evidence_state, source record mapping, locale/region/edition qualifiers",
+        "rules": "Preserve absent vs explicit null vs unknown vs conflicting; store original typed representation without manufacturing empty claims. 7159/7165 tracked slots baseline, not factual certification."
+      },
+      {
+        "name": "sources",
+        "key": "source_id TEXT PRIMARY KEY",
+        "fields": "original_url, canonical_url, publisher, retrieval_state, checked_on, rights_state",
+        "rules": "Stable deterministic source identity with collision check; preserve source aliases and record-only references separately from field evidence."
+      },
+      {
+        "name": "field_sources",
+        "key": "(field identity, source_id, relation_kind, ordinal) composite PK",
+        "fields": "evidence scope, review reference, original mapping",
+        "rules": "Do not promote record-only evidence to direct field support. No source URL used as permission."
+      },
+      {
+        "name": "rights_records",
+        "key": "rights_id TEXT PRIMARY KEY",
+        "fields": "asset/source reference, scope, licence, terms_checked, review state, explicit approval reference",
+        "rules": "Default deny; preserve existing uncleared and review-only decisions; no approval derived from owner architecture choice."
+      },
+      {
+        "name": "release_announcements",
+        "key": "id TEXT PRIMARY KEY",
+        "fields": "guide_id, schedule, precision, region, source, checked, availability state",
+        "rules": "Six separate radar records baseline; never convert release ID to watched-title identity or infer availability."
+      },
+      {
+        "name": "catalogue_revisions",
+        "key": "revision_id TEXT PRIMARY KEY",
+        "fields": "parent_revision, schema_version, manifest_hash, source_commit, state, reviewer reference",
+        "rules": "Immutable validated snapshot; no dual mutable catalogue authority; current public revision only changes by approved publish."
+      },
+      {
+        "name": "review_queue",
+        "key": "proposal_id TEXT PRIMARY KEY",
+        "fields": "base_revision, proposed diff, evidence/rights references, state, version, reviewer reference",
+        "rules": "Draft → reviewed → approved or rejected; stale base revision rejected; no public writes."
+      },
+      {
+        "name": "audit_events",
+        "key": "event_id TEXT PRIMARY KEY",
+        "fields": "actor pseudonymous identifier, timestamp, action, target, previous/new revision hashes, result",
+        "rules": "Append-only application policy; audit records must not include secrets, personal watch data or full request bodies."
+      }
+    ],
+    "migrationChecks": [
+      {
+        "id": "baseline",
+        "check": "Pin R125 Git tree and 90 protected R109–R123 blobs; hash input files and count exact IDs, parents, source mappings, route positions and typed fields."
+      },
+      {
+        "id": "schema",
+        "check": "SQLite-compatible SQL offline only, PRAGMA foreign_keys=ON locally, unique and check constraints; test unsupported D1 dialect differences before any real import."
+      },
+      {
+        "id": "export",
+        "check": "Deterministic UTF-8 canonical JSON: stable key ordering, original array order, exact strings, null vs absent preserved, manifest SHA-256 and schema version. Include original payloads so round-trip is lossless."
+      },
+      {
+        "id": "import",
+        "check": "New temporary local SQLite file; transactional batch, validation before commit, no UPDATE/DELETE of old source, reject orphan, duplicate, invalid shape and invalid IDs; rerun idempotently."
+      },
+      {
+        "id": "parity",
+        "check": "Compare each guide/title/episode and ordered route, explicit/record-only source relations, rights gates, radar IDs, legacy paths and search/SSR outputs; report discrepancies; zero unexpected differences."
+      },
+      {
+        "id": "quota",
+        "check": "Measure actual DB file bytes, SQLite page usage, index amplification, representative EXPLAIN QUERY PLAN, export sizes and row counts. Local query plans are estimates of D1 behavior, not measured hosted billing."
+      },
+      {
+        "id": "rollback",
+        "check": "Restore independent snapshot and SQL dump into second temporary local file; verify manifest hashes, integrity_check/foreign_key_check, route parity and old code/snapshot rollback. Never touch real progress or origins."
+      },
+      {
+        "id": "negative",
+        "check": "Test duplicate IDs, malformed data, missing parents, unknown fields, missing rights, stale revision, interrupted transaction, corrupted backup, denied operation; fail closed and keep old snapshot."
+      },
+      {
+        "id": "progress",
+        "check": "Keep cine-progress-v1 and recovery key, localStorage origin, migration fixtures, unknown imported IDs, watched/saved/orders/preferences. No cloud account tables, user data, or progress migration in Phase06."
+      }
+    ],
+    "identityRules": [
+      "Keep guide/title/episode IDs, route IDs and positions, exact public URLs and origin-bound progress keys.",
+      "No new aliases, renumbering, destructive deletes or fabricated metadata.",
+      "Preserve unknown/absent/null semantics, release precision and external Marvel reference."
+    ]
+  },
+  "security": {
+    "boundaries": [
+      "Public Worker reads published immutable snapshot only; no DB credentials, no writes, no personal data collection.",
+      "Offline import and export process can access only pinned source files and temporary local database. No network requests or provider credentials.",
+      "Future editor role creates proposals, reviewer validates sources/rights, owner approves publication; owner-only admin access with MFA and short sessions, server-side role checks per request.",
+      "Separate least-privilege staging service binding, deny unauthenticated and cross-origin writes; CSRF checks, safe methods, bounded payload and prepared SQL; no raw SQL from browser.",
+      "Audit actor/time/revision/diff hashes; no passwords, access tokens, real watch history or billing data in Git. Do not claim tamper-proof DB audit.",
+      "Private draft data is never included in public snapshots. Review-only asset/rights gates remain default deny."
+    ],
+    "auth": "No auth provider selected, no Cloudflare Access/Supabase activation. Verify free limits and explicit scope separately."
+  },
+  "guardrails": {
+    "status": "proposed_not_implemented",
+    "guards": [
+      {
+        "id": "workerRequests",
+        "limit": 100000,
+        "warning": 60000,
+        "pause": 80000,
+        "unit": "requests/day"
+      },
+      {
+        "id": "d1RowsRead",
+        "limit": 5000000,
+        "warning": 3000000,
+        "pause": 4000000,
+        "unit": "rows/day"
+      },
+      {
+        "id": "d1RowsWritten",
+        "limit": 100000,
+        "warning": 60000,
+        "pause": 80000,
+        "unit": "rows/day"
+      },
+      {
+        "id": "databaseMB",
+        "limit": 500,
+        "warning": 300,
+        "pause": 400,
+        "unit": "MB per DB"
+      },
+      {
+        "id": "aggregateStorageMB",
+        "limit": 5000,
+        "warning": 3000,
+        "pause": 4000,
+        "unit": "MB account total (planning decimal approximation)"
+      },
+      {
+        "id": "databaseSlots",
+        "limit": 10,
+        "warning": 6,
+        "pause": 8,
+        "unit": "databases/account"
+      },
+      {
+        "id": "buildMinutes",
+        "limit": 3000,
+        "warning": 1800,
+        "pause": 2400,
+        "unit": "minutes/month"
+      },
+      {
+        "id": "assetFiles",
+        "limit": 20000,
+        "warning": 12000,
+        "pause": 16000,
+        "unit": "files/version"
+      }
+    ],
+    "hardStop": "If plan, actual headroom or applicable terms unknown, do not provision or run metered imports. Warn at 60%, pause optional work at 80%, reserve room for shared account usage; on quota errors stop admin writes, retain prior snapshot. Do not retry-loop or upgrade. Thresholds are not enforced billing caps.",
+    "queryBudget": {
+      "maxQueriesPerAdminRequest": 20,
+      "maxParametersPerStatement": 80,
+      "maxSqlBytes": 80000,
+      "maxRowBytes": 1000000,
+      "maxPayloadBytes": 262144,
+      "notes": "Proposed conservative application limits under documented D1 ceilings; test index/scan costs and validation; not provider limits."
+    },
+    "backup": "Independent SQL dump and manifest before migration and per approved publication, offline restore drill. 7-day Time Travel supplemental. No real user data in Git."
+  },
+  "approval": {
+    "architectureApproved": false,
+    "providerSelected": false,
+    "provisioningAuthorized": false,
+    "productionAuthorized": false,
+    "paidAuthorized": false,
+    "waivers": [],
+    "ownerDecisionRequired": "Approve ADR-006 for offline design only, reject, or request changes. Separate explicit provisioning approval after evidence.",
+    "preProvisionChecklist": [
+      "Read-only dashboard confirmation of Workers Free (not zone plan) and no paid Workers/D1 subscription or expected incremental charge.",
+      "Account-wide UTC Worker requests, D1 database count/aggregate and per-DB storage, read/write counters, billed monthly build minutes and applicable free plan evidence; recheck current official terms and limits.",
+      "Verify authorized identity/least-privilege access and applicable service terms for commercial intent; review no credit-card or paid activation requirement for selected flow.",
+      "Complete offline dry run, actual storage and query sizing, restore and data preservation checks.",
+      "Explicitly authorize exact isolated staging database creation/binding as a separate action; no production, paid service, account or billing change."
+    ]
+  },
+  "carryForward": [
+    {
+      "id": "03-CAT-ORD",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE03-ACCEPTANCE-E7.json",
+        "docs/PHASE03-R95-VERIFICATION.json",
+        "docs/PHASE03-R96-RELEASE-AUDIT.json"
+      ],
+      "open": [
+        "7159/7165 tracked field slots populated; six trailer references not established",
+        "field presence is not factual certification; historical episode evidence gaps require reconciliation against later revisions",
+        "independent chronology/canon, source retrieval and regional facts",
+        "external Marvel decision and frozen catalogue scope",
+        "real-browser acceptance"
+      ]
+    },
+    {
+      "id": "04-RIGHTS",
+      "status": "blocked_partial",
+      "evidence": [
+        "docs/PHASE04-E2-RECONCILIATION-R109.json",
+        "src/phase04-acceptance.js"
+      ],
+      "open": [
+        "136 unreviewed canonical URL records; 4330 record-only field mappings; 758 restricted explicit-evidence fields (R109 historical register)",
+        "294 original records + 1238 generated title/episode records + 375 brand proposals; zero commercial clearance recorded",
+        "11 dependency notice gaps and three bounded scans; actual obligations review",
+        "provider terms, attribution, caching/redistribution, trademark and fallback ownership review",
+        "R109 records provider rechecks; not independently revalidated in R124",
+        "owner rights and scope acceptance"
+      ]
+    },
+    {
+      "id": "05-QA",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE05-F3-ACCESSIBILITY-RECONCILIATION-R121.json",
+        "docs/PHASE05-OWNER-APPROVAL-R123.md"
+      ],
+      "open": [
+        "actual 112 standard +112 resize +7 interaction browser checks; physical devices and screen readers",
+        "rendered contrast and 400% zoom/reflow",
+        "logo and design choice, full raster and social preview validation"
+      ]
+    },
+    {
+      "id": "09-CAT06",
+      "status": "partial",
+      "evidence": [
+        "docs/PHASE05-E2-RELEASE-RADAR-R118.json"
+      ],
+      "open": [
+        "comprehensive release calendar, delay history, source rechecks and regional availability"
+      ]
+    },
+    {
+      "id": "12-13-OWN",
+      "status": "open",
+      "evidence": [
+        "docs/Cineorder_V3_Master_Requirements_R4.md"
+      ],
+      "open": [
+        "full final QA, migration and rollback proof, actual free-plan and quota evidence",
+        "explicit owner acceptance and separate production approval"
+      ]
+    }
+  ],
+  "phase05": {
+    "status": "partial",
+    "technicalCheckpoint": "reconciled",
+    "gates": [
+      {
+        "id": "UX-01",
+        "status": "partial",
+        "evidence": "41 differentiated theme compositions and original fallback; R111 and subsequent regressions",
+        "open": [
+          "owner theme/design approval",
+          "full browser/device visual and motion review"
+        ]
+      },
+      {
+        "id": "UX-02",
+        "status": "blocked",
+        "evidence": "Original decorative fallback and approved-media gate; zero commercially cleared assets",
+        "open": [
+          "Phase 04 rights evidence",
+          "authentic artwork where commercially cleared",
+          "responsive image/lazy-loading/missing-image acceptance"
+        ]
+      },
+      {
+        "id": "UX-03",
+        "status": "partial",
+        "evidence": "328 title and 910 episode pages, 156 guide order/layout combinations, branch maps and timeline controls; R121 runtime checks",
+        "open": [
+          "actual browser/device interactions",
+          "verified relationship scope and complete spoiler protection review"
+        ]
+      },
+      {
+        "id": "UX-04",
+        "status": "partial",
+        "evidence": "Local recent-activity discovery, six selected release records with freshness handling, empty states",
+        "open": [
+          "release source freshness and regional availability review",
+          "complete discovery/device verification"
+        ]
+      },
+      {
+        "id": "UX-05",
+        "status": "partial",
+        "evidence": "36 base and 492 modeled gradient contrast checks; isolated runtime tests; representative fixture only",
+        "open": [
+          "112 actual route browser cases and 112 resize cases plus seven interactions",
+          "400% zoom/reflow",
+          "rendered contrast and all states",
+          "screen reader, keyboard and physical device tests",
+          "mobile timeline priority review"
+        ]
+      },
+      {
+        "id": "UX-06",
+        "status": "partial",
+        "evidence": "Three logo candidates, favicon variants and 369 sharing SVG proposals; active brand unchanged",
+        "open": [
+          "explicit owner logo, palette, themes and sharing-style approval",
+          "commercial/trademark review",
+          "full raster batch and platform validation",
+          "final visual QA"
+        ]
+      }
+    ],
+    "ownerApproved": false,
+    "productionAuthorized": false,
+    "waivers": []
+  },
+  "limitations": [
+    "Actual plan and account-wide D1/build quota headroom remain unverified. GraphQL usage counts are analytics, not billing. No D1 resource was listed or created.",
+    "Public docs retrieved from cached snapshots; reconfirm at provisioning. Commercial rights remain open. No full database migration, performance benchmark, browser test or real recovery drill executed in R126.",
+    "No runtime, schema implementation, data, config, production, billing, credential or account changes. R126 documentation/tests only; CI pending."
+  ]
+}
