@@ -1,0 +1,31 @@
+{
+  "checkpoint": "05-C.1 / R113",
+  "baseline": "995035455fbcb4dea0110e0f75ab31b06fdeabd4",
+  "master": "R4 UX-03/UX-05; retain all Phase03 and Phase04 blockers",
+  "verifiedR112": {
+    "build": "6b40cf71-96e8-4bbd-a4b9-573b56bf1fcc",
+    "version": "afee482e-354b-4bff-9789-901b77df8628",
+    "tests": 269,
+    "passed": 268,
+    "failed": 0,
+    "skipped": 1,
+    "distinctArtwork": 1238,
+    "gzipKiB": 259.31
+  },
+  "implementation": {
+    "scope": "39 local guide pages, both inherited release and chronological order",
+    "layout": "URL-only view=list|grid, default compact list; server-rendered links preserve selected order/view, no added progress key. Shared rows and tracking hooks. No external artwork.",
+    "responsive": "Fluid desktop grid, two columns on small screens and one at <=340px; visible sequence, wrapping title and 44px watch control.",
+    "tests": "156 route/order/view combinations, Worker query parsing, safe defaults and preserved IDs. R113 CI pending."
+  },
+  "decisions": [
+    "Default compact list preserves previous behavior; selected layout is URL-only, not persisted.",
+    "External Marvel guide and advanced watch-order studio unchanged; no new chronological claims or availability facts."
+  ],
+  "limits": [
+    "No real browser/device visual or keyboard verification in this turn; CSS and SSR tests are not WCAG certification.",
+    "Existing Phase03 factual and chronological acceptance, Phase04 commercial rights and generated art ownership remain open. No approved external media.",
+    "No production, DNS, billing, paid service, catalogue IDs or progress storage changes."
+  ],
+  "next": "05-C.2 improve title detail information hierarchy and spoiler-safe browsing; verify R113 and resolve defects first."
+}
