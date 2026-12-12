@@ -1,0 +1,74 @@
+{
+  "checkpoint": "R85",
+  "baseline": "b89ac6314a0e072e2121cd462f9e42cb97eea0df",
+  "priorVerified": {
+    "build": "90f08e76-2c29-458f-a1d2-f8b51988e032",
+    "version": "78008e11-c0c6-46fa-8720-955958a5d547",
+    "tests": 223,
+    "populated": 6977,
+    "total": 7165
+  },
+  "additions": {
+    "fast-and-furious-turbo": {
+      "rating": "12 (UK BBFC physical-media short classification, 2003)",
+      "sources": [
+        "https://www.bbfc.co.uk/release/2-fast-2-furious-q29sbgvjdglvbjpwwc00ntu4oda"
+      ]
+    },
+    "fast-and-furious-bandoleros": {
+      "rating": "12 (UK BBFC physical-media short classification, 2009)",
+      "sources": [
+        "https://www.bbfc.co.uk/release/fast-furious-q29sbgvjdglvbjpwwc00otg2ntg"
+      ]
+    },
+    "planet-classic-7": {
+      "rating": "TV-G (US JustWatch series listing)",
+      "sources": [
+        "https://www.justwatch.com/us/tv-show/return-to-the-planet-of-the-apes"
+      ]
+    },
+    "middle-earth-rings3": {
+      "rating": "TV-14 (Prime Video season 3 listing)",
+      "sources": [
+        "https://www.primevideo.com/detail/0NGJWN4I3V9O8AY50RRY31MQV4?tr=sg"
+      ]
+    },
+    "the-batman-2": {
+      "trailerUrl": "https://www.youtube.com/watch?v=sfJG6IiA_s8",
+      "trailerSource": "https://www.youtube.com/watch?v=sfJG6IiA_s8",
+      "trailerEvidence": "HBO Max verified channel; playback and regional availability not independently verified.",
+      "sources": [
+        "https://www.youtube.com/watch?v=sfJG6IiA_s8"
+      ]
+    },
+    "dcu-5": {
+      "trailerUrl": "https://www.youtube.com/watch?v=7UIBOsuUwc4",
+      "trailerSource": "https://www.youtube.com/watch?v=7UIBOsuUwc4",
+      "trailerEvidence": "HBO Max official trailer; playback and regional availability not independently verified.",
+      "sources": [
+        "https://www.youtube.com/watch?v=7UIBOsuUwc4"
+      ]
+    },
+    "ghostbusters-4": {
+      "trailerUrl": "https://www.youtube.com/watch?v=G_ua10EMbSg",
+      "trailerSource": "https://www.sonypictures.com/movies/ghostbustersafterlife",
+      "trailerEvidence": "Sony Pictures film page explicitly labels this embedded video Final Trailer; playback and regional availability not independently verified.",
+      "sources": [
+        "https://www.youtube.com/watch?v=G_ua10EMbSg",
+        "https://www.sonypictures.com/movies/ghostbustersafterlife"
+      ]
+    }
+  },
+  "expected": {
+    "populated": 6984,
+    "total": 7165,
+    "remaining": 181
+  },
+  "limitations": [
+    "BBFC raw title-specific classification records confirmed both shorts as 12, not inherited parent feature ratings.",
+    "Prime Video season 3 current header TV-14; older pre-release NR snapshot superseded.",
+    "All rating fields populated; not a global age suitability certification.",
+    "Official trailer playback and regional availability not independently verified; final editorial/rights/manual QA pending.",
+    "No production, paid plan or scope changes. CI pending at commit time."
+  ]
+}
