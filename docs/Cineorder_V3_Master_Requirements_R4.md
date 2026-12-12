@@ -705,6 +705,12 @@ R67 verified: build 595eb53a-b004-4087-8372-e6383fa6b602, 206/206 tests, zero fa
 
 ---
 
+## R4.69 — James Bond, X-Men and Transformers identifiers
+
+R68 verified: Cloudflare build a5970e68-cc6b-4449-8840-4d69d7a9d316, 207/207 tests, zero failures/skips, staging version f8afac7e-fedf-40da-a0fc-13949a2ca34c, gzip upload 174.15 KiB, startup 66 ms. Detailed field baseline: directors 184, cast 164, genres 142, ratings 140, IMDb IDs 124, trailers 3, original languages 0. R69 individually retrieved and matched 46 Box Office Mojo title pages (25 Eon Bond, 14 X-Men, 7 Transformers). No direct IMDb destination verification or ratings import. Selected factual cast names for all 25 Bond titles from 23 retrieved official film archive extracts and direct web retrieval of From Russia with Love and On Her Majesty's Secret Service; existing cast selections retained. Three new attributed external trailer links: verified Marvel Entertainment indexed publisher for Deadpool & Wolverine, Universal Pictures Ireland indexed publisher for No Time to Die, indexed Transformers Rise of the Beasts trailer with Paramount and independent corroboration (direct YouTube open unavailable). Playback/region not verified, no embedding or rehosting. Expected 170 IMDb IDs, six trailers, 208 tests; exact cast coverage measured by CI, not presumed. R68 snapshot pinned; current primary field counts and title identity preserved. No production, billing, DNS or paid changes. Commercial permission and full Phase 03 remain open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
