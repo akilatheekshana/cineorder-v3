@@ -1,0 +1,667 @@
+{
+  "checkpoint": "R75",
+  "method": "P4908 season-linked episode credit statements, P31 television series episode and season, explicit series/ordinal relationship, English labels; only selected subset of known credits. Not exhaustive or independent per-episode verification.",
+  "queryLogs": [
+    {
+      "batch": 0,
+      "rows": 14
+    },
+    {
+      "batch": 1,
+      "rows": 4
+    },
+    {
+      "batch": 2,
+      "rows": 3
+    },
+    {
+      "batch": 3,
+      "rows": 17
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fseries%20%3Fseason%20%3Fnumber%20%3Flabel%20%3Fp%20(COUNT(DISTINCT%20%3Fep)%20AS%20%3Fcount)%20(GROUP_CONCAT(DISTINCT%20%3FepId%3Bseparator%3D%22%7C%22)%20AS%20%3FepisodeIds)%20(GROUP_CONCAT(DISTINCT%20%3Fvalue%3Bseparator%3D%22%7C%22)%20AS%20%3Fvalues)%20WHERE%20%7B%20VALUES%20%3Fseries%20%7Bwd%3AQ1836927%20wd%3AQ2134905%20wd%3AQ116200246%20wd%3AQ96749211%20wd%3AQ105221079%20wd%3AQ118777408%7D%20%7B%20%3Fseries%20p%3AP527%20%3Fst.%20%3Fst%20ps%3AP527%20%3Fseason%3B%20pq%3AP1545%20%3Fnumber.%20%7D%20UNION%20%7B%20%3Fseason%20p%3AP179%20%3Fst.%20%3Fst%20ps%3AP179%20%3Fseries%3B%20pq%3AP1545%20%3Fnumber.%20%7D%20%3Fseason%20wdt%3AP31%20wd%3AQ3464665%3B%20rdfs%3Alabel%20%3Flabel.%20FILTER(LANG(%3Flabel)%3D%22en%22)%20%3Fep%20wdt%3AP4908%20%3Fseason.%20%3Fep%20wdt%3AP31%20wd%3AQ21191270.%20BIND(STRAFTER(STR(%3Fep)%2C%22entity%2F%22)%20AS%20%3FepId)%20VALUES%20%3Fp%20%7Bwdt%3AP57%20wdt%3AP161%7D%20%3Fep%20%3Fp%20%3Fv.%20%3Fv%20rdfs%3Alabel%20%3Fvalue.%20FILTER(LANG(%3Fvalue)%3D%22en%22)%20%7D%20GROUP%20BY%20%3Fseries%20%3Fseason%20%3Fnumber%20%3Flabel%20%3Fp",
+      "error": "timeout"
+    }
+  ],
+  "matched": 26,
+  "candidateCounts": {
+    "director": 26,
+    "cast": 12
+  },
+  "records": {
+    "star-wars-reb1": {
+      "season": "Q17651706",
+      "label": "Star Wars Rebels, season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q114465317",
+            "Q114507459"
+          ],
+          "sourceValueCount": 1
+        }
+      }
+    },
+    "star-wars-reb2": {
+      "season": "Q19833870",
+      "label": "Star Wars Rebels, season 2",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q114524020",
+            "Q114542723",
+            "Q114512093"
+          ],
+          "sourceValueCount": 1
+        }
+      }
+    },
+    "star-wars-reb3": {
+      "season": "Q26897545",
+      "label": "Star Wars Rebels, season 3",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q106941721"
+          ],
+          "sourceValueCount": 1
+        }
+      }
+    },
+    "star-wars-reb4": {
+      "season": "Q39072974",
+      "label": "Star Wars Rebels, season 4",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q114482719",
+            "Q114518288",
+            "Q114538979",
+            "Q114551455"
+          ],
+          "sourceValueCount": 1
+        }
+      }
+    },
+    "star-wars-mando1": {
+      "season": "Q81636613",
+      "label": "The Mandalorian, season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q75051348",
+            "Q75168963",
+            "Q76835468",
+            "Q76339669",
+            "Q81636251",
+            "Q81636183",
+            "Q78079027",
+            "Q81636258"
+          ],
+          "sourceValueCount": 5
+        },
+        "cast": {
+          "episodeIds": [
+            "Q75051348",
+            "Q75168963",
+            "Q76339669",
+            "Q81636183",
+            "Q81636251",
+            "Q76835468",
+            "Q81636258",
+            "Q78079027"
+          ],
+          "sourceValueCount": 31
+        }
+      }
+    },
+    "star-wars-mando2": {
+      "season": "Q100885747",
+      "label": "The Mandalorian, season 2",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q101421651",
+            "Q101421657",
+            "Q101051655",
+            "Q101421654",
+            "Q101421656",
+            "Q101243696",
+            "Q101421646",
+            "Q101421658"
+          ],
+          "sourceValueCount": 7
+        },
+        "cast": {
+          "episodeIds": [
+            "Q101421646",
+            "Q101421654",
+            "Q101421657",
+            "Q101421658",
+            "Q101051655",
+            "Q101421656",
+            "Q101243696",
+            "Q101421651"
+          ],
+          "sourceValueCount": 32
+        }
+      }
+    },
+    "star-wars-boba": {
+      "season": "Q110302570",
+      "label": "The Book of Boba Fett, season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q110293026",
+            "Q110293028",
+            "Q110293032",
+            "Q110293027",
+            "Q110293029",
+            "Q110293030",
+            "Q110293031"
+          ],
+          "sourceValueCount": 5
+        },
+        "cast": {
+          "episodeIds": [
+            "Q110293028"
+          ],
+          "sourceValueCount": 4
+        }
+      }
+    },
+    "star-wars-andor1": {
+      "season": "Q119129258",
+      "label": "Andor, season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q119129465",
+            "Q119129467",
+            "Q118877501",
+            "Q118967734",
+            "Q118967742",
+            "Q119129456",
+            "Q119129457",
+            "Q119129458",
+            "Q119129459",
+            "Q119129460",
+            "Q119129462",
+            "Q119129464"
+          ],
+          "sourceValueCount": 3
+        }
+      }
+    },
+    "star-wars-mando3": {
+      "season": "Q108882382",
+      "label": "The Mandalorian, season 3",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q116951741",
+            "Q116951742",
+            "Q116951740",
+            "Q116951738",
+            "Q116951737",
+            "Q116951739",
+            "Q116949839",
+            "Q116951736"
+          ],
+          "sourceValueCount": 6
+        },
+        "cast": {
+          "episodeIds": [
+            "Q116951740",
+            "Q116951741",
+            "Q116951742",
+            "Q116949839",
+            "Q116951736",
+            "Q116951737",
+            "Q116951738",
+            "Q116951739"
+          ],
+          "sourceValueCount": 25
+        }
+      }
+    },
+    "star-wars-andor2": {
+      "season": "Q126908011",
+      "label": "Andor, season 2",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q134612864",
+            "Q134612865",
+            "Q134612866",
+            "Q134612867",
+            "Q134612868",
+            "Q134612869",
+            "Q134612873",
+            "Q134612875",
+            "Q134612876"
+          ],
+          "sourceValueCount": 2
+        }
+      }
+    },
+    "middle-earth-rings1": {
+      "season": "Q113686782",
+      "label": "The Lord of the Rings: The Rings of Power season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q113705254",
+            "Q113705436",
+            "Q114315343",
+            "Q114355613",
+            "Q113859016",
+            "Q113992896",
+            "Q114120214",
+            "Q114355614"
+          ],
+          "sourceValueCount": 3
+        },
+        "cast": {
+          "episodeIds": [
+            "Q113992896",
+            "Q114315343",
+            "Q114355613",
+            "Q114120214",
+            "Q113705436",
+            "Q114355614",
+            "Q113859016",
+            "Q113705254"
+          ],
+          "sourceValueCount": 40
+        }
+      }
+    },
+    "middle-earth-rings2": {
+      "season": "Q116483403",
+      "label": "The Lord of the Rings: The Rings of Power season 2",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q130234545",
+            "Q130234547"
+          ],
+          "sourceValueCount": 2
+        },
+        "cast": {
+          "episodeIds": [
+            "Q130234545",
+            "Q130234547"
+          ],
+          "sourceValueCount": 17
+        }
+      }
+    },
+    "dc-extended-universe-peace1": {
+      "season": "Q110700726",
+      "label": "Peacemaker season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q113555225",
+            "Q113555279",
+            "Q113555222",
+            "Q113555269",
+            "Q113555280",
+            "Q113555310",
+            "Q113555319",
+            "Q113555237"
+          ],
+          "sourceValueCount": 4
+        }
+      }
+    },
+    "the-batman-2": {
+      "season": "Q130541940",
+      "label": "The Penguin, season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q130541965",
+            "Q130541966",
+            "Q130348649",
+            "Q130403929",
+            "Q130456928",
+            "Q130541963",
+            "Q130541964",
+            "Q130541968"
+          ],
+          "sourceValueCount": 4
+        }
+      }
+    },
+    "dcu-1": {
+      "season": "Q131403874",
+      "label": "Creature Commandos, season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q131398665"
+          ],
+          "sourceValueCount": 1
+        }
+      }
+    },
+    "dcu-3": {
+      "season": "Q125487165",
+      "label": "Peacemaker season 2",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q136102926"
+          ],
+          "sourceValueCount": 1
+        }
+      }
+    },
+    "defenders-1": {
+      "season": "Q19830678",
+      "label": "Daredevil, season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q19829063",
+            "Q19829064",
+            "Q20651023",
+            "Q19829067",
+            "Q20650924",
+            "Q20646199"
+          ],
+          "sourceValueCount": 5
+        }
+      }
+    },
+    "defenders-2": {
+      "season": "Q22093568",
+      "label": "Jessica Jones, season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q24810214",
+            "Q24810215",
+            "Q24810212",
+            "Q24810213",
+            "Q24810222",
+            "Q24810210",
+            "Q24810211",
+            "Q24810220",
+            "Q24810218",
+            "Q24810219",
+            "Q24810221",
+            "Q24810216",
+            "Q24810217"
+          ],
+          "sourceValueCount": 9
+        }
+      }
+    },
+    "defenders-4": {
+      "season": "Q28441349",
+      "label": "Luke Cage, season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q55801554",
+            "Q55802146",
+            "Q55806677",
+            "Q55803728",
+            "Q55806693",
+            "Q55804881",
+            "Q55804840",
+            "Q55802177",
+            "Q55805769",
+            "Q55806686",
+            "Q55804248",
+            "Q55804276",
+            "Q55804233"
+          ],
+          "sourceValueCount": 12
+        },
+        "cast": {
+          "episodeIds": [
+            "Q55801554",
+            "Q55804233",
+            "Q55804248",
+            "Q55804276",
+            "Q55804840",
+            "Q55804881",
+            "Q55805769",
+            "Q55806677",
+            "Q55802146",
+            "Q55802177",
+            "Q55803728",
+            "Q55806686",
+            "Q55806693"
+          ],
+          "sourceValueCount": 17
+        }
+      }
+    },
+    "defenders-5": {
+      "season": "Q28975986",
+      "label": "Iron Fist, season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q55807185",
+            "Q55807249",
+            "Q55807261",
+            "Q55807254",
+            "Q55810277",
+            "Q55811066",
+            "Q55807283",
+            "Q55810834",
+            "Q55810462",
+            "Q55810562",
+            "Q55807295",
+            "Q55810362",
+            "Q55811404"
+          ],
+          "sourceValueCount": 12
+        },
+        "cast": {
+          "episodeIds": [
+            "Q55807261",
+            "Q55810362",
+            "Q55811066"
+          ],
+          "sourceValueCount": 3
+        }
+      }
+    },
+    "defenders-6": {
+      "season": "Q39072275",
+      "label": "The Defenders, season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q55806961",
+            "Q55806996",
+            "Q55806982",
+            "Q55806937",
+            "Q55807025",
+            "Q55806922",
+            "Q55806848",
+            "Q55806895"
+          ],
+          "sourceValueCount": 7
+        },
+        "cast": {
+          "episodeIds": [
+            "Q55806937",
+            "Q55806961",
+            "Q55806982",
+            "Q55806996",
+            "Q55806922",
+            "Q55807025",
+            "Q55806848",
+            "Q55806895"
+          ],
+          "sourceValueCount": 18
+        }
+      }
+    },
+    "defenders-7": {
+      "season": "Q43263902",
+      "label": "The Punisher, season 1",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q55964946",
+            "Q55973898",
+            "Q55973722",
+            "Q55973967",
+            "Q55956959",
+            "Q55973624",
+            "Q55973594",
+            "Q55927959",
+            "Q55936114",
+            "Q55973618",
+            "Q55973761",
+            "Q55973961"
+          ],
+          "sourceValueCount": 10
+        },
+        "cast": {
+          "episodeIds": [
+            "Q55927959"
+          ],
+          "sourceValueCount": 2
+        }
+      }
+    },
+    "defenders-8": {
+      "season": "Q29513634",
+      "label": "Jessica Jones, season 2",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q51128330",
+            "Q51128329",
+            "Q51128317",
+            "Q51128321",
+            "Q51128325",
+            "Q51128315",
+            "Q51128318",
+            "Q51128327",
+            "Q51128323",
+            "Q51128324",
+            "Q51128320",
+            "Q51128326",
+            "Q51128322"
+          ],
+          "sourceValueCount": 13
+        },
+        "cast": {
+          "episodeIds": [
+            "Q51128329",
+            "Q51128330",
+            "Q51128318",
+            "Q51128315",
+            "Q51128317",
+            "Q51128326",
+            "Q51128327",
+            "Q51128320",
+            "Q51128321",
+            "Q51128322",
+            "Q51128324",
+            "Q51128325",
+            "Q51128323"
+          ],
+          "sourceValueCount": 16
+        }
+      }
+    },
+    "defenders-9": {
+      "season": "Q30597955",
+      "label": "Luke Cage, season 2",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q55774021",
+            "Q55766195",
+            "Q55774027",
+            "Q55769464",
+            "Q55766898",
+            "Q55773589",
+            "Q55774015",
+            "Q55774010",
+            "Q55773794",
+            "Q55773186",
+            "Q55764790",
+            "Q55764819",
+            "Q55764836"
+          ],
+          "sourceValueCount": 13
+        },
+        "cast": {
+          "episodeIds": [
+            "Q55774021",
+            "Q55774027",
+            "Q55766898",
+            "Q55774010",
+            "Q55766195",
+            "Q55769464",
+            "Q55773186",
+            "Q55773589",
+            "Q55773794",
+            "Q55774015",
+            "Q55764836",
+            "Q55764790",
+            "Q55764819"
+          ],
+          "sourceValueCount": 16
+        }
+      }
+    },
+    "defenders-10": {
+      "season": "Q45892411",
+      "label": "Iron Fist, season 2",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q65943388",
+            "Q65943384",
+            "Q65943401",
+            "Q65943407",
+            "Q65943398",
+            "Q65943405",
+            "Q65943391",
+            "Q65943396"
+          ],
+          "sourceValueCount": 8
+        }
+      }
+    },
+    "defenders-13": {
+      "season": "Q55322357",
+      "label": "Jessica Jones, season 3",
+      "evidence": {
+        "director": {
+          "episodeIds": [
+            "Q65600766",
+            "Q65600679",
+            "Q112064189",
+            "Q112064197",
+            "Q112064188",
+            "Q112064192",
+            "Q65601637",
+            "Q112064193",
+            "Q112064195",
+            "Q112064191",
+            "Q112064194"
+          ],
+          "sourceValueCount": 10
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {details,titleDetailsThroughR73,seasonSelectedR74} from "../src/editorial.js";
+import {titleDetailsThroughR74 as details,titleDetailsThroughR73,seasonSelectedR74} from "../src/editorial.js";
 import {seasonFactsR74} from "../src/editorial-r74-season.js";
 import {titleFactsR74} from "../src/editorial-r74.js";
 import {detailedCoverage,officialTrailerUrl} from "../src/detail-coverage.js";

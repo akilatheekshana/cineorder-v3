@@ -165,7 +165,23 @@ export function selectSeasonDetails(base,candidates){
  return selected;
 }
 export const seasonSelectedR74=selectSeasonDetails(titleDetailsThroughR73,seasonFactsR74);
-export const details=fillMissingEpisodeFacts(titleDetailsThroughR73,[seasonSelectedR74,titleFactsR74]);
+export const titleDetailsThroughR74=fillMissingEpisodeFacts(titleDetailsThroughR73,[seasonSelectedR74,titleFactsR74]);
+import {episodeCreditFactsR75} from './editorial-r75-credits.js';
+import {titleFactsR75} from './editorial-r75.js';
+export function selectEpisodeCredits(base,candidates){
+ const selected={};
+ for(const [id,f] of Object.entries(candidates)){
+  const old=base[id];if(!old||old.imdbSeason!==f.episodeCreditOrdinal||!/^Q[0-9]+$/.test(f.episodeCreditSeasonId))continue;
+  if(!f.sources?.includes("https://www.wikidata.org/wiki/"+f.episodeCreditSeasonId))continue;
+  const fields=["director","cast"].filter(k=>old[k]===undefined&&f[k]!==undefined&&f.episodeCreditEvidence?.[k]?.episodeIds?.length&&f.episodeCreditEvidence[k].episodeIds.every(q=>/^Q[0-9]+$/.test(q)&&f.sources.includes("https://www.wikidata.org/wiki/"+q)));
+  if(!fields.length)continue;
+  const evidence=Object.fromEntries(fields.map(k=>[k,f.episodeCreditEvidence[k]]));
+  selected[id]={...Object.fromEntries(fields.map(k=>[k,f[k]])),episodeCreditSeasonId:f.episodeCreditSeasonId,episodeCreditEvidence:evidence,sources:[...new Set(["https://www.wikidata.org/wiki/"+f.episodeCreditSeasonId,...Object.values(evidence).flatMap(v=>v.episodeIds.map(q=>"https://www.wikidata.org/wiki/"+q))])]};
+ }
+ return selected;
+}
+export const episodeCreditsSelectedR75=selectEpisodeCredits(titleDetailsThroughR74,episodeCreditFactsR75);
+export const details=fillMissingEpisodeFacts(titleDetailsThroughR74,[episodeCreditsSelectedR75,titleFactsR75]);
 export function seasonEvidence(id){
  const eps=episodesFor(id);if(!eps.length)return null;
  const known=eps.filter(e=>Number.isInteger(episodeFacts[e.id]?.runtime)&&episodeFacts[e.id].runtime>0);

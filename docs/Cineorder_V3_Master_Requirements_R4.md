@@ -741,6 +741,12 @@ R73 verified: build abfc2dbd-691b-4bdf-89fc-f7bdb89fbc15, 212/212 tests, zero fa
 
 ---
 
+## R4.75 — Episode-linked season credits, official trailer expansion and external staging retrieval
+
+R74 verified: build d1e0b3fc-0d47-4a70-8d87-afd56b73c393, 213/213 tests, no failures/skips, version 969bb08e-a27a-43d5-92cd-59f32d349a3a, 209.58 KiB gzip upload, 59 ms startup. 6602/7165 tracked slots = 92.14%; 563 missing. R75 queries Wikidata episode entities linked through P4908 to exact series/season ordinals, records 26 candidate season records (26 director and 12 cast candidates), one batch timeout; select missing credits only and label partial evidence with source episode record counts and item URLs. No propagation of entire-series credits. See docs/PHASE03-EPISODE-CREDITS-R75.json. Seven new trailer references: Final Reckoning, Alien Romulus, live-action How to Train Your Dragon, John Wick Chapter 4, Ballerina, Fast X and Dead Reckoning. Studio exact route validation extended to Lionsgate, Fast X official website and Paramount Plus dedicated trailer routes. Indexed vs retrieved limitations noted; no playback or rehosting. Seven staging routes independently returned expected text content; prior external retrieval blocker resolved for tested routes, no raw HTTP status or interactive/visual/browser-device acceptance. See docs/PHASE03-STAGING-SMOKE-R75.json. Expected at least 6609/7165 field slots (92.24%), 31 trailer references, exact added credits measured by CI; 214 tests expected. Full Phase 03 acceptance remains open; missing evidence, scope and chronology not waived. No production, billing, DNS or paid changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

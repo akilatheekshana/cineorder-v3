@@ -1,0 +1,50 @@
+{
+  "checkpoint": "R75",
+  "verifiedDeployment": "e52226e71c84314bdecc1801a0312f6f9f148c45",
+  "date": "2026-12-12",
+  "method": "Fresh external page-content retrieval, ttl=0. No raw HTTP status, visual browser interaction, local storage or device checks.",
+  "baseUrl": "https://cineorder-v3-staging.cineorder-top.workers.dev",
+  "routes": [
+    {
+      "path": "/",
+      "evidence": "Every universe. One cinematic journey.",
+      "status": "content_retrieved"
+    },
+    {
+      "path": "/catalogue-coverage",
+      "evidence": "Catalogue coverage; title and episode totals",
+      "status": "content_retrieved"
+    },
+    {
+      "path": "/title/star-wars-7",
+      "evidence": "The Force Awakens; detailed field status; external title links",
+      "status": "content_retrieved"
+    },
+    {
+      "path": "/title/defenders-1",
+      "evidence": "Daredevil — Season 1; season runtime evidence; episode list",
+      "status": "content_retrieved"
+    },
+    {
+      "path": "/episode/planet-classic-6-ep13",
+      "evidence": "The Liberator; episode information; story overview",
+      "status": "content_retrieved"
+    },
+    {
+      "path": "/watch-orders",
+      "evidence": "Watch-order studio; universe relationships",
+      "status": "content_retrieved"
+    },
+    {
+      "path": "/data-vault",
+      "evidence": "Progress data vault; export/import/recovery controls",
+      "status": "content_retrieved"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Successful external text retrieval resolves previous retrieval blocker for these routes only.",
+    "No interaction, responsive layout, accessibility or saved progress acceptance.",
+    "No certification of factual correctness or full Phase 03 acceptance."
+  ]
+}

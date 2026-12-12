@@ -6,6 +6,9 @@ export function officialTrailerUrl(f){try{const u=new URL(f?.trailerUrl);if(u.pr
  if(f.trailerHost!=="studio"||f.trailerSource!==f.trailerUrl||!f.trailerEvidence||u.search||u.hash)return null;
  if(u.hostname==="www.starwars.com"&&/^\/video\/[a-z0-9-]*trailer[a-z0-9-]*$/.test(u.pathname))return u.href;
  if(u.hostname==="www.superman.com"&&u.pathname==="/trailer/")return u.href;
+ if(u.hostname==="www.fastxmovie.com"&&u.pathname==="/trailer")return u.href;
+ if(u.hostname==="www.lionsgate.com"&&/^\/videos\/[a-z0-9-]+official-trailer[a-z0-9-]*$/.test(u.pathname))return u.href;
+ if(u.hostname==="www.paramountplus.com"&&/^\/movies\/trailer\/video\/[A-Za-z0-9_-]+\/$/.test(u.pathname))return u.href;
  return null;
  }catch{return null;}}
 export function detailFlags(f){const filled=k=>Array.isArray(f?.[k])?f[k].length>0:typeof f?.[k]==="string"&&!!f[k].trim();return Object.fromEntries(detailFields.map(([k])=>[k,k==="imdbId"?!!imdbUrl(f):k==="trailerUrl"?!!officialTrailerUrl(f):filled(k)]));}
