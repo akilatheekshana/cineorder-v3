@@ -1,0 +1,85 @@
+{
+  "checkpoint": "05-A / R110",
+  "baseline": "c9b73ed10e8e2d4a5502638d2ddef0a37730ba68",
+  "master": "R4 Phase 05 Cinematic UX; UX-01–06",
+  "verifiedR109": {
+    "build": "9cc202d1-0ddb-40a2-9965-f3187f2e910c",
+    "version": "7bb5e3a8-fef1-4b0c-9b69-4601eb95cc17",
+    "tests": 263,
+    "passed": 262,
+    "failed": 0,
+    "skipped": 1,
+    "rights": {
+      "total": 2081,
+      "unreviewed": 136,
+      "withCheckedTerms": 525,
+      "commerciallyCleared": 0
+    },
+    "bundle": {
+      "modules": 104,
+      "project": 103,
+      "dependency": 0,
+      "unknown": [
+        "virtual:cloudflare/worker-entry"
+      ]
+    }
+  },
+  "assessment": {
+    "scope": "Source-level inspection only of SSR routes, CSS, art and R4 requirements. Local live /health request failed DNS resolution; no screenshots or live browser evidence.",
+    "findings": [
+      "Theme accents and unique motifs exist but hero/card composition largely shared.",
+      "System type retained for rights and performance; no imported fonts.",
+      "Catalogue previously grid only; add server-rendered list with clear selected state.",
+      "Mobile artwork preceding hero copy can delay core content; prioritize copy before decorative art.",
+      "Existing focus and reduced motion CSS retained; actual contrast, keyboard and device checks open."
+    ]
+  },
+  "implementation": {
+    "themeRecords": 41,
+    "compositionFamilies": 7,
+    "designTokens": "Shared spacing, control, viewport and width references; proposed, not owner-approved final visual system.",
+    "changes": [
+      "Central theme definitions and generated CSS",
+      "Distinct gradients, textures, borders, heading tracking and timeline line styles by composition family",
+      "Server-rendered catalogue grid/list switch with existing progress hooks",
+      "Mobile hero copy before decorative art"
+    ]
+  },
+  "gates": [
+    {
+      "id": "UX-01",
+      "status": "partial",
+      "next": "Individual world-specific composition and visual review beyond seven families"
+    },
+    {
+      "id": "UX-02",
+      "status": "blocked",
+      "next": "Phase04 media clearance retained; original staging fallback only"
+    },
+    {
+      "id": "UX-03",
+      "status": "partial",
+      "next": "Title poster grid, relationship map and spoiler controls"
+    },
+    {
+      "id": "UX-04",
+      "status": "partial",
+      "next": "Featured releases, continue watching recent activity and empty states"
+    },
+    {
+      "id": "UX-05",
+      "status": "partial",
+      "next": "Browser/device, contrast, keyboard and responsive verification"
+    },
+    {
+      "id": "UX-06",
+      "status": "partial",
+      "next": "Logo/social art approval and final design system"
+    }
+  ],
+  "limits": [
+    "R110 CI pending; no screenshots, no actual browser or contrast verification. Seven composition families are first implementation, not 40 individually unique completed designs.",
+    "No external images/fonts/icons imported; existing rights blockers, Phase03 acceptance and Phase04 requirements unchanged.",
+    "No production, paid services, DNS, catalogue IDs or progress storage changes."
+  ]
+}
