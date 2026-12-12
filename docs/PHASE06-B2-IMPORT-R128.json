@@ -1,0 +1,210 @@
+{
+  "checkpoint": "06-B.2 / R128",
+  "date": "2026-12-12",
+  "baseline": {
+    "commit": "d2fdd971e1e093641a703f85ab04fc3fd1ca670b",
+    "tree": "d6fb21863e0e7851da8afdab6d75e1cb1e7a7096",
+    "scope": {
+      "localGuides": 39,
+      "externalGuides": 1,
+      "titles": 328,
+      "episodes": 910,
+      "trackedMetadataPresent": 7159,
+      "trackedMetadataTotal": 7165
+    },
+    "verifiedR127": {
+      "build": "e7165fa6-e91d-401c-86a9-adf8612d6365",
+      "version": "884c7a06-6ed6-4ab7-8c5c-6722309f2bd8",
+      "tests": 310,
+      "passed": 309,
+      "failed": 0,
+      "skipped": 1,
+      "gzipKiB": 273.68
+    }
+  },
+  "approval": {
+    "architectureApproved": true,
+    "providerSelected": true,
+    "selected": "Cloudflare D1 for future editorial administration; immutable Git public snapshots; offline SQLite; browser-local progress",
+    "reference": "Owner's explicit approval in current conversation, 2026-12-12",
+    "scope": "Architecture and offline development only",
+    "provisioningAuthorized": false,
+    "cloudBindingAuthorized": false,
+    "productionAuthorized": false,
+    "paidAuthorized": false,
+    "waivers": [],
+    "preProvisionChecklist": [
+      "Read-only dashboard confirmation of Workers Free (not zone plan) and no paid Workers/D1 subscription or expected incremental charge.",
+      "Account-wide UTC Worker requests, D1 database count/aggregate and per-DB storage, read/write counters, billed monthly build minutes and applicable free plan evidence; recheck current official terms and limits.",
+      "Verify authorized identity/least-privilege access and applicable service terms for commercial intent; review no credit-card or paid activation requirement for selected flow.",
+      "Complete offline dry run, actual storage and query sizing, restore and data preservation checks.",
+      "Explicitly authorize exact isolated staging database creation/binding as a separate action; no production, paid service, account or billing change."
+    ]
+  },
+  "account": {
+    "actualPlanVerified": false,
+    "actualRemainingQuotaVerified": false,
+    "d1InventoryVerified": false,
+    "billedBuildMinutesVerified": false,
+    "analyticsRetrieved": true,
+    "conditionalHeadroomOnly": true
+  },
+  "carryForward": [
+    {
+      "id": "03-CAT-ORD",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE03-ACCEPTANCE-E7.json",
+        "docs/PHASE03-R95-VERIFICATION.json",
+        "docs/PHASE03-R96-RELEASE-AUDIT.json"
+      ],
+      "open": [
+        "7159/7165 tracked field slots populated; six trailer references not established",
+        "field presence is not factual certification; historical episode evidence gaps require reconciliation against later revisions",
+        "independent chronology/canon, source retrieval and regional facts",
+        "external Marvel decision and frozen catalogue scope",
+        "real-browser acceptance"
+      ]
+    },
+    {
+      "id": "04-RIGHTS",
+      "status": "blocked_partial",
+      "evidence": [
+        "docs/PHASE04-E2-RECONCILIATION-R109.json",
+        "src/phase04-acceptance.js"
+      ],
+      "open": [
+        "136 unreviewed canonical URL records; 4330 record-only field mappings; 758 restricted explicit-evidence fields (R109 historical register)",
+        "294 original records + 1238 generated title/episode records + 375 brand proposals; zero commercial clearance recorded",
+        "11 dependency notice gaps and three bounded scans; actual obligations review",
+        "provider terms, attribution, caching/redistribution, trademark and fallback ownership review",
+        "R109 records provider rechecks; not independently revalidated in R124",
+        "owner rights and scope acceptance"
+      ]
+    },
+    {
+      "id": "05-QA",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE05-F3-ACCESSIBILITY-RECONCILIATION-R121.json",
+        "docs/PHASE05-OWNER-APPROVAL-R123.md"
+      ],
+      "open": [
+        "actual 112 standard +112 resize +7 interaction browser checks; physical devices and screen readers",
+        "rendered contrast and 400% zoom/reflow",
+        "logo and design choice, full raster and social preview validation"
+      ]
+    },
+    {
+      "id": "09-CAT06",
+      "status": "partial",
+      "evidence": [
+        "docs/PHASE05-E2-RELEASE-RADAR-R118.json"
+      ],
+      "open": [
+        "comprehensive release calendar, delay history, source rechecks and regional availability"
+      ]
+    },
+    {
+      "id": "12-13-OWN",
+      "status": "open",
+      "evidence": [
+        "docs/Cineorder_V3_Master_Requirements_R4.md"
+      ],
+      "open": [
+        "full final QA, migration and rollback proof, actual free-plan and quota evidence",
+        "explicit owner acceptance and separate production approval"
+      ]
+    }
+  ],
+  "phase05": {
+    "status": "partial",
+    "technicalCheckpoint": "reconciled",
+    "gates": [
+      {
+        "id": "UX-01",
+        "status": "partial",
+        "evidence": "41 differentiated theme compositions and original fallback; R111 and subsequent regressions",
+        "open": [
+          "owner theme/design approval",
+          "full browser/device visual and motion review"
+        ]
+      },
+      {
+        "id": "UX-02",
+        "status": "blocked",
+        "evidence": "Original decorative fallback and approved-media gate; zero commercially cleared assets",
+        "open": [
+          "Phase 04 rights evidence",
+          "authentic artwork where commercially cleared",
+          "responsive image/lazy-loading/missing-image acceptance"
+        ]
+      },
+      {
+        "id": "UX-03",
+        "status": "partial",
+        "evidence": "328 title and 910 episode pages, 156 guide order/layout combinations, branch maps and timeline controls; R121 runtime checks",
+        "open": [
+          "actual browser/device interactions",
+          "verified relationship scope and complete spoiler protection review"
+        ]
+      },
+      {
+        "id": "UX-04",
+        "status": "partial",
+        "evidence": "Local recent-activity discovery, six selected release records with freshness handling, empty states",
+        "open": [
+          "release source freshness and regional availability review",
+          "complete discovery/device verification"
+        ]
+      },
+      {
+        "id": "UX-05",
+        "status": "partial",
+        "evidence": "36 base and 492 modeled gradient contrast checks; isolated runtime tests; representative fixture only",
+        "open": [
+          "112 actual route browser cases and 112 resize cases plus seven interactions",
+          "400% zoom/reflow",
+          "rendered contrast and all states",
+          "screen reader, keyboard and physical device tests",
+          "mobile timeline priority review"
+        ]
+      },
+      {
+        "id": "UX-06",
+        "status": "partial",
+        "evidence": "Three logo candidates, favicon variants and 369 sharing SVG proposals; active brand unchanged",
+        "open": [
+          "explicit owner logo, palette, themes and sharing-style approval",
+          "commercial/trademark review",
+          "full raster batch and platform validation",
+          "final visual QA"
+        ]
+      }
+    ],
+    "ownerApproved": false,
+    "productionAuthorized": false,
+    "waivers": []
+  },
+  "schema": {
+    "version": 1,
+    "unchanged": true
+  },
+  "implementation": {
+    "importer": "scripts/catalogue-import.js",
+    "trustedInput": "Exact source snapshot and hashes; no arbitrary external data or user progress",
+    "transaction": "Atomic data insertion; initial empty schema creation separate; all-table parity and integrity before commit; repeated import validates without repair",
+    "archive": "Private raw source-snapshot.json plus normalized catalogue.sqlite and report.json in a new external directory",
+    "rights": "Zero clearance; reject approval changes; preserve raw mappings, policy definitions and separate schedule IDs",
+    "source": "Exact URL SHA-256 namespaced identities; additional references outside historical inventory; no canonicalization or fetching",
+    "metadata": "All original editorial keys and explicit nulls, absent applicable tracked fields, full provenance JSON, qualifiers; separate guide relationship references",
+    "limitations": [
+      "No generalized migration between snapshots; different or modified existing data fails closed. No approved media importer. Snapshot archive needed for original section ordering and full raw preservation.",
+      "SQLite triggers and row parity are not admin security or factual certification; source IDs are local derived IDs only.",
+      "R128 actual full import and byte size logged by CI regression test; pending until build verified. No cloud database or external provider connection."
+    ]
+  },
+  "hostedDialectVerified": false,
+  "productionChanges": false,
+  "additionalCost": 0
+}

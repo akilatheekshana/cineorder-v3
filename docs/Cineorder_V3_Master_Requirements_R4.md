@@ -1776,3 +1776,7 @@ R125 staging verified 302/303 passed, zero failed, one optional Python/Pillow sk
 
 ## R4 continuation — Phase 06-B.1 (R127, 2026-12-12)
 Owner explicitly approved ADR-006 for architecture/offline development only. R126 staging verified 304/305, zero failed, one optional Python/Pillow skip. Initial offline SQL schema v1 and deterministic review-export tooling added; local in-memory 14-table synthetic schema test passed. R127 CI pending. No cloud provisioning, binding, billing, auth, production, catalogue or progress changes authorized. Actual free entitlement/headroom and all prior acceptance gates remain open. See docs/PHASE06-B1-SCHEMA-R127.md and .json. Next 06-B.2 full normalized import and lossless parity checks offline.
+
+
+## R4 continuation — Phase 06-B.2 (R128, 2026-12-12)
+R127 verified 309/310 passed, zero failed, one optional skip. Added offline schema-v1 catalogue importer, exact trusted snapshot and all-row parity checks, file-backed size reporting and idempotency/rollback regressions. Full R128 execution pending CI. Raw snapshot retained separately; no cloud DB, binding, account, billing, source data, user progress or production changes. All prior requirements remain open. See docs/PHASE06-B2-IMPORT-R128.md and .json.
