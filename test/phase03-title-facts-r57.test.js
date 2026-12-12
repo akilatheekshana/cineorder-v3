@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {details,titleDetailsThroughR56} from "../src/editorial.js";
+import {titleDetailsThroughR57 as details,titleDetailsThroughR56} from "../src/editorial.js";
 import {filmFactsR57} from "../src/editorial-r57.js";
 import {titles,catalogueCoverage,renderRoute} from "../src/site.js";
 test("R57 Back to the Future, Pirates and Hunger Games facts preserve prior selected fields and stable routes",()=>{
  assert.equal(Object.keys(filmFactsR57).length,13);
+ const snapshotCoverage={date:Object.values(details).filter(f=>f.date).length,runtime:Object.values(details).filter(f=>f.runtime>0).length};
  let dates=0,runtimes=0;
  for(const {e} of titles){
   const old=titleDetailsThroughR56[e.id],now=details[e.id],added=filmFactsR57[e.id];
@@ -19,8 +20,8 @@ test("R57 Back to the Future, Pirates and Hunger Games facts preserve prior sele
   const r=renderRoute("/title/"+e.id);assert.equal(r.status,200);assert.ok(r.html.includes(now.date));assert.ok(r.html.includes('data-watch="'+e.id+'"'));
  }
  assert.equal(dates,10);assert.equal(runtimes,4);
- assert.equal(catalogueCoverage().titles.date,181);
- assert.equal(catalogueCoverage().titles.runtime,124);
+ assert.equal(snapshotCoverage.date,181);
+ assert.equal(snapshotCoverage.runtime,124);
  assert.equal(details['pirates-2'].runtime,151);assert.equal(details['hunger-games-6'].date,'2026-11-20');
- console.log("R57 title coverage",JSON.stringify(catalogueCoverage().titles));
+ console.log("R57 title coverage",JSON.stringify(snapshotCoverage));
 });

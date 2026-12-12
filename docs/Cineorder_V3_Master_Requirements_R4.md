@@ -617,6 +617,16 @@ R57 adds 10 exact dates and four runtimes across 13 titles: AFI theatrical relea
 
 ---
 
+## R4.58 — Phase 03 final engineering handoff and remaining evidence
+
+Owner requested completion of Phase 03. R57 verified: Cloudflare build a2b0b790-07f4-484f-8ba9-2efaa0906a5e, commit d6b383727c3d47d50b82b610d0e7ee3e36c7e96e, 195/195 tests, no failures/skips, Worker version 0d1a10c5-e0b2-4130-afcb-76ab0ccf758d, 163.75 KiB gzip. Independent TinyFish extraction (freshness 0, 2026-12-12) retrieved homepage, /health, /catalogue-coverage and /title/pirates-2 with zero reported errors; health returned staging/ok, title returned 2006-07-07 and 151 min, aggregate page returned 37 unresolved episode fields. Web direct opens failed; TinyFish content retrieval is not a raw HTTP status or real browser interaction/device matrix.
+
+R58 adds 14 release dates and 22 runtimes expected across 34 existing titles, from Box Office Mojo domestic franchise listings, AFI, an Animation World Network report of the Animatrix DVD/VHS release announcement, and two Bond specialist sources. Preserve seven conflicting Bond runtime entries unfilled (IDs 1,2,3,4,6,13,20); other 18 agree. Animatrix anthology date is home video, not theatrical; runtime differs by source/edition and remains withheld. Preserve all previous selected facts/IDs. Scope R57 snapshot tests to their original checkpoint. Expected 195 title dates, 146 runtimes; 197 tests, CI pending. No new catalogue scope.
+
+Added deterministic field inventory script: node scripts/print-phase03-audit-r58.js; per-title IDs and missing fields, season applicability (245 non-season entries; 83 seasons), first episode date as distinct evidence, exact episode field gaps. It reports field presence, not verified rights or factual completeness. Historical E7 register retained; new handoff docs/PHASE03-HANDOFF-R58.md records explicit open gates and no silent deferral. Engineering acceptance remains conditional on latest CI; full Phase 03 factual/owner acceptance is not established. Do not mark 100% or move to production. No paid product, DNS, live site or earlier repository changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
