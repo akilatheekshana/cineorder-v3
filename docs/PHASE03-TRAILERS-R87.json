@@ -1,0 +1,407 @@
+{
+  "checkpoint": "R87",
+  "baseline": "204cb2850751a953fed628bffa4058838e392243",
+  "priorVerified": {
+    "build": "89ce14b6-1ff7-4556-96da-3739b6414ab3",
+    "version": "d54c2bd8-b868-4f61-9a09-297ed7cee787",
+    "tests": 225,
+    "populated": 7035,
+    "total": 7165
+  },
+  "additions": [
+    {
+      "id": "defenders-1",
+      "url": "https://www.youtube.com/watch?v=jAy6NJ_D5vU",
+      "channel": "https://www.youtube.com/@Netflix",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "defenders-2",
+      "url": "https://www.youtube.com/watch?v=nWHUjuJ8zxE",
+      "channel": "https://www.youtube.com/@Netflix",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "defenders-3",
+      "url": "https://www.youtube.com/watch?v=2Cn3DVV0LHY",
+      "channel": "https://www.youtube.com/@Netflix",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "defenders-4",
+      "url": "https://www.youtube.com/watch?v=ORa4hPhGrpo",
+      "channel": "https://www.youtube.com/@MarvelUK",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "defenders-5",
+      "url": "https://www.youtube.com/watch?v=f9OKL5no-S0",
+      "channel": "https://www.youtube.com/@Netflix",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "defenders-6",
+      "url": "https://www.youtube.com/watch?v=jYvHxEEgrPA",
+      "channel": "https://www.youtube.com/@NetflixMY",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "defenders-8",
+      "url": "https://www.youtube.com/watch?v=-u2AV8z_CX0",
+      "channel": "https://www.youtube.com/@MarvelUK",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "defenders-10",
+      "url": "https://www.youtube.com/watch?v=kvvWB0GwCek",
+      "channel": "https://www.youtube.com/@Netflix",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "defenders-11",
+      "url": "https://www.youtube.com/watch?v=n83s6NO1NE0",
+      "channel": "https://www.youtube.com/@Netflix",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "defenders-12",
+      "url": "https://www.youtube.com/watch?v=jrLhP5sK2wI",
+      "channel": "https://www.youtube.com/@Netflix",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "defenders-13",
+      "url": "https://www.youtube.com/watch?v=7DBKS2qH51I",
+      "channel": "https://www.youtube.com/@Netflix",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "star-wars-cw5",
+      "url": "https://www.youtube.com/watch?v=GY1uKLTWnC4",
+      "channel": "https://www.youtube.com/@StarWars",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "star-wars-cw6",
+      "url": "https://www.youtube.com/watch?v=dT6gZdTUKQo",
+      "channel": "https://www.youtube.com/@StarWars",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "star-wars-cw7",
+      "url": "https://www.youtube.com/watch?v=ZLW2jkd6E7g",
+      "channel": "https://www.youtube.com/@StarWars",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "star-wars-reb1",
+      "url": "https://www.youtube.com/watch?v=xg5YN3LAGw4",
+      "channel": "https://www.youtube.com/@StarWars",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "star-wars-reb2",
+      "url": "https://www.youtube.com/watch?v=Av8GjpGK98A",
+      "channel": "https://www.youtube.com/@StarWars",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "star-wars-reb3",
+      "url": "https://www.youtube.com/watch?v=xmXp802sFgQ",
+      "channel": "https://www.youtube.com/@StarWars",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "star-wars-reb4",
+      "url": "https://www.youtube.com/watch?v=-b7GAhnVwhA",
+      "channel": "https://www.youtube.com/@StarWars",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "star-wars-res1",
+      "url": "https://www.youtube.com/watch?v=m7Pls-vYWwM",
+      "channel": "https://www.youtube.com/@StarWars",
+      "type": "mid-season trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "star-wars-bad1",
+      "url": "https://www.youtube.com/watch?v=BsOmYpP4UDU",
+      "channel": "https://www.youtube.com/@StarWars",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "star-wars-bad2",
+      "url": "https://www.youtube.com/watch?v=R15uYFpeBG0",
+      "channel": "https://www.youtube.com/@StarWars",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "star-wars-maul1",
+      "url": "https://www.youtube.com/watch?v=DkVepshZhGc",
+      "channel": "https://www.youtube.com/@StarWars",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "middle-earth-rings3",
+      "url": "https://www.youtube.com/watch?v=maP_Kyy3DCA",
+      "channel": "https://www.youtube.com/@PrimeVideo",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "monsterverse-skull",
+      "url": "https://www.youtube.com/watch?v=AzVEn9C0Ndw",
+      "channel": "https://www.youtube.com/@Netflix",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "monsterverse-monarch1",
+      "url": "https://www.youtube.com/watch?v=JLHsM4bpfxY",
+      "channel": "https://www.youtube.com/@AppleTV",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "monsterverse-monarch2",
+      "url": "https://www.youtube.com/watch?v=ZgWrFoaisdk",
+      "channel": "https://www.youtube.com/@AppleTV",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "planet-of-the-apes-1",
+      "url": "https://www.youtube.com/watch?v=P1yKN0llkrY",
+      "channel": "https://www.youtube.com/@ApesMovies",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "john-wick-continental",
+      "url": "https://www.youtube.com/watch?v=y3FzXBkCUAg",
+      "channel": "https://www.youtube.com/@peacock",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "hunger-games-2",
+      "url": "https://www.youtube.com/watch?v=joPveEKnxaw",
+      "channel": "https://www.youtube.com/@LionsgateMovies",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "hunger-games-3",
+      "url": "https://www.youtube.com/watch?v=C_Tsj_wTJkQ",
+      "channel": "https://www.youtube.com/@TheHungerGamesMovies",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "hunger-games-4",
+      "url": "https://www.youtube.com/watch?v=n-7K_OjsDCQ",
+      "channel": "https://www.youtube.com/@TheHungerGamesMovies",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "dc-extended-universe-peace1",
+      "url": "https://www.youtube.com/watch?v=WHXq62VCaCM",
+      "channel": "https://www.youtube.com/@hbomax",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "jurassic-camp5",
+      "url": "https://www.youtube.com/watch?v=DSYDSorEULE",
+      "channel": "https://www.youtube.com/@jurassicworld",
+      "type": "season-specific teaser",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "fast-and-furious-spy1",
+      "url": "https://www.youtube.com/watch?v=Dtwx1rvd-eA",
+      "channel": "https://www.youtube.com/@UniversalKids",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "fast-and-furious-spy2",
+      "url": "https://www.youtube.com/watch?v=JjtZD0RVV_E",
+      "channel": "https://www.youtube.com/@UniversalKids",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "fast-and-furious-spy3",
+      "url": "https://www.youtube.com/watch?v=ledClouNewg",
+      "channel": "https://www.youtube.com/@UniversalKids",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "fast-and-furious-spy6",
+      "url": "https://www.youtube.com/watch?v=ZoabGr0bHe4",
+      "channel": "https://www.youtube.com/@UniversalKids",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "sonic-prime-1",
+      "url": "https://www.youtube.com/watch?v=2rShZls4Ffw",
+      "channel": "https://www.youtube.com/@netflixfamily",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "sonic-prime-2",
+      "url": "https://www.youtube.com/watch?v=jvrSJ_jGbGY",
+      "channel": "https://www.youtube.com/@netflixfamily",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "sonic-prime-3",
+      "url": "https://www.youtube.com/watch?v=YzzgWS5tpP4",
+      "channel": "https://www.youtube.com/@netflixfamily",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "pacific-rim-3",
+      "url": "https://www.youtube.com/watch?v=umtOGzti-XQ",
+      "channel": "https://www.youtube.com/@Netflix",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "pacific-rim-4",
+      "url": "https://www.youtube.com/watch?v=fv2o2-cevnE",
+      "channel": "https://www.youtube.com/@Netflix",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "percy-jackson-s2",
+      "url": "https://www.youtube.com/watch?v=yT1ng2tiwLA",
+      "channel": "https://www.youtube.com/@disneyplus",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "dune-3",
+      "url": "https://www.youtube.com/watch?v=CzVHWNosS2o",
+      "channel": "https://www.youtube.com/@hbomax",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "dcu-1",
+      "url": "https://www.youtube.com/watch?v=VdahDEpqPA8",
+      "channel": "https://www.youtube.com/@hbomax",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "dcu-3",
+      "url": "https://www.youtube.com/watch?v=f6AZTfI54OU",
+      "channel": "https://www.youtube.com/@dcofficial",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "dcu-4",
+      "url": "https://www.youtube.com/watch?v=s1-pfiVMKAs",
+      "channel": "https://www.youtube.com/@dcofficial",
+      "type": "trailer",
+      "http": 200,
+      "visibility": "Public"
+    },
+    {
+      "id": "dcu-6",
+      "url": "https://www.youtube.com/watch?v=6IxPD-jNdwM",
+      "channel": "https://www.youtube.com/@dcofficial",
+      "type": "official teaser",
+      "http": 200,
+      "visibility": "Public"
+    }
+  ],
+  "expected": {
+    "populated": 7083,
+    "total": 7165,
+    "remaining": 82
+  },
+  "limitations": [
+    "Video page title, uploader and public visibility confirmed; playback, region and commercial rights not certified.",
+    "Fan uploads, unknown uploader, or generic franchise trailer excluded.",
+    "No production, scope or paid service changes. CI pending at commit time."
+  ]
+}
