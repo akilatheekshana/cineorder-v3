@@ -48,4 +48,9 @@ export const runtimeAssets=[
 export const legacyCoverReferences=catalogue.filter(g=>!g.url).flatMap(g=>g.entries.filter(e=>typeof e.cover==="string"&&e.cover).map(e=>({id:"legacy-cover:"+e.id,titleId:e.id,path:e.cover,kind:"legacy-reference",creator:null,license:null,attribution:null,changes:null,status:"not-served-unapproved",commercialClearance:false,review:"Inherited filename only; file and rights not established"})));
 export function assetInventory(){const a=[...runtimeAssets,...legacyCoverReferences];return {total:a.length,runtime:runtimeAssets.length,motifs:worldArtIds.length,legacy:legacyCoverReferences.length,commerciallyCleared:a.filter(x=>x.commercialClearance).length,assets:a};}
 // Fail closed: a provider being a candidate is not a file-level approval.
-export function isCommercialAssetApproved(asset){return !!asset&&asset.commercialClearance===true&&asset.status==="approved"&&typeof asset.license==="string"&&!!asset.license.trim()&&typeof asset.creator==="string"&&!!asset.creator.trim()&&typeof asset.evidence==="string"&&!!asset.evidence.trim()&&asset.thirdPartyRightsReviewed===true;}
+const nonempty=v=>typeof v==="string"&&v.trim().length>0;
+const https=v=>{try{const u=new URL(v);return u.protocol==="https:"&&!u.username&&!u.password;}catch{return false;}};
+const validDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+export function isCommercialAssetApproved(asset){
+ return !!asset&&asset.kind!=="legacy-reference"&&asset.commercialClearance===true&&asset.status==="approved"&&asset.commercialUseAllowed===true&&asset.modificationsAllowed===true&&asset.thirdPartyRightsReviewed===true&&["id","license","creator","evidence","attribution","changes","reviewer"].every(k=>nonempty(asset[k]))&&https(asset.source)&&https(asset.licenseUrl)&&validDate(asset.reviewDate)&&typeof asset.sha256==="string"&&/^[a-f0-9]{64}$/.test(asset.sha256)&&typeof asset.localPath==="string"&&/^assets\/approved\/[a-zA-Z0-9_-]+\.(?:webp|png|jpg|jpeg)$/.test(asset.localPath);
+}
