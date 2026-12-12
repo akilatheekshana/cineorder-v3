@@ -2,7 +2,8 @@
 // Empty until a real asset has owner approval and complete file-level evidence.
 import {isCommercialAssetApproved} from "./asset-rights.js";
 import {imageProfiles} from "./visual-preparation.js";
-export const approvedMedia=Object.freeze([]);
+import {approvedMedia} from "./approved-media-registry.js";
+export {approvedMedia};
 const escape=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const nonempty=v=>typeof v==="string"&&v.trim().length>0;
 const ascii=(b,i,n)=>String.fromCharCode(...b.subarray(i,i+n));

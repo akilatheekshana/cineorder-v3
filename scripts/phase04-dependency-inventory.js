@@ -13,6 +13,12 @@ async function scan(dir){
  }
 }
 await scan(path.join(root,"node_modules"));
+// Bun isolated linker may store dependencies inside a hidden .bun directory.
+const bun=path.join(root,"node_modules",".bun");
+try{for(const e of await readdir(bun,{withFileTypes:true})){if(e.isDirectory())await scan(path.join(bun,e.name,"node_modules"));}}catch(e){if(e.code!=="ENOENT")errors.push({path:".bun",error:e.code||String(e)});}
+const declared=JSON.parse(await readFile(path.join(root,"package.json"),"utf8")).devDependencies||{};
+const direct=[];
+for(const [name,expected] of Object.entries(declared)){try{const folder=await realpath(path.join(root,"node_modules",name));const p=JSON.parse(await readFile(path.join(folder,"package.json"),"utf8"));direct.push({name,expected,version:p.version,license:typeof p.license==="string"?p.license:null,noticeFiles:(await readdir(folder)).filter(n=>/^(licen[cs]e|copying|notice|copyright)([._-]|$)/i.test(n))});}catch(e){direct.push({name,expected,error:e.code||String(e)});}}
 rows.sort((a,b)=>(a.name||"").localeCompare(b.name||"")||(a.version||"").localeCompare(b.version||"")||a.path.localeCompare(b.path));
-console.log(JSON.stringify({scope:"Installed dependency metadata only; includes development packages; not a shipped-bundle or legal certification.",count:rows.length,missingLicense:rows.filter(r=>!r.license).length,errors,rows},null,2));
+console.log(JSON.stringify({scope:"Installed dependency metadata only; includes development packages; not a shipped-bundle or legal certification.",count:rows.length,direct,missingLicense:rows.filter(r=>!r.license).length,errors,rows},null,2));
 if(!rows.length)process.exitCode=1;

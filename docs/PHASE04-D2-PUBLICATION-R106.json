@@ -1,0 +1,24 @@
+{
+  "checkpoint": "04-D.2 / R106",
+  "baseline": "cf6ec5c531d9553f573c79a37831fa7878dce695",
+  "verifiedR105": {
+    "build": "16a86fab-3358-4181-9064-1ef2c83c6ab1",
+    "version": "0b0dda94-ede7-47d0-94e5-5912d862b4bb",
+    "tests": 253,
+    "passed": 253,
+    "failed": 0,
+    "installedPackagesReportedByBun": 54
+  },
+  "changes": [
+    "Local packaging helper validates original and optimized bytes against manifest hashes, binds explicit owner approval to both hashes, requires independent decoder result and attribution, rejects path mismatches.",
+    "Offline CLI invokes local Python/Pillow decoder; writes exclusive review-only JS module; never replaces runtime registry.",
+    "Separate empty runtime registry plus CI publication validation, duplicate and aggregate budget checks.",
+    "Installed dependency inventory includes Bun isolated directories, exact direct manifest versions and notice filenames, logged by regression test when dependencies installed."
+  ],
+  "limitations": [
+    "R106 CI not verified yet; dependency exact licence evidence will be logged by test, not yet observed. Notice filenames do not establish full compliance or shipped-bundle scope.",
+    "Packaging unit tests inject synthetic decoder results; CLI requires actual local Pillow decode but has not been executed in this turn. R105 offline workflow evidence is historical.",
+    "Approval declarations require human verification; no real assets or metadata imports approved. Registry remains empty. Existing catalogue and storage unchanged.",
+    "Phase03 and Phase04-B/C rights, unresolved sources, ownership, final browser acceptance and production authorization remain open. No production or billing changes."
+  ]
+}
