@@ -1,0 +1,82 @@
+{
+  "revision": "R139",
+  "testedRevision": "9117d641be55ee52fdeb1c6a640f380d660d9f8c",
+  "scope": "owner-provided Windows log and retained Linux log; no R139 application changes or fresh complete test run",
+  "windows": {
+    "tests": 335,
+    "passed": 327,
+    "failed": 0,
+    "skipped": 8,
+    "durationMs": 51762.2434,
+    "logSHA256": "b45c5876311a287da2abfad73cdc68b63df44725d38d69780925cd5de4c4bd7a",
+    "skips": [
+      "R107 symlink capability EPERM",
+      "R131 positive persistent workspace",
+      "R132 positive persistent candidate",
+      "R133 private compact receipt",
+      "R134 unsafe receipt ancestor",
+      "R134 persistent maximum batch",
+      "R135 workspace/backup private paths",
+      "R135 linked parents/hard links/sidecars"
+    ],
+    "storageRejectionPassed": true,
+    "ownerReportedPreAndPostTestTree": "a7206a842d9718ff30b7ed1500599f4251c23b0b",
+    "testTree": "69fdad3c479d595bd78948f764c07effc6a7fc3e",
+    "lockSHA256": "f9a64b0924ba13fc5d11f8c1b40cd7b09f411073af6ad2487bf527137040f08f"
+  },
+  "linux": {
+    "tests": 335,
+    "passed": 332,
+    "failed": 0,
+    "skipped": 3,
+    "durationMs": 81600.678089,
+    "logSHA256": "409e124d287e0ec128fd2ef332005b609bc217d721f4ee4f455cf08ee7221a9b",
+    "skips": [
+      "R106 installed dependency scan",
+      "R108 installed dependency scan",
+      "R138 Windows-only rejection"
+    ]
+  },
+  "catalogue": {
+    "rows": 54005,
+    "titles": 328,
+    "episodes": 910,
+    "repeatWrites": 0,
+    "discrepancies": 0,
+    "parity": "f9429a23fed6b94cc2e0980b236af1dd155c7dd6d9310b7fbe2e28b622d87ae9",
+    "persistentMaximumBatchWindowsVerified": false
+  },
+  "dependency": {
+    "lockedRecords": 113,
+    "installedRecords": 53,
+    "uninstalledRecords": 60,
+    "noticeFilesMatched": 45,
+    "missingNoticeRecords": 10,
+    "allLockedRecordsHaveLicenceMetadata": true,
+    "allLockedRecordsHaveRegistrySha512": true,
+    "rawArchivesAvailableLocally": 0,
+    "ownerReportedArchiveIntegrityMatches": 53,
+    "rawArchiveBytesReported": 73193965,
+    "rawArchivesIndependentlyVerified": 0
+  },
+  "collector": {
+    "scope": "trusted local evidence only; no package extraction, install or execution",
+    "actualPlanRecords": 53,
+    "uniqueDigests": 53,
+    "syntheticChecksPassed": [
+      "collect and verify",
+      "no overwrite",
+      "cache tampering and partial cleanup",
+      "ZIP tampering",
+      "unexpected archive member"
+    ],
+    "sha256": "10ff978ec7fd229e883ec32a03d0d17bd4608fa8b62c55bb54d5599fc8fc00f1",
+    "windowsExecutionVerified": false
+  },
+  "windowsPersistenceAuthorized": false,
+  "crossAccountTestExecuted": false,
+  "independentReviewCompleted": false,
+  "commercialClearance": false,
+  "publicationAuthorized": false,
+  "phase06C4Authorized": false
+}
