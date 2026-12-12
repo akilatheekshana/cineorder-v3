@@ -4,3 +4,13 @@ export function imdbUrl(f){if(!/^tt[0-9]{7,}$/.test(f?.imdbId||""))return null;c
 export function officialTrailerUrl(f){try{const u=new URL(f?.trailerUrl);return u.protocol==="https:"&&u.hostname==="www.youtube.com"&&u.pathname==="/watch"&&/^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get("v")||"")&&f.trailerSource?u.href:null;}catch{return null;}}
 export function detailFlags(f){const filled=k=>Array.isArray(f?.[k])?f[k].length>0:typeof f?.[k]==="string"&&!!f[k].trim();return Object.fromEntries(detailFields.map(([k])=>[k,k==="imdbId"?!!imdbUrl(f):k==="trailerUrl"?!!officialTrailerUrl(f):filled(k)]));}
 export function detailedCoverage(entries,details){const out={total:entries.length,...Object.fromEntries(detailFields.map(([k])=>[k,0]))};for(const e of entries){const flags=detailFlags(details[e.id]);for(const [k] of detailFields)if(flags[k])out[k]++;}return out;}
+
+// Equal-weight field presence metric; never substitute for phase acceptance.
+export function trackedMetadataProgress(primary,detailed,runtimeApplicable,runtimePresent){
+ const keys=["summary","date","source"],epKeys=["summary","date","source","runtime"];
+ const primaryTotal=primary.titles.total*keys.length+runtimeApplicable+primary.episodes.total*epKeys.length;
+ const primaryPresent=keys.reduce((n,k)=>n+primary.titles[k],runtimePresent)+epKeys.reduce((n,k)=>n+primary.episodes[k],0);
+ const detailedTotal=detailed.total*detailFields.length,detailedPresent=detailFields.reduce((n,[k])=>n+detailed[k],0);
+ const total=primaryTotal+detailedTotal,populated=primaryPresent+detailedPresent;
+ return {primaryTotal,primaryPresent,detailedTotal,detailedPresent,total,populated,remaining:total-populated,percent:total?Number((populated/total*100).toFixed(2)):0};
+}

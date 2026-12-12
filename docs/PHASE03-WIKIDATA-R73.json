@@ -1,0 +1,116 @@
+{
+  "checkpoint": "R73",
+  "source": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+  "method": "Public SPARQL exact P345 IMDb matches; best-rank statements with English value labels. Ambiguous Q matches withheld. Series only language, never propagate series cast/directors/ratings into seasons. Film cast alphabetical subset, not billing order; genres as source labels. Existing selections take precedence. Independent identity/underlying statement and edition verification remain open.",
+  "queryLogs": [
+    {
+      "batch": 0,
+      "requested": 18,
+      "rows": 88,
+      "accepted": 88
+    },
+    {
+      "batch": 1,
+      "requested": 18,
+      "rows": 88,
+      "accepted": 88
+    },
+    {
+      "batch": 2,
+      "requested": 18,
+      "rows": 84,
+      "accepted": 84
+    },
+    {
+      "batch": 3,
+      "requested": 18,
+      "rows": 77,
+      "accepted": 77
+    },
+    {
+      "batch": 4,
+      "requested": 18,
+      "rows": 89,
+      "accepted": 89
+    },
+    {
+      "batch": 5,
+      "requested": 18,
+      "rows": 85,
+      "accepted": 85
+    },
+    {
+      "batch": 6,
+      "requested": 18,
+      "rows": 90,
+      "accepted": 90
+    },
+    {
+      "batch": 7,
+      "requested": 18,
+      "rows": 87,
+      "accepted": 87
+    },
+    {
+      "batch": 8,
+      "requested": 18,
+      "rows": 89,
+      "accepted": 89
+    },
+    {
+      "batch": 9,
+      "requested": 18,
+      "rows": 90,
+      "accepted": 90
+    },
+    {
+      "batch": 10,
+      "requested": 18,
+      "rows": 90,
+      "accepted": 90
+    },
+    {
+      "batch": 11,
+      "requested": 18,
+      "rows": 87,
+      "accepted": 87
+    },
+    {
+      "batch": 12,
+      "requested": 18,
+      "rows": 86,
+      "accepted": 86
+    },
+    {
+      "batch": 13,
+      "requested": 18,
+      "rows": 72,
+      "accepted": 72
+    },
+    {
+      "batch": 14,
+      "requested": 18,
+      "rows": 55,
+      "accepted": 55
+    },
+    {
+      "batch": 15,
+      "requested": 15,
+      "rows": 43,
+      "accepted": 43
+    }
+  ],
+  "errors": [],
+  "ambiguous": [],
+  "missing": [],
+  "requestedIds": 285,
+  "uniqueMatchedIds": 285,
+  "candidateTitles": 321,
+  "candidateCounts": {
+    "director": 241,
+    "cast": 222,
+    "genres": 245,
+    "rating": 225,
+    "language": 320
+  }
+}

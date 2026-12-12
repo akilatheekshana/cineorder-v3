@@ -139,7 +139,20 @@ export const titleDetailsThroughR70=fillMissingEpisodeFacts(titleDetailsThroughR
 import {titleFactsR71} from './editorial-r71.js';
 export const titleDetailsThroughR71=fillMissingEpisodeFacts(titleDetailsThroughR70,[titleFactsR71]);
 import {titleFactsR72} from './editorial-r72.js';
-export const details=fillMissingEpisodeFacts(titleDetailsThroughR71,[titleFactsR72]);
+export const titleDetailsThroughR72=fillMissingEpisodeFacts(titleDetailsThroughR71,[titleFactsR72]);
+import {titleFactsR73} from './editorial-r73.js';
+export function selectWikidataDetails(base,candidates){
+ const selected={};
+ for(const [id,f] of Object.entries(candidates)){
+  if(!base[id]||!/^Q[0-9]+$/.test(f.wikidataId)||!f.sources?.includes("https://www.wikidata.org/wiki/"+f.wikidataId))continue;
+  const fields=["director","cast","genres","rating","language"].filter(k=>base[id][k]===undefined&&f[k]!==undefined);
+  if(!fields.length)continue;
+  selected[id]={...Object.fromEntries(fields.map(k=>[k,f[k]])),wikidataId:f.wikidataId,wikidataFields:fields,sources:f.sources};
+ }
+ return selected;
+}
+export const wikidataSelectedR73=selectWikidataDetails(titleDetailsThroughR72,titleFactsR73);
+export const details=fillMissingEpisodeFacts(titleDetailsThroughR72,[wikidataSelectedR73]);
 export function seasonEvidence(id){
  const eps=episodesFor(id);if(!eps.length)return null;
  const known=eps.filter(e=>Number.isInteger(episodeFacts[e.id]?.runtime)&&episodeFacts[e.id].runtime>0);

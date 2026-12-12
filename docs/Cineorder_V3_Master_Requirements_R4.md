@@ -729,6 +729,12 @@ R71 verified: build 761ca1e0-9a86-40fb-9e6b-0978a0e2c985, 210/210 tests, zero fa
 
 ---
 
+## R4.73 — Bulk CC0 structured metadata enrichment and measured progress
+
+R72 verified: build d67a5013-e4aa-4d59-b2c5-b297978859e1, 211/211 tests, zero failures/skips, staging version 27162ea8-cf15-4b9a-b854-0cd25886d15a, 180.83 KiB gzip, startup 58 ms. 5848/7165 measured field slots = 81.62%, all 328 IMDb references populated, 13 language fields and eight trailers. R73 confirmed Wikidata official licensing (https://www.wikidata.org/wiki/Wikidata:Licensing, structured data CC0; no media rights implied) and used 16 bounded public SPARQL queries for all 285 distinct stored IMDb IDs. All returned unique Q matches, no reported query errors; 321 catalogue candidate records, 320 language, 241 director, 222 selected cast, 245 genres and 225 US MPA rating candidates. Sources are exact item URLs; field selections are additive, only prior undefined fields, with explicit field provenance and selection limitations. Series-level language only, no series-level cast/crew/rating/genre copied into seasons. Alphabetical cast subset is explicitly not billing order. US rating jurisdiction and edition limitations labelled; no IMDb scores, image rights, third-party rehosting or independent underlying statement certification. Query ledger in docs/PHASE03-WIKIDATA-R73.json; selection tests count actual additions, preserve prior data and progress IDs. Audit now emits a reproducible tracked field count (equal weight, not full phase acceptance). Expected >=6458/7165 = >=90.13% field presence, exact value determined by CI; 212 tests expected. Full 100% phase remains open: trailer evidence, missing details, chronology, scope, rights and browser/device acceptance not waived. No production, DNS, billing or paid changes.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.

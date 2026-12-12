@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {details,titleDetailsThroughR71} from "../src/editorial.js";
+import {titleDetailsThroughR72 as details,titleDetailsThroughR71} from "../src/editorial.js";
 import {titleFactsR72} from "../src/editorial-r72.js";
 import {detailedCoverage,imdbUrl,officialTrailerUrl} from "../src/detail-coverage.js";
 import {titles,renderRoute,catalogueCoverage} from "../src/site.js";
