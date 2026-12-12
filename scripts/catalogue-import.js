@@ -120,11 +120,11 @@ export function normalizeSnapshot(snapshot){
  add("catalogue_revisions","review:"+snapshot.manifestSha256,null,1,snapshot.manifestSha256,snapshot.manifest.sourceCommit,"validated",null);
  return rows;
 }
-const signature=db=>db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name").all().map(r=>[r.type,r.name,r.tbl_name,r.sql]);
+export const signature=db=>db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name").all().map(r=>[r.type,r.name,r.tbl_name,r.sql]);
 function validateSchema(db){
  const reference=new DatabaseSync(":memory:");try{reference.exec(schema);equal(signature(db),signature(reference),"schema definition");}finally{reference.close();}
 }
-function checkRows(db,expected){
+export function checkRows(db,expected){
  const counts={},hashes={};
  for(const t of Object.keys(columns)){
   const k=keys(t),actual=db.prepare("SELECT "+k.join(",")+" FROM "+t).all().map(row=>k.map(x=>row[x]));

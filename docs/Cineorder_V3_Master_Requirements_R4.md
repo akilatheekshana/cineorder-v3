@@ -1780,3 +1780,7 @@ Owner explicitly approved ADR-006 for architecture/offline development only. R12
 
 ## R4 continuation — Phase 06-B.2 (R128, 2026-12-12)
 R127 verified 309/310 passed, zero failed, one optional skip. Added offline schema-v1 catalogue importer, exact trusted snapshot and all-row parity checks, file-backed size reporting and idempotency/rollback regressions. Full R128 execution pending CI. Raw snapshot retained separately; no cloud DB, binding, account, billing, source data, user progress or production changes. All prior requirements remain open. See docs/PHASE06-B2-IMPORT-R128.md and .json.
+
+
+## R4 continuation — Phase 06-B.3 (R129, 2026-12-12)
+R128 verified 313/314, 54,005 rows, 31,518,720 bytes, zero discrepancies and repeat writes. R129 adds offline physical schema v2 index candidate, nine query-plan measurements, independent backup/restore and rollback checks, portable SQL probe; CI pending. Snapshot format v1 and runtime remain unchanged. No hosted D1 certification, no cloud database/binding/account/billing/production changes. All unresolved requirements retained. See docs/PHASE06-B3-RECOVERY-R129.md and .json.

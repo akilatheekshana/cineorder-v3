@@ -1,0 +1,255 @@
+{
+  "checkpoint": "06-B.3 / R129",
+  "date": "2026-12-12",
+  "verifiedR128": {
+    "commit": "48c34929003c0bcfa9048ef3042050fa47aa8395",
+    "tree": "56f2bdf9760742ffb55d2f30bb3e01e0f8b9db96",
+    "build": "d0a3a026-73c0-4ad3-b660-2def71a2a7a6",
+    "version": "9e9be7fb-a8f8-487c-b2f6-aee72a4a884d",
+    "tests": 314,
+    "passed": 313,
+    "failed": 0,
+    "skipped": 1,
+    "gzipKiB": 273.68,
+    "sourceCommit": "d2fdd971e1e093641a703f85ab04fc3fd1ca670b",
+    "counts": {
+      "catalogue_entities": 1278,
+      "guides": 40,
+      "titles": 328,
+      "episodes": 910,
+      "order_sets": 182,
+      "order_items": 1483,
+      "metadata_fields": 11768,
+      "sources": 2183,
+      "field_sources": 31774,
+      "rights_records": 4052,
+      "release_announcements": 6,
+      "catalogue_revisions": 1,
+      "review_queue": 0,
+      "audit_events": 0
+    },
+    "databaseBytes": 31518720,
+    "pageSize": 4096,
+    "pageCount": 7695,
+    "writes": 54005,
+    "repeatWrites": 0,
+    "manifest": "6e664655075c804bd9a7f99c902d16917ff7aa39ccddf37f18ee645952ba7407",
+    "parity": "f9429a23fed6b94cc2e0980b236af1dd155c7dd6d9310b7fbe2e28b622d87ae9",
+    "discrepancies": []
+  },
+  "approval": {
+    "architectureApproved": true,
+    "providerSelected": true,
+    "selected": "Cloudflare D1 for future editorial administration; immutable Git public snapshots; offline SQLite; browser-local progress",
+    "reference": "Owner's explicit approval in current conversation, 2026-12-12",
+    "scope": "Architecture and offline development only",
+    "provisioningAuthorized": false,
+    "cloudBindingAuthorized": false,
+    "productionAuthorized": false,
+    "paidAuthorized": false,
+    "waivers": [],
+    "preProvisionChecklist": [
+      "Read-only dashboard confirmation of Workers Free (not zone plan) and no paid Workers/D1 subscription or expected incremental charge.",
+      "Account-wide UTC Worker requests, D1 database count/aggregate and per-DB storage, read/write counters, billed monthly build minutes and applicable free plan evidence; recheck current official terms and limits.",
+      "Verify authorized identity/least-privilege access and applicable service terms for commercial intent; review no credit-card or paid activation requirement for selected flow.",
+      "Complete offline dry run, actual storage and query sizing, restore and data preservation checks.",
+      "Explicitly authorize exact isolated staging database creation/binding as a separate action; no production, paid service, account or billing change."
+    ]
+  },
+  "account": {
+    "actualPlanVerified": false,
+    "actualRemainingQuotaVerified": false,
+    "d1InventoryVerified": false,
+    "billedBuildMinutesVerified": false,
+    "analyticsRetrieved": true,
+    "conditionalHeadroomOnly": true
+  },
+  "carryForward": [
+    {
+      "id": "03-CAT-ORD",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE03-ACCEPTANCE-E7.json",
+        "docs/PHASE03-R95-VERIFICATION.json",
+        "docs/PHASE03-R96-RELEASE-AUDIT.json"
+      ],
+      "open": [
+        "7159/7165 tracked field slots populated; six trailer references not established",
+        "field presence is not factual certification; historical episode evidence gaps require reconciliation against later revisions",
+        "independent chronology/canon, source retrieval and regional facts",
+        "external Marvel decision and frozen catalogue scope",
+        "real-browser acceptance"
+      ]
+    },
+    {
+      "id": "04-RIGHTS",
+      "status": "blocked_partial",
+      "evidence": [
+        "docs/PHASE04-E2-RECONCILIATION-R109.json",
+        "src/phase04-acceptance.js"
+      ],
+      "open": [
+        "136 unreviewed canonical URL records; 4330 record-only field mappings; 758 restricted explicit-evidence fields (R109 historical register)",
+        "294 original records + 1238 generated title/episode records + 375 brand proposals; zero commercial clearance recorded",
+        "11 dependency notice gaps and three bounded scans; actual obligations review",
+        "provider terms, attribution, caching/redistribution, trademark and fallback ownership review",
+        "R109 records provider rechecks; not independently revalidated in R124",
+        "owner rights and scope acceptance"
+      ]
+    },
+    {
+      "id": "05-QA",
+      "status": "open",
+      "evidence": [
+        "docs/PHASE05-F3-ACCESSIBILITY-RECONCILIATION-R121.json",
+        "docs/PHASE05-OWNER-APPROVAL-R123.md"
+      ],
+      "open": [
+        "actual 112 standard +112 resize +7 interaction browser checks; physical devices and screen readers",
+        "rendered contrast and 400% zoom/reflow",
+        "logo and design choice, full raster and social preview validation"
+      ]
+    },
+    {
+      "id": "09-CAT06",
+      "status": "partial",
+      "evidence": [
+        "docs/PHASE05-E2-RELEASE-RADAR-R118.json"
+      ],
+      "open": [
+        "comprehensive release calendar, delay history, source rechecks and regional availability"
+      ]
+    },
+    {
+      "id": "12-13-OWN",
+      "status": "open",
+      "evidence": [
+        "docs/Cineorder_V3_Master_Requirements_R4.md"
+      ],
+      "open": [
+        "full final QA, migration and rollback proof, actual free-plan and quota evidence",
+        "explicit owner acceptance and separate production approval"
+      ]
+    }
+  ],
+  "phase05": {
+    "status": "partial",
+    "technicalCheckpoint": "reconciled",
+    "gates": [
+      {
+        "id": "UX-01",
+        "status": "partial",
+        "evidence": "41 differentiated theme compositions and original fallback; R111 and subsequent regressions",
+        "open": [
+          "owner theme/design approval",
+          "full browser/device visual and motion review"
+        ]
+      },
+      {
+        "id": "UX-02",
+        "status": "blocked",
+        "evidence": "Original decorative fallback and approved-media gate; zero commercially cleared assets",
+        "open": [
+          "Phase 04 rights evidence",
+          "authentic artwork where commercially cleared",
+          "responsive image/lazy-loading/missing-image acceptance"
+        ]
+      },
+      {
+        "id": "UX-03",
+        "status": "partial",
+        "evidence": "328 title and 910 episode pages, 156 guide order/layout combinations, branch maps and timeline controls; R121 runtime checks",
+        "open": [
+          "actual browser/device interactions",
+          "verified relationship scope and complete spoiler protection review"
+        ]
+      },
+      {
+        "id": "UX-04",
+        "status": "partial",
+        "evidence": "Local recent-activity discovery, six selected release records with freshness handling, empty states",
+        "open": [
+          "release source freshness and regional availability review",
+          "complete discovery/device verification"
+        ]
+      },
+      {
+        "id": "UX-05",
+        "status": "partial",
+        "evidence": "36 base and 492 modeled gradient contrast checks; isolated runtime tests; representative fixture only",
+        "open": [
+          "112 actual route browser cases and 112 resize cases plus seven interactions",
+          "400% zoom/reflow",
+          "rendered contrast and all states",
+          "screen reader, keyboard and physical device tests",
+          "mobile timeline priority review"
+        ]
+      },
+      {
+        "id": "UX-06",
+        "status": "partial",
+        "evidence": "Three logo candidates, favicon variants and 369 sharing SVG proposals; active brand unchanged",
+        "open": [
+          "explicit owner logo, palette, themes and sharing-style approval",
+          "commercial/trademark review",
+          "full raster batch and platform validation",
+          "final visual QA"
+        ]
+      }
+    ],
+    "ownerApproved": false,
+    "productionAuthorized": false,
+    "waivers": []
+  },
+  "physicalMigration": {
+    "from": 1,
+    "to": 2,
+    "sourceSnapshotVersion": 1,
+    "path": "database/migrations/002-offline-indexes.sql",
+    "status": "offline candidate, CI pending",
+    "indexes": [
+      "metadata_by_field_presence(field_key,presence,entity_id)",
+      "field_sources_by_source_relation(source_id,relation_kind,entity_id,field_key)"
+    ],
+    "removed": [
+      "field_sources_by_source (superseded by left prefix)"
+    ],
+    "dataChanges": false,
+    "rollback": "Restore independent verified schema-v1 backup to new file; do not downgrade in-place or touch progress."
+  },
+  "audit": {
+    "queryCases": 9,
+    "samplesPerQuery": 50,
+    "storage": "allocated/free pages, optional dbstat per-object statistics, before/indexed/compacted; report actual results in CI",
+    "backup": "VACUUM INTO separate file; exact snapshot, manifest and SHA-256; read-only structural/data verification against trusted source, exclusive restore destination",
+    "security": "Checksums detect damage, not authenticity; compare source and all database rows against trusted code; no secret or progress data; backups private",
+    "tests": 3,
+    "ci": "pending"
+  },
+  "dialect": {
+    "checked": "2026-12-12",
+    "sources": [
+      "https://developers.cloudflare.com/d1/sql-api/sql-statements/",
+      "https://developers.cloudflare.com/d1/worker-api/d1-database/",
+      "https://developers.cloudflare.com/d1/best-practices/local-development/",
+      "https://developers.cloudflare.com/d1/best-practices/import-export-data/",
+      "https://developers.cloudflare.com/d1/best-practices/use-indexes/"
+    ],
+    "findings": [
+      "D1 manages transaction boundaries; top-level BEGIN/COMMIT/ROLLBACK not allowed via binding or REST. batch is transactional.",
+      "JSON, indexes and selected PRAGMAs documented; local physical version, dbstat and VACUUM INTO are not assumed supported.",
+      "Replay CREATE statements offline in SQLite, excluding transaction-control wrappers and local bookkeeping. No actual D1 emulator or hosted test; a future adapter must handle bounded batches, source/rights validation and revision promotion."
+    ],
+    "emulatorVerified": false,
+    "hostedVerified": false
+  },
+  "hostedDialectVerified": false,
+  "productionChanges": false,
+  "additionalCost": 0,
+  "limitations": [
+    "Full R129 measurement not yet verified at commit time; timings are local microbenchmarks, not D1 cost/latency estimates.",
+    "Physical v2 index-only candidate may increase storage and index write overhead; v1 importer remains unchanged in behavior. No general incremental revision migration, or in-place downgrade.",
+    "Backup/restore uses local files, not hosted D1 recovery. CLI generates private copies outside Git; retention and independent storage remain owner operational tasks.",
+    "No package/config/runtime/catalogue/progress changes or cloud resources. All earlier acceptance and account entitlement gates remain open."
+  ]
+}
