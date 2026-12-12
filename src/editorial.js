@@ -185,7 +185,20 @@ export const titleDetailsThroughR75=fillMissingEpisodeFacts(titleDetailsThroughR
 import {titleFactsR76} from './editorial-r76.js';
 export const titleDetailsThroughR76=fillMissingEpisodeFacts(titleDetailsThroughR75,[titleFactsR76]);
 import {titleFactsR77} from './editorial-r77.js';
-export const details=fillMissingEpisodeFacts(titleDetailsThroughR76,[titleFactsR77]);
+export const titleDetailsThroughR77=fillMissingEpisodeFacts(titleDetailsThroughR76,[titleFactsR77]);
+import {seasonFactsR78,trailerFactsR78} from './editorial-r78.js';
+export function selectSeasonListingsR78(base,candidates){
+ const selected={};
+ for(const [id,f] of Object.entries(candidates)){
+  const old=base[id];if(!old||old.imdbSeason!==f.ordinal||!f.sources?.includes(f.seasonListingUrl)||!/^https:\/\/www\.rottentomatoes\.com\/tv\/[a-z0-9_]+\/s[0-9]{2}\/cast-and-crew$/.test(f.seasonListingUrl))continue;
+  const fields=["director","cast","genres","rating"].filter(k=>old[k]===undefined&&f[k]!==undefined);
+  if(!fields.length)continue;
+  selected[id]={...Object.fromEntries(fields.map(k=>[k,f[k]])),seasonListingEvidenceR78:{url:f.seasonListingUrl,fields},sources:f.sources};
+ }
+ return selected;
+}
+export const seasonSelectedR78=selectSeasonListingsR78(titleDetailsThroughR77,seasonFactsR78);
+export const details=fillMissingEpisodeFacts(titleDetailsThroughR77,[seasonSelectedR78,trailerFactsR78]);
 export function seasonEvidence(id){
  const eps=episodesFor(id);if(!eps.length)return null;
  const known=eps.filter(e=>Number.isInteger(episodeFacts[e.id]?.runtime)&&episodeFacts[e.id].runtime>0);

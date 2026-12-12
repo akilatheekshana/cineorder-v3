@@ -1,0 +1,265 @@
+{
+  "checkpoint": "R78",
+  "baseline": "c4e913aa900430182c5724a311c303997f18cc91",
+  "verifiedR77": {
+    "build": "0cd4caef-d2e0-4a32-b889-38d8da172102",
+    "version": "2fbe3ec2-f9b1-4756-adff-a6f9c1182313",
+    "tests": 216,
+    "passed": 216,
+    "failed": 0,
+    "stagingHttp": 200,
+    "populated": 6659,
+    "total": 7165
+  },
+  "seasonCandidates": [
+    {
+      "id": "sonic-prime-1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/sonic_prime/s01/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "sonic-prime-2",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/sonic_prime/s02/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "sonic-prime-3",
+      "ordinal": 3,
+      "source": "https://www.rottentomatoes.com/tv/sonic_prime/s03/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "jurassic-camp1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/jurassic_world_camp_cretaceous/s01/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "jurassic-camp2",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/jurassic_world_camp_cretaceous/s02/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "jurassic-camp3",
+      "ordinal": 3,
+      "source": "https://www.rottentomatoes.com/tv/jurassic_world_camp_cretaceous/s03/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "jurassic-camp4",
+      "ordinal": 4,
+      "source": "https://www.rottentomatoes.com/tv/jurassic_world_camp_cretaceous/s04/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "jurassic-camp5",
+      "ordinal": 5,
+      "source": "https://www.rottentomatoes.com/tv/jurassic_world_camp_cretaceous/s05/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "jurassic-chaos1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/jurassic_world_chaos_theory/s01/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "jurassic-chaos2",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/jurassic_world_chaos_theory/s02/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "jurassic-chaos3",
+      "ordinal": 3,
+      "source": "https://www.rottentomatoes.com/tv/jurassic_world_chaos_theory/s03/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "jurassic-chaos4",
+      "ordinal": 4,
+      "source": "https://www.rottentomatoes.com/tv/jurassic_world_chaos_theory/s04/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "pacific-rim-3",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/pacific_rim_the_black/s01/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "pacific-rim-4",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/pacific_rim_the_black/s02/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "fast-and-furious-spy1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/fast_and_furious_spy_racers/s01/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "fast-and-furious-spy2",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/fast_and_furious_spy_racers/s02/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "fast-and-furious-spy3",
+      "ordinal": 3,
+      "source": "https://www.rottentomatoes.com/tv/fast_and_furious_spy_racers/s03/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "fast-and-furious-spy4",
+      "ordinal": 4,
+      "source": "https://www.rottentomatoes.com/tv/fast_and_furious_spy_racers/s04/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "fast-and-furious-spy5",
+      "ordinal": 5,
+      "source": "https://www.rottentomatoes.com/tv/fast_and_furious_spy_racers/s05/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "fast-and-furious-spy6",
+      "ordinal": 6,
+      "source": "https://www.rottentomatoes.com/tv/fast_and_furious_spy_racers/s06/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-1",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/marvel_s_daredevil/s01/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-3",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/marvel_s_daredevil/s02/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-11",
+      "ordinal": 3,
+      "source": "https://www.rottentomatoes.com/tv/marvel_s_daredevil/s03/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-2",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/jessica_jones/s01/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-8",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/jessica_jones/s02/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-13",
+      "ordinal": 3,
+      "source": "https://www.rottentomatoes.com/tv/jessica_jones/s03/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-4",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/luke_cage/s01/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-9",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/luke_cage/s02/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-5",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/marvel_s_iron_fist/s01/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-10",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/marvel_s_iron_fist/s02/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-7",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/marvel_s_the_punisher/s01/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-12",
+      "ordinal": 2,
+      "source": "https://www.rottentomatoes.com/tv/marvel_s_the_punisher/s02/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "defenders-6",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/marvel_s_the_defenders/s01/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    },
+    {
+      "id": "sonic-knuckles",
+      "ordinal": 1,
+      "source": "https://www.rottentomatoes.com/tv/knuckles/s01/cast-and-crew",
+      "scope": "Public season listing, HTTP 200 retrieved; selected facts only; not full credits or rights approval"
+    }
+  ],
+  "trailerCandidates": [
+    {
+      "id": "wizarding-world-9",
+      "url": "https://www.youtube.com/watch?v=Wj1devH5JP4",
+      "source": "https://www.harrypotter.com/news/fantastic-beasts-trailer-and-review",
+      "evidence": "Official Wizarding World trailer article directly embeds this video (first trailer)."
+    },
+    {
+      "id": "wizarding-world-10",
+      "url": "https://www.youtube.com/watch?v=_WVOFg9DV2g",
+      "source": "https://www.harrypotter.com/news/watch-the-first-trailer-for-fantastic-beasts-the-crimes-of-grindelwald",
+      "evidence": "Official Wizarding World trailer article directly embeds this video."
+    },
+    {
+      "id": "wizarding-world-11",
+      "url": "https://www.youtube.com/watch?v=Y9dr2zw-TXQ",
+      "source": "https://www.harrypotter.com/news/watch-the-first-trailer-for-fantastic-beasts-the-secrets-of-dumbledore",
+      "evidence": "Indexed official trailer title and official Wizarding World first-trailer article; video playback not retrieved."
+    },
+    {
+      "id": "shrek-puss-2",
+      "url": "https://www.youtube.com/watch?v=xgZLXyqbYOc",
+      "source": null,
+      "evidence": "Indexed video identifies the verified Universal Pictures channel."
+    },
+    {
+      "id": "sonic-knuckles",
+      "url": "https://www.youtube.com/watch?v=1kETt59yn6A",
+      "source": null,
+      "evidence": "Indexed video identifies the verified Paramount Plus channel."
+    },
+    {
+      "id": "jurassic-chaos4",
+      "url": "https://www.youtube.com/watch?v=9_JH5N_v678",
+      "source": null,
+      "evidence": "Indexed video identifies the verified Jurassic World channel and season 4."
+    }
+  ],
+  "limitations": [
+    "R78 CI pending; actual selected fields and total computed in regression test.",
+    "No commercial licensing claim, no critics scores, descriptions, photos or videos copied.",
+    "Some season cast listings repeat series-wide names; only selected credited names as listed, not universal episode appearances.",
+    "Earlier trailer publisher claims were not independently certified by CI; recheck remains open.",
+    "No production, billing, DNS, or scope change."
+  ]
+}
