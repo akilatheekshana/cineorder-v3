@@ -711,6 +711,12 @@ R68 verified: Cloudflare build a5970e68-cc6b-4449-8840-4d69d7a9d316, 207/207 tes
 
 ---
 
+## R4.70 — Further film identifier matching
+
+R69 verified: Cloudflare build a570b175-8ba4-41e3-b0fa-b5170c01af28, 208/208 tests, zero failures/skips, staging version d6cecb03-798a-4b3b-99f8-00b6119d446d, gzip upload 176.50 KiB, startup 47 ms. Actual cast coverage remains 164 because prior selections already existed; 170 identifiers and six attributed trailers. R70 matches 55 further non-season film IDs across 13 franchises. 50 individual title/year headings retrieved via TinyFish; five indexed title-specific references (Hunger Games 1–2, reboot Apes 1/3, Predator 2) separately labelled. Rejected mismatched tt0099582 (Flatliners); correct Predator 2 tt0100403 indexed reference. The Animatrix duplicate/segment ambiguity and remaining title/season matches deferred rather than guessed. No new trailer, language or cast claims. Source matched IDs do not certify direct IMDb destination availability. R69 snapshot pinned; R70 test expects 225 unique IDs, six trailers, 209 tests, CI pending. Existing title/episode identities and primary coverage preserved. No production, DNS, billing or paid changes. Full acceptance, source rights and deeper details remain open.
+
+---
+
 # Preserved R3 register and historical appendices (verbatim)
 
 The entire source R3 follows. Read its requirements and acceptance criteria as inherited by R4. Its old progress numbers, score and next-step recommendation are historical where R4 provides newer evidence. Its R1/R2/audit appendices remain archival and do not reactivate superseded constraints. The original uploaded V2 audit/conversation, R1, R2 and brand instruction were compared with R3 appendices A–D and match after trimming surrounding whitespace; the supplied original conversation ends mid-sentence and is preserved without inventing missing text.
