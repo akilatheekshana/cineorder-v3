@@ -1,23 +1,15 @@
 // Local private directory utilities. No network. Trusted OS user only, not authentication or encryption.
-import {mkdirSync,lstatSync,realpathSync,writeFileSync,readFileSync,unlinkSync,chmodSync,copyFileSync,constants,existsSync,statSync} from "node:fs";
-import {resolve,dirname,join,relative,sep,isAbsolute} from "node:path";
-import {fileURLToPath} from "node:url";
+import {mkdirSync,lstatSync,writeFileSync,readFileSync,unlinkSync,chmodSync,copyFileSync,constants,statSync} from "node:fs";
+import {join} from "node:path";
+import {privateStorageTarget as target} from "./private-storage-path.js";
 import {createHash} from "node:crypto";
 import {canonicalJSON as json,sha256} from "./catalogue-export.js";
-const root=realpathSync(fileURLToPath(new URL("../",import.meta.url)));
 const hash=p=>createHash("sha256").update(readFileSync(p)).digest("hex");
 const fail=m=>{throw Error(m);};
-function target(path){
- if(typeof path!=="string"||!isAbsolute(path))fail("Absolute private workspace path required");
- const p=resolve(path),parent=realpathSync(dirname(p)),actual=join(parent,p.split(sep).at(-1));
- const rel=relative(root,actual);
- if(rel===""||(!rel.startsWith(".."+sep)&&rel!==".."&&!isAbsolute(rel)))fail("Workspace must be outside repository");
- return actual;
-}
 function privatePath(p,directory=false,max=100*1024*1024){
  const st=lstatSync(p);
  if(st.isSymbolicLink()||(directory?!st.isDirectory():!st.isFile())||(!directory&&(st.nlink!==1||st.size>max)))fail("Unsafe workspace file");
- if(process.platform!=="win32"&&((st.mode&0o077)!==0||(typeof process.getuid==="function"&&st.uid!==process.getuid())))fail("Workspace is not private to current OS user");
+ if((st.mode&0o077)!==0||st.uid!==process.getuid())fail("Workspace is not private to current OS user");
  return p;
 }
 const file=(dir,name,max)=>privatePath(join(dir,name),false,max);
@@ -38,7 +30,10 @@ export function acquireWorkspace(path,create,descriptor){
    if(json(read(dir,"workspace.json"))!==json(descriptor))fail("Workspace baseline or principal mismatch");
    file(dir,"catalogue.sqlite");
    // No automatic recovery of interrupted journal or unexpected sidecar; manual recovery from backup.
-   for(const suffix of ["-journal","-wal","-shm"])if(existsSync(dbPath+suffix))fail("Workspace recovery required");
+   for(const suffix of ["-journal","-wal","-shm"]){
+    try{lstatSync(dbPath+suffix);}catch(e){if(e.code==="ENOENT")continue;throw e;}
+    fail("Workspace recovery required");
+   }
   }
   let released=false;
   return {dir,dbPath,release(){if(!released){unlinkSync(lock);released=true;}}};

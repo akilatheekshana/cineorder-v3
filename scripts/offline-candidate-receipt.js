@@ -1,27 +1,12 @@
 // Private compact receipt, NOT a catalogue snapshot or approval. Trusted POSIX local process only.
 import {constants,closeSync,fsyncSync,fstatSync,lstatSync,mkdirSync,openSync,readSync,realpathSync,writeFileSync} from "node:fs";
-import {dirname,isAbsolute,join,relative,resolve,sep} from "node:path";
-import {fileURLToPath} from "node:url";
+import {join} from "node:path";
+import {privateStorageTarget} from "./private-storage-path.js";
 import {isDeepStrictEqual} from "node:util";
 import {canonicalCandidateJSON as json,candidateDigest} from "./catalogue-candidate-core.js";
-const root=realpathSync(fileURLToPath(new URL("../",import.meta.url))),maxBytes=8*1024*1024;
+const maxBytes=8*1024*1024;
 const fail=m=>{throw Error(m);};
-function outside(path){
- if(process.platform==="win32"||typeof process.getuid!=="function"||!constants.O_NOFOLLOW)fail("Private receipt requires verified POSIX permissions; Windows ACL review pending");
- if(typeof path!=="string"||!isAbsolute(path)||resolve(path)!==path)fail("Absolute normalized private receipt path required");
- if(realpathSync(dirname(path))!==dirname(path))fail("Symlink receipt parent denied");
- const rel=relative(root,path);if(rel===""||(!isAbsolute(rel)&&rel!==".."&&!rel.startsWith(".."+sep)))fail("Receipt must be outside repository");
- // A 0700 destination alone does not prevent directory substitution in a shared parent.
- // Require a private immediate parent, and reject untrusted or writable non-sticky ancestors.
- const parent=dirname(path),owner=process.getuid(),st=lstatSync(parent);
- if(!st.isDirectory()||st.uid!==owner||(st.mode&0o077)!==0)fail("Private receipt parent must be owned by current user with no group/other access");
- for(let a=dirname(parent);;a=dirname(a)){
-  const s=lstatSync(a);
-  if(!s.isDirectory()||(s.uid!==0&&s.uid!==owner)||((s.mode&0o022)!==0&&(s.mode&0o1000)===0))fail("Unsafe receipt ancestor");
-  if(dirname(a)===a)break;
- }
- return path;
-}
+const outside=path=>privateStorageTarget(path);
 function privateStat(st,directory){
  if((directory?!st.isDirectory():!st.isFile())||st.uid!==process.getuid()||(st.mode&0o077)!==0||(!directory&&st.nlink!==1))fail("Unsafe private receipt permissions or file type");
 }
