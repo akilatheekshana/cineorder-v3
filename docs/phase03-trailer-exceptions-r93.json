@@ -1,0 +1,43 @@
+{
+  "checkpoint": "R93",
+  "baseline": "7ca225278e9bec7abb07c6800eb8c83e075e1241",
+  "checkedOn": "2026-12-12",
+  "status": "open; no waiver",
+  "trackedMetadata": {
+    "populated": 7159,
+    "total": 7165,
+    "remaining": 6
+  },
+  "exceptions": {
+    "star-wars-cw1": "No exact season-one official trailer verified. Exact season-one publisher path returned 404; Ryloth trilogy is only an arc; theatrical film trailer is different.",
+    "jurassic-battle": "Official Jurassic World upload C7kbVvpOGdQ is the complete short, not its trailer. No separate publisher trailer confirmed.",
+    "fast-and-furious-turbo": "No separate authorized trailer confirmed for the 2003 short; third-party trailer candidates not accepted.",
+    "fast-and-furious-bandoleros": "No separate authorized trailer confirmed for the 2009 short; third-party trailer candidates not accepted.",
+    "planet-classic-6": "1974 series: archival CBS fall-preview candidate not verified as an authorized exact-title trailer.",
+    "planet-classic-7": "1975 animated series: full episode/archival material is not a verified official trailer."
+  },
+  "additionalResearch": {
+    "cloneWars": "Official Ryloth arc trailer and season 1 episode listing confirm limited scope; no whole-season video confirmed.",
+    "battleAtBigRock": "Amblin identifies its offered video as the complete short, not a standalone trailer.",
+    "sources": [
+      "https://www.rottentomatoes.com/tv/star-wars-the-clone-wars/s01",
+      "https://www.starwars.com/video/the-ryloth-trilogy-trailer",
+      "https://amblin.com/movie/battle-at-big-rock/"
+    ]
+  },
+  "officialAlternatives": {
+    "star-wars-cw1": {
+      "url": "https://www.starwars.com/video/the-ryloth-trilogy-trailer",
+      "label": "Official Ryloth story-arc trailer (season 1, episodes 19–21 only)",
+      "evidence": "Lucasfilm identifies this video as a three-part story arc, not the entire season."
+    },
+    "jurassic-battle": {
+      "url": "https://amblin.com/movie/battle-at-big-rock/",
+      "label": "Official Amblin page — watch the full short film",
+      "evidence": "Amblin explicitly identifies its video as the full short, not a trailer."
+    }
+  },
+  "limitations": [
+    "No trailer coverage increase or requirement waiver. No independent playback test. Full phase acceptance still open. No production or paid service change. CI pending."
+  ]
+}
