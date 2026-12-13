@@ -1,0 +1,21 @@
+# R158 — Phase 06-C.3 status and expanded acceptance evidence
+
+Date: 2026-12-13. Existing development branch only. The active roadmap is the R4 living master register plus subsequent approved changes. Phase 06-C.3 remains the current formal database/administration gate; Phase 05 improvements and Phase 12 QA overlap. No numerical overall completion percentage is certified. No advancement to C.4, production deployment, cloud account activation, paid upgrade, rights approval or independent security approval.
+
+## New verification evidence
+
+R156 application/test revision 0edb9e2199c3a7fbdaa274db140e8117ce696e75 retested with local reconstructed source from the owner R148 archive and subsequent verified source changes, Linux Node 22.16.0, node --test --test-concurrency=2. Final summary 357 tests, 354 pass, 0 fail, 3 skip, 0 cancelled, exit 0, 195331 ms. Log SHA256 e94e34700f11032f92e821c664875e8773a4322214a86bd60f57a62fe8f36916. R108 and R106 installed dependency tests skipped because packages are not installed; R138 Windows fail-closed case skipped because actual Windows is required. This resolves the previously observed contrast test failure. No claim that skipped tests passed, full build verified, or every documentation file was reconstructed. No runtime source change in R157.
+
+R157 e92eed74247066fe950e1cba6c7dcae37edd5786 expands scripts/route-integrity-audit.js to seed all guide release/story layout combinations, all valid studio modes (including supported branches), local title and guide coverage and brand review pages, all catalogue sorts/layouts and all release filters. Actual offline Worker audit: 2415 seed route entries, 2842 distinct requests, 11147 unique internal href destinations, zero failures. Result JSON SHA256 8314b22372847236a049b06975d4e762ce6d39f262a9e0a0c793e530f0be6977. Same existing regex and bounded seed-outgoing scope limitations; not a deployed HTTP, external link or browser audit.
+
+R157 also expands owner-release-verification.py fingerprint inventory to selected documentation, media and available lockfiles. It now flags omitted browser audit, failed/skipped/cancelled/missing Node summary, dependency metadata mismatch or incomplete inventory, changed source/evidence files and nonzero subprocess exits as incomplete. This is intentionally conservative: platform-specific skips may require separate accepted evidence and independent reconciliation, not a waived gate. Tested Python syntax and help plus five synthetic subprocess fixtures: all-pass, skipped test, dependency version mismatch, browser omitted, and evidence mutation. Each produced expected status/exit. First fixture batch timed out after two completed fixtures; remaining three individually verified. No claim of actual end-to-end owner run, build, or commercial licence clearance. Verified changed blob SHAs: route audit b59a617f0f182b03662f52226e27e1c555d2e20f; owner runner c2f60fd499df8f368ed2f7a1bea18f92291abdb6.
+
+## Remaining acceptance gates
+
+- Phase 06-C.3: actual Windows cross-account NTFS security work per R139, or explicit owner decision and independent acceptance of POSIX-only persistent administration. Existing Windows fail-closed guard remains. Independent security review still required.
+- Phase 04: exact installed build dependency evidence, raw archive/notice and bundle rights review; lawful media clearance; no asset approval inferred.
+- Phase 05/12: full real-origin browser audit and physical device/assistive technology acceptance; earlier synthetic fixture checks retained.
+- Phase 03: source and field-level factual verification and unresolved exceptions. Phase 05 premium unique universe artwork incomplete. Phase 07 accounts/cloud sync not activated. Later roadmap phases remain partially implemented or pending as previously registered.
+- Main checked unchanged at f23ed2b832ceddbc8013bc5525d3c04edd0dceb0. No live changes, extra operating cost, or production approval.
+
+Next owner-side command from an exact current checkout with existing trusted tooling: python scripts/owner-release-verification.py ../cineorder-qa-r158 --browser . The report may properly say incomplete. Review and redact personal path information before sharing. Run R139 raw archive collection separately. No auto installation or deployment.
