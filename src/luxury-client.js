@@ -4,7 +4,17 @@ export default `(()=>{
  if(menu&&nav){menu.hidden=false;const small=matchMedia('(max-width:1080px)');const set=open=>{nav.classList.toggle('lux-collapsed',!open);menu.setAttribute('aria-expanded',String(open));menu.firstChild.textContent=open?'Close menu ':'Menu ';};set(!small.matches);small.addEventListener?.('change',()=>set(!small.matches));menu.addEventListener('click',()=>set(menu.getAttribute('aria-expanded')!=='true'));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&small.matches&&menu.getAttribute('aria-expanded')==='true'){set(false);menu.focus();}});}
  const motion=document.querySelector('.lux-motion');if(motion){const reduced=matchMedia('(prefers-reduced-motion: reduce)');let off=reduced.matches;const update=()=>{document.documentElement.dataset.luxMotion=off?'off':'on';motion.setAttribute('aria-pressed',String(off));motion.textContent=off?'Resume motion':'Pause motion';};motion.hidden=false;update();motion.addEventListener('click',()=>{off=!off;update();});reduced.addEventListener?.('change',()=>{off=reduced.matches;update();});}
  const filterPanel=document.querySelector('.lux-search-filters');if(filterPanel&&matchMedia('(max-width: 550px)').matches)filterPanel.open=false;
- const category=document.querySelector('#lux-category');if(category){category.closest('label').hidden=false;category.addEventListener('change',()=>{for(const tile of document.querySelectorAll('.universe-tile[data-category]'))tile.hidden=!!category.value&&tile.dataset.category!==category.value;});}
+ function enhanceUniverseFilter(category){
+ const label=category.closest('label');if(!label)return;
+ const tiles=[...document.querySelectorAll('.universe-tile[data-category]')];
+ if(!tiles.length)return;
+ const reset=document.createElement('button');reset.type='button';reset.textContent='Clear category';reset.hidden=true;
+ const status=document.createElement('p');status.className='muted';status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
+ label.after(reset,status);label.hidden=false;
+ const apply=()=>{let visible=0;for(const tile of tiles){tile.hidden=!!category.value&&tile.dataset.category!==category.value;if(!tile.hidden)visible++;}reset.hidden=!category.value;status.textContent=visible+' of '+tiles.length+' universes shown.'+(visible?'':' Choose another category or clear the filter.');};
+ category.addEventListener('change',apply);reset.addEventListener('click',()=>{category.value='';category.focus();apply();});apply();
+ }
+ const category=document.querySelector('#lux-category');if(category)enhanceUniverseFilter(category);
  if(typeof MutationObserver!=='undefined'){for(const label of document.querySelectorAll('[data-guide-summary]')){const bar=document.createElement('progress');bar.className='lux-progress';bar.setAttribute('aria-label','Universe completion');bar.hidden=true;label.after(bar);const sync=()=>{const m=label.textContent.match(/^(\\d+)\\s*(?:\\/|of)\\s*(\\d+) completed/);bar.hidden=!m;if(m){bar.max=Number(m[2])||1;bar.value=Number(m[1]);}};sync();new MutationObserver(sync).observe(label,{childList:true,characterData:true,subtree:true});}}
  const summary=document.querySelector('#home-progress-status');if(summary&&typeof MutationObserver!=='undefined'){const value=document.querySelector('.lux-ring-value'),fill=document.querySelector('.lux-ring-fill');const sync=()=>{const m=summary.textContent.match(/(\\d+)\\s*(?:\\/|of)\\s*(\\d+) catalogue titles completed/);const pct=m&&Number(m[2])?Math.round(Number(m[1])/Number(m[2])*100):null;value.textContent=pct===null?'—':pct+'%';fill.setAttribute('stroke-dasharray',(pct??0)+' '+(100-(pct??0)));};sync();new MutationObserver(sync).observe(summary,{childList:true,characterData:true,subtree:true});}
 
