@@ -1,3 +1,4 @@
+import {atmosphere} from "./atmospheric-art.js";
 // Original geometric illustrations created for Cineorder V3; no external media or logos.
 import {sceneGeometry} from "./world-compositions.js";
 const motifs = {
@@ -214,5 +215,5 @@ export function worldArt(id,variant="banner") {
  // A true portrait canvas keeps the central scene in frame rather than cropping a landscape.
  const view=poster?"0 0 240 360":"0 0 360 226",w=poster?240:360,h=poster?360:226;
  const scene=poster?' transform="translate(0 104) scale(.666667)"':"";
- return '<div class="world-art '+(poster?'art-poster':'art-banner')+'" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" preserveAspectRatio="xMidYMid meet" focusable="false"><rect width="'+w+'" height="'+h+'" fill="'+base+'"/><g'+scene+'><path d="'+layer+'" fill="none" stroke="'+ink+'" stroke-width="18" opacity=".075"/><path d="'+layer+'" fill="none" stroke="'+ink+'" stroke-width="1.5" opacity=".28"/><path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".075"/><path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".86"/></g>'+(poster?'<path d="M22 28H218M22 332H218" stroke="'+ink+'" opacity=".3"/><path d="M22 48H100M140 312H218" stroke="'+ink+'" opacity=".22"/>':'')+'</svg></div>';
+ return '<div class="world-art '+(poster?'art-poster':'art-banner')+'" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" preserveAspectRatio="xMidYMid meet" focusable="false"><rect width="'+w+'" height="'+h+'" fill="'+base+'"/>'+atmosphere(key,w,h,ink,base)+'<g class="legacy-motif"'+scene+'><path d="'+layer+'" fill="none" stroke="'+ink+'" stroke-width="18" opacity=".075"/><path d="'+layer+'" fill="none" stroke="'+ink+'" stroke-width="1.5" opacity=".28"/><path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".075"/><path d="'+path+'" fill="none" stroke="'+ink+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".86"/></g>'+(poster?'<path d="M22 28H218M22 332H218" stroke="'+ink+'" opacity=".3"/><path d="M22 48H100M140 312H218" stroke="'+ink+'" opacity=".22"/>':'')+'</svg></div>';
 }

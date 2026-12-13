@@ -1,0 +1,58 @@
+{
+  "r2_unchanged_files": 134,
+  "r2_changed_files": [
+    "src/homepage-design.js",
+    "src/site.js",
+    "src/foundation-client.js",
+    "src/foundation-css.js",
+    "src/luxury-client.js",
+    "preview.mjs"
+  ],
+  "all_r2_review_evidence_unchanged": true,
+  "art": [
+    {
+      "file": "review-art/dc-extended-universe.webp",
+      "bytes": 19030,
+      "sha256": "27db33da4cd9deb8ffbf8ab3314461b653825a9a75a8f2f7b9d3d45b3fe2dc6c",
+      "status": "local decorative review candidate; not commercially cleared"
+    },
+    {
+      "file": "review-art/horizon-mobile.webp",
+      "bytes": 112550,
+      "sha256": "298a6cd2311d3914d2e9ad791397ded5ccdd36769bd808d8e0882ffde678d618",
+      "status": "local decorative review candidate; not commercially cleared"
+    },
+    {
+      "file": "review-art/star-wars.webp",
+      "bytes": 17400,
+      "sha256": "6e7163055eb5dafbf1816b518976785a265271e18e38b49e4dda1922eea384c1",
+      "status": "local decorative review candidate; not commercially cleared"
+    },
+    {
+      "file": "review-art/avatar.webp",
+      "bytes": 24340,
+      "sha256": "8bf490ec2aa8a9bea4c3da15c3b464b5d6a9257a2c67917a3bc4c7248086f37f",
+      "status": "local decorative review candidate; not commercially cleared"
+    },
+    {
+      "file": "review-art/marvel.webp",
+      "bytes": 26174,
+      "sha256": "4535793df1b2088244ffd631f25266822360ff89cea028c66f0a66c876f55385",
+      "status": "local decorative review candidate; not commercially cleared"
+    },
+    {
+      "file": "review-art/horizon.webp",
+      "bytes": 146532,
+      "sha256": "dfec40a1700c3281a44832f7476bde06c3b3dc8bac8a879245ba8bad1920c3ac",
+      "status": "local decorative review candidate; not commercially cleared"
+    },
+    {
+      "file": "review-art/middle-earth.webp",
+      "bytes": 12320,
+      "sha256": "f07db455ef45313b2de0c61d3d08929a0ec4d25d25b1b4ec7ea30781a3727427",
+      "status": "local decorative review candidate; not commercially cleared"
+    }
+  ],
+  "local_http_asset_tests": "7 GET exact bytes and headers; unlisted path 404; POST 405",
+  "production_approval": false
+}

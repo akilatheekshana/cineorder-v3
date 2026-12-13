@@ -1,3 +1,4 @@
+import {atmosphere} from "./atmospheric-art.js";
 // Deterministic decorative geometry, never an official poster or a depicted plot event.
 // Stable IDs seed appearance only; no changes to catalogue identity or storage.
 import {themeFor} from "./cinematic-design.js";
@@ -17,7 +18,7 @@ export function titleArtwork(guideId,id,kind="",variant="poster"){
  // Seed-coded geometry makes title variations stable even if editorial text changes.
  const ticks=Array.from({length:8},(_,i)=>`M${20+i*27} 20v${4+((h>>>(i*4))&15)}`).join(" ");
  const compact=variant==="card";
- return '<div class="world-art art-poster title-art'+(compact?' title-art-card':'')+'" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" preserveAspectRatio="xMidYMid meet" focusable="false"><rect width="240" height="360" fill="'+t.base+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(30+band)+'" fill="'+t.ink+'" opacity=".13"/><path d="'+path+'" fill="none" stroke="'+t.ink+'" stroke-width="'+(compact?6:12)+'" opacity=".19"/><path d="'+path+'" fill="none" stroke="'+t.ink+'" stroke-width="2.4" opacity=".8"/><path d="'+ticks+' '+lines+'" stroke="'+t.ink+'" fill="none" stroke-width="2" opacity=".55"/></svg></div>';
+ return '<div class="world-art art-poster title-art'+(compact?' title-art-card':'')+'" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" preserveAspectRatio="xMidYMid meet" focusable="false"><rect width="240" height="360" fill="'+t.base+'"/>'+atmosphere(id,240,360,t.ink,t.base,p.layer)+'<g class="legacy-motif"><circle cx="'+x+'" cy="'+y+'" r="'+(30+band)+'" fill="'+t.ink+'" opacity=".13"/><path d="'+path+'" fill="none" stroke="'+t.ink+'" stroke-width="'+(compact?6:12)+'" opacity=".19"/><path d="'+path+'" fill="none" stroke="'+t.ink+'" stroke-width="2.4" opacity=".8"/><path d="'+ticks+' '+lines+'" stroke="'+t.ink+'" fill="none" stroke-width="2" opacity=".55"/></g></svg></div>';
 }
 export function generatedTitleAssetRecords(titles,episodes){
  return [...titles.map(({g,e})=>({id:"title-art:"+e.id,recordId:e.id,guideId:g.id,kind:"title"})),...episodes.map(ep=>({id:"episode-art:"+ep.id,recordId:ep.id,parentId:ep.parentId,kind:"episode"}))].map(r=>({...r,source:"src/title-artwork.js",creator:"Project-generated geometry; ownership not certified",license:null,attribution:"Original decorative artwork, not official imagery",commercialClearance:false,status:"staging-fallback",review:"Owner rights and visual similarity review pending"}));
