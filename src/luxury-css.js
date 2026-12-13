@@ -35,7 +35,8 @@ footer{padding:2rem 0;background:radial-gradient(ellipse at 0% 100%,#603d2b22,tr
 
 /* R2: owner-selected reference composition, not a copy of the reference artwork. */
 
-html:not([data-mode=light]) body{background:radial-gradient(ellipse at 78% 8%,#163b4c77,transparent 46%),radial-gradient(ellipse at 3% 43%,#49382450,transparent 38%),radial-gradient(ellipse at 88% 76%,#12333f55,transparent 44%),#08131e}
+html[data-mode=dark] body{background:radial-gradient(ellipse at 78% 8%,#163b4c77,transparent 46%),radial-gradient(ellipse at 3% 43%,#49382450,transparent 38%),radial-gradient(ellipse at 88% 76%,#12333f55,transparent 44%),#08131e}
+@media(prefers-color-scheme:dark){html:not([data-mode]) body{background:radial-gradient(ellipse at 78% 8%,#163b4c77,transparent 46%),radial-gradient(ellipse at 3% 43%,#49382450,transparent 38%),radial-gradient(ellipse at 88% 76%,#12333f55,transparent 44%),#08131e}}
 .head{min-height:64px}.head nav{gap:.1rem}.head nav a{padding:.5rem}.head .lux-motion{font-size:.75rem}.wrap{width:min(1440px,94%)}main.wrap{padding-top:1.2rem}#global-storage-note:empty{display:none}
 [data-lux-panoramic]{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);background:#071521;color:#f4f5f8;--accent:#f2cc88;--text:#f4f5f8;--muted:#c4cfdb;border:1px solid #7e92a059;box-shadow:0 12px 44px #0003,inset 0 1px 0 #f2cc8840;min-height:320px;padding:clamp(1.25rem,4vw,3rem)}
 .lux-panorama{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.lux-panorama svg{width:100%;height:100%;display:block;animation:panoramic-drift 36s ease-in-out infinite alternate;transform-origin:78% 50%}.lux-panorama:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06121df5 0%,#071521dc 32%,#0a1b2961 66%,#07152110 100%),linear-gradient(0deg,#08131ef0 0%,transparent 42%)}
