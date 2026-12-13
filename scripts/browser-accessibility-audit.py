@@ -92,6 +92,9 @@ try:
             page.wait_for_function("document.activeElement.id==='route-feedback'")
             after = page.evaluate("JSON.parse(localStorage.getItem('cine-progress-v1')).watched")
             interactions["removeFocusAndProgress"] = before == after
+            menu = page.locator('.lux-menu')
+            if menu.is_visible() and menu.get_attribute('aria-expanded') == 'false':
+                menu.click()
             theme = page.get_by_role("button",name="Theme:",exact=False)
             theme.click()
             interactions["themeName"] = "Switch to" in theme.get_attribute("aria-label")
@@ -100,6 +103,28 @@ try:
             spoiler.focus()
             page.keyboard.press("Enter")
             interactions["spoilerKeyboard"] = page.locator(".spoiler-panel").get_attribute("open") is not None
+            # Exercise the actual search and navigation renderer, not a mocked DOM.
+            page.goto(origin + '/search', wait_until='load')
+            filters = page.locator('.lux-search-filters')
+            summary = filters.locator('summary')
+            interactions['collapsedSearch'] = filters.get_attribute('open') is None
+            summary.click()
+            field = filters.locator('select').first
+            choice = field.locator('option').nth(1).get_attribute('value')
+            field.select_option(choice)
+            interactions['selectedSearchCount'] = '1 selected' in summary.inner_text()
+            menu = page.locator('.lux-menu')
+            if menu.get_attribute('aria-expanded') == 'false':
+                menu.click()
+            page.locator('#main-navigation a').first.focus()
+            page.keyboard.press('Escape')
+            interactions['menuEscapeFocus'] = menu.get_attribute('aria-expanded') == 'false' and menu.evaluate('(el) => document.activeElement === el')
+            page.set_viewport_size({'width': 1440, 'height': 900})
+            page.wait_for_function("document.querySelector('.lux-menu').getAttribute('aria-expanded') === 'true'")
+            interactions['menuDesktopFocus'] = page.locator('#main-navigation a').first.evaluate('(el) => document.activeElement === el')
+            page.set_viewport_size({'width': 390, 'height': 900})
+            page.wait_for_function("document.querySelector('.lux-menu').getAttribute('aria-expanded') === 'false'")
+            interactions['menuMobileFocus'] = menu.evaluate('(el) => document.activeElement === el')
             interactions["noPageErrors"] = not errors
         except Exception as exc:
             interactions["error"] = str(exc)
@@ -111,4 +136,4 @@ finally:
     proc.wait(timeout=10)
     (OUT / "results.json").write_text(json.dumps(results,indent=2),encoding="utf-8")
 print(json.dumps({"cases":len(results),"passed":sum(r["pass"] for r in results),"failed":sum(not r["pass"] for r in results)},indent=2))
-sys.exit(0 if len(results)==len(ROUTES)*8 and all(r["pass"] and r["resizePass"] for r in results) and len(interactions)==7 and all(v is True for v in interactions.values()) else 1)
+sys.exit(0 if len(results)==len(ROUTES)*8 and all(r["pass"] and r["resizePass"] for r in results) and len(interactions)==12 and all(v is True for v in interactions.values()) else 1)
