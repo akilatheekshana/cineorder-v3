@@ -8,7 +8,8 @@ test('R159 synthetic POSIX roots reject unsafe CI temp ancestors and use a valid
  const root=privateTestRoot('cine-r159-');
  try{
   const unsafe=join(root,'unsafe');mkdirSync(unsafe,{mode:0o700});chmodSync(unsafe,0o777);
-  assert.throws(()=>privateTestRoot('cine-r159-',[unsafe]),/No trusted temporary root/);
+  assert.throws(()=>privateTestRoot('cine-r159-',[unsafe]),/No trusted temporary root.*candidate 1: writable non-sticky ancestor/);
+  assert.throws(()=>privateTestRoot('cine-r159-',[join(root,'absent')]),/No trusted temporary root.*candidate 1: ENOENT/);
   assert.deepEqual(readdirSync(unsafe),[]);
   const dir=privateTestRoot('cine-r159-',[unsafe,root]);assert.equal(dirname(dir),root);
   assert.equal(privateStorageTarget(join(dir,'probe')),join(dir,'probe'));
