@@ -17,6 +17,6 @@ export default {fetch(request){
  if(path==="/robots.txt")return send("User-agent: *\nDisallow: /\n","text/plain; charset=utf-8");
  if(path==="/assets/foundation.css")return send(css,"text/css; charset=utf-8");
  if(path==="/assets/foundation.js")return send(client,"text/javascript; charset=utf-8");
- const {status,html}=renderRoute(path,{q:url.searchParams.get("q"),order:url.searchParams.get("order"),type:url.searchParams.get("type"),year:url.searchParams.get("year"),universe:url.searchParams.get("universe"),genre:url.searchParams.get("genre"),page:url.searchParams.get("page"),mode:url.searchParams.get("mode"),view:url.searchParams.get("view")});
+ const {status,html}=renderRoute(path,{q:url.searchParams.get("q"),order:url.searchParams.get("order"),type:url.searchParams.get("type"),year:url.searchParams.get("year"),universe:url.searchParams.get("universe"),genre:url.searchParams.get("genre"),page:url.searchParams.get("page"),mode:url.searchParams.get("mode"),view:url.searchParams.get("view"),sort:url.searchParams.get("sort")});
  return send(html,"text/html; charset=utf-8",status);
 }};

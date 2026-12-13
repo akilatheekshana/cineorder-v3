@@ -117,8 +117,9 @@ export function releaseState(row,today){
  if(today>=bounds.start)return "scheduled-window";
  return "announced";
 }
+export function releaseView(view){return ["all","passed","recheck"].includes(view)?view:"upcoming";}
 export function releaseRows(today,view="upcoming",records=releaseAnnouncements){
- return records.map(r=>({...r,state:releaseState(r,today)})).filter(r=>view==="all"||["announced","scheduled-window"].includes(r.state)).sort((a,b)=>(dateBounds(a.date,a.precision)?.start||"9999").localeCompare(dateBounds(b.date,b.precision)?.start||"9999")||a.id.localeCompare(b.id));
+ return records.map(r=>({...r,state:releaseState(r,today)})).filter(r=>view==="all"||(view==="passed"?r.state==="date-passed":view==="recheck"?["recheck-needed","unknown"].includes(r.state):["announced","scheduled-window"].includes(r.state))).sort((a,b)=>(dateBounds(a.date,a.precision)?.start||"9999").localeCompare(dateBounds(b.date,b.precision)?.start||"9999")||a.id.localeCompare(b.id));
 }
 export const releaseStateLabels=Object.freeze({"announced":"Announced schedule","scheduled-window":"Scheduled date or month","date-passed":"Announced date passed — availability unknown","recheck-needed":"Recheck needed — schedule not current","unknown":"Schedule unknown"});
 export function releaseDateLabel(row){
