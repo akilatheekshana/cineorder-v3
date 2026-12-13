@@ -126,3 +126,14 @@ export function releaseDateLabel(row){
  const bounds=dateBounds(row.date,row.precision);if(!bounds)return "Date not established";
  return new Intl.DateTimeFormat("en-US",{year:"numeric",month:"long",...(row.precision==="day"?{day:"numeric"}:{}),timeZone:"UTC"}).format(new Date(bounds.start));
 }
+
+// Group schedule references by announced month; never infer an exact day or release status.
+export function releaseMonthGroups(rows){
+ const groups=new Map();
+ for(const row of rows){
+  const month=dateBounds(row.date,row.precision)?.start.slice(0,7)||"unknown";
+  if(!groups.has(month))groups.set(month,[]);
+  groups.get(month).push(row);
+ }
+ return [...groups].sort(([a],[b])=>a.localeCompare(b)).map(([month,entries])=>({month,label:month==="unknown"?"Date not established":releaseDateLabel({date:month,precision:"month"}),entries}));
+}
