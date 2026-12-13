@@ -1,0 +1,9 @@
+# R166 — R165 staging deployment verification
+
+Cloudflare build 5bbced6d-105c-47ba-bbb9-d4035a963659 finished successfully on 2026-12-13 at 16:20:42.281 UTC, pinned to R165 commit 040ffc4d2a2cbb40ba1ca2cbca9b6680a749a994. The build log confirms the source-bound POSIX evidence matched, 332 public test cases: 331 passed, 0 failed, 0 cancelled, 1 skipped (R107 requires Python Pillow, unavailable in hosted build). Separate R165 private suite recorded 34 cases: 33 passed, 0 failed, 1 Windows-only skip. Combined scoped evidence: 366 cases, 364 passed, 0 failed, 2 skipped. This is not a single full-suite run, Windows persistence approval, or independent security approval.
+
+Build and deploy commands succeeded; active staging deployment 07f77226-7426-4aa8-9f76-3c30be47b8d4 at 100% traffic, Worker version b41d6327-87f9-4ed8-ba69-3d5d2f4993d0. Cloudflare reported upload 1885.41 KiB / gzip 293.34 KiB. Main remains f23ed2b832ceddbc8013bc5525d3c04edd0dceb0. No production deployment.
+
+Direct external retrieval of staging /health, /universes?mode=list&sort=name&name=Star%20Wars and /release-radar?view=all was unavailable through the web reader. Cloudflare deployment is confirmed; live browser acceptance remains open. Owner review: open those URLs in an ordinary browser, confirm health status, Star Wars name filter and retained grid/list/sort behavior, month-grouped release calendar, and saved guest progress after a reload. Do not reset or import existing personal progress for testing. Use a separate browser profile for new tracking tests. Record desktop and phone findings; do not share credentials or personal data. Continue Windows native ACL / independent review and commercial rights gates separately.
+
+This revision adds documentation only; active source, tests, package, staging evidence and settings remain unchanged. R165 remains the deployed revision. No new paid services, source rights approvals or security waivers.
