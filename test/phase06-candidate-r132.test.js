@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {mkdtempSync,rmSync,readFileSync,writeFileSync,existsSync} from "node:fs";
-import {tmpdir} from "node:os";
+import {rmSync,readFileSync,writeFileSync,existsSync} from "node:fs";
+import {privateTestRoot} from "./helpers/private-test-root.js";
 import {join} from "node:path";
 import {performance} from "node:perf_hooks";
 import {buildReviewSnapshot,canonicalJSON} from "../scripts/catalogue-export.js";
@@ -17,7 +17,7 @@ test("R132 real persistent workspace candidate and rollback preserve catalogue p
  assert.equal(canonicalCandidateJSON(rows),canonicalJSON(rows));
  const linked=rows.field_sources.find(r=>r[1]==="summary"&&r[2]==="editorial"&&r[3]===0&&rows.catalogue_entities.some(e=>e[0]===r[0]&&["title","episode"].includes(e[1])));
  assert.ok(linked,"Expected a field-specific reference");
- const dir=mkdtempSync(join(tmpdir(),"cine-r132-")),path=join(dir,"workspace");let h;
+ const dir=privateTestRoot("cine-r132-"),path=join(dir,"workspace");let h;
  try{
   h=createOfflineAdmin(snapshot,principals,{path,create:true});
   const editor=h.actors["editor-a"],record=editor.record(linked[0]);
@@ -54,7 +54,7 @@ test("R134 real 50-proposal candidate batch, private receipts and deterministic 
  }
  const targets=[...links].sort((a,b)=>b[1].size-a[1].size||(a[0]<b[0]?-1:a[0]>b[0]?1:0)).slice(0,50);
  assert.equal(targets.length,50);
- const dir=mkdtempSync(join(tmpdir(),"cine-r134-")),path=join(dir,"workspace"),receipt=join(dir,"receipt"),selection=[],timings={};let h;
+ const dir=privateTestRoot("cine-r134-"),path=join(dir,"workspace"),receipt=join(dir,"receipt"),selection=[],timings={};let h;
  const measure=(label,fn)=>{const t=performance.now(),value=fn();timings[label]=Math.round(performance.now()-t);return value;};
  try{
   h=createOfflineAdmin(snapshot,principals,{path,create:true});

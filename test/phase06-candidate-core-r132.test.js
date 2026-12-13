@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {mkdtempSync,mkdirSync,rmSync,lstatSync,readFileSync,writeFileSync,chmodSync,linkSync,unlinkSync,symlinkSync} from "node:fs";
-import {tmpdir} from "node:os";
+import {mkdirSync,rmSync,lstatSync,readFileSync,writeFileSync,chmodSync,linkSync,unlinkSync,symlinkSync} from "node:fs";
+import {privateTestRoot} from "./helpers/private-test-root.js";
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {writeReceipt,verifyReceipt} from "../scripts/offline-candidate-receipt.js";
@@ -54,7 +54,7 @@ test("R133 incremental digests preserve canonical bytes including Unicode and ch
  const f=fixture();assert.equal(projectCandidate(f).manifest.projectionSha256,hash(projectCandidate(f).projection));
 });
 test("R133 private compact receipt: no overwrite, replay, tampering and stale seal",{skip:process.platform==="win32"},()=>{
- const root=mkdtempSync(join(tmpdir(),"cine-r133-")),dir=join(root,"receipt");
+ const root=privateTestRoot("cine-r133-"),dir=join(root,"receipt");
  try{
   const f=fixture(),c=projectCandidate(f),saved=writeReceipt(dir,c,c.seal),file=join(dir,"receipt.json");
   assert.equal(saved.publicationAuthorized,false);assert.equal(lstatSync(file).mode&0o777,0o600);assert.equal(lstatSync(dir).mode&0o777,0o700);
@@ -71,7 +71,7 @@ test("R133 private compact receipt: no overwrite, replay, tampering and stale se
 });
 
 test("R134 receipt refuses non-private parent and unsafe ancestor",{skip:process.platform==="win32"},()=>{
- const root=mkdtempSync(join(tmpdir(),"cine-r134-parent-"));
+ const root=privateTestRoot("cine-r134-parent-");
  try{
   const c=projectCandidate(fixture()),shared=join(root,"shared"),child=join(shared,"private");
   mkdirSync(shared,{mode:0o700});chmodSync(shared,0o777);mkdirSync(child,{mode:0o700});

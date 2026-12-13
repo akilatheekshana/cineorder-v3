@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {mkdtempSync,mkdirSync,chmodSync,rmSync,existsSync,symlinkSync,unlinkSync,writeFileSync,linkSync,readdirSync,readFileSync} from "node:fs";
+import {privateTestRoot} from "./helpers/private-test-root.js";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {acquireWorkspace,writeWorkspaceBackup,copyVerifiedBackup} from "../scripts/offline-workspace-files.js";
@@ -8,7 +9,7 @@ import {candidateDigest} from "../scripts/catalogue-candidate-core.js";
 import {writeReceipt,verifyReceipt} from "../scripts/offline-candidate-receipt.js";
 const descriptor={fixture:true,publicationAuthorized:false};
 test("R135 workspace and backup require private parent and reject unsafe ancestors",{skip:process.platform==="win32"},()=>{
- const root=mkdtempSync(join(tmpdir(),"cine-r135-"));
+ const root=privateTestRoot("cine-r135-");
  try{
   const shared=join(root,"shared"),privateDir=join(shared,"private");mkdirSync(shared,{mode:0o700});chmodSync(shared,0o777);mkdirSync(privateDir,{mode:0o700});
   let lease;try{assert.throws(()=>{lease=acquireWorkspace(join(shared,"workspace"),true,descriptor);},/Private storage parent/);}finally{lease?.release();}
@@ -22,7 +23,7 @@ test("R135 workspace and backup require private parent and reject unsafe ancesto
  }finally{rmSync(root,{recursive:true,force:true});}
 });
 test("R135 workspace denies linked parents, hard links and dangling SQLite sidecars",{skip:process.platform==="win32"},()=>{
- const root=mkdtempSync(join(tmpdir(),"cine-r135-"));
+ const root=privateTestRoot("cine-r135-");
  try{
   const dir=join(root,"private");mkdirSync(dir,{mode:0o700});symlinkSync(dir,join(root,"alias"));
   assert.throws(()=>acquireWorkspace(join(root,"alias","workspace"),true,descriptor),/Symlink storage parent/);
