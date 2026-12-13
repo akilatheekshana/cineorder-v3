@@ -2,8 +2,14 @@
 import worker from '../src/worker.js';
 import {local,titles} from '../src/site.js';
 import {episodes} from '../src/editorial.js';
+import {orderModes} from '../src/watch-orders.js';
 const origin='https://audit.invalid';
-const seeds=[ '/', '/universes', '/universes?mode=list', '/watchlist', '/watch-orders', '/search', '/release-radar?view=all', '/data-vault', '/about.html', '/faq.html', '/how-to-watch.html', '/privacy.html', '/terms.html', ...local.map(g=>'/guides/'+g.id+'.html'), ...titles.map(({e})=>'/title/'+e.id), ...episodes.map(e=>'/episode/'+e.id) ];
+const guideVariants=local.flatMap(g=>[
+ ...['release','chronological'].flatMap(order=>['list','grid'].map(view=>'/guides/'+g.id+'.html?order='+order+'&view='+view)),
+ ...[...orderModes.map(([mode])=>mode),...(g.routes||[]).map(r=>r.mode),...(g.id==='star-wars'?['clone']:[]),...(g.id==='percy-jackson'?['television']:[])].map(mode=>'/watch-orders/'+g.id+'?mode='+mode),
+ '/catalogue-coverage/'+g.id,'/brand-review/universe/'+g.id
+]);
+const seeds=[ ...guideVariants, ...['grid','list'].flatMap(mode=>['default','name','size'].map(sort=>'/universes?mode='+mode+'&sort='+sort)), ...['upcoming','passed','recheck','all'].map(view=>'/release-radar?view='+view), '/brand-review','/catalogue-coverage','/media-credits','/guides/star-wars/clone-wars', ...titles.flatMap(({g,e})=>['/catalogue-coverage/'+g.id+'/'+e.id,'/brand-review/title/'+e.id]), '/', '/universes', '/universes?mode=list', '/watchlist', '/watch-orders', '/search', '/release-radar?view=all', '/data-vault', '/about.html', '/faq.html', '/how-to-watch.html', '/privacy.html', '/terms.html', ...local.map(g=>'/guides/'+g.id+'.html'), ...titles.map(({e})=>'/title/'+e.id), ...episodes.map(e=>'/episode/'+e.id) ];
 const decode=s=>s.replace(/&(?:amp|quot|lt|gt|#39);/g,x=>({'&amp;':'&','&quot;':'"','&lt;':'<','&gt;':'>','&#39;':"'"})[x]);
 const inventory=new Map(),links=new Map(),failures=[];
 function fail(route,reason){failures.push({route,reason});}
