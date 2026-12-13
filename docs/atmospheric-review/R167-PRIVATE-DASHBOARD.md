@@ -1,0 +1,7 @@
+# R167 — Private editorial review dashboard
+
+Existing private-only dashboard now displays current and proposed values, reason, editor reference, existing source IDs (not verification of the proposed value), recorded review/approval/rejection notes, version and decision status. Optional state filter is read-only and validated; totals remain intact. Exact brand Cineorder.Top. Escaped synthetic hostile content, no executable markup, external links, form, auth, publish action or public route added. No changes to runtime public-site source or database schema. Dashboard remains offline-only.
+
+Local targeted dashboard tests passed; full private suite 36 tests, 35 pass, zero fail/cancelled, one Windows-only skip, exit 0, 102436.696424 ms. Separate synthetic Chromium document fixtures at 320, 390, 1440 pixels had no viewport overflow, with focusable proposal table. Not real-origin or physical-device accessibility acceptance. Fresh source fingerprint and private suite log digest recorded in R167-SPLIT-EVIDENCE.json; local validation accepts current evidence and rejects R165 stale evidence. Evidence gate remains mandatory, npm test unchanged. New scope has 12 private test files. No independent approval inferred.
+
+Only private tooling/test/evidence changes; staging stays at verified R165 until next public-site milestone. Main remains untouched; no deployment or additional paid service authorized in this batch. Windows persistence fails closed; independent security, licensing, owner browser review and Phase 06-C.3 final acceptance remain open. No C.4 advancement.

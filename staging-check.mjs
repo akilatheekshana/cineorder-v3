@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 const root = fileURLToPath(new URL('.', import.meta.url));
 const sha = value => createHash('sha256').update(value).digest('hex');
-const evidencePath = 'docs/atmospheric-review/R165-SPLIT-EVIDENCE.json';
+const evidencePath = 'docs/atmospheric-review/R167-SPLIT-EVIDENCE.json';
 const read = path => readFileSync(join(root, path));
 function walk(path) {
  const info = lstatSync(join(root, path));
@@ -27,7 +27,7 @@ export function scopes(){
 }
 export function validateEvidence(evidence){
  const {privateFiles}=scopes();
- if(evidence?.format!=='cineorder-staging-split-v1'||evidence.sourceFingerprint!==sourceFingerprint()||JSON.stringify(evidence.privateFiles)!==JSON.stringify(privateFiles)||evidence.platform!=='linux'||evidence.uid<=0||!Number.isInteger(evidence.uid)||evidence.exitCode!==0||evidence.passed!==33||evidence.tests!==34||evidence.failed!==0||evidence.cancelled!==0||evidence.skipped!==1||evidence.tests!==evidence.passed+evidence.skipped||evidence.skipReason!=='Requires actual Windows runtime'||!/^([0-9a-f]{64})$/.test(evidence.logSha256))throw Error('Missing, stale or incomplete private-admin evidence; staging blocked');
+ if(evidence?.format!=='cineorder-staging-split-v1'||evidence.sourceFingerprint!==sourceFingerprint()||JSON.stringify(evidence.privateFiles)!==JSON.stringify(privateFiles)||evidence.platform!=='linux'||evidence.uid<=0||!Number.isInteger(evidence.uid)||evidence.exitCode!==0||evidence.passed!==35||evidence.tests!==36||evidence.failed!==0||evidence.cancelled!==0||evidence.skipped!==1||evidence.tests!==evidence.passed+evidence.skipped||evidence.skipReason!=='Requires actual Windows runtime'||!/^([0-9a-f]{64})$/.test(evidence.logSha256))throw Error('Missing, stale or incomplete private-admin evidence; staging blocked');
  return true;
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
