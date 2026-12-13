@@ -1,0 +1,30 @@
+{
+  "format": "cineorder-staging-split-v1",
+  "sourceFingerprint": "387be67953ed07771e8eb6fc070a7d70c0dfefed6376dab1dcf59864878eb618",
+  "privateFiles": [
+    "test/phase06-admin-r130.test.js",
+    "test/phase06-adr-r126.test.js",
+    "test/phase06-architecture-r125.test.js",
+    "test/phase06-candidate-core-r132.test.js",
+    "test/phase06-candidate-r132.test.js",
+    "test/phase06-import-r128.test.js",
+    "test/phase06-private-storage-r135.test.js",
+    "test/phase06-private-test-root-r159.test.js",
+    "test/phase06-recovery-r129.test.js",
+    "test/phase06-schema-r127.test.js",
+    "test/phase06-workspace-r131.test.js"
+  ],
+  "platform": "linux",
+  "nodeVersion": "22.16.0",
+  "uid": 1000,
+  "exitCode": 0,
+  "tests": 34,
+  "passed": 33,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 1,
+  "skipReason": "Requires actual Windows runtime",
+  "logSha256": "954265c2809d14525a00d58317d4514e9b7b5a9a8c86b96b473ba91f66fdae1b",
+  "testedSource": "ae47d1cc290a7c83b23fc44cfb3be2113e6a9c27",
+  "scope": "staging only; no Windows, independent security or licensing acceptance"
+}
