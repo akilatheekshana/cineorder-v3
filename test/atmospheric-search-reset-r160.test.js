@@ -21,3 +21,9 @@ test('R160 query encoding retains literal hostile and non-ASCII input without ma
  assert.equal(url.pathname,'/search');assert.deepEqual([...url.searchParams],[['q',q]]);
  assert.doesNotMatch(html,/<script>"/);
 });
+test('R163 Unicode boundary remains safe for filter reset and search pagination',async()=>{
+ const q='a'.repeat(119)+'😀',html=await search({q:q+'overflow',type:'film'});
+ const m=html.match(/href="([^"]+)">Clear filters<\/a>/);
+ assert.ok(m);assert.equal(new URL(m[1],'https://audit.invalid').searchParams.get('q'),q);
+ assert.match(html,/😀/);assert.doesNotMatch(html,/overflow/);
+});

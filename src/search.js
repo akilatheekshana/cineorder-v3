@@ -24,8 +24,10 @@ function near(a,b){
  if(a.length===b.length){const d=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i]){d.push(i);if(d.length>2)return false;}return d.length===1||(d.length===2&&d[1]===d[0]+1&&a[d[0]]===b[d[1]]&&a[d[1]]===b[d[0]]);}
  const [short,long]=a.length<b.length?[a,b]:[b,a];let i=0;while(i<short.length&&short[i]===long[i])i++;return short.slice(i)===long.slice(i+1);
 }
+// Bound by Unicode code points so URI encoding never receives a truncated surrogate.
+export function searchQuery(value){return Array.from(String(value??"").slice(0,240).toWellFormed()).slice(0,120).join("");}
 export function searchCatalogue(query="",input={}){
- const q=norm(String(query??"").slice(0,120)),terms=[...new Set(words(q))].slice(0,12),filters=normalizeFilters(input);
+ const q=norm(searchQuery(query)),terms=[...new Set(words(q))].slice(0,12),filters=normalizeFilters(input);
  if(String(query??"").trim()&&!q)return [];
  const eligible=index.filter(r=>(!filters.type||r.type===filters.type)&&(!filters.year||String(r.year)===filters.year)&&(!filters.universe||r.universe===filters.universe)&&(!filters.genre||(r.genres||[]).includes(filters.genre)));
  const hits=[];

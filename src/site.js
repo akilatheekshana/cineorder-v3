@@ -26,7 +26,7 @@ import { worldArt } from "./cinematic-art.js";
 import catalogue from "./catalogue.js";
 import {pendingEpisodeFields,episodeExceptionReasons,episodeFieldNames} from "./episode-quality.js";
 import {orderGuides,orderModes,orderRows,customRows,cloneOrderRows,relationshipGroups,runtimeSummary} from "./watch-orders.js";
-import {searchCatalogue,searchOptions,normalizeFilters} from "./search.js";
+import {searchCatalogue,searchOptions,normalizeFilters,searchQuery} from "./search.js";
 export {searchCatalogue};
 import { checked, cloneSource, cloneChronology, episodes, episodesFor, episodeById, details, episodeFacts, seasonEvidence } from "./editorial.js";
 export const local = catalogue.filter(g => !g.url);
@@ -88,7 +88,7 @@ function advancedSearch(q,filters){
  return '<form action="/search" method="get" class="search advanced-search"><label for="q">Search titles, people, episodes and universes</label><div><input id="q" name="q" maxlength="120" value="'+esc(q)+'" placeholder="Try A New Hope, James Cameron or Cat and Mouse"><button type="submit">Search</button></div><details class="lux-search-filters" open><summary>Search filters</summary><div class="search-filters">'+select("type","Format",searchOptions.types)+select("year","Release year",searchOptions.years.map(y=>[y,y]))+select("universe","Universe",searchOptions.universes)+select("genre","Genre (where known)",searchOptions.genres.map(g=>[g,g]))+'</div></details><p class="muted">Year and genre filters omit entries without those fields. Episode air years and episode genres are not inferred from their parent seasons. Cast/director search covers available metadata only.</p><p>'+(Object.values(filters).some(Boolean)?link(resetHref,"Clear filters"):"")+(q? (Object.values(filters).some(Boolean)?" · ":"")+link("/search","Clear search"):"")+'</p></form>';
 }
 function searchPage(query){
- const q=String(query.q||"").slice(0,120),filters=normalizeFilters(query),results=searchCatalogue(q,filters),size=30,pages=Math.max(1,Math.ceil(results.length/size)),page=Math.min(pages,Math.max(1,Number.isFinite(Number(query.page))?Math.floor(Number(query.page)):1));
+ const q=searchQuery(query.q),filters=normalizeFilters(query),results=searchCatalogue(q,filters),size=30,pages=Math.max(1,Math.ceil(results.length/size)),page=Math.min(pages,Math.max(1,Number.isFinite(Number(query.page))?Math.floor(Number(query.page)):1));
  const href=n=>"/search?"+Object.entries({q,...filters,page:n}).filter(([,v])=>v!=="").map(([k,v])=>encodeURIComponent(k)+"="+encodeURIComponent(v)).join("&");
  const visible=results.slice((page-1)*size,page*size);
  return advancedSearch(q,filters)+'<p role="status">'+results.length+' matches'+(results.length?' · Page '+page+' of '+pages:'')+'</p>'+(results.length?'<ul class="results">'+visible.map(x=>'<li class="lux-search-result">'+(x.type==="universe"?worldArt(x.universe):titleArtwork(x.universe,x.id,x.type,"card"))+'<div><span class="eyebrow">'+esc(x.type)+'</span><h3>'+link(x.href,x.label)+'</h3><p class="muted">'+esc(x.meta)+(x.fuzzy?' · Similar spelling':'')+'</p></div></li>').join("")+'</ul>':'<p>No matching entries. Try fewer words, a different spelling or remove a filter.</p>')+(pages>1?'<nav class="search-pages" aria-label="Search result pages">'+(page>1?link(href(page-1),"Previous page"):'')+'<span>Page '+page+' of '+pages+'</span>'+(page<pages?link(href(page+1),"Next page"):'')+'</nav>':'');
