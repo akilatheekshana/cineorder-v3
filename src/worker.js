@@ -1,3 +1,6 @@
+import {routeChecklist} from "./route-checklist.js";
+import {routePlan} from "./route-planner.js";
+import {orderGuides} from "./watch-orders.js";
 import {releaseCalendar,releaseCalendarBatch} from "./release-planner.js";
 import {brandReviewSvg} from "./brand-review.js";
 import {approvedMediaResponse} from "./approved-media.js";
@@ -20,6 +23,10 @@ export default {fetch(request){
  }
  const calendar=/^\/release-calendar\/([a-z0-9-]{1,80})\.ics$/.exec(path);
  if(calendar){const body=releaseCalendar(calendar[1]);return body?send(body,"text/calendar; charset=utf-8",200,{"Content-Disposition":"attachment; filename=\"cineorder-release.ics\""}):send("No current exact announced date available","text/plain; charset=utf-8",404);}
+ if(path==="/route-checklist.txt"){
+  const query=Object.fromEntries(["universe","mode","budget","breakMinutes","expand"].map(k=>[k,url.searchParams.get(k)]));
+  const body=routeChecklist(routePlan(orderGuides,query));return body!==null?send(body,"text/plain; charset=utf-8",200,{"Content-Disposition":"attachment; filename=\"cineorder-viewing-checklist.txt\""}):send("No local route available","text/plain; charset=utf-8",404);
+ }
  if(path==="/health")return send(JSON.stringify({status:"ok",environment:"staging"}),"application/json");
  if(path==="/robots.txt")return send("User-agent: *\nDisallow: /\n","text/plain; charset=utf-8");
  if(path==="/assets/foundation.css")return send(css,"text/css; charset=utf-8");
