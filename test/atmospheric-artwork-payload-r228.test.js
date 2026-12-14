@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {panorama} from '../src/luxury-panorama.js';
+import {titleArtwork} from '../src/title-artwork.js';
+import {worldArt} from '../src/cinematic-art.js';
+import {local,titles} from '../src/site.js';
+import {episodes} from '../src/editorial.js';
+import {expandSolidFillGroups,artworkParityRoutes} from '../scripts/preview-artwork-parity.js';
+import worker from '../src/worker.js';
+test('R228 generated decorative artwork inherits fill only and preserves per-shape opacity and safe local markup',()=>{const parent=new Map(titles.map(({g,e})=>[e.id,g.id]));const cards=[...titles.map(({g,e})=>titleArtwork(g.id,e.id,e.kind)),...episodes.map(e=>titleArtwork(parent.get(e.parentId),e.id,'episode')),...local.map(g=>worldArt(g.id))];assert.equal(cards.length,1277);for(const art of cards){const expanded=expandSolidFillGroups(art);assert.ok(art.length<expanded.length);assert.equal((art.match(/<(?:circle|ellipse)\b/g)||[]).length,(expanded.match(/<(?:circle|ellipse)\b/g)||[]).length);assert.doesNotMatch(art,/<(?:image|use|script|foreignObject)\b|\b(?:href|src)=/i);assert.match(art,/aria-hidden="true"/);assert.doesNotMatch(art,/<g fill="[^"]+" opacity=/);}});
+test('R228 panoramic star and light layers keep every individual opacity and reduce repeated fill markup',()=>{for(const g of [{id:'default'},...local]){const art=panorama(g.id),expanded=expandSolidFillGroups(art);assert.equal((art.match(/<g fill="#[0-9a-f]+">/gi)||[]).length,3);assert.ok(expanded.length-art.length>8000);assert.equal((art.match(/opacity=/g)||[]).length,(expanded.match(/opacity=/g)||[]).length);assert.equal(art,panorama(g.id));}assert.equal(expandSolidFillGroups('<g fill="#abcdef"><circle fill="#112233" opacity=".5"/></g>'),'<g fill="#abcdef"><circle fill="#112233" opacity=".5"/></g>');});
+test('R228 no new artwork requests, staging headers or route scope changes',async()=>{const routes=artworkParityRoutes();assert.equal(routes.length,1917);assert.equal(new Set(routes).size,routes.length);for(const route of ['/','/movies','/title/star-wars-1']){const r=await worker.fetch(new Request('https://staging.invalid'+route));assert.equal(r.headers.get('X-Robots-Tag'),'noindex, nofollow');assert.equal(r.headers.get('Cache-Control'),'no-store');assert.match(await r.text(),/<g fill="#[0-9a-f]+">/i);}assert.equal((await worker.fetch(new Request('https://staging.invalid/assets/title-art.svg'))).status,404);});
