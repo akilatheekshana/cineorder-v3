@@ -1,0 +1,31 @@
+// Local-only support and corrections composer; no configured recipient or submission endpoint.
+const categories=Object.freeze({catalogue:'Catalogue or viewing-order correction',accessibility:'Accessibility or layout issue',privacy:'Local progress or privacy concern',rights:'Rights or attribution concern',other:'Other feedback'});
+export function feedbackDraftMarkup(){
+ const options=Object.entries(categories).map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('');
+ return '<section class="tile" id="feedback-draft"><h2>Prepare a corrections or feedback draft</h2><p>A public support and rights contact has not been configured. Prepare a text report on this device for later sharing. Nothing is submitted, uploaded or saved by this tool.</p><p class="muted" id="feedback-guidance">Do not enter passwords, account details, contact information, backup contents or other private information. Use only public evidence links without queries or fragments.</p><fieldset id="feedback-fields" disabled aria-describedby="feedback-guidance"><legend>Report details</legend><label for="feedback-category">Report category</label><select id="feedback-category"><option value="">Choose a category</option>'+options+'</select><label for="feedback-page">Affected local page path (optional)</label><input id="feedback-page" type="text" maxlength="160" autocomplete="off" placeholder="/title/example"><label for="feedback-issue">Describe the issue (required)</label><textarea id="feedback-issue" rows="5" maxlength="2000" autocomplete="off"></textarea><label for="feedback-expected">Expected correction or result (optional)</label><textarea id="feedback-expected" rows="3" maxlength="800" autocomplete="off"></textarea><label for="feedback-evidence">Public HTTPS evidence link (optional)</label><input id="feedback-evidence" type="text" maxlength="500" autocomplete="off"><p><button type="button" id="feedback-create">Create draft preview</button> <button type="button" id="feedback-clear">Clear draft</button></p></fieldset><div id="feedback-output" hidden><label for="feedback-preview">Review your text draft before downloading</label><textarea id="feedback-preview" rows="10" readonly></textarea><p><button type="button" id="feedback-download" disabled>Download report draft (TXT)</button></p></div><p id="feedback-status" role="status"></p><noscript><p>JavaScript is required to prepare a local draft.</p></noscript></section>';
+}
+export function buildFeedbackDraft(input){
+ const labels={catalogue:'Catalogue or viewing-order correction',accessibility:'Accessibility or layout issue',privacy:'Local progress or privacy concern',rights:'Rights or attribution concern',other:'Other feedback'};
+ const clean=(value,limit)=>{if(typeof value!=='string'||value.length>limit)throw Error('A report field exceeds its permitted length.');return value.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,' ').trim();};
+ if(!input||!Object.hasOwn(labels,input.category))throw Error('Choose a report category.');
+ const page=clean(input.page,160),issue=clean(input.issue,2000),expected=clean(input.expected,800),evidence=clean(input.evidence,500);
+ if(!issue)throw Error('Describe the issue before creating a draft.');
+ if(page&&(!/^\/(?!\/)[a-zA-Z0-9._/-]*$/.test(page)||page.includes('//')||page.split('/').some(p=>p==='.'||p==='..')))throw Error('Enter a local page path without query, fragment or traversal segments.');
+ let publicLink='';if(evidence){try{const u=new URL(evidence);if(u.protocol!=='https:'||u.username||u.password||u.port||u.search||u.hash||evidence.includes('?')||evidence.includes('#'))throw Error();publicLink=u.href;}catch{throw Error('Use a public HTTPS evidence link without credentials, port, query or fragment.');}}
+ return ['Cineorder.Top — local corrections and feedback draft','Prepared locally. NOT SUBMITTED. No recipient or service is configured.','Review for personal information before sharing.','', 'Category: '+labels[input.category], 'Affected page: '+(page||'Not specified'), 'Public evidence link: '+(publicLink||'Not supplied'), '', 'ISSUE DESCRIPTION',issue,'','EXPECTED CORRECTION OR RESULT',expected||'Not supplied',''].join('\n');
+}
+export function setupFeedbackDraft(doc,download,build){
+ const get=id=>doc.querySelector('#feedback-'+id),panel=get('fields');if(!panel)return;
+ const fields=['category','page','issue','expected','evidence'],controls=Object.fromEntries(fields.map(id=>[id,get(id)]));
+ const create=get('create'),clear=get('clear'),output=get('output'),preview=get('preview'),button=get('download'),status=get('status');
+ if(fields.some(id=>!controls[id])||!create||!clear||!output||!preview||!button||!status)return;
+ let draft=null;const read=()=>Object.fromEntries(fields.map(id=>[id,controls[id].value]));
+ const invalidate=message=>{draft=null;preview.value='';output.hidden=true;button.disabled=true;status.textContent=message;};
+ const changed=()=>invalidate('Report changed. Create a new draft preview.');
+ for(const input of Object.values(controls)){input.addEventListener('input',changed);input.addEventListener('change',changed);}
+ create.addEventListener('click',()=>{try{draft=build(read());preview.value=draft;output.hidden=false;button.disabled=false;status.textContent='Draft ready. Review it before downloading; nothing has been submitted.';}catch(e){invalidate(e.message||'Unable to create a draft.');}});
+ button.addEventListener('click',()=>{try{if(!draft||build(read())!==draft){invalidate('Report changed. Create a new draft preview.');return;}download(draft,'cineorder-feedback-draft.txt','text/plain;charset=utf-8');status.textContent='Draft download requested. Nothing has been submitted.';}catch{invalidate('Download unavailable. Create a new draft preview and try again.');}});
+ clear.addEventListener('click',()=>{for(const input of Object.values(controls))input.value='';invalidate('Draft cleared. Nothing has been submitted.');controls.category.focus?.();});
+ invalidate('No draft prepared.');panel.disabled=false;
+}
+export const feedbackDraftClient=buildFeedbackDraft.toString()+'\n'+setupFeedbackDraft.toString()+'\nsetupFeedbackDraft(document,download,buildFeedbackDraft);';
