@@ -6,6 +6,7 @@ export function sortSearchResults(rows,value){
  if(sort==='newest'||sort==='oldest')out.sort((a,b)=>Number(!Number.isFinite(a.year))-Number(!Number.isFinite(b.year))||(Number.isFinite(a.year)&&Number.isFinite(b.year)?(sort==='newest'?b.year-a.year:a.year-b.year):0)||name(a,b));
  return out;
 }
+export function watchlistUniverse(value,rows){return typeof value==='string'&&rows.some(r=>r.guide===value)?value:'';}
 // This function is also embedded in the existing browser script; it has no external dependencies.
 export function filterTrackedTitles(rows,options,statusOf,latest){
  const normalize=v=>String(v??'').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase('en');
