@@ -1,3 +1,4 @@
+import {buildEpisodeIndex} from "./catalogue-index.js";
 import {mixedB13} from "./editorial-12-15-b13.js";
 import {mixedB12} from "./editorial-12-15-b12.js";
 import { mixedB11 } from "./editorial-12-15-b11.js";
@@ -58,8 +59,9 @@ import {episodeFactsR65} from './editorial-r65.js';
 export const episodeFactsThroughR65=fillMissingEpisodeFacts(episodeFactsThroughR64,[episodeFactsR65]);
 import {episodeFactsR66} from './editorial-r66.js';
 export const episodeFacts=fillMissingEpisodeFacts(episodeFactsThroughR65,[episodeFactsR66]);
-export const episodesFor=id=>episodes.filter(e=>e.parentId===id).sort((a,b)=>a.number-b.number);
-export const episodeById=id=>episodes.find(e=>e.id===id);
+const episodeIndex=buildEpisodeIndex(episodes);
+export const episodesFor=episodeIndex.forParent;
+export const episodeById=episodeIndex.byId;
 const baseDetails={
  ...expandedDetails,
  ...newDetails,
