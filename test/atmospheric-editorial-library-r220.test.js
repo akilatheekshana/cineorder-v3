@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {editorialArticles,editorialArticle,editorialPage} from '../src/editorial-library.js';
+import {editorialPreviewRoutes,headingIssues} from '../scripts/preview-editorial-audit.js';
+import {previewInventory} from '../scripts/preview-seo-inventory.js';
+import {renderRoute} from '../src/site.js';
+import worker from '../src/worker.js';
+test('R220 six original articles have distinct metadata, substantial text and existing related routes',()=>{assert.equal(editorialArticles.length,6);assert.equal(new Set(editorialArticles.map(a=>a.id)).size,6);assert.equal(new Set(editorialArticles.map(a=>a.description)).size,6);for(const a of editorialArticles){assert.equal(a.sections.length,3);assert.ok(a.sections.every(([,p])=>p.split(/\s+/).length>=35));assert.equal(editorialArticle(a.id),a);assert.equal(headingIssues(editorialPage(a)).length,0);for(const [href] of a.links)assert.equal(renderRoute(href).status,200);}assert.equal(editorialArticle('not-real'),null);});
+test('R220 article links and metadata stay within the non-indexed preview',async()=>{const routes=['/editorial',...editorialArticles.map(a=>'/editorial/'+a.id)];const a=await previewInventory(routes);assert.deepEqual(a.failures,[]);assert.deepEqual(a.duplicateTitles,[]);assert.deepEqual(a.duplicateDescriptions,[]);assert.match(renderRoute('/discover').html,/href="\/editorial"/);assert.equal((await worker.fetch(new Request('https://staging.invalid/editorial/not-real'))).status,404);assert.equal((await worker.fetch(new Request('https://staging.invalid/editorial',{method:'POST'}))).status,405);assert.equal(new Set(editorialPreviewRoutes()).size,1846);});
+test('R220 static heading audit detects missing and skipped headings; Clone Wars retains all 134 list entries',()=>{assert.deepEqual(headingIssues('<h1>Title</h1><h3>Skipped</h3>'),['Heading level skipped']);assert.ok(headingIssues('<h2>Only section</h2>').length>0);const h=renderRoute('/guides/star-wars/clone-wars').html;assert.deepEqual(headingIssues(h),[]);assert.equal((h.match(/class="entry"/g)||[]).length,134);});
