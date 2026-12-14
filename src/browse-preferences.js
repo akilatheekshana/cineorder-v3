@@ -6,6 +6,8 @@ export function sortSearchResults(rows,value){
  if(sort==='newest'||sort==='oldest')out.sort((a,b)=>Number(!Number.isFinite(a.year))-Number(!Number.isFinite(b.year))||(Number.isFinite(a.year)&&Number.isFinite(b.year)?(sort==='newest'?b.year-a.year:a.year-b.year):0)||name(a,b));
  return out;
 }
+export const watchlistStatuses=Object.freeze([['all','All tracked titles'],['watching','Watching'],['planned','Planned'],['paused','Paused'],['dropped','Dropped'],['completed','Completed']]);
+export function watchlistStatus(value){return watchlistStatuses.some(([id])=>id===value)?value:'all';}
 export function watchlistUniverse(value,rows){return typeof value==='string'&&rows.some(r=>r.guide===value)?value:'';}
 // This function is also embedded in the existing browser script; it has no external dependencies.
 export function filterTrackedTitles(rows,options,statusOf,latest){
@@ -20,5 +22,14 @@ export function filterTrackedTitles(rows,options,statusOf,latest){
 }
 export function previewDescription(title){
  const label=Array.from(String(title??'').toWellFormed().replace(/\s+/g,' ').trim()).slice(0,88).join('');
- return (label?label+' — ':'')+'Explore cinematic watch orders, catalogue references and local viewing progress on Cineorder.Top.';
+ const descriptions={
+ 'Discover cinematic universes':'Explore cinematic universes, browse watch orders and track viewing progress locally.',
+ 'Universes':'Browse universe guides, find titles by name and compare release and story orders.',
+ 'Watch-order studio':'Choose a universe and explore release, story, films-only and custom viewing routes.',
+ 'My watchlist':'Explore your tracked titles, saved guides and local viewing progress. No account required.',
+ 'Search':'Find films, seasons, episodes, people and universes using catalogue search and filters.',
+ 'Release radar':'Review selected announced release schedules, source references and recheck status. Availability is not verified.',
+ 'Progress data vault':'Manage local viewing-progress backups, imports and recovery in your browser.'
+ };
+ return (label?label+' — ':'')+(Object.hasOwn(descriptions,label)?descriptions[label]:'Explore cinematic watch orders, catalogue references and local viewing progress on Cineorder.Top.');
 }
