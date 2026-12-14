@@ -1,9 +1,10 @@
 // Presentation only. No persistence or network operations.
-export function searchSort(value){return ['name','newest','oldest'].includes(value)?value:'relevance';}
+export function searchSort(value){return ['name','newest','oldest','shortest','longest'].includes(value)?value:'relevance';}
 export function sortSearchResults(rows,value){
  const sort=searchSort(value),out=[...rows],name=(a,b)=>a.label.localeCompare(b.label,'en')||a.id.localeCompare(b.id,'en');
  if(sort==='name')out.sort(name);
  if(sort==='newest'||sort==='oldest')out.sort((a,b)=>Number(!Number.isFinite(a.year))-Number(!Number.isFinite(b.year))||(Number.isFinite(a.year)&&Number.isFinite(b.year)?(sort==='newest'?b.year-a.year:a.year-b.year):0)||name(a,b));
+ if(sort==='shortest'||sort==='longest'){const known=r=>Number.isFinite(r.runtime)&&r.runtime>0;out.sort((a,b)=>Number(!known(a))-Number(!known(b))||(known(a)&&known(b)?(sort==='shortest'?a.runtime-b.runtime:b.runtime-a.runtime):0)||name(a,b));}
  return out;
 }
 export const watchlistStatuses=Object.freeze([['all','All tracked titles'],['watching','Watching'],['planned','Planned'],['paused','Paused'],['dropped','Dropped'],['completed','Completed']]);
