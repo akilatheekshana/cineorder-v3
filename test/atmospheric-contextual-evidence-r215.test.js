@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {contextualEvidenceProgress,readContextualEvidence} from '../scripts/research-contextual-evidence.js';
+import {readResearchRegisters} from '../scripts/research-candidate-inventory.js';
+import {readYearEvidence} from '../scripts/research-evidence-overlay.js';
+import {readFieldEvidence} from '../scripts/research-field-overlay.js';
+import {readAdditionalEvidence} from '../scripts/research-evidence-progress.js';
+import {local,titles} from '../src/site.js';
+import {episodes} from '../src/editorial.js';
+import {releaseAnnouncements} from '../src/release-radar.js';
+const args=[readResearchRegisters(),readYearEvidence(),readFieldEvidence(),readAdditionalEvidence()],e=readContextualEvidence();
+test('R215 contextual evidence covers remaining references without selecting or changing any catalogue values',()=>{const before=JSON.stringify([...args,e]),r=contextualEvidenceProgress(...args,e);assert.deepEqual(r.referenceCoverage,{dates:4,runtimes:6,remainingDates:0,remainingRuntimes:0});assert.equal(r.editorialSelectionPending,10);assert.equal(r.priorStats.missingDate,4);assert.equal(r.priorStats.missingRuntime,6);assert.equal(r.publicationAuthorized,false);assert.ok(r.covered.every(row=>row.selectionPending&&row.publicationAuthorized===false));assert.equal(JSON.stringify([...args,e]),before);assert.equal(local.length,39);assert.equal(titles.length,328);assert.equal(episodes.length,910);assert.equal(releaseAnnouncements.length,6);});
+test('R215 edition differences and prior unresolved values remain visible',()=>{const r=contextualEvidenceProgress(...args,e),nemo=r.covered.find(x=>x.title==='Finding Nemo');assert.deepEqual(nemo.references.map(x=>x.value),[102,100]);assert.deepEqual(r.previousUnresolved.find(x=>x.title==='Finding Nemo').runtimeCandidates,[100,104]);assert.deepEqual(r.covered.find(x=>x.title==='Hotel Transylvania: Transformania'&&x.field==='runtime').references.map(x=>x.value),[87,84]);assert.match(r.note,/not canonical/);});
+test('R215 rejects changed gates, invalid source, duplicate evidence or already populated field',()=>{assert.throws(()=>contextualEvidenceProgress(...args,{...e,scopeApproved:true}),/gate mismatch/);assert.throws(()=>contextualEvidenceProgress(...args,{...e,rows:[...e.rows,e.rows[0]]}),/conflicting/);const bad=structuredClone(e);bad.rows[0].references[0].source='https://example.com';assert.throws(()=>contextualEvidenceProgress(...args,bad),/conflicting/);const wrong=structuredClone(e);wrong.rows.find(r=>r.field==='exact-date').references[0].value='1900-01-01';assert.throws(()=>contextualEvidenceProgress(...args,wrong),/conflicting/);});

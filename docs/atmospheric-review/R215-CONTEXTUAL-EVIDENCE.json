@@ -1,0 +1,21 @@
+{
+  "revision": "R215",
+  "checked": "2026-12-14",
+  "status": "research-only",
+  "scopeApproved": false,
+  "commercialClearance": false,
+  "publicationAuthorized": false,
+  "note": "Contextual references for remaining research slots, not preferred catalogue values. Historical evidence and unresolved edition/territory conflicts remain intact.",
+  "rows": [
+    {"baseRevision":"R196","title":"Cars 3","field":"runtime","references":[{"value":102,"source":"https://sede.mcu.gob.es/CatalogoICAA/Peliculas/Detalle?pelicula=207516","evidence":"official-indexed","context":"Spain ICAA 2017 feature-film classification; not a universal edition duration"}]},
+    {"baseRevision":"R196","title":"Finding Nemo","field":"runtime","references":[{"value":102,"source":"https://sede.mcu.gob.es/CatalogoICAA/Peliculas/Detalle?Pelicula=803","evidence":"official-indexed","context":"Spain ICAA 2003 theatrical classification"},{"value":100,"source":"https://sede.mcu.gob.es/CatalogoICAA/Peliculas/Detalle?Pelicula=803","evidence":"official-indexed","context":"Spain ICAA 2003 video classification; AFI 100/104-minute discrepancy still pending"}]},
+    {"baseRevision":"R197","title":"Trolls World Tour","field":"runtime","references":[{"value":91,"source":"https://prod.dreamworks.com/movies/trolls-world-tour","evidence":"publisher-indexed","context":"DreamWorks theatrical runtime label; separate home-media variants not reconciled"}]},
+    {"baseRevision":"R197","title":"Trolls World Tour","field":"exact-date","references":[{"value":"2020-04-10","source":"https://www.nbcuniversal.com/article/comcast-nbcuniversal-moves-make-current-movies-available-home","evidence":"publisher-indexed","context":"US opening and day-and-date home release announcement issued March 16, 2020; not first worldwide release"}]},
+    {"baseRevision":"R197","title":"Trolls Band Together","field":"runtime","references":[{"value":91,"source":"https://sede.mcu.gob.es/CatalogoICAA/Peliculas/Detalle?Pelicula=53423","evidence":"official-indexed","context":"Spain ICAA 2023 theatrical classification"},{"value":92,"source":"https://www.universalpicturesathome.com/movies/trolls-band-together","evidence":"publisher-indexed","context":"Universal home entertainment listing; edition or rounding difference not resolved"}]},
+    {"baseRevision":"R197","title":"Trolls Band Together","field":"exact-date","references":[{"value":"2023-10-27","source":"https://sede.mcu.gob.es/CatalogoICAA/Peliculas/Detalle?Pelicula=53423","evidence":"official-indexed","context":"Spain theatrical release listing"}]},
+    {"baseRevision":"R199","title":"Hotel Transylvania 3","field":"runtime","references":[{"value":97,"source":"https://sede.mcu.gob.es/CatalogoICAA/Peliculas/Detalle?Pelicula=191417","evidence":"official-indexed","context":"Spain ICAA 2018 theatrical classification"},{"value":97,"source":"https://www.sonypictures.com/corp/press_releases/2018/08_18/082718_ht3digitalhd.html","evidence":"publisher-indexed","context":"Approximate runtime in Sony home entertainment announcement"}]},
+    {"baseRevision":"R199","title":"Hotel Transylvania 3","field":"exact-date","references":[{"value":"2018-07-13","source":"https://sede.mcu.gob.es/CatalogoICAA/Peliculas/Detalle?Pelicula=191417","evidence":"official-indexed","context":"Spain theatrical release listing; earlier announced September date is not used"}]},
+    {"baseRevision":"R199","title":"Hotel Transylvania: Transformania","field":"runtime","references":[{"value":87,"source":"https://www.primevideo.com/detail/0ILGJ4D4ZYPGJCCG2VNGX3LCR3","evidence":"publisher-indexed","context":"Prime Video listing; streaming edition and territory not independently established"},{"value":84,"source":"https://www.bbfc.co.uk/release/hotel-transylvania-transformania-q29sbgvjdglvbjpwwc01mza1ntu","evidence":"official-indexed","context":"BBFC 2023 2D physical-media and VOD classification, 83m58s rounded by classifier; not same as Prime Video listing"}]},
+    {"baseRevision":"R199","title":"Hotel Transylvania: Transformania","field":"exact-date","references":[{"value":"2022-01-14","source":"https://www.youtube.com/watch?v=ZbWoqGky7qQ","evidence":"publisher-indexed","context":"Announced Prime Video release in official Prime Video India trailer description; later Amazon results confirm premiere without an exact date"}]}
+  ]
+}
