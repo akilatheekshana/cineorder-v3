@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {filmJourneyIndex,filmJourneyHub,filmJourneyPage} from '../src/film-journeys.js';
+import {titles,renderRoute} from '../src/site.js';
+import {details} from '../src/editorial.js';
+import {journeyRoutes} from '../scripts/preview-film-journey-audit.js';
+import {previewInventory} from '../scripts/preview-seo-inventory.js';
+import {headingIssues} from '../scripts/preview-editorial-audit.js';
+import worker from '../src/worker.js';
+const index=filmJourneyIndex(titles,details);
+test('R222 eight original journeys cover 24 distinct existing films in separate universes',()=>{const before=JSON.stringify([titles,details]);assert.equal(index.length,8);assert.equal(new Set(index.flatMap(j=>j.entries.map(e=>e.e.id))).size,24);for(const j of index){assert.equal(j.entries.length,3);assert.equal(new Set(j.entries.map(e=>e.g.id)).size,3);assert.ok(j.entries.every(({e,advice})=>['Film','Animated film'].includes(e.kind)&&advice.length>80));assert.equal(j.knownMinutes,j.entries.reduce((n,e)=>n+details[e.e.id].runtime,0));assert.deepEqual(headingIssues(filmJourneyPage(j)),[]);}assert.equal(new Set(index.flatMap(j=>j.entries.map(e=>e.advice))).size,24);assert.equal(JSON.stringify([titles,details]),before);});
+test('R222 missing or invalid runtime is not inferred and unavailable film identity fails closed',()=>{const j=filmJourneyIndex(titles,{})[0];assert.equal(j.knownMinutes,0);assert.equal(j.missing,3);assert.match(filmJourneyPage(j),/incomplete subtotal/);assert.match(filmJourneyPage(j),/Runtime not populated/);assert.throws(()=>filmJourneyIndex(titles.filter(t=>t.e.id!=='star-wars-1'),details),/Unknown editorial film ID/);assert.match(filmJourneyHub(index),/not shared canon/);});
+test('R222 journey pages have distinct preview metadata and existing tool links',async()=>{assert.equal(journeyRoutes().length,9);const r=await previewInventory(journeyRoutes());assert.deepEqual(r.failures,[]);assert.deepEqual(r.duplicateTitles,[]);assert.deepEqual(r.duplicateDescriptions,[]);assert.match(renderRoute('/discover').html,/href="\/film-journeys"/);const url='https://staging.invalid/film-journeys/worlds-beyond-earth';const res=await worker.fetch(new Request(url));assert.equal(res.headers.get('X-Robots-Tag'),'noindex, nofollow');assert.equal(res.headers.get('Cache-Control'),'no-store');const h=await res.text();assert.match(h,/href="\/title\/star-wars-1"/);assert.match(h,/href="\/compare\?a=star-wars-1&amp;b=dune-1"/);assert.equal((await worker.fetch(new Request(url,{method:'POST'}))).status,405);assert.equal((await worker.fetch(new Request('https://staging.invalid/film-journeys/missing'))).status,404);});

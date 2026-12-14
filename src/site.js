@@ -1,3 +1,4 @@
+import {filmJourneyIndex,filmJourneyHub,filmJourneyPage,filmJourneyShortcut} from "./film-journeys.js";
 import {releaseRecordHref,releaseRecordArchive,releaseRecordPage} from "./release-records.js";
 import {editorialArticle,editorialLibrary,editorialPage,editorialShortcut} from "./editorial-library.js";
 import {discoveryHub,discoveryShortcut} from "./discovery-hub.js";
@@ -51,6 +52,7 @@ import { checked, cloneSource, cloneChronology, episodes, episodesFor, episodeBy
 export const local = catalogue.filter(g => !g.url);
 export const titles = local.flatMap(g => g.entries.map(e => ({g,e})));
 const movies = movieIndex(titles);
+const journeys = filmJourneyIndex(titles,details);
 const years = yearIndex(titles);
 const series = seriesIndex(titles,episodesFor,episodeFacts);
 const bySeriesSeason = new Map(series.flatMap(g=>g.seasons.map(s=>[s.id,g])));
@@ -374,9 +376,11 @@ export function renderRoute(path,query={}){
  const om=/^\/watch-orders\/([a-z0-9-]+)\/?$/.exec(path);if(om&&byGuide.has(om[1])){const g=byGuide.get(om[1]);return {status:200,html:shell(g.name+" watch orders",orderStudio(g,query.mode),g)};}
  if(path==="/catalogue-years")return {status:200,html:shell("Explore catalogue years",edition+yearHub(years),null,"Browse existing local film and season entries by their inherited catalogue year, grouped into decades.")};
  const yearMatch=/^\/catalogue-years\/(\d{4})$/.exec(path);if(yearMatch){const year=Number(yearMatch[1]),body=yearPage(years,year,details,query);if(body!==null)return {status:200,html:shell(year+" catalogue entries",edition+body,null,"Explore selected local films, seasons and other catalogue entries labelled "+year+". Source-listed dates may differ from inherited years.")};}
+ if(path==="/film-journeys")return {status:200,html:shell("Curated film journeys",edition+filmJourneyHub(journeys),null,"Explore original cross-universe three-film viewing projects with source-listed runtime subtotals.")};
+ const journeyMatch=/^\/film-journeys\/([a-z0-9-]+)$/.exec(path);if(journeyMatch){const j=journeys.find(x=>x.id===journeyMatch[1]);if(j)return {status:200,html:shell(j.title+" — film journey",edition+filmJourneyPage(j),null,j.description)};}
  if(path==="/editorial")return {status:200,html:shell("Viewing library",edition+editorialLibrary(),null,"Original Cineorder.Top viewing advice about watch orders, runtimes, television episodes, schedules, backups and catalogue evidence.")};
  const articleMatch=/^\/editorial\/([a-z0-9-]+)$/.exec(path);if(articleMatch){const a=editorialArticle(articleMatch[1]);if(a)return {status:200,html:shell(a.title,edition+editorialPage(a),null,a.description)};}
- if(path==="/discover")return {status:200,html:shell("Discovery hub",edition+discoveryHub(discoveryCounts,searchForm())+editorialShortcut(),null,"Explore the local movie, series, universe and year directories, viewing tools and source-labelled catalogue references.")};
+ if(path==="/discover")return {status:200,html:shell("Discovery hub",edition+discoveryHub(discoveryCounts,searchForm())+editorialShortcut()+filmJourneyShortcut(),null,"Explore the local movie, series, universe and year directories, viewing tools and source-labelled catalogue references.")};
  if(path==="/movies")return {status:200,html:shell("Discover movies",edition+moviePage(movies,"",query),null,"Discover selected local films and animated films by universe, listed genre, year and individual runtime.")};
  const movieMatch=/^\/movies\/([a-z0-9-]+)$/.exec(path);if(movieMatch){const group=movies.groups.find(g=>g.id===movieMatch[1]);if(group)return {status:200,html:shell(group.name+" movie collection",edition+moviePage(movies,group.id,query),null,"Browse selected films and animated films in "+group.name+", with catalogue year, genre and source-listed runtime filters.")};}
  if(path==="/series")return {status:200,html:shell("Explore television series",edition+seriesHub(series,query),null,"Explore selected television and animated series groups, with existing season and episode records organized by universe and format.")};
