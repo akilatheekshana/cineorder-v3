@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {homeDiscoveryRows} from '../src/homepage-design.js';
+import {payloadAudit,payloadRoutes} from '../scripts/preview-payload-audit.js';
+import {titles,renderRoute} from '../src/site.js';
+import {episodesFor} from '../src/editorial.js';
+const decode=s=>s.replace(/&(?:amp|quot|lt|gt|#39);/g,x=>({'&amp;':'&','&quot;':'"','&lt;':'<','&gt;':'>','&#39;':"'"})[x]);
+const rowsFrom=h=>JSON.parse(decode(/data-catalogue="([^"]*)"/.exec(h)[1]));
+test('R213 homepage projection retains title identity, order and episode identity without unused fields',()=>{const rows=[{id:'x',label:'A',guide:'g',universe:'G',kind:'Season',runtime:90,episodes:[{id:'ep',label:'Episode',runtime:45}]}],before=JSON.stringify(rows);assert.deepEqual(homeDiscoveryRows(rows),[{id:'x',label:'A',guide:'g',universe:'G',episodes:[{id:'ep'}]}]);assert.equal(JSON.stringify(rows),before);const home=rowsFrom(renderRoute('/').html);assert.deepEqual(home.map(r=>r.id),titles.map(({e})=>e.id));for(const r of home)assert.deepEqual(r.episodes.map(e=>e.id),episodesFor(r.id).map(e=>e.id));assert.equal(home.flatMap(r=>r.episodes).length,910);});
+test('R213 homepage payload stays lean while watchlist keeps its full planning fields',()=>{const home=renderRoute('/').html,watch=renderRoute('/watchlist').html;assert.ok(Buffer.byteLength(home)<270000);assert.deepEqual(rowsFrom(home),homeDiscoveryRows(rowsFrom(watch)));assert.ok(rowsFrom(watch).every(r=>Object.hasOwn(r,'runtime')&&Object.hasOwn(r,'kind')));assert.match(home,/id="home-continue"/);assert.match(home,/id="home-suggestions"/);});
+test('R213 response-size audit reports real local byte counts without enabling indexing or production',async()=>{const r=await payloadAudit(['/','/watchlist','/assets/foundation.css']);assert.equal(r.scope,3);assert.deepEqual(r.failures,[]);assert.equal(r.productionAcceptance,false);assert.equal(r.rows.length,3);assert.ok(r.rows.every(x=>x.rawBytes>x.gzipBytes&&x.gzipBytes>0));assert.equal(new Set(payloadRoutes()).size,payloadRoutes().length);assert.equal(payloadRoutes().length,1702);await assert.rejects(payloadAudit(['/','/']),/duplicate/);});
