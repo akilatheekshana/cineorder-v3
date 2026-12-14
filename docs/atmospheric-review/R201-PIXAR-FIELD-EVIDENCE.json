@@ -1,0 +1,124 @@
+{
+  "revision": "R201",
+  "baseRevision": "R196",
+  "checked": "2026-12-14",
+  "status": "research-only",
+  "publicationAuthorized": false,
+  "commercialClearance": false,
+  "scopeApproved": false,
+  "note": "Publisher-labelled date and runtime only, not independently verified first release or regional availability. Finding Nemo and Monsters, Inc. pages also list 2012 reissue dates; retain original top-level release labels. Missing runtimes left null. Incredibles 2 publisher lists June 13; independent territory reconciliation pending. No copied artwork or synopsis.",
+  "corrections": [
+    {
+      "title": "Toy Story",
+      "listedDate": "1995-11-22",
+      "runtimeMinutes": 85,
+      "source": "https://movies.disney.com/toy-story",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Toy Story 2",
+      "listedDate": "1999-11-24",
+      "runtimeMinutes": null,
+      "source": "https://movies.disney.com/toy-story-2",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Toy Story 3",
+      "listedDate": "2010-06-18",
+      "runtimeMinutes": null,
+      "source": "https://movies.disney.com/toy-story-3",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Toy Story 4",
+      "listedDate": "2019-06-21",
+      "runtimeMinutes": 100,
+      "source": "https://movies.disney.com/toy-story-4",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Toy Story 5",
+      "listedDate": "2026-06-19",
+      "runtimeMinutes": 102,
+      "source": "https://movies.disney.com/toy-story-5",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Cars",
+      "listedDate": "2006-06-09",
+      "runtimeMinutes": null,
+      "source": "https://movies.disney.com/cars",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Cars 2",
+      "listedDate": "2011-06-24",
+      "runtimeMinutes": null,
+      "source": "https://movies.disney.com/cars-2",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Cars 3",
+      "listedDate": "2017-06-16",
+      "runtimeMinutes": null,
+      "source": "https://movies.disney.com/cars-3",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "The Incredibles",
+      "listedDate": "2004-11-05",
+      "runtimeMinutes": 115,
+      "source": "https://movies.disney.com/the-incredibles",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Incredibles 2",
+      "listedDate": "2018-06-13",
+      "runtimeMinutes": 118,
+      "source": "https://movies.disney.com/incredibles-2",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Finding Nemo",
+      "listedDate": "2003-05-30",
+      "runtimeMinutes": null,
+      "source": "https://movies.disney.com/finding-nemo",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Finding Dory",
+      "listedDate": "2016-06-17",
+      "runtimeMinutes": null,
+      "source": "https://movies.disney.com/finding-dory",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Inside Out",
+      "listedDate": "2015-06-19",
+      "runtimeMinutes": 95,
+      "source": "https://movies.disney.com/inside-out",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Inside Out 2",
+      "listedDate": "2024-06-14",
+      "runtimeMinutes": 96,
+      "source": "https://movies.disney.com/inside-out-2",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Monsters, Inc.",
+      "listedDate": "2001-11-02",
+      "runtimeMinutes": 95,
+      "source": "https://movies.disney.com/monsters-inc",
+      "evidence": "Publisher release date field; runtime field where populated"
+    },
+    {
+      "title": "Monsters University",
+      "listedDate": "2013-06-21",
+      "runtimeMinutes": null,
+      "source": "https://movies.disney.com/monsters-university",
+      "evidence": "Publisher release date field; runtime field where populated"
+    }
+  ]
+}
