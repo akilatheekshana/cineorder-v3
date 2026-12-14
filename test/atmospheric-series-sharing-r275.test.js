@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {series} from '../src/site.js';
+import {episodes} from '../src/editorial.js';
+import {seriesSharingRecords,seriesSharingPack,renderSeriesSharingProposal} from '../scripts/series-sharing-proposals.js';
+import worker from '../src/worker.js';
+test('R275 exact previously uncovered series and episode paths get distinct deterministic offline proposals',()=>{const pack=seriesSharingPack();assert.deepEqual(pack.counts,{series:41,episodes:910,total:951});assert.equal(new Set(pack.rows.map(r=>r.sha256)).size,951);assert.equal(new Set(pack.rows.map(r=>r.file)).size,951);assert.ok(pack.rows.every(r=>!r.ownerApproved&&!r.commercialClearance&&!r.publicationAuthorized&&!r.socialMetadataAuthorized));for(const r of pack.rows){assert.equal(r.svg,renderSeriesSharingProposal(r));assert.equal(r.sha256,createHash('sha256').update(r.svg).digest('hex'));assert.match(r.svg,/width="1200" height="630"/);assert.match(r.svg,/NOT OFFICIAL ARTWORK/);assert.doesNotMatch(r.svg,/<(?:script|image|foreignObject)\b|(?:href|onload)=/);}});
+test('R275 numbered labels use catalogue parent identity rather than plot or episode title, and missing relationships fail closed',()=>{const rows=seriesSharingRecords(),e=episodes.find(e=>e.id==='star-wars-cw2-ep16'),r=rows.find(r=>r.id===e.id&&r.kind==='episode');assert.equal(r.eyebrow,'SEASON 2 / EPISODE 16');assert.doesNotMatch(renderSeriesSharingProposal(r),/Cat and Mouse/);assert.throws(()=>seriesSharingRecords(series,[...episodes,{...e,parentId:'missing'}]));assert.throws(()=>seriesSharingRecords(series,episodes.slice(1)));});
+test('R275 generated text is escaped and offline art is not a new Worker route',async()=>{const svg=renderSeriesSharingProposal({guide:'star-wars',path:'/episode/example',label:'<script>&',context:'A " B',eyebrow:'EPISODE 1'});assert.doesNotMatch(svg,/<script>/);assert.match(svg,/&lt;script&gt;&amp;/);assert.equal((await worker.fetch(new Request('https://preview.invalid/brand-review/social/episode/star-wars-cw2-ep16.svg'))).status,404);});
