@@ -1,4 +1,4 @@
-import {releaseCalendar} from "./release-planner.js";
+import {releaseCalendar,releaseCalendarBatch} from "./release-planner.js";
 import {brandReviewSvg} from "./brand-review.js";
 import {approvedMediaResponse} from "./approved-media.js";
 import { renderRoute } from "./site.js";
@@ -14,6 +14,10 @@ export default {fetch(request){
  if(path.startsWith("/brand-review/")&&path.endsWith(".svg")){const svg=brandReviewSvg(path);return svg?send(svg,"image/svg+xml; charset=utf-8"):send("Not found","text/plain; charset=utf-8",404);}
  if(path==="/favicon.svg")return send(favicon,"image/svg+xml; charset=utf-8");
  if(path==="/favicon.ico")return send(null,"text/plain; charset=utf-8",302,{"Location":"/favicon.svg"});
+ if(path==="/release-calendar.ics"){
+  const query=Object.fromEntries(['view','universe','year','precision','evidence'].map(k=>[k,url.searchParams.get(k)]));
+  const body=releaseCalendarBatch(query);return body?send(body,"text/calendar; charset=utf-8",200,{"Content-Disposition":"attachment; filename=\"cineorder-release-selection.ics\""}):send("No current exact announced dates available","text/plain; charset=utf-8",404);
+ }
  const calendar=/^\/release-calendar\/([a-z0-9-]{1,80})\.ics$/.exec(path);
  if(calendar){const body=releaseCalendar(calendar[1]);return body?send(body,"text/calendar; charset=utf-8",200,{"Content-Disposition":"attachment; filename=\"cineorder-release.ics\""}):send("No current exact announced date available","text/plain; charset=utf-8",404);}
  if(path==="/health")return send(JSON.stringify({status:"ok",environment:"staging"}),"application/json");

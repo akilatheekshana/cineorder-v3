@@ -26,13 +26,39 @@ export function foldCalendarLine(line){
  for(const c of line){const n=encoder.encode(c).length;if(count+n>75){result+='\r\n ';count=1;}result+=c;count+=n;}
  return result;
 }
-export function releaseCalendar(id,now=new Date(),records=releaseAnnouncements){
- if(!(now instanceof Date)||!Number.isFinite(now.getTime()))return null;
- const today=now.toISOString().slice(0,10),r=records.find(x=>x.id===id);
- if(!calendarEligible(r,today))return null;
+function calendarEvent(r,now){
  const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
  const next=new Date(r.date);next.setUTCDate(next.getUTCDate()+1);
  const compact=s=>s.replace(/-/g,'');
- const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cineorder.Top//Release schedule preview//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${r.id}@cineorder.top`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${compact(r.date)}`,`DTEND;VALUE=DATE:${compact(next.toISOString().slice(0,10))}`,'STATUS:TENTATIVE','TRANSP:TRANSPARENT',`SUMMARY:${escapeText(r.title+' — announced schedule')}`,`DESCRIPTION:${escapeText('Selected schedule reference only. '+r.region+'. Availability not verified. Source checked '+r.checked+'. '+r.publisher+': '+r.source+' . Dates may change; this file does not update automatically.')}`,'END:VEVENT','END:VCALENDAR'];
- return lines.map(foldCalendarLine).join('\r\n')+'\r\n';
+ return ['BEGIN:VEVENT',`UID:${r.id}@cineorder.top`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${compact(r.date)}`,`DTEND;VALUE=DATE:${compact(next.toISOString().slice(0,10))}`,'STATUS:TENTATIVE','TRANSP:TRANSPARENT',`SUMMARY:${escapeText(r.title+' — announced schedule')}`,`DESCRIPTION:${escapeText('Selected schedule reference only. '+r.region+'. Availability not verified. Source checked '+r.checked+'. '+r.publisher+': '+r.source+' . Dates may change; this file does not update automatically.')}`,'END:VEVENT'];
+}
+
+function calendarDocument(rows,now){
+ if(!rows.length)return null;
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cineorder.Top//Release schedule preview//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',...rows.flatMap(r=>calendarEvent(r,now)),'END:VCALENDAR'].map(foldCalendarLine).join('\r\n')+'\r\n';
+}
+const validNow=now=>now instanceof Date&&Number.isFinite(now.getTime());
+export function releaseCalendar(id,now=new Date(),records=releaseAnnouncements){
+ if(!validNow(now))return null;
+ const row=records.find(r=>r.id===id),today=now.toISOString().slice(0,10);
+ return calendarEligible(row,today)?calendarDocument([row],now):null;
+}
+export function calendarSelection(today,query={},records=releaseAnnouncements){
+ const universe=records.some(r=>r.guide===query.universe)?query.universe:'';
+ const view=['all','passed','recheck'].includes(query.view)?query.view:'upcoming';
+ return plannerRows(today,view,universe,query,records).filter(r=>calendarEligible(r,today));
+}
+export function releaseCalendarBatch(query={},now=new Date(),records=releaseAnnouncements){
+ if(!validNow(now))return null;
+ return calendarDocument(calendarSelection(now.toISOString().slice(0,10),query,records),now);
+}
+export function releaseOverview(rows,today){
+ return {total:rows.length,eligible:rows.filter(r=>calendarEligible(r,today)).length,recheck:rows.filter(r=>freshness(r,today)!=='recent'||r.state==='unknown').length,month:rows.filter(r=>r.precision==='month').length,passed:rows.filter(r=>r.state==='date-passed').length};
+}
+export function batchCalendarHref(view,universe,query={},records=releaseAnnouncements){
+ const p=new URLSearchParams(),options=releasePlannerOptions(query,records);
+ if(['all','passed','recheck'].includes(view))p.set('view',view);
+ if(records.some(r=>r.guide===universe))p.set('universe',universe);
+ for(const k of ['year','precision','evidence'])if(options[k])p.set(k,options[k]);
+ return '/release-calendar.ics'+(p.size?'?'+p.toString():'');
 }

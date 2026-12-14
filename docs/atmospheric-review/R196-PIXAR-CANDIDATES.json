@@ -1,0 +1,149 @@
+{
+  "revision": "R196",
+  "checked": "2026-12-14",
+  "status": "research-only",
+  "source": "https://www.pixar.com/feature-films",
+  "sourceEvidence": "retrieved official list; title and year only",
+  "commercialClearance": false,
+  "publicationAuthorized": false,
+  "scopeApproved": false,
+  "groups": [
+    {
+      "proposedGuide": "Toy Story",
+      "scope": "Selected feature films in year order; related shorts, specials, series and spin-offs deferred for separate scope review.",
+      "titles": [
+        {
+          "title": "Toy Story",
+          "year": 1995,
+          "kind": "Film"
+        },
+        {
+          "title": "Toy Story 2",
+          "year": 1999,
+          "kind": "Film"
+        },
+        {
+          "title": "Toy Story 3",
+          "year": 2010,
+          "kind": "Film"
+        },
+        {
+          "title": "Toy Story 4",
+          "year": 2019,
+          "kind": "Film"
+        },
+        {
+          "title": "Toy Story 5",
+          "year": 2026,
+          "kind": "Film"
+        }
+      ]
+    },
+    {
+      "proposedGuide": "Cars",
+      "scope": "Selected feature films in year order; related shorts, specials, series and spin-offs deferred for separate scope review.",
+      "titles": [
+        {
+          "title": "Cars",
+          "year": 2006,
+          "kind": "Film"
+        },
+        {
+          "title": "Cars 2",
+          "year": 2011,
+          "kind": "Film"
+        },
+        {
+          "title": "Cars 3",
+          "year": 2017,
+          "kind": "Film"
+        }
+      ]
+    },
+    {
+      "proposedGuide": "The Incredibles",
+      "scope": "Selected feature films in year order; related shorts, specials, series and spin-offs deferred for separate scope review.",
+      "titles": [
+        {
+          "title": "The Incredibles",
+          "year": 2004,
+          "kind": "Film"
+        },
+        {
+          "title": "Incredibles 2",
+          "year": 2018,
+          "kind": "Film"
+        }
+      ]
+    },
+    {
+      "proposedGuide": "Finding Nemo",
+      "scope": "Selected feature films in year order; related shorts, specials, series and spin-offs deferred for separate scope review.",
+      "titles": [
+        {
+          "title": "Finding Nemo",
+          "year": 2003,
+          "kind": "Film"
+        },
+        {
+          "title": "Finding Dory",
+          "year": 2016,
+          "kind": "Film"
+        }
+      ]
+    },
+    {
+      "proposedGuide": "Inside Out",
+      "scope": "Selected feature films in year order; related shorts, specials, series and spin-offs deferred for separate scope review.",
+      "titles": [
+        {
+          "title": "Inside Out",
+          "year": 2015,
+          "kind": "Film"
+        },
+        {
+          "title": "Inside Out 2",
+          "year": 2024,
+          "kind": "Film"
+        }
+      ]
+    },
+    {
+      "proposedGuide": "Monsters",
+      "scope": "Selected feature films in year order; related shorts, specials, series and spin-offs deferred for separate scope review.",
+      "titles": [
+        {
+          "title": "Monsters, Inc.",
+          "year": 2001,
+          "kind": "Film"
+        },
+        {
+          "title": "Monsters University",
+          "year": 2013,
+          "kind": "Film"
+        }
+      ]
+    }
+  ],
+  "relatedResearch": [
+    {
+      "title": "Lightyear",
+      "year": 2022,
+      "source": "https://www.pixar.com/feature-films",
+      "note": "Spin-off scope and continuity review required."
+    }
+  ],
+  "releaseCandidates": [
+    {
+      "title": "Incredibles 3",
+      "date": "2028-06-16",
+      "precision": "day",
+      "region": "US-facing studio listing",
+      "source": "https://movies.disney.com/incredibles-3",
+      "evidence": "indexed",
+      "availability": "unverified",
+      "commercialClearance": false,
+      "publicationAuthorized": false
+    }
+  ]
+}

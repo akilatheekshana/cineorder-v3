@@ -36,3 +36,11 @@ export function previewDescription(title,guide){
  const purpose=Object.hasOwn(descriptions,label)?descriptions[label]:label.endsWith(' catalogue coverage')?'Review detailed metadata field presence and episode coverage. Unfilled fields may not apply; verification remains pending.':universe?(label===guide.name?'Explore this universe’s release and story orders, title references and local progress.':'Explore catalogue references in '+universe+'. Source verification remains in progress.'):'Explore cinematic watch orders, catalogue references and local viewing progress on Cineorder.Top.';
  return Array.from((label?label+' — ':'')+purpose).slice(0,180).join('');
 }
+
+// Public preview metadata uses only route-owned facts, never query or personal state.
+export function detailPreviewDescription(guide,entry,episode=null){
+ const clean=(v,n)=>Array.from(String(v??'').toWellFormed().replace(/\s+/g,' ').trim()).slice(0,n).join('');
+ const title=clean(entry.title,70),name=clean(guide.name,45);
+ const text=episode?`${title} · ${clean(episode.label,35)} — Episode reference in ${name}. Explore source-labelled details and viewing order.`:`${title} (${Number.isInteger(entry.year)?entry.year:'year unverified'}) — ${clean(entry.kind,22)} — catalogue references in ${name}. Explore watch order, source-labelled details and local viewing progress.`;
+ return clean(text,180);
+}
