@@ -7,7 +7,7 @@ export function sortUniverses(catalogue,value){
  if(sort==='size')rows.sort((a,b)=>Number(!!a.url)-Number(!!b.url)||(b.entries?.length||0)-(a.entries?.length||0)||name(a,b));
  return rows;
 }
-export function catalogueNameQuery(value){return typeof value==='string'?Array.from(value.trim().replace(/\s+/g,' ')).slice(0,120).join(''):'';}
+export function catalogueNameQuery(value){return typeof value==='string'?Array.from(value.toWellFormed().trim().replace(/\s+/g,' ')).slice(0,120).join(''):'';}
 export function filterUniverses(catalogue,value){
  const tokens=catalogueNameQuery(value).normalize('NFKC').toLocaleLowerCase('en').split(' ').filter(Boolean);
  return catalogue.filter(g=>{const name=g.name.normalize('NFKC').toLocaleLowerCase('en');return tokens.every(token=>name.includes(token));});
