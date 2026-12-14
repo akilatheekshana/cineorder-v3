@@ -20,7 +20,7 @@ export function filterTrackedTitles(rows,options,statusOf,latest){
  const result=rows.filter(r=>statusOf(r)&&(status==='all'||statusOf(r)===status)&&(!guide||r.guide===guide)&&q.every(t=>normalize(r.label+' '+r.universe).includes(t)));
  return result.sort((a,b)=>sort==='name'?name(a,b):sort==='universe'?a.universe.localeCompare(b.universe,'en')||name(a,b):latest(b).localeCompare(latest(a))||name(a,b));
 }
-export function previewDescription(title){
+export function previewDescription(title,guide){
  const label=Array.from(String(title??'').toWellFormed().replace(/\s+/g,' ').trim()).slice(0,88).join('');
  const descriptions={
  'Discover cinematic universes':'Explore cinematic universes, browse watch orders and track viewing progress locally.',
@@ -31,5 +31,7 @@ export function previewDescription(title){
  'Release radar':'Review selected announced release schedules, source references and recheck status. Availability is not verified.',
  'Progress data vault':'Manage local viewing-progress backups, imports and recovery in your browser.'
  };
- return (label?label+' — ':'')+(Object.hasOwn(descriptions,label)?descriptions[label]:'Explore cinematic watch orders, catalogue references and local viewing progress on Cineorder.Top.');
+ const universe=typeof guide?.name==='string'?Array.from(guide.name.toWellFormed()).slice(0,48).join(''):'';
+ const purpose=Object.hasOwn(descriptions,label)?descriptions[label]:universe?(label===guide.name?'Explore this universe’s release and story orders, title references and local progress.':'Explore catalogue references in '+universe+'. Source verification remains in progress.'):'Explore cinematic watch orders, catalogue references and local viewing progress on Cineorder.Top.';
+ return Array.from((label?label+' — ':'')+purpose).slice(0,180).join('');
 }
