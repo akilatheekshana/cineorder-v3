@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {publicGroups,parsePublicSummary} from '../scripts/public-regression.js';
+const media='phase04-publication-r107.test.js';
+test('R254 dynamically partitions every public test file including the final partial group',()=>{const names=[...Array.from({length:211},(_,i)=>'public-'+String(i).padStart(3,'0')+'.test.js'),media,'phase06-private.test.js','fixture.js'];const groups=publicGroups(names);assert.deepEqual(groups.map(g=>g.files.length),[70,70,70,1,1]);assert.equal(groups.at(-1).files[0],media);assert.deepEqual(groups.flatMap(g=>g.files).sort(),names.filter(n=>n.endsWith('.test.js')&&!n.startsWith('phase06-')).sort());assert.throws(()=>publicGroups([media,media]));assert.throws(()=>publicGroups(['x.test.js']));assert.throws(()=>publicGroups([media,'../x.test.js']));});
+test('R254 rejects missing, ambiguous or inconsistent test summaries while reporting skips distinctly',()=>{const valid='# tests 5\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 2\n# todo 0\n';assert.deepEqual(parsePublicSummary(valid),{tests:5,pass:3,fail:0,cancelled:0,skipped:2,todo:0});assert.throws(()=>parsePublicSummary(valid+valid));assert.throws(()=>parsePublicSummary(valid.replace('# pass 3','# pass 4')));assert.throws(()=>parsePublicSummary(valid.replace('# todo 0','')));});
