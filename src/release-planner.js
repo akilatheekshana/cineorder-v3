@@ -1,6 +1,10 @@
 // Read-only planning over the existing editorial schedule references, not a release feed.
 import {dateBounds,releaseState,releaseAnnouncements,releaseRows,recheckDays} from './release-radar.js';
 const dayMs=86400000;
+export function sourceReviewDue(row,today){
+ if(!dateBounds(row?.checked,'day')||!dateBounds(today,'day')||row.checked>today)return '';
+ const date=new Date(Date.parse(row.checked)+recheckDays*dayMs);const iso=date.toISOString().slice(0,10);return dateBounds(iso,'day')?iso:'';
+}
 export function freshness(row,today){
  const valid=d=>dateBounds(d,'day')!==null;
  if(!valid(today)||!valid(row?.checked)||row.checked>today)return 'unknown';

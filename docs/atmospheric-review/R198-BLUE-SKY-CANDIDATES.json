@@ -1,0 +1,112 @@
+{
+  "revision": "R198",
+  "checked": "2026-12-14",
+  "status": "research-only",
+  "publicationAuthorized": false,
+  "commercialClearance": false,
+  "scopeApproved": false,
+  "groups": [
+    {
+      "proposedGuide": "Ice Age",
+      "scope": "Five original feature films only; spin-offs, shorts and specials excluded pending research and scope review.",
+      "titles": [
+        {
+          "title": "Ice Age",
+          "kind": "Film",
+          "year": 2002,
+          "listedDate": "2002-03-15",
+          "runtimeMinutes": 81,
+          "source": "https://movies.disney.com/ice-age",
+          "evidence": "official page text retrieved or indexed full-text result",
+          "territory": "US-facing listing; territory not independently verified",
+          "availability": "unverified"
+        },
+        {
+          "title": "Ice Age: The Meltdown",
+          "kind": "Film",
+          "year": 2006,
+          "listedDate": "2006-03-31",
+          "runtimeMinutes": 90,
+          "source": "https://movies.disney.com/ice-age-the-meltdown",
+          "evidence": "official page text retrieved or indexed full-text result",
+          "territory": "US-facing listing; territory not independently verified",
+          "availability": "unverified"
+        },
+        {
+          "title": "Ice Age: Dawn of the Dinosaurs",
+          "kind": "Film",
+          "year": 2009,
+          "listedDate": "2009-07-01",
+          "runtimeMinutes": 94,
+          "source": "https://movies.disney.com/ice-age-dawn-of-the-dinosaurs",
+          "evidence": "official page text retrieved or indexed full-text result",
+          "territory": "US-facing listing; territory not independently verified",
+          "availability": "unverified"
+        },
+        {
+          "title": "Ice Age: Continental Drift",
+          "kind": "Film",
+          "year": 2012,
+          "listedDate": "2012-07-13",
+          "runtimeMinutes": 92,
+          "source": "https://movies.disney.com/ice-age-continental-drift",
+          "evidence": "official page text retrieved or indexed full-text result",
+          "territory": "US-facing listing; territory not independently verified",
+          "availability": "unverified"
+        },
+        {
+          "title": "Ice Age: Collision Course",
+          "kind": "Film",
+          "year": 2016,
+          "listedDate": "2016-07-22",
+          "runtimeMinutes": 95,
+          "source": "https://movies.disney.com/ice-age-collision-course",
+          "evidence": "official page text retrieved or indexed full-text result",
+          "territory": "US-facing listing; territory not independently verified",
+          "availability": "unverified"
+        }
+      ]
+    },
+    {
+      "proposedGuide": "Rio",
+      "scope": "Two released feature films; other media excluded pending scope review.",
+      "titles": [
+        {
+          "title": "Rio",
+          "kind": "Film",
+          "year": 2011,
+          "listedDate": "2011-04-15",
+          "runtimeMinutes": 95,
+          "source": "https://movies.disney.com/rio",
+          "evidence": "official page text retrieved or indexed full-text result",
+          "territory": "US-facing listing; territory not independently verified",
+          "availability": "unverified"
+        },
+        {
+          "title": "Rio 2",
+          "kind": "Film",
+          "year": 2014,
+          "listedDate": "2014-04-11",
+          "runtimeMinutes": 100,
+          "source": "https://movies.disney.com/rio-2",
+          "evidence": "official page text retrieved or indexed full-text result",
+          "territory": "US-facing listing; territory not independently verified",
+          "availability": "unverified"
+        }
+      ]
+    }
+  ],
+  "releaseCandidates": [
+    {
+      "title": "Ice Age: Boiling Point",
+      "date": "2027-02-05",
+      "precision": "day",
+      "region": "US-facing studio listing",
+      "source": "https://movies.disney.com/ice-age-boiling-point",
+      "evidence": "official page text result",
+      "availability": "unverified",
+      "commercialClearance": false,
+      "publicationAuthorized": false
+    }
+  ]
+}
