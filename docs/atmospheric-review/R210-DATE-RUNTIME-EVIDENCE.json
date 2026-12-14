@@ -1,0 +1,199 @@
+{
+  "revision": "R210",
+  "checked": "2026-12-14",
+  "status": "research-only",
+  "scopeApproved": false,
+  "publicationAuthorized": false,
+  "commercialClearance": false,
+  "note": "AFI modern-title records explicitly fall outside its core 1893–1993 catalogue. Source-listed runtimes are not universal cut lengths. LA/NY openings are not worldwide release dates. Publisher runtime for Cars appeared in indexed current text but not in the retrieved older snapshot. Original candidate records, source discrepancies and approval gates remain unchanged.",
+  "rows": [
+    {
+      "baseRevision": "R196",
+      "title": "Toy Story 2",
+      "year": 1999,
+      "runtimeMinutes": 92,
+      "listedDate": null,
+      "source": "https://catalog.afi.com/Film/61751-TOY-STORY-2",
+      "evidence": "afi-indexed",
+      "dateContext": null,
+      "runtimeContext": "AFI US film reference; specific edition not established"
+    },
+    {
+      "baseRevision": "R196",
+      "title": "Toy Story 3",
+      "year": 2010,
+      "runtimeMinutes": 98,
+      "listedDate": null,
+      "source": "https://catalog.afi.com/Film/66170-TOY-STORY3",
+      "evidence": "afi-indexed",
+      "dateContext": null,
+      "runtimeContext": "AFI US film reference; specific edition not established"
+    },
+    {
+      "baseRevision": "R196",
+      "title": "Cars",
+      "year": 2006,
+      "runtimeMinutes": 118,
+      "listedDate": null,
+      "source": "https://movies.disney.com/cars",
+      "evidence": "publisher-indexed",
+      "dateContext": null,
+      "runtimeContext": "Publisher runtime listing; specific edition not established"
+    },
+    {
+      "baseRevision": "R196",
+      "title": "Cars 2",
+      "year": 2011,
+      "runtimeMinutes": 107,
+      "listedDate": null,
+      "source": "https://catalog.afi.com/Film/66767-CARS-2",
+      "evidence": "afi-indexed",
+      "dateContext": null,
+      "runtimeContext": "AFI US film reference; specific edition not established"
+    },
+    {
+      "baseRevision": "R196",
+      "title": "Monsters University",
+      "year": 2013,
+      "runtimeMinutes": 110,
+      "listedDate": null,
+      "source": "https://catalog.afi.com/Film/69509-MONSTERS-UNIVERSITY?cp=1&pos=0&sid=b7f397c0-dddf-4da2-85a1-7e59c1f06df5&sr=1.118994",
+      "evidence": "afi-indexed",
+      "dateContext": null,
+      "runtimeContext": "AFI US film reference; specific edition not established"
+    },
+    {
+      "baseRevision": "R196",
+      "title": "Finding Dory",
+      "year": 2016,
+      "runtimeMinutes": 103,
+      "listedDate": null,
+      "source": "https://catalog.afi.com/Film/70905-FINDING-DORY",
+      "evidence": "afi-indexed",
+      "dateContext": null,
+      "runtimeContext": "AFI US film reference; specific edition not established"
+    },
+    {
+      "baseRevision": "R196",
+      "title": "Lightyear",
+      "year": 2022,
+      "runtimeMinutes": 100,
+      "listedDate": "2022-06-17",
+      "source": "https://movies.disney.com/lightyear",
+      "evidence": "publisher-page",
+      "dateContext": "US-facing publisher release listing; territory not independently verified",
+      "runtimeContext": "Publisher runtime listing; specific edition not established"
+    },
+    {
+      "baseRevision": "R197",
+      "title": "Madagascar",
+      "year": 2005,
+      "runtimeMinutes": 86,
+      "listedDate": "2005-05-27",
+      "source": "https://catalog.afi.com/Film/63513-MADAGASCAR",
+      "evidence": "afi-page",
+      "dateContext": "Los Angeles and New York openings",
+      "runtimeContext": "AFI US film reference; specific edition not established"
+    },
+    {
+      "baseRevision": "R197",
+      "title": "Madagascar: Escape 2 Africa",
+      "year": 2008,
+      "runtimeMinutes": 89,
+      "listedDate": "2008-11-07",
+      "source": "https://catalog.afi.com/Film/64690-MADAGASCAR-ESCAPE2AFRICA?cp=1&pos=2&sid=64571afa-3012-4f56-a17a-36e1e201d22f&sr=5.3506355",
+      "evidence": "afi-indexed",
+      "dateContext": "Los Angeles and New York openings",
+      "runtimeContext": "AFI US film reference; specific edition not established"
+    },
+    {
+      "baseRevision": "R197",
+      "title": "Madagascar 3: Europe’s Most Wanted",
+      "year": 2012,
+      "runtimeMinutes": 93,
+      "listedDate": "2012-06-08",
+      "source": "https://catalog.afi.com/Film/68711-MADAGASCAR-3EUROPESMOSTWANTED",
+      "evidence": "afi-indexed",
+      "dateContext": "Los Angeles and New York openings",
+      "runtimeContext": "AFI US film reference; specific edition not established"
+    },
+    {
+      "baseRevision": "R197",
+      "title": "Penguins of Madagascar",
+      "year": 2014,
+      "runtimeMinutes": 91,
+      "listedDate": "2014-11-26",
+      "source": "https://family.20thcenturystudios.com/movies/penguins-of-madagascar",
+      "evidence": "publisher-page",
+      "dateContext": "US-facing publisher release listing; territory not independently verified",
+      "runtimeContext": "Publisher runtime listing; specific edition not established"
+    },
+    {
+      "baseRevision": "R197",
+      "title": "Trolls",
+      "year": 2016,
+      "runtimeMinutes": 92,
+      "listedDate": "2016-11-04",
+      "source": "https://family.20thcenturystudios.com/movies/trolls",
+      "evidence": "publisher-page",
+      "dateContext": "US-facing publisher release listing; territory not independently verified",
+      "runtimeContext": "Publisher runtime listing; specific edition not established"
+    },
+    {
+      "baseRevision": "R199",
+      "title": "Hotel Transylvania",
+      "year": 2012,
+      "runtimeMinutes": 91,
+      "listedDate": "2012-09-28",
+      "source": "https://catalog.afi.com/Catalog/MovieDetails/68964",
+      "evidence": "afi-indexed",
+      "dateContext": "Los Angeles and New York openings",
+      "runtimeContext": "AFI US film reference; specific edition not established"
+    },
+    {
+      "baseRevision": "R199",
+      "title": "Hotel Transylvania 2",
+      "year": 2015,
+      "runtimeMinutes": 89,
+      "listedDate": "2015-09-25",
+      "source": "https://catalog.afi.com/Catalog/MovieDetails/70532",
+      "evidence": "afi-indexed",
+      "dateContext": "AFI United States release listing",
+      "runtimeContext": "AFI US film reference; specific edition not established"
+    },
+    {
+      "baseRevision": "R199",
+      "title": "Cloudy with a Chance of Meatballs",
+      "year": 2009,
+      "runtimeMinutes": 90,
+      "listedDate": "2009-09-18",
+      "source": "https://catalog.afi.com/Catalog/moviedetails/64856?cp=1&pos=1&sid=38a42e29-5f9a-49d4-83fd-1e76dd5bd136&sr=4.117547",
+      "evidence": "afi-indexed",
+      "dateContext": "Los Angeles and New York openings",
+      "runtimeContext": "AFI US film reference; specific edition not established"
+    },
+    {
+      "baseRevision": "R199",
+      "title": "Cloudy with a Chance of Meatballs 2",
+      "year": 2013,
+      "runtimeMinutes": 95,
+      "listedDate": "2013-09-27",
+      "source": "https://catalog.afi.com/Film/69711-CLOUDY-WITH-A-CHANCE-OF-MEATBALLS-2?cxt=filmography",
+      "evidence": "afi-indexed",
+      "dateContext": "Los Angeles and New York openings",
+      "runtimeContext": "AFI US film reference; specific edition not established"
+    }
+  ],
+  "unresolved": [
+    {
+      "title": "Finding Nemo",
+      "source": "https://catalog.afi.com/Film/54273-FINDING-NEMO",
+      "evidence": "afi-indexed",
+      "runtimeCandidates": [
+        100,
+        104
+      ],
+      "note": "Conflicting runtime values; do not select a single duration."
+    }
+  ]
+}

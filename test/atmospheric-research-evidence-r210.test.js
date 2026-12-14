@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readAdditionalEvidence,additionalEvidenceProgress} from '../scripts/research-evidence-progress.js';
+import {readResearchRegisters} from '../scripts/research-candidate-inventory.js';
+import {readYearEvidence} from '../scripts/research-evidence-overlay.js';
+import {readFieldEvidence} from '../scripts/research-field-overlay.js';
+import {local,titles} from '../src/site.js';
+import {episodes} from '../src/editorial.js';
+const run=(extra=readAdditionalEvidence())=>additionalEvidenceProgress(readResearchRegisters(),readYearEvidence(),readFieldEvidence(),extra);
+test('R210 source-specific evidence fills missing research references without accepting scope or rights',()=>{const r=run();assert.deepEqual([r.additional.dates,r.additional.runtimes,r.stats.missingDate,r.stats.missingRuntime],[10,16,4,6]);assert.equal(r.publicationAuthorized,false);assert.equal(r.scopeApproved,false);assert.equal(r.commercialClearance,false);assert.equal(r.rows.find(x=>x.title==='Madagascar').additionalEvidence.dateContext,'Los Angeles and New York openings');assert.equal(r.rows.find(x=>x.title==='Finding Nemo').gaps.includes('runtime'),true);assert.deepEqual(r.additional.unresolved[0].runtimeCandidates,[100,104]);assert.ok(r.rows.find(x=>x.title==='Hotel Transylvania').gaps.includes('source-discrepancy'));assert.equal(local.length,39);assert.equal(titles.length,328);assert.equal(episodes.length,910);});
+test('R210 rejects duplicate, mismatched year, untrusted source, fabricated date and approval changes',()=>{const e=readAdditionalEvidence(),first=e.rows[0];assert.throws(()=>run({...e,publicationAuthorized:true}),/gate mismatch/);for(const patch of [{year:2000},{source:'https://example.invalid/'},{runtimeMinutes:0},{listedDate:'1999-11-24',dateContext:'Wrong existing slot'}])assert.throws(()=>run({...e,rows:[{...first,...patch}]}),/Invalid or conflicting/);assert.throws(()=>run({...e,rows:[first,first]}),/conflicting/);});
+test('R210 preserves all historical evidence and counts unresolved fields by guide',()=>{const args=[readResearchRegisters(),readYearEvidence(),readFieldEvidence(),readAdditionalEvidence()],before=JSON.stringify(args),r=additionalEvidenceProgress(...args);assert.equal(JSON.stringify(args),before);assert.equal(r.guides.reduce((n,g)=>n+g.missingDate,0),4);assert.equal(r.guides.reduce((n,g)=>n+g.missingRuntime,0),6);assert.equal(r.evidence.length,21);});
