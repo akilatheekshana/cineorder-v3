@@ -82,3 +82,8 @@ export function sharedScheduleDays(rows,today){
  const groups=new Map();for(const row of rows){if(!calendarEligible(row,today))continue;if(!groups.has(row.date))groups.set(row.date,[]);groups.get(row.date).push(row);}
  return [...groups].filter(([,entries])=>entries.length>1).sort(([a],[b])=>a.localeCompare(b)).map(([date,entries])=>({date,entries}));
 }
+
+// Review urgency is independent of release chronology and availability.
+export function reviewQueue(rows,today){
+ return rows.map(row=>({row,due:sourceReviewDue(row,today),state:freshness(row,today)})).sort((a,b)=>({unknown:0,stale:1,recent:2}[a.state]-{unknown:0,stale:1,recent:2}[b.state])||a.due.localeCompare(b.due)||a.row.id.localeCompare(b.row.id));
+}

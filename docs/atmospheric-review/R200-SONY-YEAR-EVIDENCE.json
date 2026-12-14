@@ -1,0 +1,16 @@
+{
+  "revision": "R200",
+  "checked": "2026-12-14",
+  "baseRevision": "R199",
+  "status": "research-only",
+  "commercialClearance": false,
+  "publicationAuthorized": false,
+  "scopeApproved": false,
+  "corrections": [
+    {"title":"Hotel Transylvania","year":2012,"source":"https://www.sonypictures.com/corp/press_releases/2021/0415/moscowsdreamislandthemeparkofficiallyopenshoteltransylvaniaattraction","evidence":"Retrospective studio statement identifies theatrical debut in 2012; original publisher label 2013 retained."},
+    {"title":"Hotel Transylvania 3","year":2018,"source":"https://www.sonypictures.com/corp/press_releases/2021/0415/moscowsdreamislandthemeparkofficiallyopenshoteltransylvaniaattraction","evidence":"Retrospective studio statement identifies third film release in 2018; copyright alone was not used."},
+    {"title":"Hotel Transylvania: Transformania","year":2022,"source":"https://www.aboutamazon.com/news/entertainment/halloween-movies-shows-on-prime-video","evidence":"Indexed distributor article identifies 2022; retrieved current article differs, and February 2022 Amazon results corroborate premiere. Original studio label 2021 retained; source recheck pending."},
+    {"title":"Cloudy with a Chance of Meatballs","year":2009,"source":"https://www.sonypictures.com/corp/press_releases/2013/08_13/080113_rothman.html","evidence":"Studio describes first film as a 2009 release in its later sequel announcement; 2010 publisher label retained."},
+    {"title":"Cloudy with a Chance of Meatballs 2","year":2013,"source":"https://www.sonypictures.com/corp/press_releases/2013/09_13/090913_cloudy.html","evidence":"Contemporary studio release announcement specifies September 2013; exact territorial release date still unverified."}
+  ]
+}

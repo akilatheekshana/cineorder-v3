@@ -1,0 +1,45 @@
+{
+  "checked": "2026-12-14",
+  "status": "research-only",
+  "publicationAuthorized": false,
+  "commercialClearance": false,
+  "note": "Official-source indexed text matches all six existing date references. DreamWorks also lists June 30 for Shrek 5; this is a candidate precision improvement, not an authorized public change. No regional availability verified; original snapshot and freshness gates remain unchanged.",
+  "records": [
+    {
+      "id": "radar-doomsday",
+      "date": "2026-12-18",
+      "source": "https://movies.disney.com/avengers-doomsday"
+    },
+    {
+      "id": "radar-dune-three",
+      "date": "2026-12-18",
+      "source": "https://www.dunemovie.com/tickets/"
+    },
+    {
+      "id": "radar-supernova",
+      "date": "2027-03-26",
+      "source": "https://www.legendary.com/film/godzilla-x-kong-supernova/"
+    },
+    {
+      "id": "radar-dragon-two",
+      "date": "2027-06-11",
+      "source": "https://www.universalpictures.com/movies/how-to-train-your-dragon-2/"
+    },
+    {
+      "id": "radar-shrek-five",
+      "date": "2027-06",
+      "source": "https://www.universalpictures.com/movies/",
+      "precisionCandidate": {
+        "date": "2027-06-30",
+        "source": "https://www.dreamworks.com/shrek",
+        "publicationAuthorized": false,
+        "commercialClearance": false
+      }
+    },
+    {
+      "id": "radar-fast-forever",
+      "date": "2028-03-17",
+      "source": "https://www.universalpictures.com/movies/fast-forever/"
+    }
+  ]
+}
