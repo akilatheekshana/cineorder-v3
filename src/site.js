@@ -7,9 +7,9 @@ import {titleDirectoryPage} from "./title-directory.js";
 import {genreIndex,genreHub,genrePage} from "./genre-explorer.js";
 import {routePlannerPage} from "./route-planner.js";
 import {orderComparisonHub,orderComparisonPage} from "./order-comparison.js";
-import {filmJourneyIndex,filmJourneyHub,filmJourneyPage,filmJourneyShortcut} from "./film-journeys.js";
+import {filmJourneyIndex,filmJourneyHub,filmJourneyPage} from "./film-journeys.js";
 import {releaseRecordHref,releaseRecordArchive,releaseRecordPage} from "./release-records.js";
-import {editorialArticle,editorialLibrary,editorialPage,editorialShortcut} from "./editorial-library.js";
+import {editorialArticle,editorialLibrary,editorialPage} from "./editorial-library.js";
 import {discoveryHub,discoveryShortcut} from "./discovery-hub.js";
 import {movieIndex,moviePage} from "./movie-discovery.js";
 import {seriesIndex,seriesHub,seriesPage} from "./series-directory.js";
@@ -399,7 +399,7 @@ export function renderRoute(path,query={}){
  if(path==="/editorial-standards")return {status:200,html:shell("Editorial standards and corrections",edition+editorialStandardsPage(),null,"Read the preview catalogue inclusion, evidence and correction policy and prepare a private correction report for future review.")};
  if(path==="/editorial")return {status:200,html:shell("Viewing library",edition+editorialLibrary()+'<p>'+link("/editorial-standards","Editorial standards and corrections")+' · '+link("/catalogue-scope","Catalogue scope directory")+'</p>',null,"Original Cineorder.Top viewing advice about watch orders, runtimes, television episodes, schedules, backups and catalogue evidence.")};
  const articleMatch=/^\/editorial\/([a-z0-9-]+)$/.exec(path);if(articleMatch){const a=editorialArticle(articleMatch[1]);if(a)return {status:200,html:shell(a.title,edition+editorialPage(a),null,a.description)};}
- if(path==="/discover")return {status:200,html:shell("Discovery hub",edition+discoveryHub(discoveryCounts,searchForm())+'<section class="tile editorial-shortcut"><h2>A–Z catalogue directory</h2><p>Browse every existing title and season label alphabetically.</p><p>'+link("/title-directory","Browse titles A–Z")+' · '+link("/episode-explorer","Explore episode metadata")+' · '+link("/title-evidence","Explore title evidence matrix")+' · '+link("/catalogue-scope","Catalogue scope directory")+' · '+link("/editorial-standards","Editorial standards")+'</p></section>'+'<section class="tile editorial-shortcut"><h2>Explore movie genres</h2><p>Discover curated genre groups with source-labelled film lists and viewing advice.</p><p>'+link("/genres","Browse movie genres")+' · '+link("/film-connections","Explore film connections")+'</p></section>'+editorialShortcut()+filmJourneyShortcut(),null,"Explore the local movie, series, universe and year directories, viewing tools and source-labelled catalogue references.")};
+ if(path==="/discover")return {status:200,html:shell("Discovery hub",edition+discoveryHub(discoveryCounts,searchForm()),null,"Explore the local movie, series, universe and year directories, viewing tools and source-labelled catalogue references.")};
  if(path==="/title-evidence")return {status:200,html:shell("Title evidence matrix",edition+evidenceMatrixPage(titleEvidence,query),null,"Compare existing title and season field presence and source evidence mappings without inferring verification.")};
  if(path==="/episode-explorer")return {status:200,html:shell("Episode metadata explorer",edition+episodeExplorer(episodeRecords,query),null,"Browse existing episode metadata coverage and documented unresolved fields by universe, season and field status.")};
  if(path==="/title-directory")return {status:200,html:shell("A–Z catalogue directory",edition+titleDirectoryPage(titles,query),null,"Browse existing title and season labels alphabetically, with universe and format filters and direct catalogue links.")};
