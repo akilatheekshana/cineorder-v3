@@ -280,7 +280,7 @@ function fieldFlags(fact,sourcePresent){
 }
 function titleCoverage(e){const f=details[e.id]||{};return fieldFlags(f,hasSources(f.sources));}
 function episodeCoverage(ep){const f=episodeFacts[ep.id]||{};return fieldFlags(f,hasText(ep.source)||hasText(ep.scheduleSource)||hasSources(f.sources));}
-const episodeRecords=episodeIndex(titles,episodes,episodeCoverage);
+const episodeRecords=episodeIndex(titles,episodes,episodeCoverage,ep=>episodeFacts[ep.id]?.runtime);
 const titleEvidence=evidenceMatrix(titles,details,titleCoverage);
 function summarizeCoverage(items,flags){
  const result={total:items.length,summary:0,runtime:0,date:0,source:0};
