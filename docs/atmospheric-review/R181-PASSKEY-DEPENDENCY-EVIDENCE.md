@@ -1,0 +1,12 @@
+# R181 — Owner-assisted passkey candidate dependency evidence
+2026-12-14. Review only; no package installation or execution, provisioning, billing, OS changes or deployment. Owner provided isolated candidate manifest, npm v3 lockfile, 25 registry archives and npm audit JSON. Candidate @simplewebauthn/server 14.2.0 remains separate from project dependencies.
+
+Independent local Python read-only verification in this turn: manifest direct dependencies match lock root; 25 non-root records; ZIP contains precisely 1.tgz through 25.tgz, matched in lock order. Each SHA-512 digest matches lock integrity; each archive package.json name, version, licence and dependencies matches corresponding record. Each archive contains one licence/notice-named regular file (25 total). Inspected archives in memory, without extracting or executing them. Declared licences: MIT 21, 0BSD 2, BSD-3-Clause 1, Apache-2.0 1. Licence file presence does not establish complete legal compliance or full bundle attribution. Owner audit JSON schema version 2 reports 25 dependencies and zero known vulnerabilities at all severity levels; not independent advisory service verification or a security guarantee. Production dependency count field 26 includes root.
+
+Evidence SHA-256 (original supplied bytes):
+- package.json ce78639a576349c18649968453af68db003c6b22a5bd31222f287f19580f691f
+- package-lock(1).json 66c423f1901a1d7067920ef34979ffee105fdb3fee527738c8eb9115f20388a8
+- dependency-evidence-verified.zip 119895f0a4dd7a9a7d31507fbad16e4fec6cbd7c7d12351d8ede039ac26af16f
+- audit-report.json 110d900428a673cce38acf07b69dceb7fea8e9510d04208d3040b184043ddf8b
+
+Scope: these files were inspected in the conversation runtime, not uploaded into repository; retain owner originals for reproducibility. Existing R139 historical Windows dependency archive and notice gaps are a separate outstanding gate. Candidate archive integrity and metadata checks passed, runtime compatibility, actual bundle/notice obligations, independent security review and real passkey verification not yet accepted. No claim of safe deployment. Continue isolated runtime/compatibility review and existing acceptance matrix without live credentials or production changes. R180 targeted tests remain prior evidence, no tests rerun this revision. Estimated overall completion unchanged. Main verified f23ed2b832ceddbc8013bc5525d3c04edd0dceb0 before work; R165 last verified staging.
