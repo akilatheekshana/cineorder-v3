@@ -31,13 +31,13 @@ export default {fetch(request){
  const seriesDownload=/^\/series-checklist\/([a-z0-9-]{1,100})\.txt$/.exec(path);
  if(seriesDownload){
   const group=series.find(g=>g.id===seriesDownload[1]);
-  const query=Object.fromEntries(['name','budget','breakMinutes'].map(k=>[k,url.searchParams.get(k)]));
+  const query=Object.fromEntries(['name','budget','breakMinutes','start','end'].map(k=>[k,url.searchParams.get(k)]));
   const body=seriesChecklist(group,query);return body!==null?send(body,"text/plain; charset=utf-8",200,{"Content-Disposition":"attachment; filename=\"cineorder-episode-checklist.txt\""}):send("No listed series available","text/plain; charset=utf-8",404);
  }
  if(path==="/health")return send(JSON.stringify({status:"ok",environment:"staging"}),"application/json");
  if(path==="/robots.txt")return send("User-agent: *\nDisallow: /\n","text/plain; charset=utf-8");
  if(path==="/assets/foundation.css")return send(css,"text/css; charset=utf-8");
  if(path==="/assets/foundation.js")return send(client,"text/javascript; charset=utf-8");
- const {status,html}=renderRoute(path,{budget:url.searchParams.get("budget"),breakMinutes:url.searchParams.get("breakMinutes"),expand:url.searchParams.get("expand"),host:url.searchParams.get("host"),role:url.searchParams.get("role"),credit:url.searchParams.get("credit"),a:url.searchParams.get("a"),b:url.searchParams.get("b"),q:url.searchParams.get("q"),order:url.searchParams.get("order"),type:url.searchParams.get("type"),year:url.searchParams.get("year"),universe:url.searchParams.get("universe"),genre:url.searchParams.get("genre"),runtime:url.searchParams.get("runtime"),season:url.searchParams.get("season"),episode:url.searchParams.get("episode"),page:url.searchParams.get("page"),mode:url.searchParams.get("mode"),view:url.searchParams.get("view"),sort:url.searchParams.get("sort"),name:url.searchParams.get("name"),status:url.searchParams.get("status"),precision:url.searchParams.get("precision"),evidence:url.searchParams.get("evidence"),horizon:url.searchParams.get("horizon")});
+ const {status,html}=renderRoute(path,{start:url.searchParams.get("start"),end:url.searchParams.get("end"),budget:url.searchParams.get("budget"),breakMinutes:url.searchParams.get("breakMinutes"),expand:url.searchParams.get("expand"),host:url.searchParams.get("host"),role:url.searchParams.get("role"),credit:url.searchParams.get("credit"),a:url.searchParams.get("a"),b:url.searchParams.get("b"),q:url.searchParams.get("q"),order:url.searchParams.get("order"),type:url.searchParams.get("type"),year:url.searchParams.get("year"),universe:url.searchParams.get("universe"),genre:url.searchParams.get("genre"),runtime:url.searchParams.get("runtime"),season:url.searchParams.get("season"),episode:url.searchParams.get("episode"),page:url.searchParams.get("page"),mode:url.searchParams.get("mode"),view:url.searchParams.get("view"),sort:url.searchParams.get("sort"),name:url.searchParams.get("name"),status:url.searchParams.get("status"),precision:url.searchParams.get("precision"),evidence:url.searchParams.get("evidence"),horizon:url.searchParams.get("horizon")});
  return send(html,"text/html; charset=utf-8",status);
 }};
