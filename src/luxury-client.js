@@ -1,3 +1,4 @@
+import {spoilerClient} from "./spoiler-controls.js";
 import {discoveryDockPaths} from "./discovery-hub.js";
 // Presentation-only enhancement; no storage, networking or pointer tracking.
 export default `(()=>{
@@ -23,4 +24,4 @@ export default `(()=>{
 
  for(const a of document.querySelectorAll('.lux-dock a')){const href=a.getAttribute('href'),p=location.pathname;const discoveryPaths=${JSON.stringify(discoveryDockPaths())};if(href==='/'?p==='/':href==='/discover'?discoveryPaths.some(path=>p===path||p===path+'.html'||p.startsWith(path+'/')):p===href||p.startsWith(href+'/'))a.setAttribute('aria-current','page');}
  const guideLabel=document.querySelector('.lux-guide-progress [data-guide-summary]');if(guideLabel){const ring=document.querySelector('.lux-guide-ring'),v=ring.querySelector('strong');const sync=()=>{const m=guideLabel.textContent.match(/^(\\d+)\\s*(?:\\/|of)\\s*(\\d+) completed/);const pct=m&&Number(m[2])?Math.round(Number(m[1])/Number(m[2])*100):null;v.textContent=pct===null?'—':pct+'%';ring.style.setProperty('--pct',(pct??0)+'%');};sync();new MutationObserver(sync).observe(guideLabel,{childList:true,characterData:true,subtree:true});}
-})();`;
+})();`+"\n"+spoilerClient;
