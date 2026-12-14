@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {searchSort,sortSearchResults,filterTrackedTitles,previewDescription} from '../src/browse-preferences.js';
+const rows=Object.freeze([Object.freeze({id:'b',label:'Zeta',year:2022,guide:'a',universe:'Alpha',status:'watching',at:'2026-01-02'}),Object.freeze({id:'a',label:'Café',year:2000,guide:'b',universe:'Beta',status:'planned',at:''}),Object.freeze({id:'c',label:'Alpha',guide:'a',universe:'Alpha',status:'completed',at:'2026-01-01'}),Object.freeze({id:'d',label:'Delta',year:2000,guide:'a',universe:'Alpha',status:'',at:''})]);
+const ids=x=>x.map(r=>r.id),filter=o=>filterTrackedTitles(rows,o,r=>r.status,r=>r.at);
+test('relevance remains unchanged, invalid sort defaults and name sorts stably',()=>{assert.equal(searchSort('bad'),'relevance');assert.deepEqual(ids(sortSearchResults(rows,'bad')),ids(rows));assert.deepEqual(ids(sortSearchResults(rows,'name')),['c','a','d','b']);});
+test('year sorts place unknown dates last and preserve entries',()=>{assert.deepEqual(ids(sortSearchResults(rows,'newest')),['b','a','d','c']);assert.deepEqual(ids(sortSearchResults(rows,'oldest')),['a','d','b','c']);assert.equal(rows[0].id,'b');});
+test('watchlist defaults to recent tracked titles, never includes untracked rows',()=>{assert.deepEqual(ids(filter({})),['b','c','a']);assert.deepEqual(ids(filter({status:'bad',sort:'bad'})),['b','c','a']);});
+test('watchlist title, universe and status filters compose with sort',()=>{assert.deepEqual(ids(filter({q:'CAFE beta',status:'planned',guide:'b'})),['a']);assert.deepEqual(ids(filter({guide:'a',sort:'name'})),['c','b']);assert.deepEqual(ids(filter({q:'missing'})),[]);assert.deepEqual(ids(filter({q:'\ud800'})),[]);});
+test('watchlist ordering does not mutate original rows or tracking values',()=>{const before=JSON.stringify(rows);assert.deepEqual(ids(filter({sort:'universe'})),['c','b','a']);assert.equal(JSON.stringify(rows),before);});
+test('preview metadata is bounded, deterministic and valid Unicode',()=>{assert.match(previewDescription('  My   watchlist '),/^My watchlist — Explore/);assert.ok(previewDescription('😀'.repeat(120)).isWellFormed());assert.ok(Array.from(previewDescription('a'.repeat(120))).length<190);assert.ok(previewDescription('\ud800').isWellFormed());});
