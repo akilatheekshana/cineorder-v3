@@ -76,3 +76,9 @@ export function scheduleDistance(row,today){
  if(row.precision==='month')return today>=bounds.start?'Within announced month':'Announced month begins in '+days+' UTC days';
  return days===0?'Announced date is today (UTC)':days+' UTC '+(days===1?'day':'days')+' until announced date';
 }
+
+// Exact announced-date groupings, excluding stale or month-only references. No regional release claim.
+export function sharedScheduleDays(rows,today){
+ const groups=new Map();for(const row of rows){if(!calendarEligible(row,today))continue;if(!groups.has(row.date))groups.set(row.date,[]);groups.get(row.date).push(row);}
+ return [...groups].filter(([,entries])=>entries.length>1).sort(([a],[b])=>a.localeCompare(b)).map(([date,entries])=>({date,entries}));
+}

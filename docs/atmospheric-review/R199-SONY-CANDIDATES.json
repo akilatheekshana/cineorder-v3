@@ -1,0 +1,81 @@
+{
+  "revision": "R199",
+  "checked": "2026-12-14",
+  "status": "research-only",
+  "commercialClearance": false,
+  "publicationAuthorized": false,
+  "scopeApproved": false,
+  "sourceEvidence": "Official publisher page text; title and source labels only. Copyright and displayed year are not automatically release dates.",
+  "groups": [
+    {
+      "proposedGuide": "Hotel Transylvania",
+      "scope": "Selected feature films, ordered by series listing only; release chronology and other media not certified.",
+      "titles": [
+        {
+          "title": "Hotel Transylvania",
+          "kind": "Film",
+          "year": null,
+          "publisherYearLabel": 2013,
+          "copyrightYear": 2012,
+          "source": "https://www.sonypictures.com/movies/hoteltransylvania",
+          "reviewNote": "Conflicting official labels; regional Sony page identifies 2012, release-year verification pending."
+        },
+        {
+          "title": "Hotel Transylvania 2",
+          "kind": "Film",
+          "year": 2015,
+          "publisherYearLabel": 2015,
+          "copyrightYear": 2015,
+          "source": "https://www.sonypictures.com/movies/hoteltransylvania2",
+          "reviewNote": ""
+        },
+        {
+          "title": "Hotel Transylvania 3",
+          "kind": "Film",
+          "year": null,
+          "publisherYearLabel": null,
+          "copyrightYear": 2018,
+          "source": "https://www.sonypictures.com/movies/hoteltransylvania3",
+          "reviewNote": "Copyright year only, not release year."
+        },
+        {
+          "title": "Hotel Transylvania: Transformania",
+          "kind": "Film",
+          "year": null,
+          "publisherYearLabel": 2021,
+          "copyrightYear": null,
+          "source": "https://www.sonypictures.com/movies/hoteltransylvaniatransformania",
+          "reviewNote": "Publisher page label is 2021; first release-year verification pending."
+        }
+      ]
+    },
+    {
+      "proposedGuide": "Cloudy with a Chance of Meatballs",
+      "scope": "Selected feature films, ordered by series listing only; release chronology and other media not certified.",
+      "titles": [
+        {
+          "title": "Cloudy with a Chance of Meatballs",
+          "kind": "Film",
+          "year": null,
+          "publisherYearLabel": 2010,
+          "copyrightYear": 2009,
+          "source": "https://www.sonypictures.com/movies/cloudywithachanceofmeatballs",
+          "reviewNote": "Publisher year label differs from copyright year; release-year verification pending."
+        },
+        {
+          "title": "Cloudy with a Chance of Meatballs 2",
+          "kind": "Film",
+          "year": null,
+          "publisherYearLabel": null,
+          "copyrightYear": 2013,
+          "source": "https://www.sonypictures.com/movies/cloudywithachanceofmeatballs2",
+          "reviewNote": "Copyright year only, not release year."
+        }
+      ]
+    }
+  ],
+  "corroboration": [
+    "https://ceema.sonypictures.com/en/movies/hotel-transylvania-2012",
+    "https://www.sonypictures.com/movies/hoteltransylvania4moviecollection"
+  ]
+}
