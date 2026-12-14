@@ -1,3 +1,4 @@
+import {releaseCalendar} from "./release-planner.js";
 import {brandReviewSvg} from "./brand-review.js";
 import {approvedMediaResponse} from "./approved-media.js";
 import { renderRoute } from "./site.js";
@@ -13,10 +14,12 @@ export default {fetch(request){
  if(path.startsWith("/brand-review/")&&path.endsWith(".svg")){const svg=brandReviewSvg(path);return svg?send(svg,"image/svg+xml; charset=utf-8"):send("Not found","text/plain; charset=utf-8",404);}
  if(path==="/favicon.svg")return send(favicon,"image/svg+xml; charset=utf-8");
  if(path==="/favicon.ico")return send(null,"text/plain; charset=utf-8",302,{"Location":"/favicon.svg"});
+ const calendar=/^\/release-calendar\/([a-z0-9-]{1,80})\.ics$/.exec(path);
+ if(calendar){const body=releaseCalendar(calendar[1]);return body?send(body,"text/calendar; charset=utf-8",200,{"Content-Disposition":"attachment; filename=\"cineorder-release.ics\""}):send("No current exact announced date available","text/plain; charset=utf-8",404);}
  if(path==="/health")return send(JSON.stringify({status:"ok",environment:"staging"}),"application/json");
  if(path==="/robots.txt")return send("User-agent: *\nDisallow: /\n","text/plain; charset=utf-8");
  if(path==="/assets/foundation.css")return send(css,"text/css; charset=utf-8");
  if(path==="/assets/foundation.js")return send(client,"text/javascript; charset=utf-8");
- const {status,html}=renderRoute(path,{q:url.searchParams.get("q"),order:url.searchParams.get("order"),type:url.searchParams.get("type"),year:url.searchParams.get("year"),universe:url.searchParams.get("universe"),genre:url.searchParams.get("genre"),page:url.searchParams.get("page"),mode:url.searchParams.get("mode"),view:url.searchParams.get("view"),sort:url.searchParams.get("sort"),name:url.searchParams.get("name"),status:url.searchParams.get("status")});
+ const {status,html}=renderRoute(path,{q:url.searchParams.get("q"),order:url.searchParams.get("order"),type:url.searchParams.get("type"),year:url.searchParams.get("year"),universe:url.searchParams.get("universe"),genre:url.searchParams.get("genre"),page:url.searchParams.get("page"),mode:url.searchParams.get("mode"),view:url.searchParams.get("view"),sort:url.searchParams.get("sort"),name:url.searchParams.get("name"),status:url.searchParams.get("status"),precision:url.searchParams.get("precision"),evidence:url.searchParams.get("evidence")});
  return send(html,"text/html; charset=utf-8",status);
 }};

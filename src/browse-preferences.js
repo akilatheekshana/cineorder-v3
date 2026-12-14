@@ -29,9 +29,10 @@ export function previewDescription(title,guide){
  'My watchlist':'Explore your tracked titles, saved guides and local viewing progress. No account required.',
  'Search':'Find films, seasons, episodes, people and universes using catalogue search and filters.',
  'Release radar':'Review selected announced release schedules, source references and recheck status. Availability is not verified.',
+ 'Catalogue coverage':'Review populated and unfilled title and episode metadata slots. Field presence is not factual verification.',
  'Progress data vault':'Manage local viewing-progress backups, imports and recovery in your browser.'
  };
  const universe=typeof guide?.name==='string'?Array.from(guide.name.toWellFormed()).slice(0,48).join(''):'';
- const purpose=Object.hasOwn(descriptions,label)?descriptions[label]:universe?(label===guide.name?'Explore this universe’s release and story orders, title references and local progress.':'Explore catalogue references in '+universe+'. Source verification remains in progress.'):'Explore cinematic watch orders, catalogue references and local viewing progress on Cineorder.Top.';
+ const purpose=Object.hasOwn(descriptions,label)?descriptions[label]:label.endsWith(' catalogue coverage')?'Review detailed metadata field presence and episode coverage. Unfilled fields may not apply; verification remains pending.':universe?(label===guide.name?'Explore this universe’s release and story orders, title references and local progress.':'Explore catalogue references in '+universe+'. Source verification remains in progress.'):'Explore cinematic watch orders, catalogue references and local viewing progress on Cineorder.Top.';
  return Array.from((label?label+' — ':'')+purpose).slice(0,180).join('');
 }
