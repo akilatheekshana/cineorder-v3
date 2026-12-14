@@ -65,7 +65,7 @@ const filmLinks = filmConnectionIndex(titles,details);
 const genres = genreIndex(titles,details);
 const journeys = filmJourneyIndex(titles,details);
 const years = yearIndex(titles);
-const series = seriesIndex(titles,episodesFor,episodeFacts);
+export const series = seriesIndex(titles,episodesFor,episodeFacts);
 const bySeriesSeason = new Map(series.flatMap(g=>g.seasons.map(s=>[s.id,g])));
 const credits = creditIndex(titles,details);
 const sourceRecords = sourceRecordIndex(titles,details,episodes,episodeFacts);

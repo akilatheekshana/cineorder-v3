@@ -4,7 +4,8 @@ import {orderGuides} from "./watch-orders.js";
 import {releaseCalendar,releaseCalendarBatch} from "./release-planner.js";
 import {brandReviewSvg} from "./brand-review.js";
 import {approvedMediaResponse} from "./approved-media.js";
-import { renderRoute } from "./site.js";
+import { renderRoute,series } from "./site.js";
+import {seriesChecklist} from "./series-session.js";
 import css from "./foundation-css.js";
 import client from "./foundation-client.js";
 const favicon="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#0c0f16\"/><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"none\" stroke=\"#f3cd82\" stroke-width=\"4\"/><path d=\"M32 15 49 32 32 49 15 32Z\" fill=\"none\" stroke=\"#f3cd82\" stroke-width=\"3\"/></svg>";
@@ -26,6 +27,12 @@ export default {fetch(request){
  if(path==="/route-checklist.txt"){
   const query=Object.fromEntries(["universe","mode","budget","breakMinutes","expand"].map(k=>[k,url.searchParams.get(k)]));
   const body=routeChecklist(routePlan(orderGuides,query));return body!==null?send(body,"text/plain; charset=utf-8",200,{"Content-Disposition":"attachment; filename=\"cineorder-viewing-checklist.txt\""}):send("No local route available","text/plain; charset=utf-8",404);
+ }
+ const seriesDownload=/^\/series-checklist\/([a-z0-9-]{1,100})\.txt$/.exec(path);
+ if(seriesDownload){
+  const group=series.find(g=>g.id===seriesDownload[1]);
+  const query=Object.fromEntries(['name','budget','breakMinutes'].map(k=>[k,url.searchParams.get(k)]));
+  const body=seriesChecklist(group,query);return body!==null?send(body,"text/plain; charset=utf-8",200,{"Content-Disposition":"attachment; filename=\"cineorder-episode-checklist.txt\""}):send("No listed series available","text/plain; charset=utf-8",404);
  }
  if(path==="/health")return send(JSON.stringify({status:"ok",environment:"staging"}),"application/json");
  if(path==="/robots.txt")return send("User-agent: *\nDisallow: /\n","text/plain; charset=utf-8");
