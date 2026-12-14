@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {personalInsights,insightsClient} from '../src/personal-insights.js';
+import {renderRoute} from '../src/site.js';
+import client from '../src/foundation-client.js';
+const date='2026-12-14',snap={saved:[]},track={episodes:[],activity:{}};
+const row=(id,kind,runtime,status,episodes=[])=>({id,label:id,guide:'g',universe:'G',kind,runtime,status,episodes});
+const rows=[row('a','Film',110,'planned'),row('b','Film',100,'planned'),row('c','Film',80,'planned'),row('s','Season',0,'watching',[{id:'e1',runtime:45},{id:'e2',runtime:45},{id:'e3',runtime:30}])];
+const plan=(budget,breakTime)=>personalInsights(rows,snap,track,r=>r.status,date,budget,'',null,breakTime);
+test('R207 breaks fit double features without changing known workload or single film runtime',()=>{const before=JSON.stringify(rows),r=plan(240,30);assert.deepEqual(r.pairs.map(p=>[p.total,p.elapsed]),[[210,240],[190,220],[180,210]]);assert.equal(plan(240,0).workload.knownMinutes,r.workload.knownMinutes);assert.equal(plan(180,30).pairs.length,0);assert.equal(plan(180,30).planned.length,3);assert.equal(JSON.stringify(rows),before);});
+test('R207 episode break is charged only between unmarked episodes and respects the budget boundary',()=>{assert.equal(plan(120,15).sessions[0].elapsed,105);assert.equal(plan(120,15).sessions[0].total,90);assert.equal(plan(45,30).sessions[0].elapsed,45);assert.equal(plan(30,30).sessions[0].elapsed,0);assert.equal(plan(480,30).sessions[0].elapsed,180);assert.equal(plan(999,999).limit,120);assert.equal(plan(999,999).breakTime,0);});
+test('R207 browser-local renderer exposes elapsed time and disables break control when unavailable',()=>{class E{constructor(){this.children=[];this.textContent='';this.value='';}replaceChildren(){this.children=[];}append(...v){this.children.push(...v);}setAttribute(){}}const ids=['#insight-milestones','#insight-days','#insight-planned','#insight-budget','#insight-break','#insight-double-features'];const nodes=new Map(ids.map(k=>[k,new E()]));nodes.get(ids[3]).value='240';nodes.get(ids[4]).value='30';const paint=vm.runInNewContext(insightsClient+'\npaintPersonalInsights',{$:k=>nodes.get(k),document:{createElement:()=>new E(),createTextNode:s=>s}});paint(rows,snap,track,r=>r.status);assert.match(nodes.get(ids[5]).children[0].textContent,/240 min including break/);assert.equal(nodes.get(ids[4]).disabled,false);paint(rows,null,track,null);assert.equal(nodes.get(ids[4]).disabled,true);assert.match(renderRoute('/watchlist').html,/id="insight-break" disabled/);assert.match(client,/#insight-break.*addEventListener/);new vm.Script(client);});
