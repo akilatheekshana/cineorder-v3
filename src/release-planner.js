@@ -62,3 +62,13 @@ export function batchCalendarHref(view,universe,query={},records=releaseAnnounce
  for(const k of ['year','precision','evidence'])if(options[k])p.set(k,options[k]);
  return '/release-calendar.ics'+(p.size?'?'+p.toString():'');
 }
+
+// Relative schedule position is a calendar calculation, never a prediction of availability.
+export function scheduleDistance(row,today){
+ const bounds=dateBounds(row?.date,row?.precision);
+ if(!bounds||!dateBounds(today,'day')||freshness(row,today)!=='recent')return '';
+ const days=(Date.parse(bounds.start)-Date.parse(today))/dayMs;
+ if(today>bounds.end)return '';
+ if(row.precision==='month')return today>=bounds.start?'Within announced month':'Announced month begins in '+days+' UTC days';
+ return days===0?'Announced date is today (UTC)':days+' UTC '+(days===1?'day':'days')+' until announced date';
+}

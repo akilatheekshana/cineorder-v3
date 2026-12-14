@@ -1,0 +1,63 @@
+{
+  "revision": "R197",
+  "checked": "2026-12-14",
+  "status": "research-only",
+  "source": "https://www.dreamworks.com/movies",
+  "sourceEvidence": "Indexed official studio film listing and official Trolls film page; retrieved film index returned a JS shell. Title/year evidence only; no release availability or rights certification.",
+  "corroboration": [
+    "https://www.dreamworks.com/movies/trolls-band-together",
+    "https://www.dreamworks.com/movies/madagascar-europes-most-wanted"
+  ],
+  "commercialClearance": false,
+  "publicationAuthorized": false,
+  "scopeApproved": false,
+  "groups": [
+    {
+      "proposedGuide": "Madagascar",
+      "scope": "Selected feature films in release-year order; specials, shorts and television excluded pending scope review.",
+      "titles": [
+        {
+          "title": "Madagascar",
+          "year": 2005,
+          "kind": "Film"
+        },
+        {
+          "title": "Madagascar: Escape 2 Africa",
+          "year": 2008,
+          "kind": "Film"
+        },
+        {
+          "title": "Madagascar 3: Europe’s Most Wanted",
+          "year": 2012,
+          "kind": "Film"
+        },
+        {
+          "title": "Penguins of Madagascar",
+          "year": 2014,
+          "kind": "Film"
+        }
+      ]
+    },
+    {
+      "proposedGuide": "Trolls",
+      "scope": "Selected feature films in release-year order; specials, shorts and television excluded pending scope review.",
+      "titles": [
+        {
+          "title": "Trolls",
+          "year": 2016,
+          "kind": "Film"
+        },
+        {
+          "title": "Trolls World Tour",
+          "year": 2020,
+          "kind": "Film"
+        },
+        {
+          "title": "Trolls Band Together",
+          "year": 2023,
+          "kind": "Film"
+        }
+      ]
+    }
+  ]
+}

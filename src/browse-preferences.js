@@ -33,7 +33,7 @@ export function previewDescription(title,guide){
  'Progress data vault':'Manage local viewing-progress backups, imports and recovery in your browser.'
  };
  const universe=typeof guide?.name==='string'?Array.from(guide.name.toWellFormed()).slice(0,48).join(''):'';
- const purpose=Object.hasOwn(descriptions,label)?descriptions[label]:label.endsWith(' catalogue coverage')?'Review detailed metadata field presence and episode coverage. Unfilled fields may not apply; verification remains pending.':universe?(label===guide.name?'Explore this universe’s release and story orders, title references and local progress.':'Explore catalogue references in '+universe+'. Source verification remains in progress.'):'Explore cinematic watch orders, catalogue references and local viewing progress on Cineorder.Top.';
+ const purpose=Object.hasOwn(descriptions,label)?descriptions[label]:label.endsWith(' catalogue coverage')?'Review detailed metadata field presence and episode coverage. Unfilled fields may not apply; verification remains pending.':universe?(label===guide.name?'Explore this universe’s release and story orders, year and title-type filters, source-labelled title references and local progress.':'Explore catalogue references in '+universe+'. Source verification remains in progress.'):'Explore cinematic watch orders, catalogue references and local viewing progress on Cineorder.Top.';
  return Array.from((label?label+' — ':'')+purpose).slice(0,180).join('');
 }
 

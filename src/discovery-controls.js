@@ -8,7 +8,8 @@ const normal=value=>String(value??'').normalize('NFKD').replace(/\p{M}/gu,'').to
 export function guideTitleFilters(input={}){
  const q=typeof input.q==='string'?Array.from(input.q.slice(0,240).toWellFormed()).slice(0,120).join('').trim().replace(/\s+/g,' '):'';
  const type=types.some(([id])=>id===input.type)?input.type:'';
- return {q,type};
+ const year=typeof input.year==='string'&&/^\d{4}$/.test(input.year)?input.year:'';
+ return {q,type,year};
 }
 export function guideTitleType(entry){
  const kind=String(entry.kind??'').toLowerCase();
@@ -19,17 +20,18 @@ export function guideTitleType(entry){
  return 'other';
 }
 export function guideTitleRows(entries,input={}){
- const {q,type}=guideTitleFilters(input),terms=normal(q).split(' ').filter(Boolean);
- return entries.map((entry,index)=>({entry,index})).filter(({entry})=>(!type||guideTitleType(entry)===type)&&terms.every(t=>normal(entry.title).includes(t)));
+ const {q,type,year}=guideTitleFilters(input),terms=normal(q).split(' ').filter(Boolean);
+ return entries.map((entry,index)=>({entry,index})).filter(({entry})=>(!type||guideTitleType(entry)===type)&&(!year||String(entry.year)===year)&&terms.every(t=>normal(entry.title).includes(t)));
 }
 export function guideBrowseHref(id,order,view,input={}){
- const {q,type}=guideTitleFilters(input);
- return titleBrowseHref(id,order,view)+(q?'&q='+encodeURIComponent(q):'')+(type?'&type='+encodeURIComponent(type):'');
+ const {q,type,year}=guideTitleFilters(input);
+ return titleBrowseHref(id,order,view)+(q?'&q='+encodeURIComponent(q):'')+(type?'&type='+encodeURIComponent(type):'')+(year?'&year='+year:'');
 }
 export function renderGuideTitleBrowser(g,entries,order,view,input,renderRow){
- const filters=guideTitleFilters(input),{q,type}=filters,rows=guideTitleRows(entries,filters),active=!!(q||type);
+ const filters=guideTitleFilters(input),{q,type,year}=filters,rows=guideTitleRows(entries,filters),active=!!(q||type||year);
+ const years=[...new Set(entries.map(e=>String(e.year)).filter(y=>/^\d{4}$/.test(y)))].sort();if(year&&!years.includes(year))years.push(year);
  const base='/guides/'+encodeURIComponent(g.id)+'.html';
- const form='<form action="'+escape(base)+'#title-browser" method="get"><input type="hidden" name="order" value="'+titleBrowseOrder(order)+'"><input type="hidden" name="view" value="'+titleBrowseView(view)+'"><label class="tracking-status">Find a title <input type="search" name="q" maxlength="120" value="'+escape(q)+'" placeholder="Title name"></label> <label class="tracking-status">Title type <select name="type">'+types.map(([id,label])=>'<option value="'+id+'"'+(id===type?' selected':'')+'>'+label+'</option>').join('')+'</select></label> <button type="submit">Filter titles</button>'+(active?' <a href="'+escape(guideBrowseHref(g.id,order,view))+'#title-browser">Clear title filters</a>':'')+'</form>';
+ const form='<form class="guide-title-filters" action="'+escape(base)+'#title-browser" method="get"><input type="hidden" name="order" value="'+titleBrowseOrder(order)+'"><input type="hidden" name="view" value="'+titleBrowseView(view)+'"><label class="tracking-status">Find a title <input type="search" name="q" maxlength="120" value="'+escape(q)+'" placeholder="Title name"></label> <label class="tracking-status">Title type <select name="type">'+types.map(([id,label])=>'<option value="'+id+'"'+(id===type?' selected':'')+'>'+label+'</option>').join('')+'</select></label> <label class="tracking-status">Release year <select name="year"><option value="">All years</option>'+years.map(y=>'<option value="'+y+'"'+(year===y?' selected':'')+'>'+y+'</option>').join('')+'</select></label> <button type="submit">Filter titles</button>'+(active?' <a href="'+escape(guideBrowseHref(g.id,order,view))+'#title-browser">Clear title filters</a>':'')+'</form>';
  return '<section id="title-browser" aria-labelledby="title-browser-heading"><div class="title-browser-toolbar"><div><h2 id="title-browser-heading">Watch-order titles</h2><p class="muted">'+(active?rows.length+' of '+entries.length:entries.length)+' entries · '+(order==='chronological'?'Selected story order':'Release order')+'</p></div><nav class="orders" aria-label="Title display layout">'+[['list','Compact list'],['grid','Poster grid']].map(([id,label])=>'<a href="'+escape(guideBrowseHref(g.id,order,id,filters))+'#title-browser"'+(view===id?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav></div>'+form+'<p class="muted title-browser-note">Decorative artwork, not official posters. Numbered entries follow the selected watch order; changing layout or filtering does not change your progress.</p>'+(rows.length?'<ol class="entries title-browser '+(view==='grid'?'title-grid':'title-list')+'" aria-label="Selected watch order" role="list">'+rows.map(({entry,index})=>renderRow(g,entry,index)).join('')+'</ol>':'<p class="notice">'+(active?'No titles match these filters.':'No titles in this guide yet.')+'</p>')+'</section>';
 }
 export function releaseUniverse(value,records){
