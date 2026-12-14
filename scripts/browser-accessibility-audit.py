@@ -1,6 +1,7 @@
 """Optional audit using already installed Python Playwright and Chromium.
 Run from repository root: python scripts/browser-accessibility-audit.py
 Set CINEORDER_CHROMIUM to an existing browser executable if necessary.
+Chromium sandbox is required; a blocked navigation remains incomplete.
 No package installation or production access.
 """
 import json, os, subprocess, sys
@@ -12,13 +13,32 @@ OUT = Path(os.environ.get("CINEORDER_AUDIT_OUTPUT", "browser-audit-output"))
 OUT.mkdir(parents=True, exist_ok=True)
 proc = subprocess.Popen(["node", "scripts/browser-audit-server.js"], stdout=subprocess.PIPE, text=True)
 results = []
+interactions = {}
+failure = None
+browser_version = None
+
+def audit_summary(results, interactions, failure, browser_version):
+    expected = len(ROUTES) * 8
+    complete = (failure is None and len(results) == expected
+                and all(r["pass"] and r["resizePass"] for r in results)
+                and len(interactions) == 12 and all(v is True for v in interactions.values()))
+    return {"status": "checks-passed" if complete else "incomplete",
+            "browserVersion": browser_version, "sandboxRequired": True,
+            "expectedCases": expected, "cases": len(results),
+            "passed": sum(r["pass"] for r in results),
+            "failed": sum(not r["pass"] for r in results),
+            "resizePassed": sum(r.get("resizePass", False) for r in results),
+            "interactions": interactions, "failure": failure,
+            "productionAuthorized": False, "independentApproval": False}
+
 try:
     origin = json.loads(proc.stdout.readline())["origin"]
     with sync_playwright() as p:
-        options = {"headless": True}
+        options = {"headless": True, "chromium_sandbox": True}
         if os.environ.get("CINEORDER_CHROMIUM"):
             options["executable_path"] = os.environ["CINEORDER_CHROMIUM"]
         b = p.chromium.launch(**options)
+        browser_version = b.version
         for mode in ("dark", "light"):
             for width in (320, 390, 768, 1440):
                 context = b.new_context(viewport={"width":width,"height":900},color_scheme=mode,reduced_motion="reduce")
@@ -62,7 +82,6 @@ try:
         page = interaction.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        interactions = {}
         try:
             page.goto(origin + "/watch-orders/avatar?mode=release", wait_until="load")
             box = page.locator("[data-watch]").first
@@ -131,9 +150,15 @@ try:
         interaction.close()
         (OUT / "interactions.json").write_text(json.dumps(interactions,indent=2),encoding="utf-8")
         b.close()
+except Exception as exc:
+    # Record the blocker; never retry with a disabled sandbox or alternate navigation.
+    failure = {"type": type(exc).__name__, "message": str(exc)[:2000]}
 finally:
     proc.terminate()
     proc.wait(timeout=10)
     (OUT / "results.json").write_text(json.dumps(results,indent=2),encoding="utf-8")
-print(json.dumps({"cases":len(results),"passed":sum(r["pass"] for r in results),"failed":sum(not r["pass"] for r in results)},indent=2))
-sys.exit(0 if len(results)==len(ROUTES)*8 and all(r["pass"] and r["resizePass"] for r in results) and len(interactions)==12 and all(v is True for v in interactions.values()) else 1)
+    (OUT / "interactions.json").write_text(json.dumps(interactions,indent=2),encoding="utf-8")
+    report = audit_summary(results, interactions, failure, browser_version)
+    (OUT / "summary.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+print(json.dumps(report,indent=2))
+sys.exit(0 if report["status"] == "checks-passed" else 1)
