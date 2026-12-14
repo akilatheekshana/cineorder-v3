@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {creditIndex,creditSelection} from '../src/credit-directory.js';
+import {titles,renderRoute} from '../src/site.js';
+import {details} from '../src/editorial.js';
+import worker from '../src/worker.js';
+const fixture=[{g:{id:'a',name:'A'},e:{id:'f1',title:'Film 1',year:2001,kind:'Film'}},{g:{id:'b',name:'B'},e:{id:'f2',title:'Film 2',year:2002,kind:'Film'}}];
+const facts={f1:{cast:['Á Person','Á Person'],director:'Director A, Director B'},f2:{cast:['Á Person'],director:'Á Person'}};
+test('R208 preserves exact credit labels and distinct roles without claiming identity',()=>{const before=JSON.stringify([fixture,facts]),idx=creditIndex(fixture,facts);assert.equal(idx.length,3);assert.equal(idx.find(g=>g.role==='cast').titles.length,2);assert.ok(idx.some(g=>g.label==='Director A, Director B'));assert.equal(JSON.stringify([fixture,facts]),before);});
+test('R208 accent-insensitive name search, exact credit and universe filters compose',()=>{const idx=creditIndex(fixture,facts);const s=creditSelection(idx,{name:'a person',role:'cast',universe:'b'});assert.equal(s.matches.length,1);assert.equal(s.matches[0].titles[0].id,'f2');assert.equal(creditSelection(idx,{credit:'Á Person'}).matches.length,2);assert.equal(creditSelection(idx,{credit:'<bad>'}).label,'');assert.equal(creditSelection(idx,{page:999}).page,1);});
+test('R208 credit directory uses bounded results, escaped query and staging protections',async()=>{const idx=creditIndex(titles,details);assert.ok(idx.length>24);assert.equal(creditSelection(idx).visible.length,24);const r=await worker.fetch(new Request('https://staging.invalid/credits?name=%3Cscript%3E&role=cast'));const h=await r.text();assert.equal(r.status,200);assert.equal(r.headers.get('X-Robots-Tag'),'noindex, nofollow');assert.equal(r.headers.get('Cache-Control'),'no-store');assert.match(h,/matching credit labels/);assert.doesNotMatch(h,/<script>/);assert.equal((await worker.fetch(new Request('https://staging.invalid/credits',{method:'POST'}))).status,405);assert.match(renderRoute('/search').html,/href="\/credits"/);});
