@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {syntheticAdmin,origin} from '../scripts/cloud-admin-auth-prototype.js';
 const post={host:origin,origin,method:'POST'},get={host:origin,method:'GET'};
 const credential='a'.repeat(43),other='b'.repeat(43);
-function fixture(options={}){let clock=1000,up=true,exchanges=0;const admin=syntheticAdmin({principals:[{id:1,role:'editor',credential,active:true},{id:2,role:'owner',credential:other,active:true},{id:3,role:'editor',credential:other,active:false}],now:()=>clock,available:()=>up,exchangeMock:async input=>{exchanges++;return {id:input.code==='owner'?2:input.code==='inactive'?3:input.code==='unknown'?999:1,scopes:input.code==='scoped'?['repo']:[]};},assertionMock:async ({assertion,challenge,credential:expected,origin:expectedOrigin,rpId})=>({verified:assertion?.challenge===challenge&&assertion?.credential===expected&&assertion?.origin===expectedOrigin&&assertion?.rpId===rpId,userVerified:assertion?.uv===true,credential:assertion?.credential}),...options});return {admin,advance:ms=>clock+=ms,down:()=>up=false,exchanges:()=>exchanges};}
+function fixture(options={}){let clock=1000,up=true,exchanges=0;const admin=syntheticAdmin({principals:[{id:1,role:'editor',credential,active:true},{id:2,role:'owner',credential:other,active:true},{id:3,role:'editor',credential:'c'.repeat(43),active:false}],now:()=>clock,available:()=>up,exchangeMock:async input=>{exchanges++;return {id:input.code==='owner'?2:input.code==='inactive'?3:input.code==='unknown'?999:1,scopes:input.code==='scoped'?['repo']:[]};},assertionMock:async ({assertion,challenge,credential:expected,origin:expectedOrigin,rpId})=>({verified:assertion?.challenge===challenge&&assertion?.credential===expected&&assertion?.origin===expectedOrigin&&assertion?.rpId===rpId,userVerified:assertion?.uv===true,credential:assertion?.credential}),...options});return {admin,advance:ms=>clock+=ms,down:()=>up=false,exchanges:()=>exchanges};}
 async function pending(f,code='editor'){const start=f.admin.start(post);return {...start,...await f.admin.finish(get,{...start,code})};}
 const assertion=(p,c=credential)=>({challenge:p.challenge,credential:c,origin,rpId:'admin.invalid',uv:true});
 async function login(f,code='editor',c=credential){const p=await pending(f,code);return f.admin.stepUp(post,{...p,assertion:assertion(p,c)});}
@@ -19,3 +19,15 @@ test('expired attempts, challenges and sessions fail closed',async()=>{let f=fix
 test('role changes revoke active sessions and pending challenges',async()=>{const f=fixture(),s=await login(f),p=await pending(f);f.admin.changePrincipal(1,'auditor',true);assert.throws(()=>f.admin.authenticate(get,s,'read'));await assert.rejects(f.admin.stepUp(post,{...p,assertion:assertion(p)}));});
 test('bounded fixture capacity and unavailable storage deny without bypass',async()=>{const f=fixture({capacity:1});f.admin.start(post);assert.throws(()=>f.admin.start(post));f.advance(120000);const s=await login(f);f.down();assert.throws(()=>f.admin.authenticate(get,s,'read'));assert.throws(()=>f.admin.start(post));});
 test('provider exception fails closed; consumed state cannot be retried',async()=>{const f=fixture({exchangeMock:async()=>{throw Error('synthetic provider failure');}}),a=f.admin.start(post);await assert.rejects(f.admin.finish(get,{...a,code:'ok'}));await assert.rejects(f.admin.finish(get,{...a,code:'ok'}),/Prototype access denied/);});
+test('duplicate synthetic credential identities and unbounded registry are rejected',()=>{
+ const p={id:1,role:'editor',credential,active:true};
+ for(const principals of [[],[p,{...p,id:2,role:'owner'}],Array.from({length:17},(_,i)=>({...p,id:i+1}))])assert.throws(()=>fixture({principals}),/Prototype access denied/);
+});
+test('revocation during asynchronous verification prevents session creation',async()=>{
+ let release;const f=fixture({assertionMock:()=>new Promise(resolve=>{release=resolve;})}),p=await pending(f);
+ const verification=f.admin.stepUp(post,{...p,assertion:assertion(p)});f.admin.changePrincipal(1,'editor',false);release({verified:true,userVerified:true,credential});await assert.rejects(verification,/Prototype access denied/);
+});
+test('storage loss during provider exchange prevents pending login',async()=>{
+ let release;const f=fixture({exchangeMock:()=>new Promise(resolve=>{release=resolve;})}),a=f.admin.start(post);
+ const exchange=f.admin.finish(get,{...a,code:'ok'});f.down();release({id:1,scopes:[]});await assert.rejects(exchange,/Prototype access denied/);
+});

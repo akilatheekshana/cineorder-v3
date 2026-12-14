@@ -9,8 +9,9 @@ const roles=Object.freeze({editor:['read','draft'],reviewer:['read'],owner:['rea
 const reject=()=>{throw Error('Prototype access denied');};
 export function syntheticAdmin({principals,exchangeMock,assertionMock,now=Date.now,available=()=>true,capacity=64}){
  if(!Number.isSafeInteger(capacity)||capacity<1||capacity>64||typeof exchangeMock!=='function'||typeof assertionMock!=='function')reject();
- const people=new Map();
- for(const p of principals){if(!Number.isSafeInteger(p.id)||p.id<=0||people.has(p.id)||!Object.hasOwn(roles,p.role)||!token(p.credential)||typeof p.active!=='boolean')reject();people.set(p.id,{...p,epoch:0});}
+ if(!Array.isArray(principals)||principals.length<1||principals.length>16)reject();
+ const people=new Map(),credentials=new Set();
+ for(const p of principals){if(!Number.isSafeInteger(p.id)||p.id<=0||people.has(p.id)||!Object.hasOwn(roles,p.role)||!token(p.credential)||credentials.has(p.credential)||typeof p.active!=='boolean')reject();credentials.add(p.credential);people.set(p.id,{...p,epoch:0});}
  const attempts=new Map(),pending=new Map(),sessions=new Map();
  const check=()=>{if(available()!==true)reject();};
  const fresh=(map,key)=>{const r=map.get(key);if(!r||now()>=r.until){map.delete(key);reject();}return r;};
