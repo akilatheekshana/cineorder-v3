@@ -1,5 +1,5 @@
 // Server-rendered discovery filters. No storage, network, catalogue or progress mutation.
-import {releasePlannerOptions} from './release-planner.js';
+import {releasePlannerOptions,releaseHorizon,horizonChoices} from './release-planner.js';
 import {titleBrowseHref,titleBrowseOrder,titleBrowseView} from './title-browse.js';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const types=[['','All title types'],['film','Films'],['season','TV / animated seasons'],['short','Shorts'],['alternate','Alternate cuts'],['other','Other entries']];
@@ -43,14 +43,14 @@ export function releaseFilterRows(rows,value,records){
 }
 export function releaseRadarHref(view,universe='',options={}){
  const state=states.some(([id])=>id===view)?view:'upcoming';
- const params=new URLSearchParams();if(state!=='upcoming')params.set('view',state);if(universe)params.set('universe',universe);for(const key of ['year','precision','evidence'])if(options[key])params.set(key,options[key]);
+ const params=new URLSearchParams();if(state!=='upcoming')params.set('view',state);if(universe)params.set('universe',universe);for(const key of ['year','precision','evidence'])if(options[key])params.set(key,options[key]);if(releaseHorizon(options.horizon))params.set('horizon',options.horizon);
  return '/release-radar'+(params.size?'?'+params.toString():'');
 }
 export function renderReleaseNavigation(view,universe,records,guides,query={}){
- const options=releasePlannerOptions(query,records);
+ const options={...releasePlannerOptions(query,records),horizon:releaseHorizon(query.horizon)};
  const select=(key,label,choices)=>'<label class="tracking-status">'+escape(label)+' <select name="'+key+'">'+[['','All'],...choices].map(([id,text])=>'<option value="'+escape(id)+'"'+(id===options[key]?' selected':'')+'>'+escape(text)+'</option>').join('')+'</select></label>';
  const selected=releaseUniverse(universe,records);
  const ids=[...new Set(records.map(r=>r.guide))];
  const choices=ids.map(id=>[id,guides.find(g=>g.id===id)?.name??id]).sort((a,b)=>a[1].localeCompare(b[1],'en')||a[0].localeCompare(b[0],'en'));
- return '<nav class="orders" aria-label="Release radar filter">'+states.map(([id,label])=>'<a href="'+escape(releaseRadarHref(id,selected,options))+'"'+(view===id?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav><form class="release-planner-filters" action="/release-radar" method="get"><input type="hidden" name="view" value="'+escape(states.some(([id])=>id===view)?view:'upcoming')+'"><label class="tracking-status">Release universe <select name="universe"><option value=""'+(!selected?' selected':'')+'>All universes</option>'+choices.map(([id,label])=>'<option value="'+escape(id)+'"'+(id===selected?' selected':'')+'>'+escape(label)+'</option>').join('')+'</select></label>'+select('year','Announced year',options.years.map(y=>[y,y]))+select('precision','Date precision',[['day','Exact announced day'],['month','Month only']])+select('evidence','Source evidence',[['page','Retrieved official page'],['indexed','Indexed official result']])+' <button type="submit">Filter releases</button>'+(selected?' <a href="'+escape(releaseRadarHref(view,'',options))+'">Clear universe filter</a>':'')+(options.year||options.precision||options.evidence?' <a href="'+escape(releaseRadarHref(view,selected))+'">Clear schedule filters</a>':'')+'</form>';
+ return '<nav class="orders" aria-label="Release radar filter">'+states.map(([id,label])=>'<a href="'+escape(releaseRadarHref(id,selected,options))+'"'+(view===id?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav><form class="release-planner-filters" action="/release-radar" method="get"><input type="hidden" name="view" value="'+escape(states.some(([id])=>id===view)?view:'upcoming')+'"><label class="tracking-status">Release universe <select name="universe"><option value=""'+(!selected?' selected':'')+'>All universes</option>'+choices.map(([id,label])=>'<option value="'+escape(id)+'"'+(id===selected?' selected':'')+'>'+escape(label)+'</option>').join('')+'</select></label>'+select('year','Announced year',options.years.map(y=>[y,y]))+select('precision','Date precision',[['day','Exact announced day'],['month','Month only']])+select('evidence','Source evidence',[['page','Retrieved official page'],['indexed','Indexed official result']])+select('horizon','Planning window (UTC)',horizonChoices)+' <button type="submit">Filter releases</button>'+(selected?' <a href="'+escape(releaseRadarHref(view,'',options))+'">Clear universe filter</a>':'')+(options.year||options.precision||options.evidence||options.horizon?' <a href="'+escape(releaseRadarHref(view,selected))+'">Clear schedule filters</a>':'')+'</form>';
 }

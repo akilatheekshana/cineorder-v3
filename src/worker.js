@@ -15,7 +15,7 @@ export default {fetch(request){
  if(path==="/favicon.svg")return send(favicon,"image/svg+xml; charset=utf-8");
  if(path==="/favicon.ico")return send(null,"text/plain; charset=utf-8",302,{"Location":"/favicon.svg"});
  if(path==="/release-calendar.ics"){
-  const query=Object.fromEntries(['view','universe','year','precision','evidence'].map(k=>[k,url.searchParams.get(k)]));
+  const query=Object.fromEntries(['view','universe','year','precision','evidence','horizon'].map(k=>[k,url.searchParams.get(k)]));
   const body=releaseCalendarBatch(query);return body?send(body,"text/calendar; charset=utf-8",200,{"Content-Disposition":"attachment; filename=\"cineorder-release-selection.ics\""}):send("No current exact announced dates available","text/plain; charset=utf-8",404);
  }
  const calendar=/^\/release-calendar\/([a-z0-9-]{1,80})\.ics$/.exec(path);
@@ -24,6 +24,6 @@ export default {fetch(request){
  if(path==="/robots.txt")return send("User-agent: *\nDisallow: /\n","text/plain; charset=utf-8");
  if(path==="/assets/foundation.css")return send(css,"text/css; charset=utf-8");
  if(path==="/assets/foundation.js")return send(client,"text/javascript; charset=utf-8");
- const {status,html}=renderRoute(path,{q:url.searchParams.get("q"),order:url.searchParams.get("order"),type:url.searchParams.get("type"),year:url.searchParams.get("year"),universe:url.searchParams.get("universe"),genre:url.searchParams.get("genre"),runtime:url.searchParams.get("runtime"),season:url.searchParams.get("season"),episode:url.searchParams.get("episode"),page:url.searchParams.get("page"),mode:url.searchParams.get("mode"),view:url.searchParams.get("view"),sort:url.searchParams.get("sort"),name:url.searchParams.get("name"),status:url.searchParams.get("status"),precision:url.searchParams.get("precision"),evidence:url.searchParams.get("evidence")});
+ const {status,html}=renderRoute(path,{q:url.searchParams.get("q"),order:url.searchParams.get("order"),type:url.searchParams.get("type"),year:url.searchParams.get("year"),universe:url.searchParams.get("universe"),genre:url.searchParams.get("genre"),runtime:url.searchParams.get("runtime"),season:url.searchParams.get("season"),episode:url.searchParams.get("episode"),page:url.searchParams.get("page"),mode:url.searchParams.get("mode"),view:url.searchParams.get("view"),sort:url.searchParams.get("sort"),name:url.searchParams.get("name"),status:url.searchParams.get("status"),precision:url.searchParams.get("precision"),evidence:url.searchParams.get("evidence"),horizon:url.searchParams.get("horizon")});
  return send(html,"text/html; charset=utf-8",status);
 }};
