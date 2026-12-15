@@ -10,7 +10,7 @@ import css from "./foundation-css.js";
 import client from "./foundation-client.js";
 import {requestTargetWithinBudget} from "./request-budget.js";
 const favicon="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#0c0f16\"/><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"none\" stroke=\"#f3cd82\" stroke-width=\"4\"/><path d=\"M32 15 49 32 32 49 15 32Z\" fill=\"none\" stroke=\"#f3cd82\" stroke-width=\"3\"/></svg>";
-const headers={"X-Robots-Tag":"noindex, nofollow","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'","Permissions-Policy":"camera=(), microphone=(), geolocation=()"};
+const headers={"X-Robots-Tag":"noindex, nofollow","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","Cross-Origin-Resource-Policy":"same-origin","X-Permitted-Cross-Domain-Policies":"none","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'","Permissions-Policy":"camera=(), microphone=(), geolocation=()"};
 export default {fetch(request){
  const url=new URL(request.url), path=url.pathname;
  const send=(body,type,status=200,extra={})=>new Response(request.method==="HEAD"?null:body,{status,headers:{...headers,"Content-Type":type,...extra}});

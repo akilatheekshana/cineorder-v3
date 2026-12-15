@@ -7,7 +7,7 @@ import {releaseAnnouncements} from '../src/release-radar.js';
 import {approvedMedia} from '../src/approved-media.js';
 import worker from '../src/worker.js';
 const origin='https://preview-security.invalid';
-const required={'x-robots-tag':'noindex, nofollow','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",'permissions-policy':'camera=(), microphone=(), geolocation=()'};
+const required={'x-robots-tag':'noindex, nofollow','cache-control':'no-store','x-content-type-options':'nosniff','x-frame-options':'DENY','cross-origin-resource-policy':'same-origin','x-permitted-cross-domain-policies':'none','referrer-policy':'no-referrer','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",'permissions-policy':'camera=(), microphone=(), geolocation=()'};
 const blockedHeaders=['set-cookie','access-control-allow-origin','access-control-allow-credentials'];
 const methods=['POST','PUT','PATCH','DELETE','OPTIONS'];
 export function securityCases(){
