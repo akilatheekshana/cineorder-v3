@@ -8,12 +8,14 @@ import { renderRoute,series } from "./site.js";
 import {seriesChecklist} from "./series-session.js";
 import css from "./foundation-css.js";
 import client from "./foundation-client.js";
+import {requestTargetWithinBudget} from "./request-budget.js";
 const favicon="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#0c0f16\"/><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"none\" stroke=\"#f3cd82\" stroke-width=\"4\"/><path d=\"M32 15 49 32 32 49 15 32Z\" fill=\"none\" stroke=\"#f3cd82\" stroke-width=\"3\"/></svg>";
 const headers={"X-Robots-Tag":"noindex, nofollow","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'","Permissions-Policy":"camera=(), microphone=(), geolocation=()"};
 export default {fetch(request){
  const url=new URL(request.url), path=url.pathname;
  const send=(body,type,status=200,extra={})=>new Response(request.method==="HEAD"?null:body,{status,headers:{...headers,"Content-Type":type,...extra}});
  if(!["GET","HEAD"].includes(request.method))return send("Method not allowed","text/plain; charset=utf-8",405,{"Allow":"GET, HEAD"});
+ if(!requestTargetWithinBudget(url))return send("Request target too long","text/plain; charset=utf-8",414);
  if(path==="/media-credits"||path.startsWith("/assets/approved/"))return approvedMediaResponse(request,send);
  if(path.startsWith("/brand-review/")&&path.endsWith(".svg")){const svg=brandReviewSvg(path);return svg?send(svg,"image/svg+xml; charset=utf-8"):send("Not found","text/plain; charset=utf-8",404);}
  if(path==="/favicon.svg")return send(favicon,"image/svg+xml; charset=utf-8");
