@@ -7,6 +7,7 @@ import {tableIntegrity} from "./catalogue-candidate-core.js";
 import {normalizeSnapshot,importCatalogue} from "./catalogue-import.js";
 import {migrateIndexes,verifyDatabase} from "./catalogue-recovery-audit.js";
 import {acquireWorkspace,workspaceDescriptor,writeWorkspaceBackup,copyVerifiedBackup} from "./offline-workspace-files.js";
+import {listOfflineProposals} from "./offline-proposal-query.js";
 const roles=Object.freeze({editor:["dashboard","record","create","amend"],reviewer:["dashboard","record","review","reject"],owner:["dashboard","record","approve","reject"],auditor:["dashboard","record"]});
 const allowedFields=Object.freeze(["summary","runtime","date","language","genres"]);
 const fail=message=>{throw Error(message);};
@@ -132,7 +133,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  }
  const handles=Object.create(null);
  for(const [id,p] of registry){
-  handles[id]=Object.freeze({dashboard:()=>dashboard(p),record:id=>record(p,id),create:input=>create(p,input),amend:(id,v,input)=>amend(p,id,v,input),review:(id,v,note)=>transition(p,"review",id,v,note),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
+  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},record:id=>record(p,id),create:input=>create(p,input),amend:(id,v,input)=>amend(p,id,v,input),review:(id,v,note)=>transition(p,"review",id,v,note),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
  }
  // Privileged harness verification only. Never expose this factory or handles over HTTP.
  function verifyHistory(){
