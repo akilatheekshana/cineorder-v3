@@ -77,13 +77,30 @@ export function createOfflineAdmin(snapshot,principals,options=null){
   if(!Array.isArray(input.sourceIds)||input.sourceIds.length<1||input.sourceIds.length>5||new Set(input.sourceIds).size!==input.sourceIds.length||input.sourceIds.some(id=>typeof id!=="string"||!r.references.some(s=>s.source_id===id)))fail("Evidence references must belong to entity");
   return {change:{entityId:input.entityId,field:input.field,previous:{presence:f.presence,valueJSON:f.value_json},proposed:input.value,reason:input.reason,creator:p.id},evidence:{sourceIds:[...input.sourceIds].sort(),classification:"existing-reference-only; factual review required",rightsClearance:false,publicationAuthorized:false}};
  }
+ function insertDraft(p,v){
+  const id=randomUUID();
+  db.prepare("INSERT INTO review_queue(proposal_id,base_revision,proposed_diff_json,evidence_rights_json,state,version) VALUES(?,?,?,?,'draft',1)").run(id,base,json(v.change),json(v.evidence));
+  const after=queue(id);audit(p,"create",id,null,after);return parse(after);
+ }
  function create(p,input){
   gate(p,"create");const v=validateChange(p,input);
   return tx(()=>{
    if(db.prepare("SELECT count(*) n FROM review_queue").get().n>=500)fail("Workspace proposal capacity reached");
-   const id=randomUUID();
-   db.prepare("INSERT INTO review_queue(proposal_id,base_revision,proposed_diff_json,evidence_rights_json,state,version) VALUES(?,?,?,?,'draft',1)").run(id,base,json(v.change),json(v.evidence));
-   const after=queue(id);audit(p,"create",id,null,after);return parse(after);
+   return insertDraft(p,v);
+  });
+ }
+ function createBatch(p,inputs){
+  gate(p,"create");
+  if(!Array.isArray(inputs)||Object.getPrototypeOf(inputs)!==Array.prototype||inputs.length<1||inputs.length>20||Reflect.ownKeys(inputs).length!==inputs.length+1||!Array.from({length:inputs.length},(_,i)=>Object.hasOwn(inputs,i)).every(Boolean))fail("Invalid proposal batch");
+  return tx(()=>{
+   verifyHistory();
+   const validated=inputs.map(input=>validateChange(p,input));
+   const targets=new Set(validated.map(v=>json([v.change.entityId,v.change.field])));
+   if(targets.size!==validated.length)fail("Duplicate proposal target in batch");
+   if(db.prepare("SELECT count(*) n FROM review_queue").get().n+validated.length>500)fail("Workspace proposal capacity reached");
+   if(db.prepare("SELECT count(*) n FROM audit_events").get().n+validated.length>2000)fail("Workspace audit capacity reached");
+   const proposals=validated.map(v=>insertDraft(p,v));
+   return {proposals,baseRevision:base,publicationAuthorized:false,authActivated:false};
   });
  }
  function current(id,v){
@@ -147,7 +164,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  }
  const handles=Object.create(null);
  for(const [id,p] of registry){
-  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),record:id=>record(p,id),create:input=>create(p,input),amend:(id,v,input)=>amend(p,id,v,input),review:(id,v,note)=>transition(p,"review",id,v,note),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
+  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),record:id=>record(p,id),create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),review:(id,v,note)=>transition(p,"review",id,v,note),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
  }
  // Privileged harness verification only. Never expose this factory or handles over HTTP.
  function verifyHistory(){
