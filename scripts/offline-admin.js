@@ -299,24 +299,27 @@ export function createOfflineAdmin(snapshot,principals,options=null){
   if(json(currentRows)!==json(expected))fail("Audit queue mismatch");
   return {events:events.length,proposals:currentRows.length,tip,baseline:initialParity,publicationAuthorized:false};
  }
- function verifyBaseline(){
+ function verifiedBaselineSnapshot(){
   ensure();
   const observed={...rows,review_queue:db.prepare("SELECT proposal_id,base_revision,proposed_diff_json,evidence_rights_json,state,version,reviewer_reference FROM review_queue").all().map(r=>Object.values(r)),audit_events:db.prepare("SELECT event_id,actor_ref,occurred_at,action,target_ref,previous_hash,new_hash,result FROM audit_events").all().map(r=>Object.values(r))};
   const verified=verifyDatabase(db,observed,2);
   // Exact row comparison already verified every table. Replace only the two mutable table hashes.
   const emptyHash=sha256(json([])),hashes={...verified.hashes,review_queue:emptyHash,audit_events:emptyHash};
   if(sha256(json(hashes))!==initialParity)fail("Original catalogue changed");
-  return {parity:initialParity,originalCatalogueUnchanged:true,publicationAuthorized:false,audit:verifyHistory()};
+  return {observed,result:{parity:initialParity,originalCatalogueUnchanged:true,publicationAuthorized:false,audit:verifyHistory()}};
  }
+ function verifyBaseline(){return verifiedBaselineSnapshot().result;}
  try{verifyBaseline();}catch(e){try{db.close();}finally{lease?.release();}throw e;}
  function candidateInputs(auditorId,externalAudit){
   const auditor=registry.get(auditorId);ensure();if(auditor?.role!=="auditor")fail("Separate offline auditor required");
-  const checked=verifyBaseline();if(json(checked.audit)!==json(externalAudit))fail("External audit checkpoint mismatch");
-  // A fresh verified read, detached from session-owned rows. No cache across requests.
-  const proposals=db.prepare("SELECT * FROM review_queue ORDER BY proposal_id").all().map(r=>parse(asRow(r)));
-  return {rows:structuredClone(rows),descriptor:structuredClone(descriptor),audit:checked.audit,principals:[...registry.values()].map(p=>({...p})),proposals};
+  return tx(()=>{
+   const checked=verifyBaseline();if(json(checked.audit)!==json(externalAudit))fail("External audit checkpoint mismatch");
+   // A fresh verified read, detached from session-owned rows, within the same transaction.
+   const proposals=db.prepare("SELECT * FROM review_queue ORDER BY proposal_id").all().map(r=>parse(asRow(r)));
+   return {rows:structuredClone(rows),descriptor:structuredClone(descriptor),audit:checked.audit,principals:[...registry.values()].map(p=>({...p})),proposals};
+  });
  }
- return Object.freeze({actors:Object.freeze(handles),verifyBaseline,verifyHistory,candidateInputs,backup(path){ensure();if(!lease)fail("Persistent workspace required");const result=verifyBaseline();return writeWorkspaceBackup(db,path,descriptor,result.audit);},close(){if(!closed){try{db.close();}finally{closed=true;lease?.release();}}}});
+ return Object.freeze({actors:Object.freeze(handles),verifyBaseline,verifyHistory,candidateInputs,backup(path){ensure();if(!lease)fail("Persistent workspace required");const {result,observed}=tx(()=>verifiedBaselineSnapshot());return writeWorkspaceBackup(db,path,descriptor,result.audit,observed);},close(){if(!closed){try{db.close();}finally{closed=true;lease?.release();}}}});
 }
 export function restoreOfflineAdmin(snapshot,principals,backup,destination,seal){
  const descriptor=workspaceDescriptor(snapshot,principals),m=copyVerifiedBackup(backup,destination,descriptor,seal);

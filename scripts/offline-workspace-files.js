@@ -3,6 +3,8 @@ import {mkdirSync,lstatSync,writeFileSync,readFileSync,unlinkSync,chmodSync,copy
 import {join} from "node:path";
 import {privateStorageTarget as target} from "./private-storage-path.js";
 import {createHash} from "node:crypto";
+import {DatabaseSync} from "node:sqlite";
+import {verifyDatabase} from "./catalogue-recovery-audit.js";
 import {canonicalJSON as json,sha256} from "./catalogue-export.js";
 const hash=p=>createHash("sha256").update(readFileSync(p)).digest("hex");
 const fail=m=>{throw Error(m);};
@@ -39,11 +41,17 @@ export function acquireWorkspace(path,create,descriptor){
   return {dir,dbPath,release(){if(!released){unlinkSync(lock);released=true;}}};
  }catch(e){unlinkSync(lock);throw e;}
 }
-export function writeWorkspaceBackup(db,path,descriptor,audit){
+export function writeWorkspaceBackup(db,path,descriptor,audit,expectedRows){
+ target(path);
+ if(!expectedRows||typeof expectedRows!=="object"||!Array.isArray(expectedRows.review_queue)||!Array.isArray(expectedRows.audit_events))fail("Verified backup rows required");
  const dir=newDir(path),dbPath=join(dir,"catalogue.sqlite");
  // Precreate mode 0600, VACUUM INTO accepts an existing empty file.
  write(dbPath,"");db.prepare("VACUUM INTO ?").run(dbPath);
  chmodSync(dbPath,0o600);file(dir,"catalogue.sqlite");
+ // VACUUM INTO runs outside the live read transaction. Verify the copied bytes
+ // against the exact previously checked baseline, queue and audit rows before sealing.
+ const copy=new DatabaseSync(dbPath,{readOnly:true});
+ try{verifyDatabase(copy,expectedRows,2);}finally{copy.close();}
  write(join(dir,"workspace.json"),json(descriptor)+"\n");
  const manifest={format:"cineorder-private-backup-v1",descriptor,dbSha256:hash(dbPath),bytes:statSync(dbPath).size,audit,publicationAuthorized:false};
  const seal=sha256(json(manifest));
