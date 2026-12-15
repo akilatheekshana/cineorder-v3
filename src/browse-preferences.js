@@ -39,9 +39,21 @@ export function previewDescription(title,guide){
 }
 
 // Public preview metadata uses only route-owned facts, never query or personal state.
-export function detailPreviewDescription(guide,entry,episode=null){
- const clean=(v,n)=>Array.from(String(v??'').toWellFormed().replace(/\s+/g,' ').trim()).slice(0,n).join('');
+export function detailPreviewDescription(guide,entry,episode=null,facts={},listedEpisodes=0){
+ const clean=(v,n=180)=>Array.from(String(v??'').toWellFormed().replace(/\s+/g,' ').trim()).slice(0,n).join('');
  const title=clean(entry.title,70),name=clean(guide.name,45);
- const text=episode?`${title} · ${clean(episode.label,35)} — Episode reference in ${name}. Explore source-labelled details and viewing order.`:`${title} (${Number.isInteger(entry.year)?entry.year:'year unverified'}) — ${clean(entry.kind,22)} — catalogue references in ${name}. Explore watch order, source-labelled details and local viewing progress.`;
+ let text=episode?`${title} · ${clean(episode.label,35)} — Episode reference in ${name}.`:`${title} (${Number.isInteger(entry.year)?entry.year:'year unverified'}) — ${clean(entry.kind,22)} — catalogue references in ${name}.`;
+ // Keep the route identity first. Append complete recorded facts only if they fit.
+ const append=clause=>{if(Array.from(text+' '+clause).length<=180)text+=' '+clause;};
+ if(episode){
+  if(typeof episode.name==='string'&&episode.name.trim()&&episode.name!==episode.label)append(`Listed episode name: ${clean(episode.name)}.`);
+ }else{
+  if(Number.isSafeInteger(listedEpisodes)&&listedEpisodes>0)append(`${listedEpisodes} listed ${listedEpisodes===1?'episode':'episodes'}.`);
+  if(Array.isArray(facts.genres)&&facts.genres.length&&facts.genres.every(v=>typeof v==='string'&&v.trim())){
+   const genres=facts.genres.map(v=>clean(v));
+   for(let n=genres.length;n>=1;n--){const clause=`Listed genres${n===genres.length?':':' include:'} ${genres.slice(0,n).join(', ')}.`;if(Array.from(text+' '+clause).length<=180){append(clause);break;}}
+  }
+ }
+ append('Explore source-labelled details and viewing order.');
  return clean(text,180);
 }
