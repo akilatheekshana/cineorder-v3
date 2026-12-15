@@ -8,7 +8,7 @@ const guideAliases={"dc-extended-universe":["DCEU"],"wizarding-world":["Harry Po
 const groupType=kind=>kind.toLowerCase().includes("season")?"season":kind.toLowerCase().includes("film")?"film":kind==="Short"?"short":"alternate";
 const guideHref=g=>g.url||"/guides/"+g.id+".html";
 const parent=new Map(catalogue.filter(g=>!g.url).flatMap(g=>g.entries.map(e=>[e.id,{g,e}])));
-const make=r=>({...r,primary:[r.label,...(r.aliases||[])].map(norm),tokens:[...new Set(words([r.label,...(r.aliases||[]),r.meta,...(r.cast||[]),r.director||"",...(r.genres||[]),...(r.extra||[])].join(" ")))],titleTokens:[...new Set(words([r.label,...(r.aliases||[])].join(" ")))]});
+const make=r=>({...r,primary:[r.label,...(r.aliases||[])].map(norm),tokens:[...new Set(words([r.label,...(r.aliases||[]),r.meta,...(r.cast||[]),r.director||"",...(r.genres||[]),...(r.extra||[])].join(" ")))].sort(),titleTokens:[...new Set(words([r.label,...(r.aliases||[])].join(" ")))]});
 const knownRuntime=v=>Number.isInteger(v)&&v>0&&v<=1440?v:undefined;
 export const runtimeBands=Object.freeze([["under60","Under 60 min"],["60to90","60–90 min"],["91to120","91–120 min"],["121to180","121–180 min"],["over180","Over 180 min"],["unknown","Runtime not populated"]]);
 function runtimeMatch(row,band){
@@ -29,11 +29,16 @@ export function normalizeFilters(input={}){
  const pick=(v,choices)=>choices.some(x=>String(x)===String(v))?String(v):"";
  return {type:pick(input.type,searchOptions.types.map(x=>x[0])),year:pick(input.year,searchOptions.years),universe:pick(input.universe,searchOptions.universes.map(x=>x[0])),genre:pick(input.genre,searchOptions.genres),runtime:pick(input.runtime,runtimeBands.map(x=>x[0])),season:pick(input.season,searchOptions.seasons),episode:pick(input.episode,searchOptions.episodeNumbers)};
 }
+// Catalogue tokens are sorted at startup; find the first token at or after the term.
+export function tokenMatch(tokens,term){
+ let lo=0,hi=tokens.length;while(lo<hi){const mid=lo+Math.floor((hi-lo)/2);if(tokens[mid]<term)lo=mid+1;else hi=mid;}
+ const word=tokens[lo];return word!==undefined&&(word===term||(term.length>=3&&word.startsWith(term)));
+}
 // Bounded one-character edit, including adjacent transposition. No quadratic edit-distance matrix.
-function near(a,b){
+export function near(a,b){
  if(a.length<4||b.length<4||Math.abs(a.length-b.length)>1)return false;
- if(a.length===b.length){const d=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i]){d.push(i);if(d.length>2)return false;}return d.length===1||(d.length===2&&d[1]===d[0]+1&&a[d[0]]===b[d[1]]&&a[d[1]]===b[d[0]]);}
- const [short,long]=a.length<b.length?[a,b]:[b,a];let i=0;while(i<short.length&&short[i]===long[i])i++;return short.slice(i)===long.slice(i+1);
+ if(a.length===b.length){let first=-1,second=-1;for(let i=0;i<a.length;i++)if(a[i]!==b[i]){if(first<0)first=i;else if(second<0)second=i;else return false;}return first>=0&&(second<0||(second===first+1&&a[first]===b[second]&&a[second]===b[first]));}
+ const [short,long]=a.length<b.length?[a,b]:[b,a];let i=0;while(i<short.length&&short[i]===long[i])i++;for(;i<short.length;i++)if(short[i]!==long[i+1])return false;return true;
 }
 // Bound by Unicode code points so URI encoding never receives a truncated surrogate.
 export function searchQuery(value){return Array.from(String(value??"").slice(0,240).toWellFormed()).slice(0,120).join("");}
@@ -50,7 +55,7 @@ export function searchCatalogue(query="",input={}){
   else if(r.primary.some(x=>x.includes(q)))rank=800;
   else{
    let edits=0,matched=true,titleMatches=0;
-   for(const t of terms){if(r.titleTokens.includes(t))titleMatches++;if(r.tokens.some(w=>w===t||(t.length>=3&&w.startsWith(t))))continue;if(edits===0&&r.titleTokens.some(w=>near(t,w))){edits++;continue;}matched=false;break;}
+   for(const t of terms){if(r.titleTokens.includes(t))titleMatches++;if(tokenMatch(r.tokens,t))continue;if(edits===0&&r.titleTokens.some(w=>near(t,w))){edits++;continue;}matched=false;break;}
    if(matched){fuzzy=edits>0;rank=(fuzzy?100:400)+titleMatches*10;}
   }
   if(rank)hits.push({id:r.id,label:r.label,meta:r.meta,href:r.href,type:r.type,year:r.year,universe:r.universe,runtime:r.runtime,season:r.season,episode:r.episode,rank,fuzzy});
