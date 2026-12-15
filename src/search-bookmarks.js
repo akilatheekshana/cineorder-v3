@@ -1,9 +1,9 @@
 // Explicit, tab-session search bookmarks. No automatic capture, account or analytics.
 export function searchBookmarkModel(){
- const keys=['q','type','year','universe','genre','runtime','season','episode','sort'],key='cineorder-search-bookmarks-v1',limit=12;
+ const keys=['q','type','year','universe','genre','language','runtime','season','episode','sort'],key='cineorder-search-bookmarks-v1',limit=12;
  const validate=entry=>{
   if(!entry||typeof entry!=='object'||Array.isArray(entry)||Object.keys(entry).some(k=>!keys.includes(k)))throw Error('Invalid saved search');
-  const out={};for(const k of keys){if(!Object.hasOwn(entry,k))continue;const v=entry[k];if(typeof v!=='string'||!v.trim()||Array.from(v).length>120||v!==v.toWellFormed()||/[\u0000-\u001f\u007f-\u009f]/.test(v))throw Error('Invalid search value');out[k]=v;}
+  const out={};for(const k of keys){if(!Object.hasOwn(entry,k))continue;const v=entry[k];if(typeof v!=='string'||!v.trim()||Array.from(v).length>(k==='language'?160:120)||v!==v.toWellFormed()||/[\u0000-\u001f\u007f-\u009f]/.test(v))throw Error('Invalid search value');out[k]=v;}
   if(!Object.keys(out).length)throw Error('Empty saved search');return out;
  };
  const identity=entry=>JSON.stringify(validate(entry));

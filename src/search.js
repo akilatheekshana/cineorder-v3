@@ -18,16 +18,16 @@ function runtimeMatch(row,band){
 }
 const index=[
  ...catalogue.map(g=>make({id:g.id,label:g.name,meta:g.url?"External guide":"Universe",href:guideHref(g),type:"universe",universe:g.id,aliases:guideAliases[g.id]})),
- ...[...parent.values()].map(({g,e})=>{const d=details[e.id]||{};return make({id:e.id,label:e.title,meta:g.name+" · "+e.year+" · "+e.kind,href:"/title/"+e.id,type:groupType(e.kind),universe:g.id,year:e.year,runtime:groupType(e.kind)==="season"?undefined:knownRuntime(d.runtime),aliases:aliases[e.id],cast:d.cast,director:d.director,genres:d.genres,extra:[...guideAliases[g.id]||[]]});}),
+ ...[...parent.values()].map(({g,e})=>{const d=details[e.id]||{};return make({id:e.id,label:e.title,meta:g.name+" · "+e.year+" · "+e.kind,href:"/title/"+e.id,type:groupType(e.kind),universe:g.id,year:e.year,runtime:groupType(e.kind)==="season"?undefined:knownRuntime(d.runtime),aliases:aliases[e.id],cast:d.cast,director:d.director,genres:d.genres,language:d.language,extra:[...guideAliases[g.id]||[]]});}),
  ...episodes.map(ep=>{const {g,e}=parent.get(ep.parentId);return make({id:ep.id,label:ep.name||ep.label,meta:e.title+" · Season "+ep.season+" · "+ep.label+" · "+g.name,href:"/episode/"+ep.id,type:"episode",universe:g.id,season:ep.season,episode:ep.number,runtime:knownRuntime(episodeFacts[ep.id]?.runtime),extra:[e.title,g.name,"S"+ep.season+"E"+ep.number,"S"+String(ep.season).padStart(2,"0")+"E"+String(ep.number).padStart(2,"0"),"Season "+ep.season+" Episode "+ep.number]});})
 ];
-const searchCandidates=buildFacetIndex(index,{type:r=>[r.type],year:r=>r.year===undefined?[]:[r.year],universe:r=>[r.universe],genre:r=>r.genres||[],runtime:r=>runtimeBands.filter(([id])=>runtimeMatch(r,id)).map(([id])=>id),season:r=>r.season===undefined?[]:[r.season],episode:r=>r.episode===undefined?[]:[r.episode]});
+const searchCandidates=buildFacetIndex(index,{type:r=>[r.type],year:r=>r.year===undefined?[]:[r.year],universe:r=>[r.universe],genre:r=>r.genres||[],language:r=>r.language?[r.language]:[],runtime:r=>runtimeBands.filter(([id])=>runtimeMatch(r,id)).map(([id])=>id),season:r=>r.season===undefined?[]:[r.season],episode:r=>r.episode===undefined?[]:[r.episode]});
 // Diagnostic only: counts candidate rows before applying all filters and ranking.
 export function searchCandidateCount(input={}){return searchCandidates(normalizeFilters(input)).length;}
-export const searchOptions={types:[["universe","Universe"],["film","Film / animated film"],["season","TV / animated season"],["episode","Episode"],["short","Short"],["alternate","Alternate cut"]],years:[...new Set(index.map(r=>r.year).filter(Boolean))].sort((a,b)=>b-a),universes:catalogue.map(g=>[g.id,g.name]),genres:[...new Set(index.flatMap(r=>r.genres||[]))].sort(),runtime:runtimeBands,seasons:[...new Set(episodes.map(e=>e.season))].sort((a,b)=>a-b),episodeNumbers:[...new Set(episodes.map(e=>e.number))].sort((a,b)=>a-b)};
+export const searchOptions={types:[["universe","Universe"],["film","Film / animated film"],["season","TV / animated season"],["episode","Episode"],["short","Short"],["alternate","Alternate cut"]],years:[...new Set(index.map(r=>r.year).filter(Boolean))].sort((a,b)=>b-a),universes:catalogue.map(g=>[g.id,g.name]),genres:[...new Set(index.flatMap(r=>r.genres||[]))].sort(),languages:[...new Set(index.map(r=>r.language).filter(Boolean))].sort(),runtime:runtimeBands,seasons:[...new Set(episodes.map(e=>e.season))].sort((a,b)=>a-b),episodeNumbers:[...new Set(episodes.map(e=>e.number))].sort((a,b)=>a-b)};
 export function normalizeFilters(input={}){
  const pick=(v,choices)=>choices.some(x=>String(x)===String(v))?String(v):"";
- return {type:pick(input.type,searchOptions.types.map(x=>x[0])),year:pick(input.year,searchOptions.years),universe:pick(input.universe,searchOptions.universes.map(x=>x[0])),genre:pick(input.genre,searchOptions.genres),runtime:pick(input.runtime,runtimeBands.map(x=>x[0])),season:pick(input.season,searchOptions.seasons),episode:pick(input.episode,searchOptions.episodeNumbers)};
+ return {type:pick(input.type,searchOptions.types.map(x=>x[0])),year:pick(input.year,searchOptions.years),universe:pick(input.universe,searchOptions.universes.map(x=>x[0])),genre:pick(input.genre,searchOptions.genres),language:pick(input.language,searchOptions.languages),runtime:pick(input.runtime,runtimeBands.map(x=>x[0])),season:pick(input.season,searchOptions.seasons),episode:pick(input.episode,searchOptions.episodeNumbers)};
 }
 // Catalogue tokens are sorted at startup; find the first token at or after the term.
 export function tokenMatch(tokens,term){
@@ -45,7 +45,7 @@ export function searchQuery(value){return Array.from(String(value??"").slice(0,2
 export function searchCatalogue(query="",input={}){
  const q=norm(searchQuery(query)),terms=[...new Set(words(q))].slice(0,12),filters=normalizeFilters(input);
  if(String(query??"").trim()&&!q)return [];
- const eligible=searchCandidates(filters).filter(r=>(!filters.type||r.type===filters.type)&&(!filters.year||String(r.year)===filters.year)&&(!filters.universe||r.universe===filters.universe)&&(!filters.genre||(r.genres||[]).includes(filters.genre))&&runtimeMatch(r,filters.runtime)&&(!filters.season||String(r.season)===filters.season)&&(!filters.episode||String(r.episode)===filters.episode));
+ const eligible=searchCandidates(filters).filter(r=>(!filters.type||r.type===filters.type)&&(!filters.year||String(r.year)===filters.year)&&(!filters.universe||r.universe===filters.universe)&&(!filters.genre||(r.genres||[]).includes(filters.genre))&&(!filters.language||r.language===filters.language)&&runtimeMatch(r,filters.runtime)&&(!filters.season||String(r.season)===filters.season)&&(!filters.episode||String(r.episode)===filters.episode));
  const hits=[];
  for(const r of eligible){
   let rank=0,fuzzy=false;
