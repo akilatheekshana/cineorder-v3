@@ -67,6 +67,19 @@ export function createOfflineAdmin(snapshot,principals,options=null){
   const references=db.prepare("SELECT f.source_id,s.original_url,f.relation_kind,f.evidence_scope,s.publisher,s.retrieval_state,s.checked_on,s.rights_state FROM field_sources f JOIN sources s ON s.source_id=f.source_id WHERE f.entity_id=? AND f.field_key=? AND f.qualifier_key='editorial' AND f.field_ordinal=0 ORDER BY f.relation_kind,f.ordinal,f.source_id").all(id,field).map(asRow);
   return {entity:r.entity,field:value,references,baseRevision:base,publicationAuthorized:false,authActivated:false,rightsClearance:false};
  }
+ function sourceImpact(p,id,options={}){
+  gate(p,"record");
+  if(typeof id!=="string"||!/^source:[a-f0-9]{64}$/.test(id)||!options||Object.getPrototypeOf(options)!==Object.prototype||Reflect.ownKeys(options).some(k=>!["kind","guideId","field","relation","page","pageSize"].includes(k)))fail("Invalid source impact query");
+  const {kind,guideId,field,relation,page=1,pageSize=25}=options;
+  if((kind!==undefined&&!['title','episode'].includes(kind))||(guideId!==undefined&&(typeof guideId!=="string"||!/^[a-z0-9][a-z0-9-]{0,127}$/.test(guideId)))||(field!==undefined&&!allowedFields.includes(field))||(relation!==undefined&&!['explicit-evidence-review-required','record-reference-only'].includes(relation))||!Number.isSafeInteger(page)||page<1||page>5000||!Number.isSafeInteger(pageSize)||pageSize<1||pageSize>50)fail("Invalid source impact query");
+  const source=asRow(db.prepare("SELECT source_id,original_url,publisher,retrieval_state,checked_on,rights_state FROM sources WHERE source_id=?").get(id));if(!source)fail("Source not found");
+  const where=["f.source_id=?","f.qualifier_key='editorial'","f.field_ordinal=0","e.entity_kind IN ('title','episode')","f.field_key IN ('summary','runtime','date','language','genres')","(e.entity_kind='title' OR f.field_key NOT IN ('language','genres'))"],args=[id];
+  for(const [column,value] of [["e.entity_kind",kind],["e.guide_id",guideId],["f.field_key",field],["f.relation_kind",relation]])if(value!==undefined){where.push(column+"=?");args.push(value);}
+  const from=" FROM field_sources f JOIN catalogue_entities e ON e.id=f.entity_id JOIN metadata_fields m ON m.entity_id=f.entity_id AND m.field_key=f.field_key AND m.qualifier_key=f.qualifier_key AND m.ordinal=f.field_ordinal LEFT JOIN titles t ON t.id=e.id LEFT JOIN episodes ep ON ep.id=e.id WHERE "+where.join(" AND ");
+  const total=db.prepare("SELECT count(*) n"+from).get(...args).n,pages=Math.max(1,Math.ceil(total/pageSize));if(page>pages)fail("Source impact page out of range");
+  const links=db.prepare("SELECT e.id AS entityId,e.entity_kind AS kind,e.guide_id AS guideId,coalesce(t.title,ep.episode_label) AS label,f.field_key AS field,f.relation_kind AS relation,f.ordinal,f.evidence_scope AS evidenceScope,m.presence,m.evidence_state AS evidenceState"+from+" ORDER BY e.id,f.field_key,f.relation_kind,f.ordinal LIMIT ? OFFSET ?").all(...args,pageSize,(page-1)*pageSize).map(asRow);
+  return {baseRevision:base,source,page,pageSize,total,pages,links,scope:"editorial title and episode field links",publicationAuthorized:false,authActivated:false,rightsClearance:false};
+ }
  function validateChange(p,input){
   plain(input,["baseRevision","entityId","field","value","sourceIds","reason"]);
   if(input.baseRevision!==base)fail("Stale base revision");
@@ -211,7 +224,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  }
  const handles=Object.create(null);
  for(const [id,p] of registry){
-  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),record:id=>record(p,id),fieldReferences:(id,field)=>fieldReferences(p,id,field),listRecords:options=>{gate(p,"record");return listOfflineRecords(db,base,options);},create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),amendBatch:inputs=>amendBatch(p,inputs),review:(id,v,note)=>transition(p,"review",id,v,note),decideBatch:(action,inputs)=>decideBatch(p,action,inputs),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
+  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),record:id=>record(p,id),fieldReferences:(id,field)=>fieldReferences(p,id,field),sourceImpact:(id,options)=>sourceImpact(p,id,options),listRecords:options=>{gate(p,"record");return listOfflineRecords(db,base,options);},create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),amendBatch:inputs=>amendBatch(p,inputs),review:(id,v,note)=>transition(p,"review",id,v,note),decideBatch:(action,inputs)=>decideBatch(p,action,inputs),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
  }
  // Privileged harness verification only. Never expose this factory or handles over HTTP.
  function verifyHistory(){
