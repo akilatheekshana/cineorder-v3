@@ -15,10 +15,10 @@ test('R307 distinct object scopes and literal string contents are accepted, lega
  const out=P.parseBackup(JSON.stringify(fixture));assert.deepEqual(JSON.parse(JSON.stringify(out.extension)),fixture.extension);assert.equal(JSON.stringify(out.watched),'["a","unavailable"]');assert.equal(JSON.stringify(P.parseBackup(P.encodeBackup(out))),JSON.stringify(out));
  assert.throws(()=>P.parseBackup(withExtension('['.repeat(26)+'0'+']'.repeat(26))),/too deeply nested/);assert.throws(()=>P.parseBackup(' '.repeat(P.max+1)),/1 MB/);new vm.Script(client);
 });
-test('R307 reconciliation refuses ambiguous input while regular storage and exact recovery remain unchanged',()=>{
+test('R307 reconciliation refuses ambiguous input; R337 also rejects ambiguous active storage but preserves exact recovery',()=>{
  const bad='{"version":1,"watched":["a"],"watched":[],"saved":[]}';
  for(const inputs of [[bad,base,base],[base,bad,base],[base,base,bad]])assert.throws(()=>reconcileProgressModel(P,...inputs),/Duplicate backup object key/);
  assert.equal(reconcileProgressModel(P,base,base,base).status,'draft-ready');
- const legacy='{"watched":["a"],"watched":[],"saved":[]}';assert.equal(JSON.stringify(P.decode(legacy).watched),'[]');
+ const legacy='{"watched":["a"],"watched":[],"saved":[]}';assert.throws(()=>P.decode(legacy),/Duplicate backup object key/);
  assert.equal(P.readSnapshot(JSON.stringify({version:1,raw:legacy})),legacy);
 });
