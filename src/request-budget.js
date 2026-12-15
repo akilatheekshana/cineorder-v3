@@ -5,3 +5,14 @@ export function requestTargetWithinBudget(url) {
   return url.pathname.length <= REQUEST_TARGET_LIMITS.path &&
     url.search.length <= REQUEST_TARGET_LIMITS.query;
 }
+// The preview only consumes scalar query values. Compare decoded keys, not raw encodings.
+const scalarQueryKeys = new Set(['start','end','budget','breakMinutes','expand','host','role','credit','a','b','q','order','type','year','universe','genre','runtime','season','episode','page','mode','view','sort','name','status','precision','evidence','region','horizon']);
+export function hasAmbiguousQuery(params) {
+  const seen = new Set();
+  for (const key of params.keys()) {
+    if (!scalarQueryKeys.has(key)) continue;
+    if (seen.has(key)) return true;
+    seen.add(key);
+  }
+  return false;
+}
