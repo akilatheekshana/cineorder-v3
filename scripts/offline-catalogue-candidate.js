@@ -4,6 +4,7 @@ import {createOfflineAdmin} from "./offline-admin.js";
 import {workspaceDescriptor} from "./offline-workspace-files.js";
 import {projectCandidate,verifyProjection,rollbackProjection} from "./catalogue-candidate-core.js";
 import {writeReceipt,verifyReceipt} from "./offline-candidate-receipt.js";
+import {renderPrivateCandidateReview,savePrivateCandidateReview} from "./offline-candidate-review.js";
 function withVerifiedInputs(snapshot,principals,workspacePath,checkpoint,selection,run){
  const descriptor=workspaceDescriptor(snapshot,principals);
  if(!checkpoint||json(checkpoint.descriptor)!==json(descriptor))throw Error("External workspace descriptor mismatch");
@@ -32,4 +33,11 @@ export function saveOfflineCandidateReceipt(snapshot,principals,path,checkpoint,
 }
 export function verifyOfflineCandidateReceipt(snapshot,principals,path,checkpoint,selection,receiptPath,externalSeal){
  return withVerifiedInputs(snapshot,principals,path,checkpoint,selection,input=>verifyReceipt(receiptPath,projectCandidate(input),externalSeal));
+}
+// Human-readable reports use fresh projection and the independently retained seal.
+export function offlineCandidateReviewHTML(snapshot,principals,path,checkpoint,selection,externalSeal){
+ return withVerifiedInputs(snapshot,principals,path,checkpoint,selection,input=>renderPrivateCandidateReview(projectCandidate(input),externalSeal));
+}
+export function saveOfflineCandidateReview(snapshot,principals,path,checkpoint,selection,reportPath,externalSeal){
+ return withVerifiedInputs(snapshot,principals,path,checkpoint,selection,input=>savePrivateCandidateReview(projectCandidate(input),externalSeal,reportPath));
 }
