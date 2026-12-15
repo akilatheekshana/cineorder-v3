@@ -239,9 +239,23 @@ export function createOfflineAdmin(snapshot,principals,options=null){
    return {proposalId:id,baseRevision:base,currentVersion:proposal.version,currentState:proposal.state,page,pageSize,total,pages,events,publicationAuthorized:false,authActivated:false};
   });
  }
+ function auditActivity(p,options={}){
+  gate(p,"dashboard");
+  if(!options||Object.getPrototypeOf(options)!==Object.prototype||Reflect.ownKeys(options).some(k=>!["actor","action","proposalId","page","pageSize"].includes(k)))fail("Invalid audit activity query");
+  const {actor,action,proposalId,page=1,pageSize=25}=options;
+  if((actor!==undefined&&!registry.has(actor))||(action!==undefined&&!['create','amend','review','approve','reject'].includes(action))||(proposalId!==undefined&&(typeof proposalId!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(proposalId)))||!Number.isSafeInteger(page)||page<1||page>2000||!Number.isSafeInteger(pageSize)||pageSize<1||pageSize>50)fail("Invalid audit activity query");
+  return tx(()=>{
+   const verified=verifyHistory(),where=[],args=[];
+   for(const [column,value] of [["actor_ref",actor],["action",action],["target_ref",proposalId]])if(value!==undefined){where.push(column+"=?");args.push(value);}
+   const clause=where.length?" WHERE "+where.join(" AND "):"",total=db.prepare("SELECT count(*) n FROM audit_events"+clause).get(...args).n,pages=Math.max(1,Math.ceil(total/pageSize));
+   if(page>pages)fail("Audit activity page out of range");
+   const events=db.prepare("SELECT actor_ref,occurred_at,action,target_ref,result FROM audit_events"+clause+" ORDER BY rowid DESC LIMIT ? OFFSET ?").all(...args,pageSize,(page-1)*pageSize).map(r=>{const after=JSON.parse(r.result).after;return {actor:r.actor_ref,role:registry.get(r.actor_ref).role,occurredAt:r.occurred_at,action:r.action,proposalId:r.target_ref,version:after.version,state:after.state};});
+   return {baseRevision:base,auditTip:verified.tip,page,pageSize,total,pages,events,publicationAuthorized:false,authActivated:false};
+  });
+ }
  const handles=Object.create(null);
  for(const [id,p] of registry){
-  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),record:id=>record(p,id),reviewCorrection:raw=>reviewCorrection(p,raw),createCorrectionProposal:(raw,input)=>createCorrectionProposal(p,raw,input),fieldReferences:(id,field)=>fieldReferences(p,id,field),sourceImpact:(id,options)=>sourceImpact(p,id,options),listSources:options=>{gate(p,"record");return listOfflineSources(db,base,options);},sourceInventoryHTML:options=>{gate(p,"record");return renderPrivateSourceInventory(listOfflineSources(db,base,options));},listRecords:options=>{gate(p,"record");return listOfflineRecords(db,base,options);},create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),amendBatch:inputs=>amendBatch(p,inputs),review:(id,v,note)=>transition(p,"review",id,v,note),decideBatch:(action,inputs)=>decideBatch(p,action,inputs),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
+  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),auditActivity:options=>auditActivity(p,options),record:id=>record(p,id),reviewCorrection:raw=>reviewCorrection(p,raw),createCorrectionProposal:(raw,input)=>createCorrectionProposal(p,raw,input),fieldReferences:(id,field)=>fieldReferences(p,id,field),sourceImpact:(id,options)=>sourceImpact(p,id,options),listSources:options=>{gate(p,"record");return listOfflineSources(db,base,options);},sourceInventoryHTML:options=>{gate(p,"record");return renderPrivateSourceInventory(listOfflineSources(db,base,options));},listRecords:options=>{gate(p,"record");return listOfflineRecords(db,base,options);},create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),amendBatch:inputs=>amendBatch(p,inputs),review:(id,v,note)=>transition(p,"review",id,v,note),decideBatch:(action,inputs)=>decideBatch(p,action,inputs),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
  }
  // Privileged harness verification only. Never expose this factory or handles over HTTP.
  function verifyHistory(){
