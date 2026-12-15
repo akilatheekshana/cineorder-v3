@@ -6,7 +6,7 @@ export function requestTargetWithinBudget(url) {
     url.search.length <= REQUEST_TARGET_LIMITS.query;
 }
 // The preview only consumes scalar query values. Compare decoded keys, not raw encodings.
-const scalarQueryKeys = new Set(['start','end','budget','breakMinutes','expand','host','role','credit','a','b','q','order','type','year','universe','genre','runtime','season','episode','page','mode','view','sort','name','status','precision','evidence','region','horizon']);
+const scalarQueryKeys = new Set(['start','end','budget','breakMinutes','expand','host','role','record','credit','a','b','q','order','type','year','universe','genre','runtime','season','episode','page','mode','view','sort','name','status','precision','evidence','region','horizon']);
 export function hasAmbiguousQuery(params) {
   const seen = new Set();
   for (const key of params.keys()) {
