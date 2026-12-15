@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {sequenceNeighbours,nearbyTitles,castNames} from "../src/title-detail-ux.js";
+import {creditLabelHref} from "../src/credit-directory.js";
 import {local,titles,renderRoute} from "../src/site.js";
 import {details,episodes,episodesFor,episodeFacts} from "../src/editorial.js";
 import {phase03Audit} from "../scripts/phase03-audit-r58.js";
@@ -19,7 +20,7 @@ test("R114 every title preserves metadata, has selected cast and spoiler disclos
   assert.equal(r.status,200);assert.match(h,/aria-label="On this page"/);
   assert.ok(h.includes('data-watch="'+e.id+'"'));assert.equal((h.match(/data-watch=/g)||[]).length,1);
   closedOverview(h,d?.summary);
-  if(castNames(d?.cast).length){assert.match(h,/class="cast-list"/);for(const name of castNames(d.cast))assert.ok(h.includes('<li>'+esc(name)+'</li>'));}
+  if(castNames(d?.cast).length){assert.match(h,/class="cast-list"/);for(const name of castNames(d.cast))assert.ok(h.includes('<li><a href="'+esc(creditLabelHref('cast',name))+'">'+esc(name)+'</a></li>'));}
   assert.ok(h.includes('id="related-navigation"'));assert.ok(h.includes("not a verified story chronology"));
   const related=h.slice(h.indexOf('<section class="detail-section" id="related-navigation"'));
   for(const t of nearbyTitles(g,e.id))assert.ok(related.includes('/title/'+t.id+'"'));
