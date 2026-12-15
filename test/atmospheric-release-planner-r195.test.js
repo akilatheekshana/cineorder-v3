@@ -12,7 +12,7 @@ test('release planner filters compose without altering original records',()=>{
  assert.deepEqual(plannerRows(today,'all','',{year:'2027',precision:'month',evidence:'indexed'}).map(r=>r.id),[month.id]);
  assert.equal(plannerRows(today,'all','marvel',{year:'2027'}).length,0);
  assert.equal(JSON.stringify(releaseAnnouncements),before);
- assert.deepEqual(releasePlannerOptions({year:'<script>',precision:'bad',evidence:'bad'}),{year:'',precision:'',evidence:'',years:['2026','2027','2028']});
+ assert.deepEqual(releasePlannerOptions({year:'<script>',precision:'bad',evidence:'bad'}),{regions:['North America',"Territory not specified by Legendary's listing",'US-facing studio listing','United States (Disney US movie listing)'].sort(),region:'',year:'',precision:'',evidence:'',years:['2026','2027','2028']});
 });
 test('source freshness is independent of elapsed dates; stale past dates join recheck',()=>{
  assert.equal(freshness(first,today),'recent');assert.equal(freshness(first,'2027-01-11'),'stale');assert.equal(freshness(first,'2026-12-11'),'unknown');assert.equal(freshness(first,'bad'),'unknown');

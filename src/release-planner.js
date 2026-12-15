@@ -12,7 +12,8 @@ export function freshness(row,today){
 }
 export function releasePlannerOptions(query={},records=releaseAnnouncements){
  const years=[...new Set(records.map(r=>dateBounds(r.date,r.precision)?.start.slice(0,4)).filter(Boolean))].sort();
- return {year:years.includes(query.year)?query.year:'',precision:['day','month'].includes(query.precision)?query.precision:'',evidence:['page','indexed'].includes(query.evidence)?query.evidence:'',years};
+ const regions=[...new Set(records.map(r=>r.region).filter(r=>typeof r==='string'&&r.length))].sort();
+ return {regions,region:regions.includes(query.region)?query.region:'',year:years.includes(query.year)?query.year:'',precision:['day','month'].includes(query.precision)?query.precision:'',evidence:['page','indexed'].includes(query.evidence)?query.evidence:'',years};
 }
 export const horizonChoices=Object.freeze([['30','Next 30 UTC days'],['90','Next 90 UTC days'],['365','Next 365 UTC days']]);
 export function releaseHorizon(value){return horizonChoices.some(([id])=>id===value)?value:'';}
@@ -27,7 +28,7 @@ export function plannerRows(today,view,universe,query={},records=releaseAnnounce
  const options=releasePlannerOptions(query,records);
  // A passed schedule can also have stale source evidence; preserve both dimensions.
  const rows=(view==='recheck'?releaseRows(today,'all',records).filter(r=>freshness(r,today)!=='recent'||r.state==='unknown'):releaseRows(today,view,records));
- return rows.filter(r=>(!universe||r.guide===universe)&&(!options.year||r.date.slice(0,4)===options.year)&&(!options.precision||r.precision===options.precision)&&(!options.evidence||r.evidence===options.evidence)&&withinReleaseHorizon(r,today,releaseHorizon(query.horizon)));
+ return rows.filter(r=>(!universe||r.guide===universe)&&(!options.year||r.date.slice(0,4)===options.year)&&(!options.precision||r.precision===options.precision)&&(!options.evidence||r.evidence===options.evidence)&&(!options.region||r.region===options.region)&&withinReleaseHorizon(r,today,releaseHorizon(query.horizon)));
 }
 export function calendarEligible(row,today){
  return row?.precision==='day'&&dateBounds(row.date,'day')!==null&&freshness(row,today)==='recent'&&['announced','scheduled-window'].includes(releaseState(row,today));
@@ -72,7 +73,7 @@ export function batchCalendarHref(view,universe,query={},records=releaseAnnounce
  const p=new URLSearchParams(),options=releasePlannerOptions(query,records);
  if(['all','passed','recheck'].includes(view))p.set('view',view);
  if(records.some(r=>r.guide===universe))p.set('universe',universe);
- for(const k of ['year','precision','evidence'])if(options[k])p.set(k,options[k]);
+ for(const k of ['year','precision','evidence','region'])if(options[k])p.set(k,options[k]);
  if(releaseHorizon(query.horizon))p.set('horizon',query.horizon);
  return '/release-calendar.ics'+(p.size?'?'+p.toString():'');
 }
