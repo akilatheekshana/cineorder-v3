@@ -18,9 +18,11 @@ import {candidateReadiness,candidateSelection} from "./offline-candidate-readine
 const roles=Object.freeze({editor:["dashboard","record","create","amend"],reviewer:["dashboard","record","review","reject"],owner:["dashboard","record","approve","reject"],auditor:["dashboard","record"]});
 const allowedFields=Object.freeze(["summary","runtime","date","language","genres"]);
 const fail=message=>{throw Error(message);};
+const ownData=(v,k)=>{const d=Object.getOwnPropertyDescriptor(v,k);return !!d&&d.enumerable&&Object.hasOwn(d,"value");};
 const plain=(v,keys)=>{
- if(!v||Object.getPrototypeOf(v)!==Object.prototype||Object.keys(v).sort().join("|")!==[...keys].sort().join("|")||Object.getOwnPropertySymbols(v).length)fail("Invalid request shape");
+ if(!v||Object.getPrototypeOf(v)!==Object.prototype||Reflect.ownKeys(v).length!==keys.length||!keys.every(k=>ownData(v,k)))fail("Invalid request shape");
 };
+const dense=(v,min,max)=>Array.isArray(v)&&Object.getPrototypeOf(v)===Array.prototype&&v.length>=min&&v.length<=max&&Reflect.ownKeys(v).length===v.length+1&&Array.from({length:v.length},(_,i)=>ownData(v,i)).every(Boolean);
 const clean=(v,max)=>typeof v==="string"&&v.trim().length>0&&v.length<=max&&!/[\u0000-\u001f\u007f<>]/u.test(v);
 const idOK=v=>typeof v==="string"&&/^[a-z0-9][a-z0-9-]{0,63}$/.test(v);
 const asRow=r=>r?{...r}:null;
@@ -110,11 +112,11 @@ export function createOfflineAdmin(snapshot,principals,options=null){
    if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v||Number(v.slice(0,4))<1888)fail("Invalid exact date");
   }
   if(input.field==="language"&&!clean(input.value,80))fail("Invalid language");
-  if(input.field==="genres"&&(!Array.isArray(input.value)||input.value.length<1||input.value.length>12||Object.keys(input.value).length!==input.value.length||input.value.some(v=>!clean(v,60))||new Set(input.value.map(v=>v.trim().toLowerCase())).size!==input.value.length))fail("Invalid genres");
+  if(input.field==="genres"&&(!dense(input.value,1,12)||input.value.some(v=>!clean(v,60))||new Set(input.value.map(v=>v.trim().toLowerCase())).size!==input.value.length))fail("Invalid genres");
   const r=record(p,input.entityId),f=r.fields.find(x=>x.field_key===input.field);
   if(!f||(["language","genres"].includes(input.field)&&r.entity.entity_kind!=="title"))fail("Field not applicable");
   if(f.presence==="present"&&f.value_json===json(input.value))fail("No change");
-  if(!Array.isArray(input.sourceIds)||input.sourceIds.length<1||input.sourceIds.length>5||new Set(input.sourceIds).size!==input.sourceIds.length||input.sourceIds.some(id=>typeof id!=="string"||!r.references.some(s=>s.source_id===id)))fail("Evidence references must belong to entity");
+  if(!dense(input.sourceIds,1,5)||new Set(input.sourceIds).size!==input.sourceIds.length||input.sourceIds.some(id=>typeof id!=="string"||!r.references.some(s=>s.source_id===id)))fail("Evidence references must belong to entity");
   return {change:{entityId:input.entityId,field:input.field,previous:{presence:f.presence,valueJSON:f.value_json},proposed:input.value,reason:input.reason,creator:p.id},evidence:{sourceIds:[...input.sourceIds].sort(),classification:"existing-reference-only; factual review required",rightsClearance:false,publicationAuthorized:false}};
  }
  function insertDraft(p,v){
@@ -133,7 +135,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  }
  function createBatch(p,inputs){
   gate(p,"create");
-  if(!Array.isArray(inputs)||Object.getPrototypeOf(inputs)!==Array.prototype||inputs.length<1||inputs.length>20||Reflect.ownKeys(inputs).length!==inputs.length+1||!Array.from({length:inputs.length},(_,i)=>Object.hasOwn(inputs,i)).every(Boolean))fail("Invalid proposal batch");
+  if(!dense(inputs,1,20))fail("Invalid proposal batch");
   return tx(()=>{
    verifyHistory();
    const validated=inputs.map(input=>validateChange(p,input));
@@ -166,7 +168,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  }
  function amendBatch(p,inputs){
   gate(p,"amend");
-  if(!Array.isArray(inputs)||Object.getPrototypeOf(inputs)!==Array.prototype||inputs.length<1||inputs.length>20||Reflect.ownKeys(inputs).length!==inputs.length+1||!Array.from({length:inputs.length},(_,i)=>Object.hasOwn(inputs,i)).every(Boolean))fail("Invalid amendment batch");
+  if(!dense(inputs,1,20))fail("Invalid amendment batch");
   const entries=inputs.map(entry=>{
    plain(entry,["id","version","input"]);
    const {id,version,input}=entry;
@@ -206,7 +208,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
   ensure();
   if(!["review","reject"].includes(action))fail("Unsupported batch decision");
   gate(p,action);
-  if(!Array.isArray(inputs)||Object.getPrototypeOf(inputs)!==Array.prototype||inputs.length<1||inputs.length>20||Reflect.ownKeys(inputs).length!==inputs.length+1||!Array.from({length:inputs.length},(_,i)=>Object.hasOwn(inputs,i)).every(Boolean))fail("Invalid decision batch");
+  if(!dense(inputs,1,20))fail("Invalid decision batch");
   const entries=inputs.map(input=>{
    plain(input,["id","version","note"]);
    const {id,version,note}=input;
