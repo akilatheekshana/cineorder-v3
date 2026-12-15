@@ -64,7 +64,7 @@ import { worldArt } from "./cinematic-art.js";
 import catalogue from "./catalogue.js";
 import {pendingEpisodeFields,episodeExceptionReasons,episodeFieldNames} from "./episode-quality.js";
 import {orderGuides,orderModes,orderRows,customRows,cloneOrderRows,relationshipGroups,runtimeSummary} from "./watch-orders.js";
-import {searchCatalogue,searchOptions,normalizeFilters,searchQuery} from "./search.js";
+import {searchCatalogue,searchOptions,normalizeFilters,searchQuery,recordDiscoveryFilters} from "./search.js";
 export {searchCatalogue};
 import { checked, cloneSource, cloneChronology, episodes, episodesFor, episodeById, details, episodeFacts, seasonEvidence } from "./editorial.js";
 export const local = catalogue.filter(g => !g.url);
@@ -299,12 +299,15 @@ function titleDetails(e){
 }
 
 // Preserve the rendered factual fields and source text; rearrange only the public detail layout.
+function recordDiscoveryLinks(id){
+ const filters=recordDiscoveryFilters(id);return filters.length?'<p class="muted">Explore related catalogue filters: '+filters.map(f=>link(f.href,f.label)).join(' · ')+'</p>':'';
+}
 function luxuryDetailColumns(g,e){
  const prefix='<h2 id="title-information">Title information</h2><dl class="title-facts"><dt>Universe</dt><dd>'+link(guideHref(g),g.name)+'</dd><dt>Release year (inherited)</dt><dd>'+esc(e.year)+'</dd><dt>Format (inherited)</dt><dd>'+esc(e.kind)+'</dd>';
  const body=titleDetails(e),marker='<h2>External title links</h2>',split=body.indexOf(marker);
- if(split<0)return prefix+body;
+ if(split<0)return prefix+body+recordDiscoveryLinks(e.id);
  const runtime=seasonEvidencePanel(e),main=body.slice(0,split),side=body.slice(split);
- return '<div class="lux-detail-layout"><section class="lux-detail-main">'+prefix+(runtime?main.replace(runtime,''):main)+'</section><aside class="lux-detail-side" aria-label="Runtime, external links and sources">'+runtime+'<section class="tile lux-source-card">'+side+'</section></aside></div>';
+ return '<div class="lux-detail-layout"><section class="lux-detail-main">'+prefix+(runtime?main.replace(runtime,''):main)+recordDiscoveryLinks(e.id)+'</section><aside class="lux-detail-side" aria-label="Runtime, external links and sources">'+runtime+'<section class="tile lux-source-card">'+side+'</section></aside></div>';
 }
 
 const coverageRoot="/catalogue-coverage";
@@ -384,7 +387,7 @@ function episodePage(id){
  const ep=episodeById(id);if(!ep)return null;
  const {g,e}=byTitle.get(ep.parentId),fact=episodeFacts[ep.id]||{};
  const episodeRows=(fact.date?'<dt>'+esc(fact.dateLabel||"Release date (source listing)")+'</dt><dd>'+esc(fact.date)+'</dd>':"")+(ep.name?'<dt>Episode title</dt><dd>'+esc(ep.name)+'</dd>':"")+(fact.runtime?'<dt>'+esc(fact.runtimeLabel||"Runtime (source listing)")+'</dt><dd>'+esc(fact.runtime)+' min</dd>':"");
- return {status:200,html:shell(e.title+" · "+ep.label,'<p>'+link(titleHref(e),"← "+e.title)+'</p><section class="hero guide title-hero">'+titleArtwork(g.id,ep.id,"episode")+'<div class="hero-copy">'+edition+'<p class="title-kicker">'+esc(e.title)+'</p><h1>'+esc(episodeLabel(ep))+'</h1><p>Episode reference · metadata coverage in progress</p>'+episodeControl(ep)+'<p class="muted" data-title-progress="'+esc(ep.parentId)+'" aria-live="polite"></p><p class="art-credit">Original decorative illustration · not an official poster</p></div></section>'+detailJump(!!fact.summary,false)+'<h2 id="title-information">Episode information</h2><dl class="title-facts"><dt>Universe</dt><dd>'+link(guideHref(g),g.name)+'</dd><dt>Parent season</dt><dd>'+link(titleHref(e),e.title)+'</dd><dt>'+(ep.parentId==="planet-classic-7"?"DVD sequence number":"Episode number")+'</dt><dd>'+ep.number+'</dd>'+(ep.scheduledDate?'<dt>Announced release schedule</dt><dd>'+esc(ep.scheduledDate)+' (availability not verified)</dd>':"")+episodeRows+'<dt>Verification</dt><dd>Episode identity is source-attributed; independent field and link verification is ongoing</dd></dl>'+storyDisclosure(fact.summary)+episodeNavigation(e,ep)+cloneChronologyNavigation(ep.id)+seriesSeasonNavigation(e,ep)+'<p class="notice">Unlisted episode facts remain pending. Episode selections are independent of the legacy whole-season watched flag.</p>'+episodeExceptionNote(ep)+(ep.parentId.startsWith("star-wars-cw")?'<p>'+link(chronologyHref,"The Clone Wars chronological order")+'</p>':'')+'<h2 id="detail-sources">Source</h2>'+sourceLinks([...new Set([ep.source,...(ep.scheduleSource?[ep.scheduleSource]:[]),...(fact.sources||[])])])+evidencePanel(ep,fact,"episode")+feedbackDraftMarkup(episodeHref(ep)),g,detailPreviewDescription(g,e,ep))};
+ return {status:200,html:shell(e.title+" · "+ep.label,'<p>'+link(titleHref(e),"← "+e.title)+'</p><section class="hero guide title-hero">'+titleArtwork(g.id,ep.id,"episode")+'<div class="hero-copy">'+edition+'<p class="title-kicker">'+esc(e.title)+'</p><h1>'+esc(episodeLabel(ep))+'</h1><p>Episode reference · metadata coverage in progress</p>'+episodeControl(ep)+'<p class="muted" data-title-progress="'+esc(ep.parentId)+'" aria-live="polite"></p><p class="art-credit">Original decorative illustration · not an official poster</p></div></section>'+detailJump(!!fact.summary,false)+'<h2 id="title-information">Episode information</h2><dl class="title-facts"><dt>Universe</dt><dd>'+link(guideHref(g),g.name)+'</dd><dt>Parent season</dt><dd>'+link(titleHref(e),e.title)+'</dd><dt>'+(ep.parentId==="planet-classic-7"?"DVD sequence number":"Episode number")+'</dt><dd>'+ep.number+'</dd>'+(ep.scheduledDate?'<dt>Announced release schedule</dt><dd>'+esc(ep.scheduledDate)+' (availability not verified)</dd>':"")+episodeRows+'<dt>Verification</dt><dd>Episode identity is source-attributed; independent field and link verification is ongoing</dd></dl>'+recordDiscoveryLinks(ep.id)+storyDisclosure(fact.summary)+episodeNavigation(e,ep)+cloneChronologyNavigation(ep.id)+seriesSeasonNavigation(e,ep)+'<p class="notice">Unlisted episode facts remain pending. Episode selections are independent of the legacy whole-season watched flag.</p>'+episodeExceptionNote(ep)+(ep.parentId.startsWith("star-wars-cw")?'<p>'+link(chronologyHref,"The Clone Wars chronological order")+'</p>':'')+'<h2 id="detail-sources">Source</h2>'+sourceLinks([...new Set([ep.source,...(ep.scheduleSource?[ep.scheduleSource]:[]),...(fact.sources||[])])])+evidencePanel(ep,fact,"episode")+feedbackDraftMarkup(episodeHref(ep)),g,detailPreviewDescription(g,e,ep))};
 }
 
 const informationPages={

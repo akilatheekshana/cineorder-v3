@@ -21,6 +21,16 @@ const index=[
  ...[...parent.values()].map(({g,e})=>{const d=details[e.id]||{};return make({id:e.id,label:e.title,meta:g.name+" · "+e.year+" · "+e.kind,href:"/title/"+e.id,type:groupType(e.kind),universe:g.id,year:e.year,runtime:groupType(e.kind)==="season"?undefined:knownRuntime(d.runtime),aliases:aliases[e.id],cast:d.cast,director:d.director,genres:d.genres,language:d.language,extra:[...guideAliases[g.id]||[]]});}),
  ...episodes.map(ep=>{const {g,e}=parent.get(ep.parentId);return make({id:ep.id,label:ep.name||ep.label,meta:e.title+" · Season "+ep.season+" · "+ep.label+" · "+g.name,href:"/episode/"+ep.id,type:"episode",universe:g.id,season:ep.season,episode:ep.number,runtime:knownRuntime(episodeFacts[ep.id]?.runtime),extra:[e.title,g.name,"S"+ep.season+"E"+ep.number,"S"+String(ep.season).padStart(2,"0")+"E"+String(ep.number).padStart(2,"0"),"Season "+ep.season+" Episode "+ep.number]});})
 ];
+// A record-owned discovery link reuses the same exact search facet rules.
+const searchById=new Map(index.map(r=>[r.id,r]));
+export function recordDiscoveryFilters(id){
+ const row=searchById.get(id);if(!row||row.type==='universe')return [];
+ const filters=[];
+ if(Number.isInteger(row.year))filters.push({href:'/search?year='+row.year,label:'Catalogue entries from '+row.year});
+ const band=runtimeBands.find(([key])=>key!=='unknown'&&runtimeMatch(row,key));
+ if(band)filters.push({href:'/search?type='+row.type+'&runtime='+band[0],label:'Similar listed runtime ('+band[1]+')'});
+ return filters;
+}
 const searchCandidates=buildFacetIndex(index,{type:r=>[r.type],year:r=>r.year===undefined?[]:[r.year],universe:r=>[r.universe],genre:r=>r.genres||[],language:r=>r.language?[r.language]:[],runtime:r=>runtimeBands.filter(([id])=>runtimeMatch(r,id)).map(([id])=>id),season:r=>r.season===undefined?[]:[r.season],episode:r=>r.episode===undefined?[]:[r.episode]});
 // Diagnostic only: counts candidate rows before applying all filters and ranking.
 export function searchCandidateCount(input={}){return searchCandidates(normalizeFilters(input)).length;}
