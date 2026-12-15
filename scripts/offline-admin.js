@@ -120,8 +120,10 @@ export function createOfflineAdmin(snapshot,principals,options=null){
   const after=queue(id);audit(p,"create",id,null,after);return parse(after);
  }
  function create(p,input){
-  gate(p,"create");const v=validateChange(p,input);
+  gate(p,"create");
   return tx(()=>{
+   verifyHistory();
+   const v=validateChange(p,input);
    if(db.prepare("SELECT count(*) n FROM review_queue").get().n>=500)fail("Workspace proposal capacity reached");
    return insertDraft(p,v);
   });
@@ -157,7 +159,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  }
  function amend(p,id,v,input){
   gate(p,"amend");
-  return tx(()=>applyAmendment(p,id,v,input));
+  return tx(()=>{verifyHistory();return applyAmendment(p,id,v,input);});
  }
  function amendBatch(p,inputs){
   gate(p,"amend");
@@ -195,7 +197,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  function transition(p,action,id,v,note){
   gate(p,action);
   if(!clean(note,500))fail("Decision note required");
-  return tx(()=>applyDecision(p,action,id,v,note));
+  return tx(()=>{verifyHistory();return applyDecision(p,action,id,v,note);});
  }
  function decideBatch(p,action,inputs){
   ensure();
