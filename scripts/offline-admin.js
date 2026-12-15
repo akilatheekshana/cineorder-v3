@@ -131,9 +131,23 @@ export function createOfflineAdmin(snapshot,principals,options=null){
   const counts=Object.fromEntries(["draft","reviewed","approved","rejected"].map(s=>[s,proposals.filter(r=>r.state===s).length]));
   return {mode:"offline-only",role:p.role,baseRevision:base,counts,proposals,history,permissions:[...roles[p.role]],catalogue:{guides:rows.guides.length,titles:rows.titles.length,episodes:rows.episodes.length},publicationAuthorized:false,authActivated:false};
  }
+ function proposalHistory(p,id,options={}){
+  gate(p,"dashboard");
+  if(typeof id!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)||!options||Object.getPrototypeOf(options)!==Object.prototype||Reflect.ownKeys(options).some(k=>k!=="page"&&k!=="pageSize"))fail("Invalid proposal history query");
+  const {page=1,pageSize=25}=options;
+  if(!Number.isSafeInteger(page)||page<1||page>2000||!Number.isSafeInteger(pageSize)||pageSize<1||pageSize>50)fail("Invalid proposal history query");
+  return tx(()=>{
+   verifyHistory();
+   const proposal=queue(id);if(!proposal||proposal.base_revision!==base)fail("Proposal not found");
+   const total=db.prepare("SELECT count(*) n FROM audit_events WHERE target_ref=?").get(id).n,pages=Math.max(1,Math.ceil(total/pageSize));
+   if(page>pages)fail("Proposal history page out of range");
+   const events=db.prepare("SELECT actor_ref,occurred_at,action,result FROM audit_events WHERE target_ref=? ORDER BY rowid LIMIT ? OFFSET ?").all(id,pageSize,(page-1)*pageSize).map(r=>{const after=JSON.parse(r.result).after;return {actor:r.actor_ref,role:registry.get(r.actor_ref).role,occurredAt:r.occurred_at,action:r.action,version:after.version,state:after.state};});
+   return {proposalId:id,baseRevision:base,currentVersion:proposal.version,currentState:proposal.state,page,pageSize,total,pages,events,publicationAuthorized:false,authActivated:false};
+  });
+ }
  const handles=Object.create(null);
  for(const [id,p] of registry){
-  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},record:id=>record(p,id),create:input=>create(p,input),amend:(id,v,input)=>amend(p,id,v,input),review:(id,v,note)=>transition(p,"review",id,v,note),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
+  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),record:id=>record(p,id),create:input=>create(p,input),amend:(id,v,input)=>amend(p,id,v,input),review:(id,v,note)=>transition(p,"review",id,v,note),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
  }
  // Privileged harness verification only. Never expose this factory or handles over HTTP.
  function verifyHistory(){
