@@ -5,6 +5,7 @@ import {seoReviewScope,seoReviewAliases,seoReviewRecord} from './seo-release-rev
 import {formCases,formAuditSeeds} from './preview-form-audit.js';
 import {currentPreviewSeeds} from './preview-current-audit.js';
 import worker from '../src/worker.js';
+import {approvedPreviewHead} from './preview-seo-inventory.js';
 const origin='https://seo-query-review.invalid';
 const decode=s=>s.replace(/&(?:amp|quot|lt|gt|#39);/g,x=>({'&amp;':'&','&quot;':'"','&lt;':'<','&gt;':'>','&#39;':"'"})[x]);
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -26,7 +27,7 @@ export async function auditSeoQueries({linkSeeds=currentPreviewSeeds(),formSeeds
  function add(raw,seed,kind){try{const u=new URL(raw,origin+seed);if(u.origin!==origin||!u.search)return;const path=u.pathname+u.search;if(!targets.has(path))targets.set(path,{path,links:0,forms:0,exampleSeed:seed});targets.get(path)[kind]++;}catch{fail(seed,'Malformed generated query URL');}}
  async function inspect(path,keepBody=false){if(!keepBody&&cache.has(path))return cache.get(path);const r=await fetcher(new Request(origin+path)),body=await r.text(),head=body.split('</head>')[0],html=r.headers.get('Content-Type')?.startsWith('text/html')===true;
   if(r.headers.get('X-Robots-Tag')!=='noindex, nofollow'||r.headers.get('Cache-Control')!=='no-store'||!r.headers.get('Content-Security-Policy'))fail(path,'Missing preview protections');
-  if(html&&(!head.includes('<meta name="robots" content="noindex,nofollow">')||/rel=["']canonical["']|application\/ld\+json/i.test(head)))fail(path,'Unexpected index or structured-data markup');
+  if(html&&!approvedPreviewHead(body))fail(path,'Unexpected index or structured-data markup');
   const info={status:r.status,html,digest:hash(body),title:html?/<title>([^<]*)<\/title>/.exec(head)?.[1]??'':null,description:html?/<meta name="description" content="([^"]*)">/.exec(head)?.[1]??'':null,type:r.headers.get('Content-Type')||''};
   if(html&&(!info.title||!info.description))fail(path,'Missing metadata');cache.set(path,info);return keepBody?{...info,body}:info;
  }
