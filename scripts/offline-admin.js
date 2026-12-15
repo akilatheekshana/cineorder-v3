@@ -59,6 +59,14 @@ export function createOfflineAdmin(snapshot,principals,options=null){
   const references=db.prepare("SELECT DISTINCT f.source_id,s.original_url,f.relation_kind FROM field_sources f JOIN sources s ON s.source_id=f.source_id WHERE f.entity_id=? ORDER BY f.source_id,f.relation_kind").all(id).map(asRow);
   return {entity:e,fields,references,baseRevision:base,publicationAuthorized:false};
  }
+ function fieldReferences(p,id,field){
+  gate(p,"record");
+  if(typeof id!=="string"||!/^[a-z0-9][a-z0-9-]{0,127}$/.test(id)||!allowedFields.includes(field))fail("Invalid field reference query");
+  const r=record(p,id),value=r.fields.find(x=>x.field_key===field);
+  if(!value||(["language","genres"].includes(field)&&r.entity.entity_kind!=="title"))fail("Field not applicable");
+  const references=db.prepare("SELECT f.source_id,s.original_url,f.relation_kind,f.evidence_scope,s.publisher,s.retrieval_state,s.checked_on,s.rights_state FROM field_sources f JOIN sources s ON s.source_id=f.source_id WHERE f.entity_id=? AND f.field_key=? AND f.qualifier_key='editorial' AND f.field_ordinal=0 ORDER BY f.relation_kind,f.ordinal,f.source_id").all(id,field).map(asRow);
+  return {entity:r.entity,field:value,references,baseRevision:base,publicationAuthorized:false,authActivated:false,rightsClearance:false};
+ }
  function validateChange(p,input){
   plain(input,["baseRevision","entityId","field","value","sourceIds","reason"]);
   if(input.baseRevision!==base)fail("Stale base revision");
@@ -203,7 +211,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  }
  const handles=Object.create(null);
  for(const [id,p] of registry){
-  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),record:id=>record(p,id),listRecords:options=>{gate(p,"record");return listOfflineRecords(db,base,options);},create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),amendBatch:inputs=>amendBatch(p,inputs),review:(id,v,note)=>transition(p,"review",id,v,note),decideBatch:(action,inputs)=>decideBatch(p,action,inputs),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
+  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),record:id=>record(p,id),fieldReferences:(id,field)=>fieldReferences(p,id,field),listRecords:options=>{gate(p,"record");return listOfflineRecords(db,base,options);},create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),amendBatch:inputs=>amendBatch(p,inputs),review:(id,v,note)=>transition(p,"review",id,v,note),decideBatch:(action,inputs)=>decideBatch(p,action,inputs),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
  }
  // Privileged harness verification only. Never expose this factory or handles over HTTP.
  function verifyHistory(){
