@@ -1,4 +1,5 @@
 // Private preflight only: never grants publication or factual clearance.
+import {candidateDataObject,candidateDenseArray} from "./catalogue-candidate-core.js";
 const fields=new Set(['summary','runtime','date','language','genres']);
 const keys=new Set(['field','entityId','status','page','pageSize']);
 export function candidateReadiness(db,baseRevision,audit,options={}){
@@ -26,14 +27,14 @@ function readinessRows(db,baseRevision,field,entityId){
 }
 // Build an explicit, versioned selection, never an automatic selection from a result page.
 export function candidateSelection(db,baseRevision,audit,input){
- if(!input||Object.getPrototypeOf(input)!==Object.prototype||Reflect.ownKeys(input).length!==2||!Object.hasOwn(input,'auditTip')||!Object.hasOwn(input,'selection')||typeof input.auditTip!=='string'||!/^[a-f0-9]{64}$/.test(input.auditTip))throw Error('Invalid candidate selection request');
+ if(!candidateDataObject(input,['auditTip','selection'])||typeof input.auditTip!=='string'||!/^[a-f0-9]{64}$/.test(input.auditTip))throw Error('Invalid candidate selection request');
  if(input.auditTip!==audit.tip)throw Error('Stale candidate selection checkpoint');
  const selection=input.selection;
- if(!Array.isArray(selection)||selection.length<1||selection.length>50||Reflect.ownKeys(selection).length!==selection.length+1)throw Error('Invalid candidate selection');
+ if(!candidateDenseArray(selection,1,50))throw Error('Invalid candidate selection');
  const seen=new Set(),targets=new Set(),rows=new Map(readinessRows(db,baseRevision).map(r=>[r.proposalId,r])),picks=[];
  for(let i=0;i<selection.length;i++){
   const pick=selection[i];
-  if(!Object.hasOwn(selection,i)||!pick||Object.getPrototypeOf(pick)!==Object.prototype||Reflect.ownKeys(pick).length!==2||!Object.hasOwn(pick,'proposalId')||!Object.hasOwn(pick,'version')||typeof pick.proposalId!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(pick.proposalId)||!Number.isSafeInteger(pick.version)||pick.version<1||seen.has(pick.proposalId))throw Error('Invalid or duplicate candidate selection');
+  if(!candidateDataObject(pick,['proposalId','version'])||typeof pick.proposalId!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(pick.proposalId)||!Number.isSafeInteger(pick.version)||pick.version<1||seen.has(pick.proposalId))throw Error('Invalid or duplicate candidate selection');
   seen.add(pick.proposalId);const row=rows.get(pick.proposalId);
   if(!row||row.version!==pick.version)throw Error('Stale or unapproved candidate selection');
   if(row.status!=='selectable')throw Error('Blocked candidate selection');

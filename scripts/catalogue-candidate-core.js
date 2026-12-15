@@ -1,6 +1,10 @@
 // Offline candidate projection only. No filesystem, database, network or publication API.
 import {createHash} from "node:crypto";
 import {isDeepStrictEqual} from "node:util";
+// Candidate seals cover plain JSON data, never hidden properties or accessors.
+const ownData=(v,k)=>{const d=Object.getOwnPropertyDescriptor(v,k);return !!d&&d.enumerable&&Object.hasOwn(d,"value");};
+export const candidateDataObject=(v,keys)=>!!v&&Object.getPrototypeOf(v)===Object.prototype&&Reflect.ownKeys(v).length===keys.length&&keys.every(k=>ownData(v,k));
+export const candidateDenseArray=(v,min,max)=>Array.isArray(v)&&Object.getPrototypeOf(v)===Array.prototype&&v.length>=min&&v.length<=max&&Reflect.ownKeys(v).length===v.length+1&&Array.from({length:v.length},(_,i)=>ownData(v,i)).every(Boolean);
 // Emit the same canonical UTF-8 bytes incrementally for large projections.
 function visitCanonical(value,emit){
  const stack=new Set();
@@ -10,10 +14,10 @@ function visitCanonical(value,emit){
   if(!v||typeof v!=="object"||stack.has(v))throw Error("Unsupported or cyclic JSON value");
   stack.add(v);
   if(Array.isArray(v)){
-   if(Object.keys(v).length!==v.length||Object.getOwnPropertySymbols(v).length)throw Error("Sparse or non-JSON array");
+   if(!candidateDenseArray(v,0,Number.MAX_SAFE_INTEGER))throw Error("Sparse or non-JSON array");
    emit("[");for(let i=0;i<v.length;i++){if(i)emit(",");encode(v[i]);}emit("]");
   }else{
-   if(![Object.prototype,null].includes(Object.getPrototypeOf(v))||Object.getOwnPropertySymbols(v).length)throw Error("Non-JSON object");
+   if(![Object.prototype,null].includes(Object.getPrototypeOf(v))||!Reflect.ownKeys(v).every(k=>typeof k==="string"&&ownData(v,k)))throw Error("Non-JSON object");
    emit("{");let first=true;for(const k of Object.keys(v).sort()){if(!first)emit(",");first=false;emit(JSON.stringify(k));emit(":");encode(v[k]);}emit("}");
   }
   stack.delete(v);
@@ -46,7 +50,7 @@ export function tableIntegrity(rows){
 // Internal projection helper: inputs MUST come from verified offline workspace replay.
 // It is not an authentication boundary or a way to attest evidence/rights.
 export function projectCandidate({rows,descriptor,audit,principals,proposals,selection}){
- if(!hex(descriptor.manifest)||!hex(descriptor.principalsHash)||!hex(audit.tip)||audit.publicationAuthorized!==false||descriptor.publicationAuthorized!==false||!Array.isArray(selection)||selection.length<1||selection.length>50)fail("Invalid candidate checkpoint or selection");
+ if(!hex(descriptor.manifest)||!hex(descriptor.principalsHash)||!hex(audit.tip)||audit.publicationAuthorized!==false||descriptor.publicationAuthorized!==false||!candidateDenseArray(selection,1,50))fail("Invalid candidate checkpoint or selection");
  if(!/^[a-f0-9]{40}$/.test(descriptor.sourceCommit))fail("Invalid source commit");
  const principalHash=hash([...principals].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0));
  if(principalHash!==descriptor.principalsHash)fail("Principal registry mismatch");
@@ -61,7 +65,7 @@ export function projectCandidate({rows,descriptor,audit,principals,proposals,sel
  for(const r of rows.field_sources){if(!["record-reference-only","explicit-evidence-review-required"].includes(r[5]))continue;const k=json([...r.slice(0,4),r[4]]);if(!linksBySource.has(k))linksBySource.set(k,[]);linksBySource.get(k).push(r);}
  for(const r of rows.rights_records){if(r[1]!=="source")continue;if(!rightsBySource.has(r[2]))rightsBySource.set(r[2],[]);rightsBySource.get(r[2]).push(r);}
  for(const pick of selection){
-  if(!pick||!eq(Object.keys(pick).sort(),["proposalId","version"])||typeof pick.proposalId!=="string"||!Number.isSafeInteger(pick.version)||selected.has(pick.proposalId))fail("Invalid or duplicate proposal selection");
+  if(!candidateDataObject(pick,["proposalId","version"])||typeof pick.proposalId!=="string"||!Number.isSafeInteger(pick.version)||selected.has(pick.proposalId))fail("Invalid or duplicate proposal selection");
   selected.add(pick.proposalId);const p=byId.get(pick.proposalId);
   if(!p||p.version!==pick.version||p.base_revision!==revision)fail("Stale proposal revision");
   const d=p.change,e=p.evidence;
