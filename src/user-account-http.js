@@ -11,8 +11,8 @@ async function bounded(req,limit){if(req.headers.get('content-type')!=='applicat
 function exactJSON(raw,keys){const obj=JSON.parse(raw);if(!obj||Array.isArray(obj)||typeof obj!=='object'||Object.keys(obj).length!==keys.length||keys.some(k=>!Object.hasOwn(obj,k)))denied(); // all small request bodies are flat string maps
  let members=0,quoted=false;for(let i=0;i<raw.length;i++){const c=raw[i];if(quoted){if(c==='\\')i++;else if(c==='"')quoted=false;}else if(c==='"')quoted=true;else if(c===':')members++;}if(members!==keys.length||keys.some(k=>typeof obj[k]!=='string'))denied();return obj;
 }
-export function isolatedUserAccountHttp(store,origin){
- const u=new URL(origin);if(u.protocol!=='https:'||u.origin!==origin||u.username||u.password)denied();
+export function isolatedUserAccountHttp(store,origin,{localAcceptance=false}={}){
+ const u=new URL(origin);if((u.protocol!=='https:'&&!(localAcceptance===true&&origin==='http://localhost:8787'))||u.origin!==origin||u.username||u.password)denied();
  const paths=new Set(['/account/login/start','/account/login/finish','/account/progress','/account/logout','/account/delete']);
  return async req=>{try{
   const url=new URL(req.url);if(url.origin!==origin||url.search||url.hash||url.href.length>512||req.headers.has('authorization'))denied();if(!paths.has(url.pathname))return response(404,{error:'Not found'});
