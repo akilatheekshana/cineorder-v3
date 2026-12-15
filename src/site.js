@@ -377,7 +377,7 @@ function brandUniversePage(g){
 function brandTitlePage(t){
  return edition+'<h1>'+esc(t.e.title)+' — sharing artwork review</h1><p class="notice">Review only. Text may be shortened inside the card; the full catalogue title is shown here.</p><p>'+link("/brand-review/universe/"+t.g.id,"Back to universe designs")+'</p><div class="brand-social-preview">'+sharingArtwork("title",t.e.id)+'</div><p>'+link("/brand-review/social/title/"+t.e.id+".svg","Open title sharing SVG")+'</p>'+note;
 }
-export function renderRoute(path,query={}){
+function renderContentRoute(path,query={}){
  if(path==="/brand-review")return {status:200,html:shell("Brand identity review",brandReviewPage())};
  const bu=/^\/brand-review\/universe\/([a-z0-9-]+)$/.exec(path);if(bu){const g=catalogue.find(g=>g.id===bu[1]);if(g)return {status:200,html:shell("Universe sharing artwork review",brandUniversePage(g),g)};}
  const bt=/^\/brand-review\/title\/([a-z0-9-]+)$/.exec(path);if(bt){const t=byTitle.get(bt[1]);if(t)return {status:200,html:shell("Title sharing artwork review",brandTitlePage(t),t.g)};}
@@ -430,4 +430,24 @@ export function renderRoute(path,query={}){
  const t=/^\/title\/([a-z0-9-]+)\/?$/.exec(path);
  if(t){const item=byTitle.get(t[1]);if(item){const {g,e}=item;return {status:200,html:shell(e.title,'<p>'+link(guideHref(g),"← "+g.name)+(bySeriesSeason.has(e.id)?' · '+link("/series/"+bySeriesSeason.get(e.id).id,"Browse series seasons"):'')+'</p><section class="hero guide title-hero" data-lux-panoramic>'+panorama(g.id,"title")+titleArtwork(g.id,e.id,e.kind)+'<div class="hero-copy">'+edition+'<p class="title-kicker">'+esc(g.name)+'</p><h1>'+esc(e.title)+'</h1><p>'+esc(e.year)+' · '+esc(e.kind)+'</p>'+luxuryTitleActions(e)+'<label class="watch"><input type="checkbox" data-watch="'+esc(e.id)+'" disabled> Mark as watched</label>'+statusControl(e)+'<p id="storage-note" role="status"></p><p class="art-credit">Original decorative illustration · not an official poster</p></div></section>'+detailJump(!!details[e.id]?.summary,episodesFor(e.id).length>0)+luxuryDetailColumns(g,e)+relatedTitlePanel(g,e)+connectionPanel(filmLinks,e.id)+note,g,detailPreviewDescription(g,e))};}}
  return {status:404,html:shell("Page not found",'<h1>Page not found</h1><p>This route does not exist in the current staging milestone.</p><p>'+link("/","Return home")+'</p>')};
+}
+
+// Accessible catalogue hierarchy. No canonical tags, structured data or indexing instructions.
+export function catalogueBreadcrumbs(path){
+ const guideItem=g=>[guideHref(g),g.name],titleItem=e=>[titleHref(e),e.title],seriesItem=s=>['/series/'+s.id,s.name];
+ const root=[['/','Home'],['/universes','Universes']];
+ const guideMatch=/^\/guides\/([a-z0-9-]+)(?:\.html)?\/?$/.exec(path),titleMatch=/^\/title\/([a-z0-9-]+)\/?$/.exec(path),episodeMatch=/^\/episode\/([a-z0-9-]+)\/?$/.exec(path),seriesMatch=/^\/series\/([a-z0-9-]+)$/.exec(path);
+ if(guideMatch){const g=byGuide.get(guideMatch[1]);return g?[...root,guideItem(g)]:[];}
+ if(path===chronologyHref||path===chronologyHref+'/')return [...root,guideItem(byGuide.get('star-wars')),[chronologyHref,'The Clone Wars chronological order']];
+ if(seriesMatch){const s=series.find(s=>s.id===seriesMatch[1]);return s?[...root,guideItem(byGuide.get(s.guide)),seriesItem(s)]:[];}
+ const ep=episodeMatch?episodeById(episodeMatch[1]):null,item=byTitle.get(ep?.parentId??titleMatch?.[1]);
+ if(!item)return [];
+ const {g,e}=item,s=bySeriesSeason.get(e.id),trail=[...root,guideItem(g),...(s?[seriesItem(s)]:[]),titleItem(e)];
+ return ep?[...trail,['/episode/'+ep.id,ep.label]]:trail;
+}
+export function renderRoute(path,query={}){
+ const page=renderContentRoute(path,query),trail=page.status===200?catalogueBreadcrumbs(path):[];
+ if(!trail.length)return page;
+ const markup='<nav class="catalogue-breadcrumbs" aria-label="Breadcrumb"><ol>'+trail.map(([href,label],i)=>'<li>'+(i===trail.length-1?'<span aria-current="page">'+esc(label)+'</span>':link(href,label))+'</li>').join('')+'</ol></nav>';
+ return {...page,html:page.html.replace('<main id="main" class="wrap" tabindex="-1">',m=>m+markup)};
 }
