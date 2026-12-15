@@ -17,5 +17,5 @@ test('R310 ambiguous rendered and download requests fail closed with all preview
  for(const path of ['/search?q=Star+Wars&year=1977','/search?q=Star+Wars&unused=a&unused=b','/route-checklist.txt?universe=star-wars&mode=release','/health','/robots.txt'])assert.equal((await request(path)).status,200,path);
 });
 test('R310 offline security inventory includes duplicate query responses across document and downloads',async()=>{
- const cases=securityCases().filter(c=>c.statuses.length===1&&c.statuses[0]===400);assert.equal(cases.length,3);const r=await auditPreviewSecurity(cases);assert.equal(r.status,'offline-checks-passed');assert.equal(r.requests,21);assert.deepEqual(r.failures,[]);
+ const paths=['/search?q=a&%71=b','/route-checklist.txt?universe=star-wars&universe=dune','/release-calendar.ics?region=US&region=UK'];const cases=securityCases().filter(c=>paths.includes(c.path));assert.ok(cases.every(c=>c.statuses.length===1&&c.statuses[0]===400));assert.equal(cases.length,3);const r=await auditPreviewSecurity(cases);assert.equal(r.status,'offline-checks-passed');assert.equal(r.requests,21);assert.deepEqual(r.failures,[]);
 });

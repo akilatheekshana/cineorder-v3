@@ -24,6 +24,7 @@ export function securityCases(){
  for(const path of ['/missing-preview-audit','/admin','/api/admin','/api/auth','/sitemap.xml'])add(path,[404],'text/html');
  for(const path of ['/assets/approved/unlisted-preview.webp','/brand-review/logo/unlisted-preview.svg','/series-checklist/unlisted-preview.txt','/release-calendar/unlisted-preview.ics'])add(path,[404],'text/plain');
  for(const path of ['/search?q=a&%71=b','/route-checklist.txt?universe=star-wars&universe=dune','/release-calendar.ics?region=US&region=UK'])add(path,[400],'text/plain');
+ for(const path of ['/search?q=%ZZ','/search?q=%C0%AF','/route-checklist.txt?universe=%E2%82','/release-calendar.ics?region=%ED%A0%80','/title/%FF'])add(path,[400],'text/plain');
  if(new Set(cases.map(c=>c.path)).size!==cases.length)throw Error('Duplicate security audit route');return cases;
 }
 export async function auditPreviewSecurity(cases=securityCases(),fetcher=worker.fetch){
