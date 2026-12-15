@@ -220,6 +220,9 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  }
  function dashboard(p){
   gate(p,"dashboard");
+  return tx(()=>{verifyHistory();return dashboardModel(p);});
+ }
+ function dashboardModel(p){
   const proposals=db.prepare("SELECT * FROM review_queue ORDER BY proposal_id").all().map(r=>parse(asRow(r)));
   const history=db.prepare("SELECT * FROM audit_events ORDER BY rowid").all().map(asRow);
   const counts=Object.fromEntries(["draft","reviewed","approved","rejected"].map(s=>[s,proposals.filter(r=>r.state===s).length]));
@@ -255,7 +258,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  }
  const handles=Object.create(null);
  for(const [id,p] of registry){
-  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),auditActivity:options=>auditActivity(p,options),record:id=>record(p,id),reviewCorrection:raw=>reviewCorrection(p,raw),createCorrectionProposal:(raw,input)=>createCorrectionProposal(p,raw,input),fieldReferences:(id,field)=>fieldReferences(p,id,field),sourceImpact:(id,options)=>sourceImpact(p,id,options),listSources:options=>{gate(p,"record");return listOfflineSources(db,base,options);},sourceInventoryHTML:options=>{gate(p,"record");return renderPrivateSourceInventory(listOfflineSources(db,base,options));},listRecords:options=>{gate(p,"record");return listOfflineRecords(db,base,options);},create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),amendBatch:inputs=>amendBatch(p,inputs),review:(id,v,note)=>transition(p,"review",id,v,note),decideBatch:(action,inputs)=>decideBatch(p,action,inputs),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
+  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return tx(()=>{verifyHistory();return listOfflineProposals(db,base,options);});},proposalHistory:(id,options)=>proposalHistory(p,id,options),auditActivity:options=>auditActivity(p,options),record:id=>record(p,id),reviewCorrection:raw=>reviewCorrection(p,raw),createCorrectionProposal:(raw,input)=>createCorrectionProposal(p,raw,input),fieldReferences:(id,field)=>fieldReferences(p,id,field),sourceImpact:(id,options)=>sourceImpact(p,id,options),listSources:options=>{gate(p,"record");return listOfflineSources(db,base,options);},sourceInventoryHTML:options=>{gate(p,"record");return renderPrivateSourceInventory(listOfflineSources(db,base,options));},listRecords:options=>{gate(p,"record");return tx(()=>{verifyHistory();return listOfflineRecords(db,base,options);});},create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),amendBatch:inputs=>amendBatch(p,inputs),review:(id,v,note)=>transition(p,"review",id,v,note),decideBatch:(action,inputs)=>decideBatch(p,action,inputs),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
  }
  // Privileged harness verification only. Never expose this factory or handles over HTTP.
  function verifyHistory(){
