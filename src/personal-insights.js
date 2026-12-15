@@ -38,7 +38,13 @@ export function personalInsights(rows,snapshot,tracking,statusOf,today,budget=12
  const planned=eligible.slice(0,5);
  // Fit two distinct planned films, never infer continuity or availability. Keep only three best matches.
  const pairs=[];
- for(let i=0;i<eligible.length;i++)for(let j=i+1;j<eligible.length;j++){const first=eligible[i],second=eligible[j],total=first.runtime+second.runtime;const elapsed=total+breakTime;if(first.id===second.id||elapsed>limit)continue;const pair={first,second,total,elapsed};const at=pairs.findIndex(p=>p.total<total);if(at<0){if(pairs.length<3)pairs.push(pair);}else{pairs.splice(at,0,pair);if(pairs.length>3)pairs.pop();}}
+ // Runtime order is descending. Find the first fitting partner, then only the first three
+ // distinct-ID partners per first film can enter the global top three (ties retain scan order).
+ for(let i=0;i<eligible.length;i++){
+  const first=eligible[i];let lo=i+1,hi=eligible.length;
+  while(lo<hi){const mid=lo+Math.floor((hi-lo)/2);if(first.runtime+eligible[mid].runtime+breakTime>limit)lo=mid+1;else hi=mid;}
+  let fitting=0;for(let j=lo;j<eligible.length&&fitting<3;j++){const second=eligible[j];if(first.id===second.id)continue;fitting++;const total=first.runtime+second.runtime,elapsed=total+breakTime,pair={first,second,total,elapsed};const at=pairs.findIndex(p=>p.total<total);if(at<0){if(pairs.length<3)pairs.push(pair);}else{pairs.splice(at,0,pair);if(pairs.length>3)pairs.pop();}}
+ }
  // Only the next unmarked numbered episode of explicitly watching seasons. No inference of story chronology.
  const nextEpisodes=planningRows.filter(r=>statusOf(r)==='watching'&&r.episodes.length>0).map(r=>({row:r,episode:r.episodes.find(e=>!seen.has(e.id))})).filter(r=>r.episode).sort((a,b)=>String(tracking.activity[b.row.id]||'').localeCompare(String(tracking.activity[a.row.id]||''))||a.row.label.localeCompare(b.row.label,'en')||a.row.id.localeCompare(b.row.id,'en')).slice(0,5);
  // Build numbered-episode sessions from the first unmarked episode. Stop at unknown runtime or the budget boundary; never skip over an unknown episode to fill a session.
