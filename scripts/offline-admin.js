@@ -121,10 +121,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
    return changeRow(p,before,next.change,next.evidence,"draft",null,"amend");
   });
  }
- function transition(p,action,id,v,note){
-  gate(p,action);
-  if(!clean(note,500))fail("Decision note required");
-  return tx(()=>{
+ function applyDecision(p,action,id,v,note){
    const before=current(id,v),old=parse(before),d=old.change,e=old.evidence;
    if(d.creator===p.id)fail("Self review denied");
    if(action==="review"){
@@ -139,6 +136,29 @@ export function createOfflineAdmin(snapshot,principals,options=null){
    }
    if(!["draft","reviewed"].includes(before.state))fail("Terminal proposal");
    return changeRow(p,before,d,{...e,rejectionNote:note,rejectedBy:p.id},"rejected",before.reviewer_reference,action);
+ }
+ function transition(p,action,id,v,note){
+  gate(p,action);
+  if(!clean(note,500))fail("Decision note required");
+  return tx(()=>applyDecision(p,action,id,v,note));
+ }
+ function decideBatch(p,action,inputs){
+  ensure();
+  if(!["review","reject"].includes(action))fail("Unsupported batch decision");
+  gate(p,action);
+  if(!Array.isArray(inputs)||Object.getPrototypeOf(inputs)!==Array.prototype||inputs.length<1||inputs.length>20||Reflect.ownKeys(inputs).length!==inputs.length+1||!Array.from({length:inputs.length},(_,i)=>Object.hasOwn(inputs,i)).every(Boolean))fail("Invalid decision batch");
+  const entries=inputs.map(input=>{
+   plain(input,["id","version","note"]);
+   const {id,version,note}=input;
+   if(typeof id!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)||!Number.isSafeInteger(version)||version<1||version>2000||!clean(note,500))fail("Invalid batch decision entry");
+   return {id,version,note};
+  });
+  if(new Set(entries.map(e=>e.id)).size!==entries.length)fail("Duplicate proposal in decision batch");
+  return tx(()=>{
+   verifyHistory();
+   if(db.prepare("SELECT count(*) n FROM audit_events").get().n+entries.length>2000)fail("Workspace audit capacity reached");
+   const proposals=entries.map(e=>applyDecision(p,action,e.id,e.version,e.note));
+   return {proposals,baseRevision:base,publicationAuthorized:false,authActivated:false};
   });
  }
  function dashboard(p){
@@ -164,7 +184,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  }
  const handles=Object.create(null);
  for(const [id,p] of registry){
-  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),record:id=>record(p,id),create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),review:(id,v,note)=>transition(p,"review",id,v,note),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
+  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),record:id=>record(p,id),create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),review:(id,v,note)=>transition(p,"review",id,v,note),decideBatch:(action,inputs)=>decideBatch(p,action,inputs),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
  }
  // Privileged harness verification only. Never expose this factory or handles over HTTP.
  function verifyHistory(){
