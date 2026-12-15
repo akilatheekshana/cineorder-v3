@@ -11,6 +11,7 @@ import {listOfflineProposals} from "./offline-proposal-query.js";
 import {listOfflineRecords} from "./offline-record-query.js";
 import {listOfflineSources} from "./offline-source-query.js";
 import {renderPrivateSourceInventory} from "./offline-source-dashboard.js";
+import {parseCorrectionDraft} from "./offline-correction-import.js";
 const roles=Object.freeze({editor:["dashboard","record","create","amend"],reviewer:["dashboard","record","review","reject"],owner:["dashboard","record","approve","reject"],auditor:["dashboard","record"]});
 const allowedFields=Object.freeze(["summary","runtime","date","language","genres"]);
 const fail=message=>{throw Error(message);};
@@ -81,6 +82,18 @@ export function createOfflineAdmin(snapshot,principals,options=null){
   const total=db.prepare("SELECT count(*) n"+from).get(...args).n,pages=Math.max(1,Math.ceil(total/pageSize));if(page>pages)fail("Source impact page out of range");
   const links=db.prepare("SELECT e.id AS entityId,e.entity_kind AS kind,e.guide_id AS guideId,coalesce(t.title,ep.episode_label) AS label,f.field_key AS field,f.relation_kind AS relation,f.ordinal,f.evidence_scope AS evidenceScope,m.presence,m.evidence_state AS evidenceState"+from+" ORDER BY e.id,f.field_key,f.relation_kind,f.ordinal LIMIT ? OFFSET ?").all(...args,pageSize,(page-1)*pageSize).map(asRow);
   return {baseRevision:base,source,page,pageSize,total,pages,links,scope:"editorial title and episode field links",publicationAuthorized:false,authActivated:false,rightsClearance:false};
+ }
+ function reviewCorrection(p,raw){
+  gate(p,"record");const parsed=parseCorrectionDraft(raw),r=record(p,parsed.entityId);
+  if(r.entity.entity_kind!==parsed.kind)fail("Correction record kind mismatch");
+  return {report:parsed.report,record:r,baseRevision:base,reportTrusted:false,publicationAuthorized:false,authActivated:false,rightsClearance:false};
+ }
+ function createCorrectionProposal(p,raw,input){
+  gate(p,"create");plain(input,["baseRevision","field","value","sourceIds","reason"]);
+  const reviewed=reviewCorrection(p,raw);
+  // The editor must supply a separate proposed value, reason and existing source IDs.
+  // Never persist report text or automatically trust the supplied external link.
+  return create(p,{...input,entityId:reviewed.record.entity.id});
  }
  function validateChange(p,input){
   plain(input,["baseRevision","entityId","field","value","sourceIds","reason"]);
@@ -226,7 +239,7 @@ export function createOfflineAdmin(snapshot,principals,options=null){
  }
  const handles=Object.create(null);
  for(const [id,p] of registry){
-  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),record:id=>record(p,id),fieldReferences:(id,field)=>fieldReferences(p,id,field),sourceImpact:(id,options)=>sourceImpact(p,id,options),listSources:options=>{gate(p,"record");return listOfflineSources(db,base,options);},sourceInventoryHTML:options=>{gate(p,"record");return renderPrivateSourceInventory(listOfflineSources(db,base,options));},listRecords:options=>{gate(p,"record");return listOfflineRecords(db,base,options);},create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),amendBatch:inputs=>amendBatch(p,inputs),review:(id,v,note)=>transition(p,"review",id,v,note),decideBatch:(action,inputs)=>decideBatch(p,action,inputs),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
+  handles[id]=Object.freeze({dashboard:()=>dashboard(p),listProposals:options=>{gate(p,"dashboard");return listOfflineProposals(db,base,options);},proposalHistory:(id,options)=>proposalHistory(p,id,options),record:id=>record(p,id),reviewCorrection:raw=>reviewCorrection(p,raw),createCorrectionProposal:(raw,input)=>createCorrectionProposal(p,raw,input),fieldReferences:(id,field)=>fieldReferences(p,id,field),sourceImpact:(id,options)=>sourceImpact(p,id,options),listSources:options=>{gate(p,"record");return listOfflineSources(db,base,options);},sourceInventoryHTML:options=>{gate(p,"record");return renderPrivateSourceInventory(listOfflineSources(db,base,options));},listRecords:options=>{gate(p,"record");return listOfflineRecords(db,base,options);},create:input=>create(p,input),createBatch:inputs=>createBatch(p,inputs),amend:(id,v,input)=>amend(p,id,v,input),amendBatch:inputs=>amendBatch(p,inputs),review:(id,v,note)=>transition(p,"review",id,v,note),decideBatch:(action,inputs)=>decideBatch(p,action,inputs),approve:(id,v,note)=>transition(p,"approve",id,v,note),reject:(id,v,note)=>transition(p,"reject",id,v,note)});
  }
  // Privileged harness verification only. Never expose this factory or handles over HTTP.
  function verifyHistory(){
