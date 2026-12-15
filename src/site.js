@@ -440,6 +440,23 @@ export function catalogueBreadcrumbs(path){
  if(guideMatch){const g=byGuide.get(guideMatch[1]);return g?[...root,guideItem(g)]:[];}
  if(path===chronologyHref||path===chronologyHref+'/')return [...root,guideItem(byGuide.get('star-wars')),[chronologyHref,'The Clone Wars chronological order']];
  if(seriesMatch){const s=series.find(s=>s.id===seriesMatch[1]);return s?[...root,guideItem(byGuide.get(s.guide)),seriesItem(s)]:[];}
+ const home=[['/','Home']],discovery=[...home,['/discover','Discover']];
+ const child=(parent,label,id,name)=>[...parent,[label[0],label[1]],[label[0]+'/'+id,name]];
+ const coverageMatch=/^\/catalogue-coverage\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\/?$/.exec(path);
+ if(path===coverageRoot||path===coverageRoot+'/')return [...discovery,[coverageRoot,'Catalogue coverage']];
+ if(coverageMatch){const g=byGuide.get(coverageMatch[1]);if(!g)return [];const trail=child(discovery,[coverageRoot,'Catalogue coverage'],g.id,g.name);if(!coverageMatch[2])return trail;const item=byTitle.get(coverageMatch[2]);return item?.g.id===g.id?[...trail,[coverageRoot+'/'+g.id+'/'+item.e.id,item.e.title]]:[];}
+ const orderMatch=/^\/watch-orders\/([a-z0-9-]+)\/?$/.exec(path),compareMatch=/^\/order-comparison\/([a-z0-9-]+)$/.exec(path);
+ if(orderMatch||compareMatch){const g=byGuide.get((orderMatch||compareMatch)[1]);return g?child(home,orderMatch?['/watch-orders','Watch orders']:['/order-comparison','Compare viewing routes'],g.id,g.name):[];}
+ const match=/^\/(movies|genres|catalogue-years|film-journeys|editorial|release-radar)\/([a-z0-9-]+)$/.exec(path);
+ if(match){const [,kind,id]=match;let item,section,label;
+  if(kind==='movies'){item=movies.groups.find(g=>g.id===id);section='Movies';label=item?.name;}
+  if(kind==='genres'){item=genres.find(g=>g.id===id);section='Movie genres';label=item?.name;}
+  if(kind==='catalogue-years'){item=years.find(g=>String(g.year)===id);section='Catalogue years';label=item&&String(item.year);}
+  if(kind==='film-journeys'){item=journeys.find(g=>g.id===id);section='Film journeys';label=item?.title;}
+  if(kind==='editorial'){item=editorialArticle(id);section='Viewing library';label=item?.title;}
+  if(kind==='release-radar'){const radar=[...home,['/release-radar','Release radar']];if(id==='records')return [...radar,['/release-radar/records','Recorded announcements']];item=releaseAnnouncements.find(r=>r.id===id);return item?[...radar,['/release-radar/records','Recorded announcements'],[path,item.title]]:[];}
+  return item?child(discovery,['/'+kind,section],id,label):[];
+ }
  const ep=episodeMatch?episodeById(episodeMatch[1]):null,item=byTitle.get(ep?.parentId??titleMatch?.[1]);
  if(!item)return [];
  const {g,e}=item,s=bySeriesSeason.get(e.id),trail=[...root,guideItem(g),...(s?[seriesItem(s)]:[]),titleItem(e)];
