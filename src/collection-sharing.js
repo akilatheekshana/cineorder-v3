@@ -1,7 +1,23 @@
 // Explicit, local transferable list. No accounts, public hosting or progress synchronization.
 export function collectionShareModel(){
  const valid=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,127}$/.test(id)&&!['constructor','prototype'].includes(id);
- const parse=text=>{if(typeof text!=='string'||text.length>70000)throw Error('Invalid list size');const v=JSON.parse(text);if(!v||v.schema!=='cineorder-shared-list-v1'||Object.keys(v).length!==2||!Array.isArray(v.ids)||!v.ids.length||v.ids.length>500||v.ids.some(id=>!valid(id))||new Set(v.ids).size!==v.ids.length)throw Error('Invalid shared list');return v.ids;};
+ // Valid share files have exactly two object members and no nested objects.
+ // Count member separators outside strings after JSON grammar validation, so
+ // duplicate (including escaped) keys cannot disappear in JSON.parse.
+ const parse=text=>{
+  if(typeof text!=='string'||text.length>70000)throw Error('Invalid list size');
+  const v=JSON.parse(text);
+  if(!v||Object.getPrototypeOf(v)!==Object.prototype||!Object.hasOwn(v,'schema')||!Object.hasOwn(v,'ids')||v.schema!=='cineorder-shared-list-v1'||Object.keys(v).length!==2||!Array.isArray(v.ids)||!v.ids.length||v.ids.length>500||v.ids.some(id=>!valid(id))||new Set(v.ids).size!==v.ids.length)throw Error('Invalid shared list');
+  let members=0,inString=false;
+  for(let i=0;i<text.length;i++){
+   const c=text[i];
+   if(inString){if(c==='\\')i++;else if(c==='"')inString=false;}
+   else if(c==='"')inString=true;
+   else if(c===':'&&++members>2)throw Error('Ambiguous shared list object keys');
+  }
+  if(members!==2)throw Error('Invalid shared list');
+  return v.ids;
+ };
  const select=(ids,rows)=>{const known=new Map(rows.map(r=>[r.id,r]));return {known:ids.filter(id=>known.has(id)).map(id=>({id,label:known.get(id).label})),omitted:ids.filter(id=>!known.has(id)).length};};
  const exportList=(ids,rows)=>{const selection=select(ids,rows),text=JSON.stringify({schema:'cineorder-shared-list-v1',ids:selection.known.map(r=>r.id)},null,2);if(selection.known.length)parse(text);return {...selection,text:selection.known.length?text:null};};
  const create=(P,state,id,name,ids,rows)=>{const selection=select(ids,rows);if(!selection.known.length)throw Error('No current catalogue entries');const next=P.collectionChange(state,id,'create',name),collections=P.collections(next);collections.items[id].ids=selection.known.map(r=>r.id);return P.decode(JSON.stringify({...next,cineorderCollectionsV1:collections}));};
