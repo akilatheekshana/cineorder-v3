@@ -5,6 +5,7 @@ import catalogue from '../src/catalogue.js';
 import {titles,series} from '../src/site.js';
 import {episodes} from '../src/editorial.js';
 import worker from '../src/worker.js';
+import {approvedPreviewHead} from './preview-seo-inventory.js';
 import {currentPreviewSeeds} from './preview-current-audit.js';
 const origin='https://seo-review.invalid';
 const legacy=JSON.parse(readFileSync(new URL('../docs/V2-ARCHIVE-MIGRATION-FIXTURE.json',import.meta.url),'utf8'));
@@ -52,7 +53,7 @@ export async function auditSeoRelease({paths=seoReviewScope(),legacyPaths=legacy
  const rows=paths.map(seoReviewRecord),{aliases,legacyRoutes}=seoReviewAliases(paths,legacyPaths),base=new Map(),failures=[];
  const fail=(path,reason)=>failures.push({path,reason});
  async function inspect(path){const res=await fetcher(new Request(origin+path)),body=await res.text(),head=body.split('</head>')[0],type=res.headers.get('Content-Type')||'';
-  if(res.status!==200||!type.startsWith('text/html')||res.headers.get('X-Robots-Tag')!=='noindex, nofollow'||res.headers.get('Cache-Control')!=='no-store'||!res.headers.get('Content-Security-Policy')||!head.includes('<meta name="robots" content="noindex,nofollow">')||/rel=["']canonical["']|application\/ld\+json/i.test(head))fail(path,'Preview protection or HTML response differs');
+  if(res.status!==200||!type.startsWith('text/html')||res.headers.get('X-Robots-Tag')!=='noindex, nofollow'||res.headers.get('Cache-Control')!=='no-store'||!res.headers.get('Content-Security-Policy')||!approvedPreviewHead(body))fail(path,'Preview protection or HTML response differs');
   const title=/<title>([^<]*)<\/title>/.exec(head)?.[1]||'',description=/<meta name="description" content="([^"]*)">/.exec(head)?.[1]||'';if(!title||!description)fail(path,'Missing title or description');
   return {body,title,description};}
  for(const row of rows){if(row.disposition==='unclassified'||row.parentPath&&!paths.includes(row.parentPath))fail(row.path,'Unclassified route or unresolved parent');const info=await inspect(row.path);base.set(row.path,{title:info.title,description:info.description});}

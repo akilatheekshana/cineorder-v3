@@ -13,7 +13,17 @@ export function evidenceReviewQueue(db,baseRevision,audit,options={}){
  const clause=' FROM candidates'+(workload===undefined?'':' WHERE workload=?');if(workload!==undefined)args.push(workload);
  const total=db.prepare(cte+'SELECT count(*) AS n'+clause).get(...args).n,pages=Math.max(1,Math.ceil(total/pageSize));
  if(page>pages)throw Error('Evidence queue page out of range');
+ // Aggregate the same filtered inventory before paging; do not expose proposed values.
+ const groups=db.prepare(cte+'SELECT guideId,kind,field,presence,evidenceState,workload,CASE WHEN sourceCount=0 THEN 1 ELSE 0 END AS noSource,count(*) AS n'+clause+' GROUP BY guideId,kind,field,presence,evidenceState,workload,noSource ORDER BY guideId,kind,field,presence,evidenceState,workload,noSource').all(...args);
+ const totals=()=>({fields:0,none:0,active:0,terminalOnly:0,withoutSources:0,notPresent:0,unassignedWithoutSources:0});
+ const summary={...totals(),byGuide:[],byField:[],byKind:[],byEvidenceState:[]};
+ const dimensions=[['guideId','byGuide'],['field','byField'],['kind','byKind'],['evidenceState','byEvidenceState']];
+ const buckets=dimensions.map(()=>new Map());
+ const add=(target,row)=>{target.fields+=row.n;target[row.workload]+=row.n;if(row.noSource){target.withoutSources+=row.n;if(row.workload==='none')target.unassignedWithoutSources+=row.n;}if(row.presence!=='present')target.notPresent+=row.n;};
+ for(const row of groups){add(summary,row);for(const [i,[key]] of dimensions.entries()){const map=buckets[i];if(!map.has(row[key]))map.set(row[key],totals());add(map.get(row[key]),row);}}
+ for(const [i,[key,output]] of dimensions.entries())summary[output]=[...buckets[i]].map(([value,counts])=>({[key]:value,...counts})).sort((a,b)=>b.unassignedWithoutSources-a.unassignedWithoutSources||b.none-a.none||(a[key]<b[key]?-1:a[key]>b[key]?1:0));
+ if(summary.fields!==total||summary.none+summary.active+summary.terminalOnly!==total)throw Error('Evidence queue summary differs from filtered inventory');
  const order=" ORDER BY CASE workload WHEN 'none' THEN 0 WHEN 'active' THEN 1 ELSE 2 END,CASE WHEN sourceCount=0 THEN 0 ELSE 1 END,CASE evidenceState WHEN 'explicit-evidence-review-required' THEN 0 WHEN 'unreviewed' THEN 1 ELSE 2 END,sourceCount,entityId,field";
  const records=db.prepare(cte+'SELECT *'+clause+order+' LIMIT ? OFFSET ?').all(...args,pageSize,(page-1)*pageSize).map(r=>({...r}));
- return {baseRevision,auditTip:audit.tip,page,pageSize,total,pages,records,scope:'private recorded evidence triage',publicationAuthorized:false,authActivated:false,rightsClearance:false,proposedValueVerified:false};
+ return {baseRevision,auditTip:audit.tip,page,pageSize,total,pages,records,summary,scope:'private recorded evidence triage',publicationAuthorized:false,authActivated:false,rightsClearance:false,proposedValueVerified:false};
 }

@@ -1,0 +1,82 @@
+# Cineorder.Top V3 — Final completion register
+
+Owner froze optional scope after R354. The original R4 register remains authoritative. This supplement preserves every product ID, standing owner constraint and preparation item. Local implementation is not release acceptance. Do not expand the catalogue or add optional tools to satisfy a revision target.
+
+LOCAL = substantial local implementation evidenced; final acceptance open. PARTIAL = work or evidence incomplete. BLOCKED = external approval, access or environment prevents closure. DEFERRED = explicitly optional backlog, not deleted. The mixed SRC-02 requirement retains its Marvel decision. All nondeferred IDs remain subject to applicable acceptance.
+
+| ID | Status | Current evidence | Remaining closure criterion |
+|---|---|---|---|
+| CAT-01 | BLOCKED | Expanded catalogue and external Marvel destination | Approve scope, Marvel link versus merge, cross-origin migration if chosen |
+| CAT-02 | PARTIAL | Catalogue scope and continuity routes | Verify included formats, deliberate exclusions, continuity exceptions |
+| CAT-03 | PARTIAL | Current title and episode summaries populated | Independent originality, specificity and factual review; correct unsupported text |
+| CAT-04 | PARTIAL | Detailed title, series and episode routes; provenance inventory | Field-level factual, regional, edition and rights review |
+| CAT-05 | PARTIAL | Direct identifiers and trailers; six title records lack trailerUrl | Resolve trailer exceptions and ten open identifier corroborations; no fabricated ratings/availability |
+| CAT-06 | PARTIAL | Release records, calendars and territory filters | Fresh source, event, precision and territory review; approved update process |
+| CAT-07 | PARTIAL | Six original articles, editorial standards, draft feedback and publisher attribution | Approved editorial identity, contact, correction process, accurate attribution/dates |
+| ORD-01 | PARTIAL | Source-labelled chronology and comparisons | Independent verification of inherited sequences and approximations |
+| ORD-02 | PARTIAL | Separate branch/edition routes and labels | Review canon, optional/essential classifications and disputed placements |
+| ORD-03 | LOCAL | Custom orders, editing and backup tests | Real-device and live-origin acceptance |
+| ORD-04 | LOCAL | Known-runtime subtotal, break and episode planning | Source duration/edition and representative device acceptance |
+| UX-01 | PARTIAL | Differentiated themes | Owner visual approval and actual device/browser inspection |
+| UX-02 | BLOCKED | Decorative fallback and approved-media gate | Exact commercial rights and approved asset/fallback scope |
+| UX-03 | LOCAL | Details, grid/list, maps, connections and spoiler controls | Real-browser interaction, relationship and spoiler review |
+| UX-04 | LOCAL | Recent activity, discovery and release radar | Source freshness and device acceptance |
+| UX-05 | BLOCKED | Automated accessibility/contrast and runtime tests | Permitted real browser, devices, reflow, keyboard, screen-reader, rendered contrast |
+| UX-06 | PARTIAL | Exact brand, favicon, themes and sharing art proposals | Owner approval, rights and raster/platform compatibility |
+| USR-01 | BLOCKED | Guest progress and synthetic sync | Approved hosted auth, recovery and synchronization acceptance |
+| USR-02 | LOCAL | Status, episode progress, history and stats | Browser persistence, migration and accessibility acceptance |
+| USR-03 | PARTIAL | Private collections, routes and local sharing | Opt-in sharing/profile scope, device and privacy acceptance |
+| USR-04 | LOCAL | Versioned backup, recovery, reset, merge/replace and migration tests | Production-origin migration and real-browser failure handling |
+| USR-05 | BLOCKED | Privacy inventory, synthetic auth/validation | Actual server permissions, abuse controls, export/deletion, independent review |
+| SRC-01 | LOCAL | Search ranking, filters, aliases, credits and pagination | Browser and searchable field completeness acceptance |
+| SRC-02 | PARTIAL | Explicit session saved searches | Marvel decision; optional trending/history expansion deferred |
+| TECH-01 | LOCAL | Canonical data, SSR, stable IDs and route tests | Exact staging build and measured performance acceptance |
+| TECH-02 | BLOCKED | SQLite import, migrations, private admin, audit, backups | Independent private admin acceptance, runtime/free quota evidence, approved hosted D1 |
+| TECH-03 | LOCAL | Storage, search, filter, cross-tab and privacy regressions | Browser and live-origin verification of historical V2 defects |
+| TECH-04 | PARTIAL | Sequential regression, strict skips, archive/audit pins and preview protections | Hosted build, private tests, abuse controls, monitoring, rollback, independent review |
+| TECH-05 | DEFERRED | PWA/offline explicitly optional | Retain for post-release; no service worker added |
+| OPS-01 | PARTIAL | Legacy route mappings and draft SEO inventory | Approve index scope/redirects; verify production canonical, robots and sitemap after authorization |
+| OPS-02 | PARTIAL | Structured-data field reviews and sharing proposals | Approve factual/rights fields, JSON-LD, artwork, actual platform behavior and lastmod evidence |
+| OPS-03 | PARTIAL | About, Privacy, Terms, local drafts and reporting guidance | Approved contact, final policies, rights notices and privacy handling |
+| OPS-04 | BLOCKED | Offline capacity and incident/rollback runbook | Actual plan/usage, approved monitoring, analytics and Search Console |
+| OPS-05 | DEFERRED | Optional newsletter, notifications, multilingual and community | Post-release decision, capacity and moderation |
+| OPS-06 | BLOCKED | Rights ledger, attribution and asset gates | Commercial permission for published content/assets/dependencies and approved revenue/consent model |
+
+## Standing owner constraints
+OWN-01 exact brand; OWN-02 commercial intent; OWN-03 zero additional cost; OWN-04 no artificial page cap; OWN-05 rich verified information; OWN-06 distinct universe design; OWN-07 preserve V2/progress; OWN-08 no production change without approval; OWN-09 living requirements; OWN-10 quality across the platform. All remain active. No gate is waived.
+
+## Original preparation items — consolidated final actions
+
+| Item | Final handling |
+|---|---|
+| 01 Cloudflare/domain | Verify actual free plan, production baseline, recovery and isolation read-only |
+| 02 GitHub | Confirm access; recover exact remote parent or explicitly approve separate lineage |
+| 03 Private repository | Preserve branches; save verified lineage only when established |
+| 04 Metadata | Review lawful commercial sources and exceptions |
+| 05 Backend | ADR-006 offline only; hosted provisioning separate |
+| 06 Google sign-in | Conditional, activate only if selected and approved |
+| 07 Turnstile | Conditional, approved hosted controls only |
+| 08 Search Console | Production-only approval |
+| 09 Analytics | Approve privacy-respecting free monitoring if selected |
+| 10 Contact | Approve public support/rights contact and procedure |
+| 11 Brand | Approve logo/themes/art scope |
+| 12 Brand name | Exact name retained |
+| 13 Business model | Commercial intent confirmed; revenue model open |
+| 14 Marvel | Approve separate link or merger with migration plan |
+| 15 Catalogue scope | Approve selected continuity and source exceptions |
+| 16 V2 backup | Confirm current live source and immutable recovery copy |
+| 17 Progress | Verify real-origin backup/migration/rollback |
+| 18 Staging | Verify exact approved release candidate in isolation |
+| 19 Plugins | Essential permissions only, no paid tooling |
+| 20 API rights/quotas | Actual terms, rights, quota and billing safeguards |
+| 21 Final approval | Scope, acceptance, then separate explicit production authorization |
+
+## Finish sequence — no artificial revision targets
+
+1. Complete source and chronology review within frozen scope, prioritize factual corrections over discovery UI. Keep unknowns and exceptions explicit.
+2. Finalize publisher/rights/operational material and exact SEO review records without activating submissions or indexing. Resolve dependency/runtime evidence.
+3. Consolidate owner decisions: Marvel/scope, design/asset fallback, support/legal, free plan/backend/auth, browser/private acceptance, remote lineage. Keep conditional features off until approved.
+4. Run approved isolated hosted and real-browser acceptance, independent security/rights checks, origin migration and rollback. Run full sequential public regression, strict skips, source, archive and nine audits at substantial checkpoint boundaries. Obtain explicit production authorization separately.
+5. Revenue activation is a separate approval. Optional scope is frozen.
+
+R354 evidence retains 14 pending acceptance gates. This register does not replace pinned verification reports, authorize production or assert factual/rights approval.
