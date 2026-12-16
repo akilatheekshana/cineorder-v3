@@ -122,3 +122,22 @@ OPS-01 and OPS-02: node scripts/compile-search-release.js builds an offline cand
 - UX-05 — The audit requires 112 distinct cases and the 12 named interactions. Run `python test/browser_matrix_test.py` for synthetic validator tests only. Local Chromium was missing its executable, so zero browser cases ran. Device and accessibility review remain open.
 
 The register retains 9 local, 16 partial and 8 blocked requirements. No final gate was closed by these checks.
+
+### Development estimate after private tracking recovery, 2026-12-16
+
+The previous equal-weight planning estimate was 920/14 = 65.71%. The following estimate retains the other twelve phase values. For the two previously zero phases, this review assigns equal weight to the listed R4 work areas for estimating implementation only. These weights are a judgment call. The gate register and acceptance counts remain unchanged.
+
+| Phase | Estimate | Phase | Estimate |
+|---|---:|---|---:|
+| 01 Foundation | 95% | 08 Personalization | 98% |
+| 02 Core platform | 99% | 09 Releases and editorial | 83% |
+| 03 Catalogue and chronology | 89% | 10 SEO | 75% |
+| 04 Commercial rights | 45% | 11 Security and operations | 73% |
+| 05 Cinematic UX | 95% | 12 Final QA | 75% |
+| 06 Database and administration | 93% | 13 Production release | 20% |
+| 07 Accounts and sync | 50% | 14 Revenue | 0% |
+
+- 07 — Four of eight areas have local implementation evidence. Guest mode, opt-in tracking sync, conflict handling and deletion/export are covered by the private tracking, recovery and account store tests. Explicit retry checks the server revision and session before writing. A matching completed save restores in-page bulk undo without retransmission. Concurrent changes stay available for review. Approved authentication/profile design, real cross-device tests, privacy review and hosted authorization remain uncredited.
+- 13 — One of five areas receives credit for post-deployment verification of the approved guest build, including the 169-module readback. Final scope signoff, immutable full-release backup, migration/rollback rehearsal and approval of the full release remain uncredited. The guest release approval covers only that deployment.
+
+Estimated development progress is 990/14 = 70.71%. No points accrue per commit. All 14 final acceptance gates remain pending.

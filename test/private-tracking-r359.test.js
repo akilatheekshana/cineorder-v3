@@ -19,3 +19,101 @@ test('rate guard caps route requests and active calls without trusting headers',
 test('private tracking HTML and script are isolated, original public and guest asset bytes unchanged',async()=>{new vm.Script(privateTrackingClient);const app=createPrivateAccountApp({db:{prepare(){throw Error('unused')},batch(){throw Error('unused')}},clientId:'123-fixture.apps.googleusercontent.com',testEmails:['fixture@gmail.com'],enableLocalAcceptance:true});const req=p=>new Request(origin+p);const page=await app(req('/private-tracking/title-directory'));assert.equal(page.status,200);const html=await page.text();assert.match(html,/PRIVATE LOCAL ACCOUNT TRACKING/);assert.match(html,/src="\/private-tracking.js"/);assert.doesNotMatch(html,/src="\/assets\/foundation.js"/);assert.equal((await app(req('/private-tracking.js'))).status,200);assert.equal((await worker.fetch(req('/private-tracking.js'))).status,404);assert.equal(await (await app(req('/assets/foundation.js'))).text(),await (await worker.fetch(req('/assets/foundation.js'))).text());assert.equal((await app(req('/private-tracking/assets/foundation.js'))).status,403);assert.equal((await app(new Request('https://cineorder.top/private-tracking/title-directory'))).status,403);});
 test('page invalidation during a pending write cannot restore private memory',async()=>{const f=fixture();let resolve;const fetcher=(path,o)=>o.method==='POST'?new Promise(r=>{resolve=async()=>r(await f.fetcher(path,o));}):f.fetcher(path,o);const b=await createTrackingBridge(P,fetcher);const pending=change(b,v=>P.track(v,'title','a',true));await new Promise(r=>setImmediate(r));b.invalidate();await resolve();await assert.rejects(pending);assert.equal(b.state().mode,'denied');assert.equal(b.state().revision,null);assert.throws(()=>b.storage.getItem(P.key));});
 test('page invalidation before an awaited operation finishes never submits an empty snapshot',async()=>{const f=fixture(),b=await createTrackingBridge(P,f.fetcher);let finish;const pending=b.run(async()=>{const raw=b.storage.getItem(P.key);P.commit(b.storage,raw,P.track(P.decode(raw),'title','movie',true));await new Promise(r=>finish=r);});b.invalidate();finish();await assert.rejects(pending);assert.equal(f.calls.length,1);assert.equal(f.data().revision,0);assert.equal(b.state().mode,'denied');});
+async function interrupted(f,fetcher=f.fetcher){
+ const b=await createTrackingBridge(P,fetcher);
+ f.fail('network');
+ await assert.rejects(change(b,v=>P.track(v,'title','draft',true),true));
+ f.fail(null);return b;
+}
+test('explicit retry checks session first, writes once and retains bulk recovery',async()=>{
+ const f=fixture(),b=await interrupted(f);
+ await assert.rejects(b.resolveDraft('retry',false));
+ await assert.rejects(b.resolveDraft('unknown',true));
+ assert.equal(f.calls.length,2);
+ const request=b.resolveDraft('retry',true);
+ await assert.rejects(b.resolveDraft('retry',true));
+ await request;
+ assert.deepEqual(f.calls.map(x=>x.method??'GET'),['GET','POST','GET','POST']);
+ assert.equal(f.calls.at(-1).headers['if-match'],'0');
+ assert.equal(b.state().dirty,false);
+ assert.deepEqual(P.parseBackup(f.data().backup).watched,['draft']);
+ assert.deepEqual(P.decode(P.readSnapshot(b.storage.getItem(P.recoveryKey))).watched,[]);
+});
+test('matching server copy after lost receipt restores bulk undo without replay',async()=>{
+ for(const check of ['retry','refresh']){
+  const f=fixture(),b=await createTrackingBridge(P,async(p,o)=>{
+   const response=await f.fetcher(p,o);
+   if(o.method==='POST')throw Error('Receipt lost after commit');
+   return response;
+  });
+  await assert.rejects(change(b,v=>P.track(v,'title','draft',true),true));
+  assert.equal(f.data().revision,1);
+  if(check==='retry')await b.resolveDraft(check,true);else await b.refresh();
+  assert.equal(f.calls.length,3);assert.equal(f.calls.at(-1).method,undefined);
+  assert.equal(b.state().mode,'ready');
+  assert.deepEqual(P.decode(P.readSnapshot(b.storage.getItem(P.recoveryKey))).watched,[]);
+ }
+});
+test('changed account revision requires review and fresh explicit discard never uploads',async()=>{
+ const f=fixture(),b=await interrupted(f);
+ f.remote({...P.empty(),watched:['other']});
+ await b.resolveDraft('retry',true);
+ assert.equal(b.state().mode,'conflict');
+ await assert.rejects(b.resolveDraft('retry',true));
+ assert.deepEqual(P.parseBackup((await b.exportReview()).draft).watched,['draft']);
+ f.remote({...P.empty(),watched:['latest']});
+ f.fail('network');await assert.rejects(b.resolveDraft('discard',true));
+ assert.equal(b.state().dirty,true);f.fail(null);
+ await b.resolveDraft('discard',true);
+ assert.deepEqual(P.decode(b.storage.getItem(P.key)).watched,['latest']);
+ assert.equal(b.state().dirty,false);
+ assert.equal(f.calls.filter(o=>o.method==='POST').length,1);
+});
+test('a competing save between preflight and retry wins without losing the draft',async()=>{
+ const f=fixture();let race=false;
+ const b=await interrupted(f,async(p,o)=>{
+  if(race&&o.method==='POST')f.remote({...P.empty(),watched:['winner']});
+  return f.fetcher(p,o);
+ });
+ race=true;await assert.rejects(b.resolveDraft('retry',true));
+ assert.equal(b.state().mode,'conflict');
+ const review=await b.exportReview();
+ assert.deepEqual(P.parseBackup(review.draft).watched,['draft']);
+ assert.deepEqual(P.parseBackup(review.remote).watched,['winner']);
+});
+test('invalidated or switched session during recovery clears account memory and prevents replay',async()=>{
+ for(const scenario of ['switch','closed']){
+  const f=fixture();let close=false;
+  const b=await interrupted(f,async(p,o)=>{
+   const result=await f.fetcher(p,o);
+   if(close)b.invalidate();
+   return result;
+  });
+  if(scenario==='switch')f.switch();else close=true;
+  await assert.rejects(b.resolveDraft('retry',true));
+  assert.equal(b.state().mode,'denied');assert.equal(b.state().dirty,false);
+  assert.equal(f.calls.filter(o=>o.method==='POST').length,1);
+ }
+});
+test('a device conflict invalidates stale undo before returning to account tracking',async()=>{
+ const f=fixture(),b=await createTrackingBridge(P,f.fetcher);
+ await change(b,v=>P.track(v,'title','first',true),true);
+ assert.ok(b.storage.getItem(P.recoveryKey));
+ f.remote({...P.empty(),watched:['newer']});
+ await assert.rejects(change(b,v=>P.track(v,'title','second',true)));
+ await b.resolveDraft('discard',true);
+ assert.equal(b.storage.getItem(P.recoveryKey),null);
+ assert.deepEqual(P.decode(b.storage.getItem(P.key)).watched,['newer']);
+});
+test('another rate limit during retry preserves all review copies and bulk recovery',async()=>{
+ const f=fixture();let limited=true;
+ const b=await interrupted(f,async(p,o)=>o.method==='POST'&&limited?Response.json({},{status:429}):f.fetcher(p,o));
+ await assert.rejects(b.resolveDraft('retry',true));
+ const copies=await b.exportReview();
+ assert.deepEqual(P.parseBackup(copies.draft).watched,['draft']);
+ assert.equal(copies.base,copies.remote);
+ assert.equal(f.data().revision,0);
+ limited=false;await b.resolveDraft('retry',true);
+ assert.equal(f.data().revision,1);
+ assert.ok(b.storage.getItem(P.recoveryKey));
+});
