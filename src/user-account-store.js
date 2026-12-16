@@ -38,7 +38,7 @@ function canonicalBackup(codec,text){
  if(own(v,'cineorderCollectionsV1')&&(!allowed(v.cineorderCollectionsV1,['version','items'])||Object.values(v.cineorderCollectionsV1.items).some(x=>!allowed(x,['name','ids']))))deny();
  const output=codec.encodeBackup(v);if(bytes(output)>1000000)deny();return output;
 }
-export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=>Math.floor(Date.now()/1000)}){
+export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=>Math.floor(Date.now()/1000),pruneOnLoginStart=false}){
  if(!db||typeof db.prepare!=='function'||typeof db.batch!=='function'||typeof codec?.parseBackup!=='function'||typeof codec?.encodeBackup!=='function'||typeof codec?.empty!=='function')deny();
  const verify=googleIdTokenVerifier(googleClient,clientId);
  const now=()=>{const n=clock();if(!Number.isSafeInteger(n)||n<0||n>Number.MAX_SAFE_INTEGER-sessionLifetime)deny();return n;};
@@ -49,8 +49,20 @@ export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=
  const principal='SELECT account_id FROM user_session WHERE session_hash=? AND expires_at>?';
  const readSQL=`SELECT a.id AS accountId,p.revision,p.backup FROM user_account a LEFT JOIN user_progress p ON p.account_id=a.id WHERE a.id=(${principal})`;
  const snapshot=rows=>{if(rows.length!==1)deny();const r=rows[0];return {revision:r.revision??0,backup:r.backup??codec.encodeBackup(codec.empty()),...gates};};
+ // Bounded indexed maintenance. Never scan or return an unlimited expired set.
+ const pruneLimit=64;
+ function expiredStatements(at){
+  return [
+   statement('DELETE FROM user_login_challenge WHERE nonce_hash IN (SELECT nonce_hash FROM user_login_challenge WHERE expires_at<=? ORDER BY expires_at LIMIT ?) RETURNING nonce_hash',at,pruneLimit),
+   statement('DELETE FROM user_session WHERE session_hash IN (SELECT session_hash FROM user_session WHERE expires_at<=? ORDER BY expires_at LIMIT ?) RETURNING session_hash',at,pruneLimit)
+  ];
+ }
  async function startLogin(){
-  const nonce=random(),binding=random(),at=now();const [rows]=await run(statement('INSERT INTO user_login_challenge(nonce_hash,binding_hash,expires_at) VALUES(?,?,?) RETURNING nonce_hash',await digest(nonce),await digest(binding),at+challengeLifetime));if(rows.length!==1)deny();return {nonce,binding,expiresAt:at+challengeLifetime,...gates};
+  const nonce=random(),binding=random(),at=now();
+  // Hosted start is already admitted by the shared database budget. Keep cleanup
+  // and issuance in one atomic batch; no public maintenance endpoint.
+  const result=await run(...(pruneOnLoginStart===true?expiredStatements(at):[]),statement('INSERT INTO user_login_challenge(nonce_hash,binding_hash,expires_at) VALUES(?,?,?) RETURNING nonce_hash',await digest(nonce),await digest(binding),at+challengeLifetime));
+  if(result.at(-1).length!==1)deny();return {nonce,binding,expiresAt:at+challengeLifetime,...gates};
  }
  async function finishLogin(credential,binding){
   if(!secret(binding))deny();const payload=await verify(credential),at=now(),{subject,nonce}=validateClaims(payload,clientId,at);
@@ -62,6 +74,7 @@ export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=
    statement('DELETE FROM user_login_challenge WHERE claimed_by=?',marker));
   if(r[0].length!==1||r[2].length!==1)deny();return {token,expiresAt:at+sessionLifetime,...gates};
  }
+ async function sessionActive(token){const [rows]=await run(statement(principal,await sessionHash(token),now()));return rows.length===1;}
  async function readProgress(token){const [rows]=await run(statement(readSQL,await sessionHash(token),now()));return snapshot(rows);}
  async function replaceProgress(token,expectedRevision,text){
   if(!revision(expectedRevision))deny();const backup=canonicalBackup(codec,text),hash=await sessionHash(token),at=now();
@@ -73,6 +86,6 @@ export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=
   if(confirmation!=='DELETE MY ACCOUNT')deny();const at=now();const [rows]=await run(statement('DELETE FROM user_account WHERE id=(SELECT account_id FROM user_session WHERE session_hash=? AND expires_at>? AND issued_at>=?) RETURNING id',await sessionHash(token),at,at-300));if(rows.length!==1)deny();return {deleted:true,...gates,note:'Active account, progress and sessions removed by cascade. Historical backups require separate retention and recovery policy.'};
  }
  // Internal scheduled/owner-controlled maintenance only; no public endpoint.
- async function pruneExpired(){const at=now();const [challenges,sessions]=await run(statement('DELETE FROM user_login_challenge WHERE expires_at<=? RETURNING nonce_hash',at),statement('DELETE FROM user_session WHERE expires_at<=? RETURNING session_hash',at));return {challenges:challenges.length,sessions:sessions.length,...gates};}
- return Object.freeze({startLogin,finishLogin,readProgress,replaceProgress,logout,deleteAccount,pruneExpired});
+ async function pruneExpired(){const at=now();const [challenges,sessions]=await run(...expiredStatements(at));return {challenges:challenges.length,sessions:sessions.length,...gates};}
+ return Object.freeze({startLogin,finishLogin,sessionActive,readProgress,replaceProgress,logout,deleteAccount,pruneExpired});
 }

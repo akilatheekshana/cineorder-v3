@@ -1,4 +1,5 @@
 import test from "node:test";
+import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {releaseAnnouncements,dateBounds,releaseState,releaseRows,releaseDateLabel} from "../src/release-radar.js";
 import {renderRoute,local,titles} from "../src/site.js";
@@ -22,7 +23,7 @@ test("R118 date precision, passed dates, stale evidence and invalid inputs never
  assert.equal(releaseState(r,"2026-12-12"),"announced");assert.equal(releaseState(r,"2026-12-18"),"scheduled-window");assert.equal(releaseState(r,"2026-12-19"),"date-passed");
  assert.equal(releaseState(m,"2027-01-11"),"recheck-needed");assert.equal(releaseState({...m,checked:"2027-06-01"},"2027-06-15"),"scheduled-window");assert.equal(releaseState(m,"2027-07-01"),"date-passed");
  assert.equal(releaseState(r,"bad"),"unknown");assert.equal(releaseState(r,"2026-12-11"),"unknown");
- assert.equal(releaseRows("2026-12-12").length,6);assert.equal(releaseRows("2027-01-11").length,0);assert.equal(releaseRows("2027-01-11","all").length,6);
+ const historical=JSON.parse(readFileSync(new URL("../docs/PHASE05-E2-RELEASE-RADAR-R118.json",import.meta.url))).records;assert.equal(releaseRows("2026-12-12","upcoming",historical).length,6);assert.equal(releaseRows("2027-01-11","upcoming",historical).length,0);assert.equal(releaseRows("2027-01-11","all").length,6);
 });
 test("R118 radar and homepage routes render accessible schedule references, filters and staging safeguards",async()=>{
  const r=renderRoute("/release-radar",{view:"all"});assert.equal(r.status,200);

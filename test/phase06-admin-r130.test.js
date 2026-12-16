@@ -6,7 +6,8 @@ import {createOfflineAdmin,dashboardText} from "../scripts/offline-admin.js";
 import worker from "../src/worker.js";
 const read=p=>JSON.parse(readFileSync(new URL("../docs/"+p,import.meta.url),"utf8"));
 const r=read("PHASE06-C1-ADMIN-R130.json"),prior=read("PHASE06-B3-RECOVERY-R129.json");
-const snapshot=buildReviewSnapshot(r.verifiedR129.sourceCommit);
+const fixture=JSON.parse(readFileSync(new URL("../docs/PHASE06-PRIVATE-CATALOGUE-FIXTURE-R361.json",import.meta.url),"utf8")).candidate;
+const snapshot=buildReviewSnapshot(fixture.sourceCommit);
 test("R130 offline dashboard, role denial, metadata proposal, optimistic conflicts, independent approval and audit parity",()=>{
  const harness=createOfflineAdmin(snapshot,[{id:"editor-a",role:"editor"},{id:"editor-b",role:"editor"},{id:"reviewer-a",role:"reviewer"},{id:"owner-a",role:"owner"},{id:"audit-a",role:"auditor"}]);
  try{
@@ -47,7 +48,7 @@ test("R130 offline dashboard, role denial, metadata proposal, optimistic conflic
  assert.equal(view.history[4].previous_hash,null);
  for(let i=5;i<7;i++)assert.equal(view.history[i].previous_hash,view.history[i-1].new_hash);
  assert.deepEqual(e.record("star-wars-1"),record);
- const parity=harness.verifyBaseline();assert.equal(parity.originalCatalogueUnchanged,true);assert.equal(parity.parity,r.verifiedR129.parity);
+ const parity=harness.verifyBaseline();assert.equal(parity.originalCatalogueUnchanged,true);assert.equal(parity.parity,fixture.parity);
  assert.equal(view.publicationAuthorized,false);assert.equal(view.authActivated,false);
  console.log("R130 offline admin "+JSON.stringify({counts:view.counts,auditEvents:view.history.length,parity:parity.parity,originalCatalogueUnchanged:true,publicationAuthorized:false}));
  }finally{harness.close();}

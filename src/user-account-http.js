@@ -27,7 +27,10 @@ export function isolatedUserAccountHttp(store,origin,{localAcceptance=false}={})
   }
   if(!session||expectedContext!==context)denied();
   if(url.pathname==='/account/progress'){
-   const expected=req.headers.get('if-match');if(!/^(0|[1-9][0-9]{0,9})$/.test(expected??''))denied();const result=await store.replaceProgress(session,Number(expected),await bounded(req,1000000));return response(result.status==='conflict'?409:200,result,[],context);
+   const expected=req.headers.get('if-match');if(!/^(0|[1-9][0-9]{0,9})$/.test(expected??''))denied();
+   // Do not read or parse an upload from a nonexistent or expired session.
+   // The mutation independently rechecks the principal and revision atomically.
+   if(typeof store.sessionActive!=='function'||await store.sessionActive(session)!==true)denied();const result=await store.replaceProgress(session,Number(expected),await bounded(req,1000000));return response(result.status==='conflict'?409:200,result,[],context);
   }
   if(url.pathname==='/account/logout'){exactJSON(await bounded(req,128),[]);await store.logout(session);return response(200,{signedIn:false},[cookie(sessionName,'',0),cookie(bindingName,'',0)]);}
   const {confirmation}=exactJSON(await bounded(req,256),['confirmation']);await store.deleteAccount(session,confirmation);return response(200,{deleted:true},[cookie(sessionName,'',0),cookie(bindingName,'',0)]);

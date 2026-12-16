@@ -55,13 +55,17 @@ export const releaseAnnouncements=Object.freeze([
     "id": "radar-dragon-two",
     "guide": "how-to-train-your-dragon",
     "title": "How to Train Your Dragon 2",
-    "date": "2027-06-11",
+    "date": "2027-05-21",
     "precision": "day",
     "region": "US-facing studio listing",
     "publisher": "Universal Pictures",
-    "source": "https://www.universalpictures.com/movies/how-to-train-your-dragon-2/",
+    "source": "https://www.universalpictures.com/movies/",
     "evidence": "indexed",
-    "checked": "2026-12-12",
+    "note": "Upcoming live-action sequel, not the 2014 animated film. Universal’s current upcoming-movies listing and official trailer record May 21, 2027; trade reporting confirms the date change. The individual film page still lists June 11, 2027. Recheck before planning; calendar export is held until the discrepancy is resolved.",
+    "corroboration": "https://www.youtube.com/watch?v=M34P44nuRRc",
+    "conflictingSource": "https://www.universalpictures.com/movies/how-to-train-your-dragon-2/",
+    "scheduleConflict": true,
+    "checked": "2026-12-16",
     "event": "Theatrical release",
     "availability": "unverified",
     "commercialClearance": false,
@@ -119,7 +123,7 @@ export function releaseState(row,today){
 }
 export function releaseView(view){return ["all","passed","recheck"].includes(view)?view:"upcoming";}
 export function releaseRows(today,view="upcoming",records=releaseAnnouncements){
- return records.map(r=>({...r,state:releaseState(r,today)})).filter(r=>view==="all"||(view==="passed"?r.state==="date-passed":view==="recheck"?["recheck-needed","unknown"].includes(r.state):["announced","scheduled-window"].includes(r.state))).sort((a,b)=>(dateBounds(a.date,a.precision)?.start||"9999").localeCompare(dateBounds(b.date,b.precision)?.start||"9999")||a.id.localeCompare(b.id));
+ return records.map(r=>({...r,state:releaseState(r,today)})).filter(r=>view==="all"||(view==="passed"?r.state==="date-passed":view==="recheck"?(r.scheduleConflict===true||["recheck-needed","unknown"].includes(r.state)):["announced","scheduled-window"].includes(r.state))).sort((a,b)=>(dateBounds(a.date,a.precision)?.start||"9999").localeCompare(dateBounds(b.date,b.precision)?.start||"9999")||a.id.localeCompare(b.id));
 }
 export const releaseStateLabels=Object.freeze({"announced":"Announced schedule","scheduled-window":"Scheduled date or month","date-passed":"Announced date passed — availability unknown","recheck-needed":"Recheck needed — schedule not current","unknown":"Schedule unknown"});
 export function releaseDateLabel(row){

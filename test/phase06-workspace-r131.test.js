@@ -10,7 +10,8 @@ import {renderPrivateDashboard} from "../scripts/offline-admin-dashboard.js";
 import worker from "../src/worker.js";
 const r=JSON.parse(readFileSync(new URL("../docs/PHASE06-C2-WORKSPACE-R131.json",import.meta.url),"utf8"));
 const prior=JSON.parse(readFileSync(new URL("../docs/PHASE06-C1-ADMIN-R130.json",import.meta.url),"utf8"));
-const snapshot=buildReviewSnapshot(prior.verifiedR129.sourceCommit);
+const fixture=JSON.parse(readFileSync(new URL("../docs/PHASE06-PRIVATE-CATALOGUE-FIXTURE-R361.json",import.meta.url),"utf8")).candidate;
+const snapshot=buildReviewSnapshot(fixture.sourceCommit);
 const principals=[{id:"editor-a",role:"editor"},{id:"reviewer-a",role:"reviewer"},{id:"owner-a",role:"owner"},{id:"audit-a",role:"auditor"}];
 test("R131 persistent private workspace, expanded validation, audit replay and sealed restore",{skip:process.platform==="win32"?"Positive persistence requires POSIX; Windows rejection tested separately":false},()=>{
  const dir=privateTestRoot("cine-r131-"),path=join(dir,"workspace"),backup=join(dir,"backup"),restored=join(dir,"restored");let h;
@@ -25,7 +26,7 @@ test("R131 persistent private workspace, expanded validation, audit replay and s
  const p=e.create({...input,value:"2026-02-28"});
  const checked=h.actors["reviewer-a"].review(p.proposal_id,1,"Independent synthetic review");
  h.actors["owner-a"].approve(p.proposal_id,checked.version,"Offline approval only");
- const anchor=h.verifyBaseline();assert.equal(anchor.parity,prior.verifiedR129.parity);assert.equal(anchor.audit.events,3);
+ const anchor=h.verifyBaseline();assert.equal(anchor.parity,fixture.parity);assert.equal(anchor.audit.events,3);
  const b=h.backup(backup);h.close();h=null;
  assert.throws(()=>createOfflineAdmin(snapshot,[{id:"editor-a",role:"owner"}],{path,create:false}),/principal mismatch/);
  h=createOfflineAdmin(snapshot,principals,{path,create:false});assert.deepEqual(h.verifyHistory(),anchor.audit);

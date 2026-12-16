@@ -1,0 +1,15 @@
+{
+  "checked": "2026-12-16",
+  "status": "research-only",
+  "publicationAuthorized": false,
+  "commercialClearance": false,
+  "note": "Search-indexed official-source results reviewed for all six existing records. The dragon sequel date correction is applied in development only; the outdated single-film page remains a conflict and exports are held as a conservative editorial decision. No evidence of actual availability or regional release outside the source context. Other five canonical check timestamps unchanged pending exact source review. No new titles.",
+  "records": [
+    {"id":"radar-doomsday","date":"2026-12-18","source":"https://movies.disney.com/avengers-doomsday"},
+    {"id":"radar-dune-three","date":"2026-12-18","source":"https://www.dunemovie.com/trailer/"},
+    {"id":"radar-supernova","date":"2027-03-26","source":"https://www.legendary.com/film/godzilla-x-kong-supernova/"},
+    {"id":"radar-dragon-two","date":"2027-05-21","source":"https://www.universalpictures.com/movies/","previousDate":"2027-06-11","conflictingSource":"https://www.universalpictures.com/movies/how-to-train-your-dragon-2/","corroboration":["https://www.youtube.com/watch?v=M34P44nuRRc","https://www.thewrap.com/creative-content/movies/how-to-train-your-dragon-2-may-release-date/"]},
+    {"id":"radar-shrek-five","date":"2027-06","source":"https://www.universalpictures.com/movies/","precisionCandidate":{"date":"2027-06-30","source":"https://www.dreamworks.com/shrek","publicationAuthorized":false,"commercialClearance":false}},
+    {"id":"radar-fast-forever","date":"2028-03-17","source":"https://www.universalpictures.com/movies/"}
+  ]
+}

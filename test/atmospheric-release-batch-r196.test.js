@@ -15,7 +15,7 @@ test('R196 selected calendar combines eligible records with distinct UIDs',()=>{
  assert.equal(calendarSelection(today,{universe:'dune'}).length,1);
 });
 test('R196 summary independently reports stale passed dates and month precision',()=>{
- assert.deepEqual(releaseOverview(plannerRows(today,'all',''),today),{total:6,eligible:5,recheck:0,month:1,passed:0});
+ assert.deepEqual(releaseOverview(plannerRows(today,'all',''),today),{total:6,eligible:4,recheck:1,month:1,passed:0});
  const later='2027-01-12';assert.deepEqual(releaseOverview(plannerRows(later,'all',''),later),{total:6,eligible:0,recheck:6,month:1,passed:2});
  assert.equal(batchCalendarHref('all','dune',{year:'2026',evidence:'indexed',q:'private'}),'/release-calendar.ics?view=all&universe=dune&year=2026&evidence=indexed');
 });

@@ -1,6 +1,6 @@
 // A primary-D1 admission budget, not an IP identity or a guarantee against free
 // quota exhaustion. Each accepted reservation is a single atomic SQL mutation.
-const limits=Object.freeze({entry:[6,60],start:[6,60],finish:[6,60],read:[30,600],write:[20,600],other:[6,60],page:[60,1500]});
+const limits=Object.freeze(Object.fromEntries(Object.entries({entry:[6,60],start:[6,60],finish:[6,60],read:[30,600],write:[20,600],other:[6,60],page:[60,1500]}).map(([k,v])=>[k,Object.freeze(v)])));
 const sql=`INSERT INTO acceptance_budget(bucket,minute,day,minute_count,day_count) VALUES(?,?,?,1,1)
 ON CONFLICT(bucket) DO UPDATE SET minute=excluded.minute,day=excluded.day,
  minute_count=CASE WHEN excluded.minute>acceptance_budget.minute THEN 1 ELSE acceptance_budget.minute_count+1 END,

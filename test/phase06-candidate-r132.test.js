@@ -11,9 +11,10 @@ import {workspaceDescriptor} from "../scripts/offline-workspace-files.js";
 import {canonicalCandidateJSON,candidateDigest} from "../scripts/catalogue-candidate-core.js";
 import {buildOfflineCandidate,verifyOfflineCandidate,rollbackOfflineCandidate,saveOfflineCandidateReceipt,verifyOfflineCandidateReceipt} from "../scripts/offline-catalogue-candidate.js";
 const prior=JSON.parse(readFileSync(new URL("../docs/PHASE06-C2-WORKSPACE-R131.json",import.meta.url),"utf8"));
+const fixture=JSON.parse(readFileSync(new URL("../docs/PHASE06-PRIVATE-CATALOGUE-FIXTURE-R361.json",import.meta.url),"utf8")).candidate;
 const principals=[{id:"editor-a",role:"editor"},{id:"reviewer-a",role:"reviewer"},{id:"owner-a",role:"owner"},{id:"audit-a",role:"auditor"}];
 test("R132 real persistent workspace candidate and rollback preserve catalogue parity and identities",{skip:process.platform==="win32"?"Positive persistence requires POSIX; Windows rejection tested separately":false},()=>{
- const snapshot=buildReviewSnapshot(prior.verifiedR129.sourceCommit),rows=normalizeSnapshot(snapshot);
+ const snapshot=buildReviewSnapshot(fixture.sourceCommit),rows=normalizeSnapshot(snapshot);
  assert.equal(canonicalCandidateJSON(rows),canonicalJSON(rows));
  const linked=rows.field_sources.find(r=>r[1]==="summary"&&r[2]==="editorial"&&r[3]===0&&rows.catalogue_entities.some(e=>e[0]===r[0]&&["title","episode"].includes(e[1])));
  assert.ok(linked,"Expected a field-specific reference");
@@ -31,7 +32,7 @@ test("R132 real persistent workspace candidate and rollback preserve catalogue p
   h.close();h=null;
   const before=readFileSync(join(path,"catalogue.sqlite"));
   const c=buildOfflineCandidate(snapshot,principals,path,checkpoint,selection);
-  assert.equal(c.manifest.baseline.parity,prior.verifiedR129.parity);assert.equal(c.manifest.validation.status,"blocked");
+  assert.equal(c.manifest.baseline.parity,fixture.parity);assert.equal(c.manifest.validation.status,"blocked");
   assert.equal(c.diffs.length,1);assert.equal(c.diffs[0].entityId,linked[0]);assert.equal(c.diffs[0].evidence[0].sourceId,linked[4]);
   assert.equal(c.manifest.baseline.tables.catalogue_entities.sha256,c.manifest.projected.tables.catalogue_entities.sha256);
   assert.equal(c.manifest.baseline.tables.order_items.sha256,c.manifest.projected.tables.order_items.sha256);
@@ -46,7 +47,7 @@ test("R132 real persistent workspace candidate and rollback preserve catalogue p
 
 // Real catalogue, synthetic changes only; deliberately exercise the maximum selection.
 test("R134 real 50-proposal candidate batch, private receipts and deterministic rollback",{skip:process.platform==="win32"},()=>{
- const begin=performance.now(),snapshot=buildReviewSnapshot(prior.verifiedR129.sourceCommit),rows=normalizeSnapshot(snapshot);
+ const begin=performance.now(),snapshot=buildReviewSnapshot(fixture.sourceCommit),rows=normalizeSnapshot(snapshot);
  const byId=new Map(rows.catalogue_entities.map(r=>[r[0],r[1]])),links=new Map();
  for(const r of rows.field_sources){
   if(r[1]!=="summary"||r[2]!=="editorial"||r[3]!==0||!["title","episode"].includes(byId.get(r[0]))||!["record-reference-only","explicit-evidence-review-required"].includes(r[5]))continue;
@@ -68,7 +69,7 @@ test("R134 real 50-proposal candidate batch, private receipts and deterministic 
   const anchor=h.verifyBaseline(),checkpoint={descriptor:workspaceDescriptor(snapshot,principals),audit:anchor.audit};assert.equal(anchor.audit.events,150);
   h.close();h=null;
   const bytes=readFileSync(join(path,"catalogue.sqlite")),c=measure("build",()=>buildOfflineCandidate(snapshot,principals,path,checkpoint,selection));
-  assert.equal(c.diffs.length,50);assert.equal(c.manifest.baseline.parity,prior.verifiedR129.parity);assert.equal(c.manifest.validation.status,"blocked");
+  assert.equal(c.diffs.length,50);assert.equal(c.manifest.baseline.parity,fixture.parity);assert.equal(c.manifest.validation.status,"blocked");
   assert.ok(c.diffs.every(d=>d.after[7]==="unreviewed"&&d.commercialClearance===false&&d.proposedValueVerified===false&&d.review.identityAuthenticated===false&&d.evidence.every(e=>e.commercialClearance===false)));
   assert.equal(c.manifest.projected.tables.catalogue_entities.sha256,c.manifest.baseline.tables.catalogue_entities.sha256);
   for(const t of Object.keys(c.manifest.baseline.tables))if(t!=="metadata_fields")assert.deepEqual(c.manifest.projected.tables[t],c.manifest.baseline.tables[t]);

@@ -80,3 +80,6 @@ OWN-01 exact brand; OWN-02 commercial intent; OWN-03 zero additional cost; OWN-0
 5. Revenue activation is a separate approval. Optional scope is frozen.
 
 R354 evidence retains 14 pending acceptance gates. This register does not replace pinned verification reports, authorize production or assert factual/rights approval.
+
+## Current development checkpoint (R361)
+See R361-REMAINING-ORIGINAL-REQUIREMENTS.md: one corrected release date with explicit publisher discrepancy and calendar hold, six-source research recheck, three factual summary refinements, bounded hosted account cleanup and upload authentication preflight, read-only free-tier inventory. Counts remain 33 active, 9 local, 16 partial, 8 externally blocked, 24 incomplete, two optional deferred and 14 acceptance gates. No release or account activation.

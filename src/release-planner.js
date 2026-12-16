@@ -3,6 +3,7 @@ import {dateBounds,releaseState,releaseAnnouncements,releaseRows,recheckDays} fr
 const dayMs=86400000;
 export function sourceReviewDue(row,today){
  if(!dateBounds(row?.checked,'day')||!dateBounds(today,'day')||row.checked>today)return '';
+ if(row.scheduleConflict===true)return today;
  const date=new Date(Date.parse(row.checked)+recheckDays*dayMs);const iso=date.toISOString().slice(0,10);return dateBounds(iso,'day')?iso:'';
 }
 export function freshness(row,today){
@@ -24,14 +25,15 @@ export function withinReleaseHorizon(row,today,horizon){
  const start=Date.parse(today),end=start+(Number(horizon)-1)*dayMs;
  return Date.parse(b.end)>=start&&Date.parse(b.start)<=end;
 }
+export const releaseNeedsReview=(row,today)=>row?.scheduleConflict===true||freshness(row,today)!=='recent'||row?.state==='unknown';
 export function plannerRows(today,view,universe,query={},records=releaseAnnouncements){
  const options=releasePlannerOptions(query,records);
  // A passed schedule can also have stale source evidence; preserve both dimensions.
- const rows=(view==='recheck'?releaseRows(today,'all',records).filter(r=>freshness(r,today)!=='recent'||r.state==='unknown'):releaseRows(today,view,records));
+ const rows=(view==='recheck'?releaseRows(today,'all',records).filter(r=>releaseNeedsReview(r,today)):releaseRows(today,view,records));
  return rows.filter(r=>(!universe||r.guide===universe)&&(!options.year||r.date.slice(0,4)===options.year)&&(!options.precision||r.precision===options.precision)&&(!options.evidence||r.evidence===options.evidence)&&(!options.region||r.region===options.region)&&withinReleaseHorizon(r,today,releaseHorizon(query.horizon)));
 }
 export function calendarEligible(row,today){
- return row?.precision==='day'&&dateBounds(row.date,'day')!==null&&freshness(row,today)==='recent'&&['announced','scheduled-window'].includes(releaseState(row,today));
+ return row?.scheduleConflict!==true&&row?.precision==='day'&&dateBounds(row.date,'day')!==null&&freshness(row,today)==='recent'&&['announced','scheduled-window'].includes(releaseState(row,today));
 }
 const escapeText=s=>String(s).replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
 // RFC 5545 lines fold by UTF-8 octets; continuation space counts towards the limit.
@@ -67,7 +69,7 @@ export function releaseCalendarBatch(query={},now=new Date(),records=releaseAnno
  return calendarDocument(calendarSelection(now.toISOString().slice(0,10),query,records),now);
 }
 export function releaseOverview(rows,today){
- return {total:rows.length,eligible:rows.filter(r=>calendarEligible(r,today)).length,recheck:rows.filter(r=>freshness(r,today)!=='recent'||r.state==='unknown').length,month:rows.filter(r=>r.precision==='month').length,passed:rows.filter(r=>r.state==='date-passed').length};
+ return {total:rows.length,eligible:rows.filter(r=>calendarEligible(r,today)).length,recheck:rows.filter(r=>releaseNeedsReview(r,today)).length,month:rows.filter(r=>r.precision==='month').length,passed:rows.filter(r=>r.state==='date-passed').length};
 }
 export function batchCalendarHref(view,universe,query={},records=releaseAnnouncements){
  const p=new URLSearchParams(),options=releasePlannerOptions(query,records);
@@ -81,7 +83,7 @@ export function batchCalendarHref(view,universe,query={},records=releaseAnnounce
 // Relative schedule position is a calendar calculation, never a prediction of availability.
 export function scheduleDistance(row,today){
  const bounds=dateBounds(row?.date,row?.precision);
- if(!bounds||!dateBounds(today,'day')||freshness(row,today)!=='recent')return '';
+ if(row?.scheduleConflict===true||!bounds||!dateBounds(today,'day')||freshness(row,today)!=='recent')return '';
  const days=(Date.parse(bounds.start)-Date.parse(today))/dayMs;
  if(today>bounds.end)return '';
  if(row.precision==='month')return today>=bounds.start?'Within announced month':'Announced month begins in '+days+' UTC days';
@@ -96,5 +98,5 @@ export function sharedScheduleDays(rows,today){
 
 // Review urgency is independent of release chronology and availability.
 export function reviewQueue(rows,today){
- return rows.map(row=>({row,due:sourceReviewDue(row,today),state:freshness(row,today)})).sort((a,b)=>({unknown:0,stale:1,recent:2}[a.state]-{unknown:0,stale:1,recent:2}[b.state])||a.due.localeCompare(b.due)||a.row.id.localeCompare(b.row.id));
+ return rows.map(row=>({row,due:sourceReviewDue(row,today),state:row.scheduleConflict===true?'conflict':freshness(row,today)})).sort((a,b)=>({conflict:0,unknown:1,stale:2,recent:3}[a.state]-{conflict:0,unknown:1,stale:2,recent:3}[b.state])||a.due.localeCompare(b.due)||a.row.id.localeCompare(b.row.id));
 }

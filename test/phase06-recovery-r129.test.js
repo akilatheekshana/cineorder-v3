@@ -10,14 +10,15 @@ import {normalizeSnapshot,importCatalogue} from "../scripts/catalogue-import.js"
 import {runRecoveryAudit,restoreBackup,migrateIndexes,verifyDatabase,portableSchemaProbe} from "../scripts/catalogue-recovery-audit.js";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const r=JSON.parse(read("docs/PHASE06-B3-RECOVERY-R129.json")),prior=JSON.parse(read("docs/PHASE06-B2-IMPORT-R128.json"));
-const snapshot=buildReviewSnapshot(r.verifiedR128.sourceCommit);
+const fixture=JSON.parse(readFileSync(new URL("../docs/PHASE06-PRIVATE-CATALOGUE-FIXTURE-R361.json",import.meta.url),"utf8")).candidate;
+const snapshot=buildReviewSnapshot(fixture.sourceCommit);
 test("R129 full catalogue measured query plans, physical v2 migration, independent backups and rollback",()=>{
  const dir=mkdtempSync(join(tmpdir(),"cine-r129-")),folder=join(dir,"audit");
  try{
  const report=runRecoveryAudit(snapshot,folder);
- assert.equal(report.parity,r.verifiedR128.parity);assert.deepEqual(report.counts,r.verifiedR128.counts);
- assert.equal(snapshot.manifestSha256,r.verifiedR128.manifest);
- assert.equal(report.before.storage.allocatedBytes,r.verifiedR128.databaseBytes);
+ assert.equal(report.parity,fixture.parity);assert.deepEqual(report.counts,fixture.counts);
+ assert.equal(snapshot.manifestSha256,fixture.manifest);assert.deepEqual(snapshot.manifest.sections,fixture.sections);
+ assert.equal(report.before.storage.allocatedBytes,fixture.databaseBytes);
  assert.equal(report.queryResultsEqual,true);assert.equal(report.before.queries.length,9);
  assert.equal(report.migration.mode,"migrated");assert.equal(report.repeat.mode,"verified-existing");
  assert.equal(report.repeat.writes,0);assert.equal(report.rollback.physicalSchema,1);assert.equal(report.restored.physicalSchema,2);
@@ -43,7 +44,7 @@ test("R129 migration refuses damaged data and unsupported versions; failed index
  db.exec("PRAGMA max_page_count="+db.prepare("PRAGMA page_count").get().page_count);
  assert.throws(()=>migrateIndexes(db,rows));
  assert.equal(db.prepare("PRAGMA user_version").get().user_version,1);
- assert.equal(verifyDatabase(db,rows,1).parityHash,r.verifiedR128.parity);
+ const verified=verifyDatabase(db,rows,1);assert.equal(verified.parityHash,fixture.parity);assert.deepEqual(verified.hashes,fixture.hashes);
  db.exec("PRAGMA max_page_count=1073741823");
  db.exec("PRAGMA user_version=99");assert.throws(()=>migrateIndexes(db,rows),/Unsupported migration/);
  db.exec("PRAGMA user_version=1");db.exec("UPDATE titles SET title='synthetic' WHERE id='star-wars-1'");

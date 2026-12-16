@@ -20,7 +20,7 @@ export const finalRemainingDetails={
     "sources": [
       "https://www.starwars.com/news/star-wars-the-clone-wars-chronological-episodeorder"
     ],
-    "summary": "Broadcast season 1 comprises 22 animated episodes of the Clone Wars. Lucasfilm's official chronology interleaves episodes from different seasons.",
+    "summary": "Anakin and Ahsoka face the Separatists alongside Jedi commanders and clone troopers, whose individual decisions increasingly shape the war. The 22-episode broadcast season is not a self-contained chronological block.",
     "genres": [
       "Animation"
     ]
@@ -236,7 +236,7 @@ export const finalRemainingDetails={
       "https://www.bbfc.co.uk/release/2-fast-2-furious-q29sbgvjdglvbjpwwc00ntu4oda",
       "https://play.google.com/store/tv/show?cdid=tvseason-WenO5NOP62IVB8jUhk5B8A&gdid=tvepisode-7PZeV1m2tbw&id=sk-IFYQqCzM"
     ],
-    "summary": "A short connecting Brian's departure from the first film to his arrival in Miami. The BBFC home-video entry lists a duration of 6 minutes 10 seconds.",
+    "summary": "Brian leaves Los Angeles and heads toward Miami, finding his way from one car to another in this dialogue-free bridge between the first two films. The BBFC home-video version runs 6 minutes 10 seconds.",
     "runtime": 6,
     "cast": [
       "Paul Walker"
@@ -246,7 +246,7 @@ export const finalRemainingDetails={
     "sources": [
       "https://www.bbfc.co.uk/release/fast-furious-q29sbgvjdglvbjpwwc00otg2ntg"
     ],
-    "summary": "This 2009 short is listed as supplementary material for Fast & Furious by the BBFC, with a classified duration of 20 minutes 20 seconds.",
+    "summary": "Dom builds a new crew in the Dominican Republic as rising fuel prices squeeze the local community. The short sets up the opening of Fast & Furious (2009); the BBFC home-video version runs 20 minutes 20 seconds.",
     "runtime": 20
   },
   "fast-and-furious-spy1": {
