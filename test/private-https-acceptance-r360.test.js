@@ -15,3 +15,32 @@ test('protected HTTPS account end-to-end with synthetic signed identity, revisio
  assert.equal(privateExport.status,200);assert.deepEqual((await privateExport.json()).progress.backup.watched,['title-a']);
  assert.equal((await a(req('/account/export','POST',session,'{}',headers))).status,403);
  assert.equal((await a(req('/account/logout','POST',both,'{}',{...json,'x-cine-session-context':ctx}))).status,200);assert.equal((await b(req('/account/progress','GET',both))).status,403);assert.equal(f.db.prepare('SELECT count(*) n FROM user_session').get().n,0);});
+test('hot buckets suppress repeat database calls but a new instance must still consult the primary',async t=>{
+ const f=fixture(t),db=f.binding(),run=db.batch;
+ let calls=0,time=start;
+ db.batch=async q=>{calls++;return run(q);};
+ const create=()=>createHostedBudget(db,()=>time);
+ const a=create();
+ for(let n=0;n<6;n++)assert.equal(await a.reserve('entry'),true);
+ for(let n=0;n<100;n++)assert.equal(await a.reserve('entry'),false);
+ assert.equal(calls,6);
+ const b=create();
+ assert.equal(await b.reserve('entry'),false);assert.equal(calls,7);
+ assert.equal(await b.reserve('entry'),false);assert.equal(calls,7);
+ assert.equal(await b.reserve('read'),true);
+ time+=60;assert.equal(await a.reserve('entry'),true);
+ assert.equal(f.db.prepare("SELECT day_count FROM acceptance_budget WHERE bucket='entry'").get().day_count,7);
+});
+test('queued calls are bounded and invalid counter receipts never grant access',async()=>{
+ const pending=[],db={prepare(){return {bind(){return {};}}},batch(){return new Promise(done=>pending.push(done));}};
+ const a=createHostedBudget(db,()=>start);
+ const attempts=Array.from({length:100},()=>a.reserve('entry'));
+ assert.equal(pending.length,6);
+ const row={bucket:'entry',minute:Math.floor(start/60),day:Math.floor(start/86400),minute_count:2,day_count:2};
+ const bad=[{minute_count:7},{day_count:1},{day_count:61},{minute:0},{day:0},{day_count:null}];
+ pending.forEach((done,i)=>done([{success:true,results:[{...row,...bad[i]}]}]));
+ assert.equal((await Promise.all(attempts)).some(Boolean),false);
+ const next=a.reserve('entry');
+ pending.at(-1)([{success:true,results:[row]}]);
+ assert.equal(await next,true);
+});

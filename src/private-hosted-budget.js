@@ -8,14 +8,33 @@ ON CONFLICT(bucket) DO UPDATE SET minute=excluded.minute,day=excluded.day,
 WHERE excluded.minute>=acceptance_budget.minute AND excluded.day>=acceptance_budget.day
  AND (excluded.minute>acceptance_budget.minute OR acceptance_budget.minute_count<?)
  AND (excluded.day>acceptance_budget.day OR acceptance_budget.day_count<?)
-RETURNING bucket`;
+RETURNING bucket,minute,day,minute_count,day_count`;
 export function createHostedBudget(db,clock=()=>Math.floor(Date.now()/1000)){
  if(typeof db?.prepare!=='function'||typeof db?.batch!=='function'||typeof clock!=='function')throw Error('Primary acceptance budget required');
+ // A local denial can spare a database call. Only a fresh primary receipt
+ // can grant a reservation, including after an instance restart.
+ const slots=new Map(Object.keys(limits).map(k=>[k,{until:0,active:0}]));
  async function reserve(bucket){
-  if(!Object.hasOwn(limits,bucket))return false;
-  const seconds=clock();if(!Number.isSafeInteger(seconds)||seconds<0||seconds>999999999099)return false;
+  const slot=slots.get(bucket);
+  if(!slot)return false;
+  const seconds=clock();
+  if(!Number.isSafeInteger(seconds)||seconds<slot.until||seconds>999999999099)return false;
   const minute=Math.floor(seconds/60),day=Math.floor(minute/1440),[perMinute,perDay]=limits[bucket];
-  try{const r=await db.batch([db.prepare(sql).bind(bucket,minute,day,perMinute,perDay)]);return Array.isArray(r)&&r.length===1&&r[0]?.success===true&&Array.isArray(r[0].results)&&r[0].results.length===1&&r[0].results[0].bucket===bucket;}catch{return false;}
+  if(slot.active>=Math.min(8,perMinute))return false;
+  slot.active++;
+  try{
+   const result=await db.batch([db.prepare(sql).bind(bucket,minute,day,perMinute,perDay)]);
+   if(!Array.isArray(result)||result.length!==1||result[0]?.success!==true||!Array.isArray(result[0].results))return false;
+   const rows=result[0].results;
+   if(!rows.length){slot.until=Math.max(slot.until,(minute+1)*60);return false;}
+   const row=rows[0];
+   if(rows.length!==1||row?.bucket!==bucket||row.minute!==minute||row.day!==day||
+      !Number.isSafeInteger(row.minute_count)||row.minute_count<1||row.minute_count>perMinute||
+      !Number.isSafeInteger(row.day_count)||row.day_count<row.minute_count||row.day_count>perDay)return false;
+   if(row.day_count===perDay)slot.until=Math.max(slot.until,(day+1)*86400);
+   else if(row.minute_count===perMinute)slot.until=Math.max(slot.until,(minute+1)*60);
+   return true;
+  }catch{return false;}finally{slot.active--;}
  }
  return Object.freeze({reserve,entryLimiter:Object.freeze({async limit({key}={}){return {success:key==='cineorder-private-entry'&&await reserve('entry')};}})});
 }

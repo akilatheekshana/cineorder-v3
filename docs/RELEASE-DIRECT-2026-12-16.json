@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-16",
+  "checks": [
+    {
+      "id": "radar-doomsday",
+      "source": "https://movies.disney.com/avengers-doomsday",
+      "region": "United States (Disney US movie listing)",
+      "event": "Theatrical release",
+      "precision": "day",
+      "observed": "2026-12-18"
+    },
+    {
+      "id": "radar-dune-three",
+      "source": "https://www.dunemovie.com/?stream=top",
+      "region": "North America",
+      "event": "Theatrical release",
+      "precision": "day",
+      "observed": "2026-12-18"
+    },
+    {
+      "id": "radar-supernova",
+      "source": "https://www.legendary.com/film/godzilla-x-kong-supernova/",
+      "region": "Territory not specified by Legendary's listing",
+      "event": "Theatrical release",
+      "precision": "day",
+      "observed": "2027-03-26"
+    },
+    {
+      "id": "radar-dragon-two",
+      "source": "https://www.universalpictures.com/movies/",
+      "region": "US-facing studio listing",
+      "event": "Theatrical release",
+      "precision": "day",
+      "observed": null,
+      "conflictingSource": "https://www.universalpictures.com/movies/how-to-train-your-dragon-2/",
+      "alternate": "2027-06-11"
+    },
+    {
+      "id": "radar-shrek-five",
+      "source": "https://www.dreamworks.com/shrek",
+      "region": "Territory not specified by DreamWorks' franchise listing",
+      "event": "Theatrical release",
+      "precision": "day",
+      "observed": "2027-06-30"
+    },
+    {
+      "id": "radar-fast-forever",
+      "source": "https://www.universalpictures.com/movies/fast-forever/",
+      "region": "US-facing studio listing",
+      "event": "Theatrical release",
+      "precision": "day",
+      "observed": null
+    }
+  ]
+}
