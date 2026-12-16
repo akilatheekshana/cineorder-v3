@@ -9,10 +9,10 @@ import {isolatedUserAccountHttp} from '../src/user-account-http.js';
 const P=createProgress(),ctx='a'.repeat(64),empty=P.encodeBackup(P.empty()),encode=watched=>P.encodeBackup({...P.empty(),watched});
 const inventory=[{id:'guide',label:'Guide',titles:[{id:'movie',label:'Movie',episodes:[]}]}];
 function element(){return {value:'',textContent:'',checked:false,hidden:false,disabled:false,files:[],children:[],replaceChildren(...nodes){this.children=nodes;this.value=nodes[0]?.value??'';},append(...nodes){this.children.push(...nodes);if(this.children.length===1)this.value=this.children[0].value;}};}
-function mock(){const elements=new Map(),events={};const doc={getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id);},createElement:element,querySelector:()=>({dataset:{}})};const get=id=>doc.getElementById(id);get('field').value='title';let data={revision:0,backup:empty},failure=null,posts=0;
+function mock(operation,confirm=()=>false){const elements=new Map(),events={};const doc={getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id);},createElement:element,querySelector:()=>({dataset:{}})};const get=id=>doc.getElementById(id);get('field').value='title';let data={revision:0,backup:empty},failure=null,posts=0;
  const response=(d,status=200,context=ctx)=>Response.json(d,{status,headers:{'x-cine-session-context':context}});
- const fetcher=async(path,o)=>{assert.equal(path,'/account/progress');if(o.method!=='POST')return response(data);posts++;if(failure==='lost-before')throw Error('network');if(failure==='rate')return response({},429);if(failure==='bad-conflict')return response({...data,status:'conflict'},409);if(failure==='wrong-context')return response({...data,status:'saved'},200,'b'.repeat(64));if(+o.headers['if-match']!==data.revision)return response({...data,status:'conflict'},409);data={revision:data.revision+1,backup:o.body};if(failure==='lost-after')throw Error('network');if(failure==='wrong-content')return response({...data,backup:empty,status:'saved'});if(failure==='wrong-status')return response({...data,status:'conflict'});return response({...data,status:'saved'});};
- return {get,events,posts:()=>posts,data:()=>data,fail:v=>failure=v,remote:watched=>data={revision:data.revision+1,backup:encode(watched)},fetcher,async init(){await setupPrivateSync(doc,P,inventory,independentMigration,reconcileProgressModel,catalogueEdit,fetcher,{addEventListener:(k,v)=>events[k]=v});},async stage(){get('value').value='true';await get('edit').onclick();get('consent').checked=true;get('consent').onchange();},async save(){await get('save').onclick();}};}
+ const fetcher=async(path,o)=>{if(operation&&path!=='/account/progress')return operation(path,o,response);assert.equal(path,'/account/progress');if(o.method!=='POST')return response(data);posts++;if(failure==='lost-before')throw Error('network');if(failure==='rate')return response({},429);if(failure==='bad-conflict')return response({...data,status:'conflict'},409);if(failure==='wrong-context')return response({...data,status:'saved'},200,'b'.repeat(64));if(+o.headers['if-match']!==data.revision)return response({...data,status:'conflict'},409);data={revision:data.revision+1,backup:o.body};if(failure==='lost-after')throw Error('network');if(failure==='wrong-content')return response({...data,backup:empty,status:'saved'});if(failure==='wrong-status')return response({...data,status:'conflict'});return response({...data,status:'saved'});};
+ return {get,events,posts:()=>posts,data:()=>data,fail:v=>failure=v,remote:watched=>data={revision:data.revision+1,backup:encode(watched)},fetcher,async init(){await setupPrivateSync(doc,P,inventory,independentMigration,reconcileProgressModel,catalogueEdit,fetcher,{confirm,addEventListener:(k,v)=>events[k]=v});},async stage(){get('value').value='true';await get('edit').onclick();get('consent').checked=true;get('consent').onchange();},async save(){await get('save').onclick();}};}
 test('manual lost receipt after real commit: refresh confirms saved data without retransmission',async()=>{const f=mock();await f.init();await f.stage();f.fail('lost-after');await f.save();assert.equal(f.get('save').disabled,true);assert.equal(f.get('consent').checked,false);assert.equal(f.get('discard').disabled,true);assert.match(f.get('status').textContent,/unconfirmed/);let warned=false;f.events.beforeunload({preventDefault(){warned=true;}});assert.ok(warned);f.get('consent').checked=true;await f.save();assert.equal(f.posts(),1);await f.get('refresh').onclick();assert.match(f.get('status').textContent,/matches the submitted draft/);assert.equal(f.data().revision,1);assert.equal(f.posts(),1);assert.match(f.get('revision').textContent,/revision 1$/);});
 test('manual uncertain write and competing device preserve both edits via genuine base and new explicit consent',async()=>{const f=mock();await f.init();await f.stage();f.fail('lost-before');await f.save();f.remote(['other']);await f.get('refresh').onclick();assert.match(f.get('status').textContent,/common-base/);assert.equal(f.get('save').disabled,true);await f.get('resolve').onclick();assert.equal(f.get('consent').checked,false);f.fail(null);await f.save();assert.equal(f.posts(),1);f.get('consent').checked=true;await f.save();assert.equal(f.posts(),2);assert.deepEqual(P.parseBackup(f.data().backup).watched,['movie','other']);});
 test('manual and automatic clients reject misleading successful and non-advancing conflict receipts',async()=>{for(const failure of ['wrong-content','wrong-status','bad-conflict','rate']){const f=mock();await f.init();await f.stage();f.fail(failure);await f.save();assert.match(f.get('status').textContent,/unconfirmed/);assert.equal(f.get('save').disabled,true);assert.equal(f.posts(),1);const g=mock(),b=await createTrackingBridge(P,g.fetcher);g.fail(failure);await assert.rejects(b.run(()=>b.storage.setItem(P.key,JSON.stringify({...P.empty(),watched:['movie']}))));assert.equal(b.state().mode,'paused');assert.equal(b.state().dirty,true);assert.deepEqual(P.parseBackup((await b.exportReview()).draft).watched,['movie']);}});
@@ -38,4 +38,36 @@ test('a late rate limit cannot revive an invalidated private session',async()=>{
  const pending=b.run(()=>b.storage.setItem(P.key,JSON.stringify({...P.empty(),watched:['movie']})));
  await new Promise(resolve=>setImmediate(resolve));b.invalidate();release(Response.json({},{status:429}));
  await assert.rejects(pending);assert.equal(b.state().mode,'denied');assert.equal(b.state().dirty,false);assert.throws(()=>b.storage.getItem(P.key));
+});
+test('cancelled logout and deletion keep the staged draft without a request',async()=>{
+ let requests=0;
+ const f=mock(()=>requests++);
+ await f.init();await f.stage();
+ f.get('confirmation').value='DELETE MY ACCOUNT';
+ await f.get('delete').onclick();await f.get('logout').onclick();
+ assert.equal(requests,0);
+ assert.equal(f.get('save').disabled,false);
+ await f.save();assert.equal(f.posts(),1);
+});
+test('logout and deletion require matching receipts and hide local data even on lost responses',async()=>{
+ for(const action of ['delete','logout'])for(const mode of ['ok','wrong-session','bad','lost']){
+  const calls=[];
+  const f=mock((path,o,respond)=>{
+   calls.push([path,o.headers['x-cine-session-context']]);
+   if(mode==='lost')throw Error();
+   return respond(mode==='bad'?{}:action==='delete'?{deleted:true}:{signedIn:false},200,mode==='wrong-session'?'b'.repeat(64):ctx);
+  });
+  await f.init();f.get('confirmation').value='DELETE MY ACCOUNT';
+  await f.get(action).onclick();
+  assert.deepEqual(calls,[['/account/'+action,ctx]]);
+  assert.equal(f.get('account').hidden,true);
+  assert.equal(f.get('summary').textContent,'');
+  assert.match(f.get('status').textContent,mode==='ok'?/deleted|Signed out/:/unconfirmed/);
+ }
+});
+test('a changed private export context immediately hides stale progress',async()=>{
+ const f=mock((path,o,respond)=>respond({},200,'b'.repeat(64)));
+ await f.init();await f.get('account-export').onclick();
+ assert.equal(f.get('account').hidden,true);
+ assert.match(f.get('status').textContent,/Session changed/);
 });

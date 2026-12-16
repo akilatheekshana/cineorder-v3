@@ -9,7 +9,9 @@ test('R257 browser audit requires Chromium sandbox and never requests disabled i
 });
 test('R257 incomplete or blocked browser evidence cannot be reported as passed',()=>{
  assert.match(audit,/failure is None and len\(results\) == expected/);
- assert.match(audit,/all\(r\["pass"\] and r\["resizePass"\] for r in results\)/);
+ assert.match(audit,/r\.get\("pass"\) is True and r\.get\("resizePass"\) is True/);
+ assert.match(audit,/observed == matrix/);
+ assert.match(audit,/set\(interactions\) == REQUIRED/);
  assert.match(audit,/len\(interactions\) == 12 and all\(v is True for v in interactions.values\(\)\)/);
  assert.match(audit,/"productionAuthorized": False, "independentApproval": False/);
  assert.match(audit,/summary\.json/);

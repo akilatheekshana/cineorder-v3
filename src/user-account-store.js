@@ -46,7 +46,7 @@ export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=
  async function run(...statements){const result=await db.batch(statements);if(!Array.isArray(result)||result.length!==statements.length||result.some(r=>r?.success!==true||!Array.isArray(r.results)))deny();return result.map(r=>r.results);}
  const sessionHash=async token=>{if(!secret(token))deny();return digest(token);};
  // Every query derives the principal from a current server session; no account ID is accepted.
- const principal='SELECT account_id FROM user_session WHERE session_hash=? AND expires_at>?';
+ const principal='SELECT account_id FROM user_session WHERE session_hash=? AND expires_at>? AND issued_at<=?';
  const readSQL=`SELECT a.id AS accountId,p.revision,p.backup FROM user_account a LEFT JOIN user_progress p ON p.account_id=a.id WHERE a.id=(${principal})`;
  const snapshot=rows=>{if(rows.length!==1)deny();const r=rows[0];return {revision:r.revision??0,backup:r.backup??codec.encodeBackup(codec.empty()),...gates};};
  // Bounded indexed maintenance. Never scan or return an unlimited expired set.
@@ -68,18 +68,18 @@ export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=
   if(!secret(binding))deny();const payload=await verify(credential),at=now(),{subject,nonce}=validateClaims(payload,clientId,at);
   const marker=random(),account=random(),token=random(),hash=await digest(token);
   const r=await run(
-   statement('UPDATE user_login_challenge SET claimed_by=? WHERE nonce_hash=? AND binding_hash=? AND expires_at>? AND claimed_by IS NULL RETURNING nonce_hash',marker,await digest(nonce),await digest(binding),at),
+   statement('UPDATE user_login_challenge SET claimed_by=? WHERE nonce_hash=? AND binding_hash=? AND expires_at>? AND expires_at<=? AND claimed_by IS NULL RETURNING nonce_hash',marker,await digest(nonce),await digest(binding),at,at+challengeLifetime),
    statement('INSERT INTO user_account(id,google_subject,created_at) SELECT ?,?,? WHERE EXISTS(SELECT 1 FROM user_login_challenge WHERE claimed_by=?) ON CONFLICT(google_subject) DO NOTHING',account,subject,at,marker),
    statement('INSERT INTO user_session(session_hash,account_id,issued_at,expires_at) SELECT ?,id,?,? FROM user_account WHERE google_subject=? AND EXISTS(SELECT 1 FROM user_login_challenge WHERE claimed_by=?) RETURNING account_id',hash,at,at+sessionLifetime,subject,marker),
    statement('DELETE FROM user_login_challenge WHERE claimed_by=?',marker));
   if(r[0].length!==1||r[2].length!==1)deny();return {token,expiresAt:at+sessionLifetime,...gates};
  }
- async function sessionActive(token){const [rows]=await run(statement(principal,await sessionHash(token),now()));return rows.length===1;}
- async function readProgress(token){const [rows]=await run(statement(readSQL,await sessionHash(token),now()));return snapshot(rows);}
+ async function sessionActive(token){const hash=await sessionHash(token),at=now();const [rows]=await run(statement(principal,hash,at,at));return rows.length===1;}
+ async function readProgress(token){const hash=await sessionHash(token),at=now();const [rows]=await run(statement(readSQL,hash,at,at));return snapshot(rows);}
  async function replaceProgress(token,expectedRevision,text){
   if(!revision(expectedRevision))deny();const backup=canonicalBackup(codec,text),hash=await sessionHash(token),at=now();
-  const change=expectedRevision===0?statement(`INSERT INTO user_progress(account_id,revision,backup,changed_at) SELECT account_id,1,?,? FROM user_session WHERE session_hash=? AND expires_at>? ON CONFLICT(account_id) DO NOTHING RETURNING revision`,backup,at,hash,at):statement(`UPDATE user_progress SET revision=revision+1,backup=?,changed_at=? WHERE account_id=(${principal}) AND revision=? RETURNING revision`,backup,at,hash,at,expectedRevision);
-  const [written,rows]=await run(change,statement(readSQL,hash,at));const current=snapshot(rows);if(written.length>1)deny();return {status:written.length===1?'saved':'conflict',...current};
+  const change=expectedRevision===0?statement(`INSERT INTO user_progress(account_id,revision,backup,changed_at) SELECT account_id,1,?,? FROM (${principal}) WHERE 1 ON CONFLICT(account_id) DO NOTHING RETURNING revision`,backup,at,hash,at,at):statement(`UPDATE user_progress SET revision=revision+1,backup=?,changed_at=? WHERE account_id=(${principal}) AND revision=? RETURNING revision`,backup,at,hash,at,at,expectedRevision);
+  const [written,rows]=await run(change,statement(readSQL,hash,at,at));const current=snapshot(rows);if(written.length>1)deny();return {status:written.length===1?'saved':'conflict',...current};
  }
  // Sensitive operations require a recent login, checked in the same statement.
  const recent='SELECT account_id FROM user_session WHERE session_hash=? AND expires_at>? AND issued_at BETWEEN ? AND ?';

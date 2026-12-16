@@ -88,3 +88,41 @@ test('stale and future-issued sessions cannot export, revoke all or delete',use(
  }
  assert.equal(await f.store.sessionActive(a.token),true);
 }));
+test('a clock rollback cannot redeem a future login challenge or consume it early',use(async f=>{
+ const c=await f.store.startLogin();
+ f.advance(-1);f.claim(c.nonce);
+ await assert.rejects(f.store.finishLogin(credential,c.binding));
+ assert.equal(f.db.prepare('SELECT count(*) n FROM user_account').get().n,0);
+ f.advance(1);f.claim(c.nonce);
+ assert.ok((await f.store.finishLogin(credential,c.binding)).token);
+}));
+test('before session issuance both progress write paths and reads fail without data loss',use(async f=>{
+ const a=await f.login(),b=await f.login('999');
+ await f.store.replaceProgress(a.token,0,input(['film-a']));
+ f.advance(-1);
+ assert.equal(await f.store.sessionActive(a.token),false);
+ await assert.rejects(f.store.readProgress(a.token));
+ await assert.rejects(f.store.replaceProgress(a.token,1,input(['film-b'])));
+ await assert.rejects(f.store.replaceProgress(b.token,0,input(['film-b'])));
+ f.advance(1);
+ assert.equal(await f.store.sessionActive(a.token),true);
+ assert.deepEqual(JSON.parse((await f.store.readProgress(a.token)).backup).watched,['film-a']);
+ assert.equal((await f.store.readProgress(b.token)).revision,0);
+}));
+test('HTTP session-ending receipts identify the original session and require deletion evidence',use(async f=>{
+ const origin='https://acceptance.example.invalid';
+ for(const action of ['logout','delete','unconfirmed']){
+  const {token}=await f.login();
+  const api=isolatedUserAccountHttp(action==='unconfirmed'?{...f.store,deleteAccount:async()=>({})}:f.store,origin);
+  const cookie='__Host-cineorder-user-session='+token;
+  const read=await api(new Request(origin+'/account/progress',{headers:{cookie,origin}}));
+  assert.equal(read.status,200);
+  const ctx=read.headers.get('x-cine-session-context');
+  const r=await api(new Request(origin+'/account/'+(action==='logout'?'logout':'delete'),{method:'POST',headers:{origin,cookie,'content-type':'application/json','x-cine-session-context':ctx},body:JSON.stringify(action==='logout'?{}:{confirmation:'DELETE MY ACCOUNT'})}));
+  if(action==='unconfirmed'){assert.equal(r.status,403);assert.equal(await f.store.sessionActive(token),true);continue;}
+  assert.equal(r.status,200);
+  assert.equal(r.headers.get('x-cine-session-context'),ctx);
+  assert.deepEqual(await r.json(),action==='logout'?{signedIn:false}:{deleted:true});
+  assert.equal(await f.store.sessionActive(token),false);
+ }
+}));

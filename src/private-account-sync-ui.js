@@ -25,7 +25,25 @@ export function setupPrivateSync(doc,P,inventory,migrate,reconcile,edit,fetcher,
  function renderReview(mode,local,remote,common){const build=choices=>mode==='migration'?migrate(P,local,remote,choices):reconcile(P,common,local,remote,choices,true);const r=build({});if(r.conflicts.length>100)throw Error('Too many conflicts');resetReview();draft=null;review={build,rows:[],staged:mode==='concurrent'?local:null};$('review').hidden=false;for(const c of r.conflicts){const label=doc.createElement('label'),s=doc.createElement('select');label.textContent=c.path.join(' / ')+' ';s.append(option('','Choose a value'));for(const [i,k] of ['base','local','remote'].entries()){if(k==='base'&&mode==='migration')continue;const a=c.alternatives[i];const value=a.present?JSON.stringify(a.value):'(absent)';s.append(option(k,(k==='local'?'Guest / your draft':k==='remote'?'Current account':'Previous shared version')+': '+value.slice(0,1000)+(value.length>1000?'… inspect original backup':'')));}label.append(s);$('conflicts').append(label);review.rows.push({key:c.key,s});}status(r.conflicts.length+' conflicts. Review every value, then validate. No data changed.');paint();}
  $('resolve').onclick=()=>task(async()=>{if(uncertain||!review||review.blocked)return;const r=review.build(Object.fromEntries(review.rows.filter(x=>x.s.value).map(x=>[x.key,x.s.value])));if(!r.candidate){status('Resolve all conflicts or reduce the combined backup.');return;}resetReview();base={...current};beginDraft(r.candidate);status('Reviewed draft ready. Explicit save is required.');});
  $('login').onclick=()=>task(async()=>{if(pending||context)return;const r=await post('/account/login/start',{},null);if(closed||!r.ok)throw Error();const c=await r.json();if(!/^[a-f0-9]{64}$/.test(c.nonce))throw Error();if(!globalThis.google?.accounts?.id){await new Promise((resolve,reject)=>{const s=doc.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=resolve;s.onerror=reject;doc.head.append(s);});}if(closed)return;pending=true;$('login').hidden=true;globalThis.google.accounts.id.initialize({client_id:root.dataset.client,nonce:c.nonce,auto_select:false,ux_mode:'popup',callback:reply=>task(async()=>{pending=false;try{if(typeof reply.credential!=='string')throw Error();const result=await post('/account/login/finish',{credential:reply.credential},null);if(closed||!result.ok)throw Error();context=result.headers.get('x-cine-session-context');if(!/^[a-f0-9]{64}$/.test(context??''))throw Error();const data=await read();if(data){install(data);$('google-button').replaceChildren();status('Signed in. Account data loaded.');}}catch{reset();throw Error();}})});globalThis.google.accounts.id.renderButton($('google-button'),{theme:'outline',size:'large',text:'signin_with'});status('Choose your approved test account. Reload if cancelled.');});
- $('clear-session').onclick=()=>task(async()=>{if(!expiredContext)return;const r=await post('/account/logout',{},expiredContext);if(!r.ok)throw Error();expiredContext=null;reset();status('Session cleared. Sign in again.');});
+ async function endSession(action,ctx){
+  if(!ctx)return;
+  const deleting=action==='delete';
+  if((draft||review)&&!view.confirm('This clears your unsaved draft. Download it first if you need a copy. Continue?'))return;
+  try{
+   const r=await post('/account/'+action,deleting?{confirmation:'DELETE MY ACCOUNT'}:{},ctx);
+   if(closed)return;
+   if(r.status!==200||r.headers.get('x-cine-session-context')!==ctx)throw Error();
+   const receipt=await r.json();
+   if(deleting?receipt.deleted!==true:receipt.signedIn!==false)throw Error();
+   if(!closed)status(deleting?'Test account deleted.':'Signed out. Account draft cleared.');
+  }catch{
+   if(!closed)status(deleting?'Account deletion unconfirmed. Reload to check before trying again.':'Sign-out unconfirmed. Reload to check your session.');
+  }finally{
+   expiredContext=null;reset();
+   globalThis.google?.accounts?.id?.disableAutoSelect?.();
+  }
+ }
+ $('clear-session').onclick=()=>task(()=>endSession('logout',expiredContext));
  $('refresh').onclick=()=>task(async()=>{if(uncertain){const staged=draft,previous=base;if(!staged||!previous)throw Error();const r=await read();if(!r)return;
  if(r.revision<previous.revision||r.revision===previous.revision&&r.raw!==accountSnapshot(P,previous).raw)throw Error('Unexpected revision');
  if(r.revision===previous.revision+1&&r.raw===JSON.stringify(P.parseBackup(staged))){install(r);status('Refreshed account matches the submitted draft. No retry was made.');return;}
@@ -44,7 +62,9 @@ export function setupPrivateSync(doc,P,inventory,migrate,reconcile,edit,fetcher,
   if(!context)return;
   const ctx=context,r=await post('/account/export',{});
   if(closed)return;
-  if(r.status!==200||r.headers.get('x-cine-session-context')!==ctx){status('Private export unavailable. Check your session and sign in again after saving your draft.');return;}
+  const received=r.headers.get('x-cine-session-context');
+  if(received!==ctx&&/^[a-f0-9]{64}$/.test(received??'')){reset();status('Session changed. Reload before continuing.');return;}
+  if(r.status!==200||received!==ctx){status('Private export unavailable. Check your session and sign in again after saving your draft.');return;}
   const data=await r.json();
   if(closed||context!==ctx||data.format!=='cineorder-account-v1'||!data.account?.id||!data.account.googleSubject)return;
   accountSnapshot(P,{revision:data.progress.revision,backup:JSON.stringify(data.progress.backup)});
@@ -62,8 +82,10 @@ export function setupPrivateSync(doc,P,inventory,migrate,reconcile,edit,fetcher,
   }catch{if(!closed)status('Sign-out on all devices unconfirmed. Reload and sign in again to check.');}
   finally{expiredContext=null;reset();}
  });
- $('logout').onclick=()=>task(async()=>{const r=await post('/account/logout',{});if(!r.ok){expiredContext=null;reset();throw Error();}globalThis.google?.accounts?.id?.disableAutoSelect();expiredContext=null;reset();status('Signed out. Account draft cleared.');});
- $('delete').onclick=()=>task(async()=>{if(uncertain||$('confirmation').value!=='DELETE MY ACCOUNT')return;const r=await post('/account/delete',{confirmation:$('confirmation').value});if(!r.ok)throw Error();expiredContext=null;reset();status('Test account deleted.');});
+ $('logout').onclick=()=>task(()=>endSession('logout',context));
+ $('delete').onclick=()=>task(()=>{
+  if(!uncertain&&$('confirmation').value==='DELETE MY ACCOUNT')return endSession('delete',context);
+ });
  view.addEventListener?.('pagehide',()=>{closed=true;pending=false;expiredContext=null;reset();status('Account page closed. Reload to view account data.');update();});
  view.addEventListener?.('pageshow',e=>{if(e.persisted)view.location?.reload();});
  view.addEventListener?.('beforeunload',e=>{if(busy||draft||review||uncertain){e.preventDefault();e.returnValue='';}});

@@ -49,7 +49,7 @@ export function isolatedUserAccountHttp(store,origin,{localAcceptance=false}={})
    const receipt=await store.revokeSessions(session);if(receipt.revoked!==true)denied();
    return response(200,{revoked:true},[cookie(sessionName,'',0),cookie(bindingName,'',0)],context);
   }
-  if(url.pathname==='/account/logout'){exactJSON(await bounded(req,128),[]);await store.logout(session);return response(200,{signedIn:false},[cookie(sessionName,'',0),cookie(bindingName,'',0)]);}
-  const {confirmation}=exactJSON(await bounded(req,256),['confirmation']);await store.deleteAccount(session,confirmation);return response(200,{deleted:true},[cookie(sessionName,'',0),cookie(bindingName,'',0)]);
+  if(url.pathname==='/account/logout'){exactJSON(await bounded(req,128),[]);await store.logout(session);return response(200,{signedIn:false},[cookie(sessionName,'',0),cookie(bindingName,'',0)],context);}
+  const {confirmation}=exactJSON(await bounded(req,256),['confirmation']);const receipt=await store.deleteAccount(session,confirmation);if(receipt?.deleted!==true)denied();return response(200,{deleted:true},[cookie(sessionName,'',0),cookie(bindingName,'',0)],context);
  }catch{return response(403,{error:'Account operation denied'});}};
 }

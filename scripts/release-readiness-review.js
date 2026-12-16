@@ -21,7 +21,7 @@ const tasks=[
  ['release-sources','09',['CAT-04','UX-04'],['docs/PHASE05-E2-RELEASE-RADAR-R118.json'], 'Recheck release sources, precision, territory and freshness without inferring availability.'],
  ['indexing','10',['OPS-01','OPS-02'],[historical+'R262-SEO-RELEASE-REVIEW.md',historical+'R264-STRUCTURED-DATA-REVIEW.md'], 'Approve index scope, redirects, canonical and structured data; verify production behavior only after separate authorization.'],
  ['support','11',['OPS-03'],[historical+'R265-LOCAL-FEEDBACK-DRAFT.md'], 'Configure owner-approved public support contact, privacy/terms, corrections and takedown procedure.'],
- ['operations','11',['OPS-04','TECH-04'],[historical+'R266-OPERATIONS-CAPACITY-REVIEW.md'], 'Verify current free limits, actual billing and usage, monitoring, incident and rollback arrangements.'],
+ ['operations','11',['OPS-04','TECH-04'],[historical+'R266-OPERATIONS-CAPACITY-REVIEW.md','docs/PUBLIC-WORKER-98c023e.json'], 'Verify current free limits, actual billing and usage, monitoring, incident and rollback arrangements.'],
  ['security','11',['TECH-04','USR-05'],[historical+'R263-PREVIEW-SECURITY-AUDIT.md'], 'Obtain independent security review; validate hosted controls and abuse protection before activation.'],
  ['browser','12',['UX-05','TECH-04'],[historical+'R257-BROWSER-AUDIT-GATES.md'], 'Complete permitted real-browser, physical device, keyboard, screen-reader, contrast and reflow verification.'],
  ['staging','13',['TECH-04','OPS-01'],[historical+'R165-STAGING-SPLIT.md'], 'Verify exact approved staging build, public and private acceptance, migration and rollback; obtain separate explicit production approval.'],
