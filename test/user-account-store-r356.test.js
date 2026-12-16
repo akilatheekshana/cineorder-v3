@@ -147,3 +147,57 @@ test('temporary storage outages return no account data and remain distinct from 
  await f.store.logout(a.token);
  assert.equal((await isolatedUserAccountHttp(f.store,origin)(read())).status,403);
 }));
+test('bad stored progress stays intact and unavailable for read, export and replacement',use(async f=>{
+ const {token}=await f.login(),origin='https://acceptance.example.invalid';
+ const headers={origin,cookie:'__Host-cineorder-user-session='+token};
+ const api=isolatedUserAccountHttp(f.store,origin);
+ const get=()=>api(new Request(origin+'/account/progress',{headers}));
+ const ctx=(await get()).headers.get('x-cine-session-context');
+ await f.store.replaceProgress(token,0,input(['keep']));
+ for(const [value,at] of [['{}',f.now()],[input(['keep']),f.now()-1],[input(['keep']),f.now()+1]]){
+  f.db.prepare('UPDATE user_progress SET backup=?,changed_at=?').run(value,at);
+  for(const r of [await get(),await api(new Request(origin+'/account/progress',{method:'POST',
+   headers:{...headers,'x-cine-session-context':ctx,'content-type':'application/json','if-match':'1'},body:input(['other'])}))]){
+   assert.equal(r.status,503);assert.equal(r.headers.has('set-cookie'),false);
+   assert.deepEqual(await r.json(),{error:'Account temporarily unavailable'});
+  }
+  await assert.rejects(f.store.exportAccount(token));
+  assert.deepEqual({...f.db.prepare('SELECT backup,revision,changed_at FROM user_progress').get()},
+   {backup:value,revision:1,changed_at:at});
+ }
+}));
+test('a same-revision replacement between validation and write cannot be lost',use(async f=>{
+ const {token}=await f.login();
+ await f.store.replaceProgress(token,0,input(['initial']));
+ const db=shim(f.db),batch=db.batch;
+ let swapped=false;
+ db.batch=async statements=>{
+  if(!swapped&&statements[0].sql.startsWith('UPDATE user_progress')){
+   swapped=true;f.db.prepare('UPDATE user_progress SET backup=?').run(input(['other']));
+  }
+  return batch(statements);
+ };
+ const store=createUserAccountStore({db,clientId,googleClient:{verifyIdToken(){}},codec:P,clock:f.now});
+ await assert.rejects(store.replaceProgress(token,1,input(['local'])));
+ assert.equal(swapped,true);assert.equal((await f.store.readProgress(token)).backup,input(['other']));
+}));
+test('incomplete reads and inconsistent committed receipts never report an empty account or successful save',use(async f=>{
+ const {token}=await f.login();
+ const db=shim(f.db),batch=db.batch;
+ let incomplete=true;
+ db.batch=async statements=>{
+  const result=await batch(statements);
+  if(incomplete)delete result[0].results[0].backup;
+  else if(statements.length===2)result[0].results[0].revision++;
+  return result;
+ };
+ const store=createUserAccountStore({db,clientId,googleClient:{verifyIdToken(){}},codec:P,clock:f.now});
+ await assert.rejects(store.readProgress(token));
+ await assert.rejects(store.replaceProgress(token,0,input(['draft'])));
+ assert.equal(f.db.prepare('SELECT count(*) n FROM user_progress').get().n,0);
+ incomplete=false;
+ await assert.rejects(store.replaceProgress(token,0,input(['draft'])));
+ const current=await f.store.readProgress(token);
+ assert.equal(current.revision,1);assert.equal(current.backup,input(['draft']));
+ assert.equal((await store.replaceProgress(token,0,input(['changed']))).status,'conflict');
+}));

@@ -47,8 +47,24 @@ export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=
  const sessionHash=async token=>{if(!secret(token))deny();return digest(token);};
  // Every query derives the principal from a current server session; no account ID is accepted.
  const principal='SELECT account_id FROM user_session WHERE session_hash=? AND expires_at>? AND issued_at<=?';
- const readSQL=`SELECT a.id AS accountId,p.revision,p.backup FROM user_account a LEFT JOIN user_progress p ON p.account_id=a.id WHERE a.id=(${principal})`;
- const snapshot=rows=>{if(rows.length!==1)deny();const r=rows[0];return {revision:r.revision??0,backup:r.backup??codec.encodeBackup(codec.empty()),...gates};};
+ const readSQL=`SELECT a.id,a.created_at AS createdAt,p.revision,p.backup,p.changed_at AS changedAt FROM user_account a LEFT JOIN user_progress p ON p.account_id=a.id WHERE a.id=(${principal})`;
+ // Only an explicit all-null LEFT JOIN denotes an account with no progress.
+ // Partial or malformed storage responses must never become an empty backup.
+ function snapshot(rows,at){
+  if(!rows.length)deny();
+  const r=rows[0];
+  if(rows.length!==1||!secret(r?.id)||!Number.isSafeInteger(r.createdAt)||r.createdAt<0||r.createdAt>at)
+   throw new AccountStorageUnavailable();
+  if(r.revision===null&&r.backup===null&&r.changedAt===null)
+   return {revision:0,backup:codec.encodeBackup(codec.empty()),...gates};
+  if(!Number.isSafeInteger(r.revision)||r.revision<1||r.revision>maxRevision||
+     !Number.isSafeInteger(r.changedAt)||r.changedAt<r.createdAt||r.changedAt>at)
+   throw new AccountStorageUnavailable();
+  try{
+   if(canonicalBackup(codec,r.backup)!==r.backup)throw Error();
+  }catch{throw new AccountStorageUnavailable();}
+  return {revision:r.revision,backup:r.backup,...gates};
+ }
  // Bounded indexed maintenance. Never scan or return an unlimited expired set.
  const pruneLimit=64;
  function expiredStatements(at){
@@ -75,19 +91,40 @@ export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=
   if(r[0].length!==1||r[2].length!==1)deny();return {token,expiresAt:at+sessionLifetime,...gates};
  }
  async function sessionActive(token){const hash=await sessionHash(token),at=now();const [rows]=await run(statement(principal,hash,at,at));return rows.length===1;}
- async function readProgress(token){const hash=await sessionHash(token),at=now();const [rows]=await run(statement(readSQL,hash,at,at));return snapshot(rows);}
+ async function readProgress(token){const hash=await sessionHash(token),at=now();const [rows]=await run(statement(readSQL,hash,at,at));return snapshot(rows,at);}
  async function replaceProgress(token,expectedRevision,text){
-  if(!revision(expectedRevision))deny();const backup=canonicalBackup(codec,text),hash=await sessionHash(token),at=now();
-  const change=expectedRevision===0?statement(`INSERT INTO user_progress(account_id,revision,backup,changed_at) SELECT account_id,1,?,? FROM (${principal}) WHERE 1 ON CONFLICT(account_id) DO NOTHING RETURNING revision`,backup,at,hash,at,at):statement(`UPDATE user_progress SET revision=revision+1,backup=?,changed_at=? WHERE account_id=(${principal}) AND revision=? RETURNING revision`,backup,at,hash,at,at,expectedRevision);
-  const [written,rows]=await run(change,statement(readSQL,hash,at,at));const current=snapshot(rows);if(written.length>1)deny();return {status:written.length===1?'saved':'conflict',...current};
+  if(!revision(expectedRevision))deny();
+  const backup=canonicalBackup(codec,text),hash=await sessionHash(token);
+  // Validate the stored copy before overwriting it, then bind the update to
+  // the exact validated bytes. Recheck the principal inside the transaction.
+  const before=now();
+  const [prior]=await run(statement(readSQL,hash,before,before));
+  const existing=snapshot(prior,before);
+  if(existing.revision!==expectedRevision)return {status:'conflict',...existing};
+  const at=now();
+  if(at<before)throw new AccountStorageUnavailable();
+  const change=expectedRevision===0?
+   statement(`INSERT INTO user_progress(account_id,revision,backup,changed_at)
+    SELECT account_id,1,?,? FROM (${principal}) WHERE account_id=?
+    ON CONFLICT(account_id) DO NOTHING RETURNING revision`,backup,at,hash,at,at,prior[0].id):
+   statement(`UPDATE user_progress SET revision=revision+1,backup=?,changed_at=?
+    WHERE account_id=(${principal}) AND account_id=? AND revision=? AND backup=? AND changed_at=?
+    RETURNING revision`,backup,at,hash,at,at,prior[0].id,expectedRevision,existing.backup,prior[0].changedAt);
+  const [written,rows]=await run(change,statement(readSQL,hash,at,at));
+  const current=snapshot(rows,at);
+  if(rows[0].id!==prior[0].id||written.length>1||
+    (written.length===1?(written[0]?.revision!==expectedRevision+1||
+      current.revision!==written[0].revision||current.backup!==backup):current.revision<=expectedRevision))
+   throw new AccountStorageUnavailable();
+  return {status:written.length===1?'saved':'conflict',...current};
  }
  // Sensitive operations require a recent login, checked in the same statement.
  const recent='SELECT account_id FROM user_session WHERE session_hash=? AND expires_at>? AND issued_at BETWEEN ? AND ?';
  async function exportAccount(token){
   const hash=await sessionHash(token),at=now();
   const [rows]=await run(statement(`SELECT a.id,a.google_subject AS subject,a.created_at AS createdAt,p.revision,p.backup,p.changed_at AS changedAt FROM user_account a LEFT JOIN user_progress p ON p.account_id=a.id WHERE a.id=(${recent})`,hash,at,at-300,at));
-  const data=snapshot(rows),row=rows[0];
-  if(!secret(row.id)||!Number.isSafeInteger(row.createdAt)||typeof row.subject!=='string'||canonicalBackup(codec,data.backup)!==data.backup)deny();
+  const data=snapshot(rows,at),row=rows[0];
+  if(!secret(row.id)||!Number.isSafeInteger(row.createdAt)||typeof row.subject!=='string'||!/^[A-Za-z0-9_-]{1,255}$/.test(row.subject))deny();
   return {format:'cineorder-account-v1',exportedAt:at,account:{id:row.id,googleSubject:row.subject,createdAt:row.createdAt},progress:{revision:data.revision,changedAt:row.changedAt,backup:JSON.parse(data.backup)}};
  }
  async function revokeSessions(token){

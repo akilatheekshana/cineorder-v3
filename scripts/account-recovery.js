@@ -3,6 +3,9 @@
 import {createHmac,createCipheriv,createDecipheriv,createHash,randomBytes} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,openSync,closeSync,readSync,writeSync,fsyncSync,fstatSync} from 'node:fs';
+import {mkdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {hostedBudgetLimits} from '../src/private-hosted-budget.js';
 import {canonicalBackup} from '../src/user-account-store.js';
 import {createProgress} from '../src/progress-source.js';
 const codec=createProgress(),magic=Buffer.from('cineorder-account-v1\n');
@@ -21,12 +24,20 @@ function validate(table,row){
  if(table==='user_progress')requireValid(canonicalBackup(codec,row.backup)===row.backup);
  for(const value of Object.values(row))requireValid(typeof value==='string'||Number.isSafeInteger(value));
 }
-export function sealAccounts(source,path,key){
+function withSource(source,key,run){
  requireValid(Buffer.isBuffer(key)&&key.length===32);
  const db=new DatabaseSync(source,{readOnly:true});
+ try{
+  db.exec('PRAGMA trusted_schema=OFF; PRAGMA cache_size=-2048; BEGIN');check(db);
+  return run(db);
+ }finally{db.close();}
+}
+export function sealAccounts(source,path,key){
+ return withSource(source,key,db=>writeArchive(db,path,key));
+}
+function writeArchive(db,path,key){
  let fd;
  try{
-  db.exec('BEGIN');check(db);
   const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key,iv);
   cipher.setAAD(magic);
   const hash=createHash('sha256');
@@ -49,7 +60,7 @@ export function sealAccounts(source,path,key){
   }
   write(cipher.final());write(cipher.getAuthTag());fsyncSync(fd);
   return hash.digest('hex');
- }finally{if(fd!==undefined)closeSync(fd);db.close();}
+ }finally{if(fd!==undefined)closeSync(fd);}
 }
 export function recoverCandidate(path,key,latestDigest){
  requireValid(Buffer.isBuffer(key)&&key.length===32&&typeof latestDigest==='string'&&/^[a-f0-9]{64}$/.test(latestDigest));
@@ -121,10 +132,11 @@ function inventoryDigest(db,key){
 }
 export function sealInventory(source,path,key){
  requireValid(Buffer.isBuffer(key)&&key.length===32);
- const live=new DatabaseSync(source,{readOnly:true});
+ return withSource(source,key,live=>writeInventory(live,path,key));
+}
+function writeInventory(live,path,key){
  let db;
  try{
-  live.exec('BEGIN');check(live);
   closeSync(openSync(path,'wx',0o600));
   db=new DatabaseSync(path);
   db.exec(`PRAGMA synchronous=FULL; BEGIN;
@@ -140,7 +152,7 @@ export function sealInventory(source,path,key){
    budget.run(...tables.acceptance_budget.map(k=>row[k]));
   db.exec('COMMIT;PRAGMA query_only=ON');check(db);
   return inventoryDigest(db,key);
- }finally{db?.close();live.close();}
+ }finally{db?.close();}
 }
 export function reconcileCandidate(archive,key,archivePin,inventory,latestPin){
  requireValid(typeof latestPin==='string'&&/^[a-f0-9]{64}$/.test(latestPin));
@@ -179,4 +191,79 @@ export function reconcileCandidate(archive,key,archivePin,inventory,latestPin){
   check(db);db.exec('COMMIT; PRAGMA query_only=ON');
   return db;
  }catch{db?.close();throw Error('Reconciliation denied');}finally{proof.close();}
+}
+
+// Both artifacts come from one SQLite read transaction. Only return the two
+// pins after a complete isolated recovery. Never use the newest directory name
+// to select a backup. The owner must retain the latest trusted pins separately.
+export function openCheckpoint(directory,key,pins){
+ requireValid(pins?.version===1);
+ return reconcileCandidate(join(directory,'accounts.enc'),key,pins.archive,
+  join(directory,'inventory.db'),pins.inventory);
+}
+function checkContinuity(live,prior){
+ const lookup=prior?.prepare('SELECT * FROM user_account WHERE id=?');
+ const progress=prior?.prepare('SELECT * FROM user_progress WHERE account_id=?');
+ const rejoined=prior?.prepare('SELECT created_at FROM user_account WHERE google_subject=?');
+ let survivors=0;
+ for(const row of rowsOf(live).iterate()){
+  if(row.revision!==null)requireValid(row.changed_at>=row.created_at);
+  if(!prior)continue;
+  const old=lookup.get(row.id);
+  if(!old){
+   const earlier=rejoined.get(row.google_subject);
+   if(earlier)requireValid(row.created_at>=earlier.created_at);
+   continue;
+  }
+  survivors++;
+  requireValid(old.google_subject===row.google_subject&&old.created_at===row.created_at);
+  const saved=progress.get(row.id);
+  if(!saved)continue;
+  requireValid(row.revision!==null&&row.revision>=saved.revision&&row.changed_at>=saved.changed_at);
+  if(row.revision===saved.revision)requireValid(row.backup===saved.backup&&row.changed_at===saved.changed_at);
+ }
+ const buckets=new Map();
+ for(const row of live.prepare('SELECT * FROM acceptance_budget').iterate()){
+  requireValid(Object.hasOwn(hostedBudgetLimits,row.bucket));
+  const [minute,day]=hostedBudgetLimits[row.bucket];
+  requireValid(row.minute_count<=minute&&row.day_count<=day&&row.day_count>=row.minute_count);
+  buckets.set(row.bucket,row);
+ }
+ if(!prior)return 0;
+ for(const old of prior.prepare('SELECT * FROM acceptance_budget').iterate()){
+  const next=buckets.get(old.bucket);
+  requireValid(next&&next.minute>=old.minute);
+  if(next.minute===old.minute)requireValid(next.minute_count>=old.minute_count&&
+   next.minute_count-old.minute_count===next.day_count-old.day_count);
+  else if(next.day===old.day)requireValid(next.day_count>=old.day_count+next.minute_count);
+ }
+ return prior.prepare('SELECT count(*) n FROM user_account').get().n-survivors;
+}
+export function sealCheckpoint(source,directory,key,previous){
+ // Explicit null starts the first generation. A missing prior is never
+ // silently interpreted as permission to start over.
+ requireValid(previous===null||previous?.directory&&previous?.pins);
+ return withSource(source,key,live=>{
+  const prior=previous===null?null:openCheckpoint(previous.directory,key,previous.pins);
+  let removed;
+  try{removed=checkContinuity(live,prior);}finally{prior?.close();}
+  mkdirSync(directory,{mode:0o700});
+  const archive=writeArchive(live,join(directory,'accounts.enc'),key);
+  const inventory=writeInventory(live,join(directory,'inventory.db'),key);
+  const pins={version:1,archive,inventory};
+  const recovered=openCheckpoint(directory,key,pins);
+  try{
+   for(const table of Object.keys(tables)){
+    const query='SELECT '+tables[table].join(',')+' FROM '+table+' ORDER BY 1';
+    const cursor=recovered.prepare(query).iterate();
+    for(const row of live.prepare(query).iterate()){
+     requireValid(JSON.stringify(row)===JSON.stringify(cursor.next().value));
+    }
+    requireValid(cursor.next().done);
+   }
+   for(const table of ['user_session','user_login_challenge'])
+    requireValid(!recovered.prepare('SELECT 1 FROM '+table+' LIMIT 1').get());
+   return {pins,removed,activationAuthorized:false};
+  }finally{recovered.close();}
+ });
 }
