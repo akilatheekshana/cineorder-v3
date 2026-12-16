@@ -95,3 +95,52 @@ test('a new observation reopens an issue and a wrong database is left intact',t=
  writeFileSync(path+'other','untouched',{mode:0o600});assert.throws(()=>openQueue(path+'other'));
  assert.equal(readFileSync(path+'other','utf8'),'untouched');
 });
+
+test('new publisher disagreement holds only the affected release and keeps both dates in review',()=>{
+ const fresh=structuredClone(schedule);
+ const [row]=fresh.checks;
+ row.alternate='2026-12-25';
+ row.conflictingSource='https://distribution.example.invalid/new-schedule';
+ const result=updateSchedule(fresh,new Date(now));
+ assert.equal(result.records.length,3);
+ assert.ok(!result.calendar.includes(row.id));
+ assert.deepEqual(result.holds.find(hold=>hold.id===row.id),{
+  id:row.id,reason:'publisher-conflict',recorded:row.observed,observed:row.observed,
+  alternate:row.alternate,conflictingSource:row.conflictingSource
+ });
+ assert.equal(result.publicationAuthorized,false);
+ for(const patch of [{alternate:row.observed},{conflictingSource:row.source},
+  {conflictingSource:'http://distribution.example.invalid/'},{conflictingSource:undefined},{observed:null}]){
+  const invalid=structuredClone(fresh);
+  Object.assign(invalid.checks[0],patch);
+  assert.throws(()=>updateSchedule(invalid,new Date(now)),/Invalid conflicting source evidence/);
+ }
+});
+test('calendar drops events after their date and the completed schedule review advances',()=>{
+ const fresh=structuredClone(schedule);
+ fresh.checked='2026-12-19';
+ const result=updateSchedule(fresh,new Date(fresh.checked+'T00:00:00Z'));
+ for(const id of ['radar-doomsday','radar-dune-three']){
+  assert.ok(!result.calendar.includes(id));
+  const task=result.queue.find(item=>item.id===id);
+  assert.equal(task.due,'2027-01-18');assert.equal(task.reason,'scheduled');
+ }
+});
+
+test('unchanged calendar evidence preserves a triaged issue across UTC days',t=>{
+ const {db,path}=queue(t);
+ const find=rows=>rows.find(row=>row.releaseId==='radar-fast-forever');
+ const held=find(ingest(db,{schedule},now));
+ assert.ok(held);
+ respond(db,held.id,1,'triaged','f'.repeat(64),now);
+ const tomorrow=now+86400000;
+ assert.equal(find(ingest(db,{schedule},tomorrow)).revision,2);
+ assert.equal(find(activeIssues(db)).state,'triaged');
+ const fresh=structuredClone(schedule);
+ fresh.checked='2026-12-17';
+ fresh.checks.find(row=>row.id===held.releaseId).observed='2028-03-18';
+ assert.equal(find(ingest(db,{schedule:fresh},tomorrow)).revision,3);
+ assert.equal(find(activeIssues(db)).state,'open');
+ db.close();
+ assert.doesNotMatch(readFileSync(path).toString(),/universalpictures\.com/);
+});

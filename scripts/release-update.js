@@ -1,15 +1,24 @@
 // Compile a held candidate from a complete review of the current publisher URLs.
 // Neither the pinned guest modules nor production calendars are changed.
-import {releaseAnnouncements,dateBounds} from '../src/release-radar.js';
+import {releaseAnnouncements,dateBounds,releaseState} from '../src/release-radar.js';
 import {calendarEligible,releaseCalendarBatch,sourceReviewDue} from '../src/release-planner.js';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
+
+function isPublisherReference(value){
+ if(typeof value!=='string'||value.trim()!==value||value.length>2048)return false;
+ try{
+  const url=new URL(value);
+  return url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&!url.hash;
+ }catch{return false;}
+}
 
 export function updateSchedule({checked,checks},now=new Date()){
  const today=now.toISOString().slice(0,10);
  if(!dateBounds(checked,'day')||checked>today||!Array.isArray(checks)||checks.length!==releaseAnnouncements.length)
   throw Error('A dated full review is required');
- const byId=new Map(checks.map(r=>[r.id,r]));
+ const byId=new Map(checks.map(r=>[r?.id,r]));
+ if(byId.size!==checks.length)throw Error('Duplicate reviewed schedule');
  const holds=[],records=[],queue=[];
  for(const row of releaseAnnouncements){
   const check=byId.get(row.id);
@@ -17,20 +26,27 @@ export function updateSchedule({checked,checks},now=new Date()){
      check.observed!==null&&!dateBounds(check.observed,row.precision)||
      Object.keys(check).some(k=>!['id','source','region','event','precision','observed','alternate','conflictingSource'].includes(k)))
    throw Error('Missing, stale or mismatched review for '+row.id);
-  if((check.alternate!==undefined||check.conflictingSource!==undefined)&&
-     (!row.conflictingSource||row.conflictingSource!==check.conflictingSource||!dateBounds(check.alternate,'day')))
-   throw Error('Unrecognized conflicting source');
-  const reason=row.scheduleConflict||check.conflictingSource?'publisher-conflict':
+  const hasAlternate=check.alternate!==undefined||check.conflictingSource!==undefined;
+  if(hasAlternate&&(!isPublisherReference(check.conflictingSource)||(check.observed===null&&row.conflictingSource!==check.conflictingSource)||
+     new URL(check.conflictingSource).href===new URL(row.source).href||
+     !dateBounds(check.alternate,row.precision)||check.alternate===check.observed))
+   throw Error('Invalid conflicting source evidence for '+row.id);
+  const reason=row.scheduleConflict||hasAlternate?'publisher-conflict':
    check.observed===null?'unconfirmed':check.observed!==row.date?'date-changed':null;
   if(reason){
-   holds.push({id:row.id,reason,recorded:row.date,observed:check.observed,alternate:check.alternate??null});
+   holds.push({id:row.id,reason,recorded:row.date,observed:check.observed,
+    alternate:check.alternate??null,
+    conflictingSource:check.conflictingSource??row.conflictingSource??null});
    queue.push({id:row.id,due:today,reason});
    continue;
   }
   const candidate={...row,checked,evidence:'page'};
   const due=sourceReviewDue(candidate,today);
   const window=dateBounds(candidate.date,candidate.precision);
-  const next=window.start<due?window.start:due;
+  const state=releaseState(candidate,today);
+  // After the date or month ends, keep the source review cadence. Never
+  // treat a historical announcement as current availability.
+  const next=state!=='date-passed'&&window.start<due?window.start:due;
   queue.push({id:row.id,due:next,reason:next<=today?'review-due':'scheduled'});
   if(calendarEligible(candidate,today))records.push(candidate);
  }

@@ -6,8 +6,11 @@ import {dirname,resolve,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {correctionTriage} from './editorial-correction-triage.js';
 import {assessUsage} from './worker-usage.js';
+import {releaseAnnouncements} from '../src/release-radar.js';
 import {updateSchedule} from './release-update.js';
 const hash=value=>createHash('sha256').update(value).digest('hex');
+const scheduleId=id=>hash('schedule/'+id);
+const scheduleScopes=new Map(releaseAnnouncements.map(row=>[scheduleId(row.id),row.id]));
 const digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
 const response={
  privacy:'Protect the report and escalate to the owner for independent privacy review.',
@@ -42,7 +45,8 @@ function transaction(db,fn){
 }
 export function activeIssues(db){
  return db.prepare("SELECT id,category,state,revision,observed FROM issues WHERE state!='verified' ORDER BY category IN ('privacy','rights','availability') DESC, observed,id").all()
-  .map(r=>({...r,action:response[r.category],publicationAuthorized:false}));
+  .map(r=>({...r,...(r.category==='schedule'?{releaseId:scheduleScopes.get(r.id)??null}:{}),
+   action:response[r.category],publicationAuthorized:false}));
 }
 export function ingest(db,input,now=Date.now()){
  if(!input||typeof input!=='object'||Array.isArray(input)||!Object.keys(input).length||
@@ -54,8 +58,14 @@ export function ingest(db,input,now=Date.now()){
  if(drafts.length)for(const r of correctionTriage(drafts).rows)items.push([r.category,r.id,r.id]);
  if(schedule){
   const plan=updateSchedule(schedule,new Date(now));
-  for(const row of plan.queue)if(row.due<=plan.today)
-   items.push(['schedule',hash('schedule/'+row.id),hash(JSON.stringify([plan.checked,row,plan.holds.find(x=>x.id===row.id)]))]);
+  for(const row of plan.queue){
+   if(row.due>plan.today)continue;
+   const hold=plan.holds.find(x=>x.id===row.id);
+   // The due date changes with the run date for held records. Reopen only
+   // when the evidence changes, including a newly dated publisher review.
+   const observation=hold?[plan.checked,hold]:[plan.checked,row];
+   items.push(['schedule',scheduleId(row.id),hash(JSON.stringify(observation))]);
+  }
  }
  if(usage){
   const report=assessUsage(usage,now);

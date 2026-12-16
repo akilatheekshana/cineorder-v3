@@ -125,17 +125,17 @@ The register retains 9 local, 16 partial and 8 blocked requirements. No final ga
 
 ### Development estimate after private tracking recovery, 2026-12-16
 
-The previous equal-weight planning estimate was 920/14 = 65.71%. The following estimate retains the other twelve phase values. For the two previously zero phases, this review assigns equal weight to the listed R4 work areas for estimating implementation only. These weights are a judgment call. The gate register and acceptance counts remain unchanged.
+The previous equal-weight planning estimate was 920/14 = 65.71%. The tracker below reflects the subsequent account, recovery and operations updates. For the two previously zero phases, this review assigns equal weight to the listed R4 work areas for estimating implementation only. These weights are a judgment call. The gate register and acceptance counts remain unchanged.
 
 | Phase | Estimate | Phase | Estimate |
 |---|---:|---|---:|
-| 01 Foundation | 95% | 08 Personalization | 98% |
-| 02 Core platform | 99% | 09 Releases and editorial | 83% |
-| 03 Catalogue and chronology | 89% | 10 SEO | 75% |
-| 04 Commercial rights | 45% | 11 Security and operations | 73% |
-| 05 Cinematic UX | 95% | 12 Final QA | 75% |
-| 06 Database and administration | 93% | 13 Production release | 20% |
-| 07 Accounts and sync | 50% | 14 Revenue | 0% |
+| Phase 01 Foundation | 95% | Phase 08 Personalization | 98% |
+| Phase 02 Core platform | 99% | Phase 09 Releases and editorial | 83% |
+| Phase 03 Catalogue and chronology | 89% | Phase 10 SEO | 75% |
+| Phase 04 Commercial rights | 45% | Phase 11 Security and operations | 73% |
+| Phase 05 Cinematic UX | 95% | Phase 12 Final QA | 75% |
+| Phase 06 Database and administration | 93% | Phase 13 Production release | 40% |
+| Phase 07 Accounts and sync | 62.5% | Phase 14 Revenue | 40% |
 
 - 07 — Four of eight areas have local implementation evidence. Guest mode, opt-in tracking sync, conflict handling and deletion/export are covered by the private tracking, recovery and account store tests. Explicit retry checks the server revision and session before writing. A matching completed save restores in-page bulk undo without retransmission. Concurrent changes stay available for review. Approved authentication/profile design, real cross-device tests, privacy review and hosted authorization remain uncredited.
 - 13 — One of five areas receives credit for post-deployment verification of the approved guest build, including the 169-module readback. Final scope signoff, immutable full-release backup, migration/rollback rehearsal and approval of the full release remain uncredited. The guest release approval covers only that deployment.
@@ -202,3 +202,9 @@ Account saves now check the existing copy before replacing it and compare the co
 ### Protected request limits
 
 The synthetic HTTPS adapter now applies a 15-second total body deadline before account mutations or invitation issuance. In local tests a canonical 1,000,000-byte backup passed creation, replacement, conflict, export and readback. A one-byte overflow and an encoded upload left revision two intact. Stalled streams returned 503 without issuing a cookie or changing progress. These checks used SQLite and Node streams with a synthetic session. Cloudflare time, CPU, memory, SQL binding limits and account quotas remain unverified.
+
+### Calendar review and correction queue, 17 December 2026
+
+Phase 09 and 14. The offline review now holds a newly reported publisher date disagreement while compiling the other reviewed releases. The held record keeps both dates and the corroborating URL. Passed dates leave the calendar and follow the regular publisher recheck interval. The correction queue identifies the affected release and preserves triage across days when the underlying hold evidence stays the same. A newer dated observation can reopen the issue. Issue histories store evidence digests.
+
+The tests use the 16 December evidence and synthetic changes. Publisher facts were not refreshed. The 75.89% planning estimate and the 33 requirement statuses remain as recorded above. All 14 acceptance gates are pending.
