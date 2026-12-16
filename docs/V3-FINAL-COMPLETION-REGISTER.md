@@ -175,3 +175,12 @@ The review covered the private sign-in page, account controls, automatic trackin
 | Export and deletion | The private download checks the exact schema, IDs, times and progress revision. Session credentials and arbitrary fields are excluded. Three synthetic clients exercised conflicting writes, interrupted acknowledgements, recent-login expiry and revocation. | Historical data removal, backup custody and independent hosted controls. |
 
 For development tracking only, phase 07 now has local evidence for five of eight areas including the first-party privacy review. The other three need approved identity/profile design, real cross-device testing and hosted authorization. Phase 07 is estimated at 62.5%. The unchanged equal-weight calculation gives 1062.5/14 = 75.89%. No independent review or release gate was credited. The register retains 9 local pending acceptance, 16 partial and 8 blocked requirements.
+
+### Guest release rehearsal and reference coverage, 16 December 2026
+
+Run `node --experimental-vm-modules --max-old-space-size=256 scripts/search-rehearsal.js ../new-ledger.json` with an unused filename. The offline guest archive matched the 98c023e deployment pins. All 169 modules linked through 247 local imports. The Node rehearsal did not execute on Cloudflare or in a browser.
+
+- Phase 04. All 2,081 catalogue URLs appeared among the rendered references. Another 432 URLs now have route-level records, bringing the combined ledger to 2,513. Of these, 1,766 are reference-only, 562 conditional, 184 unreviewed and one blocked for integration. That last link goes from About to the TMDB FAQ. The scan covers server-rendered links and three local assets, without visiting third parties or granting reuse rights. Ledger SHA-256 over compact JSON is `3a6e957f1c8f22bb5eb593c521a52f66b301a8ac09b432ce31b1ab7bd5d2b346`.
+- Phases 10 and 12. The offline overlay verified 1,451 distinct titles and descriptions against the sitemap, 1,361 matching alias responses and 840 held routes. It includes stylesheet and script integrity values. Indexing remains disabled. Device testing, external validation, rights and release approval remain open.
+
+This extends local verification within previously estimated areas. The 14 gates remain pending and the 33 requirements remain 9 local pending acceptance, 16 partial and 8 blocked. The implementation estimate remains 75.89%.
