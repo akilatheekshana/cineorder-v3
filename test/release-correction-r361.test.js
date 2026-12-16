@@ -41,3 +41,17 @@ test('DreamWorks exact Shrek date replaces month precision without a regional or
  assert.match(renderRoute('/release-radar',{view:'all'}).html,/datetime="2027-06-30">June 30, 2027/);
  assert.equal(calendarEligible({...shrek,date:'2027-06',precision:'month'},today),false);
 });
+
+test('release review flags publisher disagreements even with matching dates and distinguishes adopted day precision',()=>{
+ const recheck=JSON.parse(readFileSync(new URL('../docs/RELEASE-RECHECK-2026-12-16.json',import.meta.url)));
+ const review=releaseEvidenceReview(releaseAnnouncements,recheck);
+ assert.deepEqual(review.conflicts,['radar-dragon-two']);
+ assert.ok(review.requiresReview.includes('radar-dragon-two'));
+ const shrek=review.rows.find(row=>row.id==='radar-shrek-five');
+ assert.equal(shrek.precisionMatched,true);assert.deepEqual(shrek.reviewReasons,[]);
+ assert.equal(shrek.publicationAuthorized,false);
+ const row=recheck.records.find(row=>row.id==='radar-dragon-two');
+ for(const patch of [{conflictingSource:'http://example.invalid'},{corroboration:['javascript:void(0)']},{previousDate:row.date}]){
+  assert.throws(()=>releaseEvidenceReview(releaseAnnouncements,{...recheck,records:[{...row,...patch}]}));
+ }
+});

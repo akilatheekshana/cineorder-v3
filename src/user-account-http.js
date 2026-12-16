@@ -21,7 +21,7 @@ function exactJSON(raw,keys){const obj=JSON.parse(raw);if(!obj||Array.isArray(ob
 async function sessionContext(token){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cine-account-context-v1:'+token))),b=>b.toString(16).padStart(2,'0')).join('');}
 export function isolatedUserAccountHttp(store,origin,{localAcceptance=false}={}){
  const u=new URL(origin);if((u.protocol!=='https:'&&!(localAcceptance===true&&origin==='http://localhost:8787'))||u.origin!==origin||u.username||u.password)denied();
- const paths=new Set(['/account/login/start','/account/login/finish','/account/progress','/account/logout','/account/delete']);
+ const paths=new Set(['/account/login/start','/account/login/finish','/account/progress','/account/logout','/account/export','/account/revoke-sessions','/account/delete']);
  return async req=>{try{
   const url=new URL(req.url);if(url.origin!==origin||url.search||url.hash||url.href.length>512||req.headers.has('authorization'))denied();if(!paths.has(url.pathname))return response(404,{error:'Not found'});
   const session=getCookie(req,sessionName),context=session?await sessionContext(session):null,expectedContext=req.headers.get('x-cine-session-context');if(req.method==='GET'&&url.pathname==='/account/progress'){if(req.body||!session||expectedContext&&expectedContext!==context)denied();try{return response(200,await store.readProgress(session),[],context);}catch{return response(403,{error:'Account operation denied'},[],context);}}
@@ -38,6 +38,16 @@ export function isolatedUserAccountHttp(store,origin,{localAcceptance=false}={})
    // Do not read or parse an upload from a nonexistent or expired session.
    // The mutation independently rechecks the principal and revision atomically.
    if(typeof store.sessionActive!=='function'||await store.sessionActive(session)!==true)denied();const result=await store.replaceProgress(session,Number(expected),await bounded(req,1000000));return response(result.status==='conflict'?409:200,result,[],context);
+  }
+  if(url.pathname==='/account/export'){
+   exactJSON(await bounded(req,128),[]);
+   return response(200,await store.exportAccount(session),[],context);
+  }
+  if(url.pathname==='/account/revoke-sessions'){
+   const {confirmation}=exactJSON(await bounded(req,128),['confirmation']);
+   if(confirmation!=='SIGN OUT EVERYWHERE')denied();
+   const receipt=await store.revokeSessions(session);if(receipt.revoked!==true)denied();
+   return response(200,{revoked:true},[cookie(sessionName,'',0),cookie(bindingName,'',0)],context);
   }
   if(url.pathname==='/account/logout'){exactJSON(await bounded(req,128),[]);await store.logout(session);return response(200,{signedIn:false},[cookie(sessionName,'',0),cookie(bindingName,'',0)]);}
   const {confirmation}=exactJSON(await bounded(req,256),['confirmation']);await store.deleteAccount(session,confirmation);return response(200,{deleted:true},[cookie(sessionName,'',0),cookie(bindingName,'',0)]);

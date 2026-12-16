@@ -37,7 +37,7 @@ export function publicRegression(root,output){
  const before=fingerprint(),sourceFiles=sourceInventory(root);mkdirSync(dest,{recursive:false});
  const report={scope:'public-only',node:process.version,files:before,sourceFiles,sourceDigest:sourceDigest(sourceFiles),groups:[],totals:{tests:0,pass:0,fail:0,cancelled:0,skipped:0,todo:0},privateAcceptanceComplete:false,productionAuthorized:false};
  for(const g of groups){const path=resolve(dest,g.id+'.log'),fd=openSync(path,'wx');let result;
-  try{result=spawnSync(process.execPath,['--test','--test-concurrency='+(g.id==='media'?1:4),...g.files.map(n=>'test/'+n)],{cwd:root,stdio:['ignore',fd,fd],timeout:1800000});}finally{closeSync(fd);}
+  try{result=spawnSync(process.execPath,['--test','--test-reporter=tap','--test-concurrency=1',...g.files.map(n=>'test/'+n)],{cwd:root,stdio:['ignore',fd,fd],timeout:1800000});}finally{closeSync(fd);}
   const bytes=readFileSync(path),entry={...g,exitCode:result.status,signal:result.signal,logSha256:hash(bytes)};
   try{entry.summary=parsePublicSummary(bytes.toString('utf8'));entry.skipAudit=auditPublicSkips(bytes.toString('utf8'),entry.summary.skipped);for(const k of Object.keys(report.totals))report.totals[k]+=entry.summary[k];}catch{entry.summary=null;}
   entry.passed=result.status===0&&entry.summary!==null&&entry.summary.fail===0&&entry.summary.cancelled===0&&entry.summary.todo===0&&entry.skipAudit.passed;report.groups.push(entry);

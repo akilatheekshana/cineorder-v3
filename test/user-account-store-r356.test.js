@@ -50,3 +50,41 @@ test('isolated HTTP boundary enforces origin, bounded JSON, host-only cookies an
  assert.equal((await api(req('/account/login/start',{source:'https://evil.invalid'}))).status,403);assert.equal((await api(req('/account/login/start',{body:'{"extra":1}'}))).status,403);const start=await api(req('/account/login/start'));assert.equal(start.status,200);const c=await start.json(),binding=start.headers.getSetCookie()[0].split(';')[0];assert.match(start.headers.getSetCookie()[0],/Secure; HttpOnly; SameSite=Strict/);assert.equal(start.headers.get('cache-control'),'no-store');f.claim(c.nonce);assert.equal((await api(req('/account/login/finish',{cookie:binding,body:'{"credential":"x","credential":"y"}'}))).status,403);
  const finish=await api(req('/account/login/finish',{cookie:binding,body:JSON.stringify({credential})}));assert.equal(finish.status,200);assert.deepEqual(await finish.json(),{signedIn:true});const session=finish.headers.getSetCookie()[1].split(';')[0],ctx=finish.headers.get('x-cine-session-context');assert.match(ctx,/^[a-f0-9]{64}$/);assert.match(finish.headers.getSetCookie()[1],/Secure; HttpOnly; SameSite=Strict/);assert.equal((await api(req('/account/progress',{method:'GET',cookie:session+'; '+session}))).status,403);assert.equal((await api(req('/account/progress',{cookie:session,body:input(['a'])}))).status,403);const save=await api(req('/account/progress',{cookie:session,body:input(['a']),extra:{'if-match':'0','x-cine-session-context':ctx}}));assert.equal(save.status,200);assert.equal((await api(req('/account/progress',{cookie:session,body:input(['b']),extra:{'if-match':'0','x-cine-session-context':ctx}}))).status,409);assert.equal((await api(req('/account/progress',{method:'GET',cookie:session}))).status,200);assert.equal((await api(req('/account/logout',{cookie:session,extra:{'x-cine-session-context':ctx}}))).status,200);assert.equal((await api(req('/account/progress',{method:'GET',cookie:session}))).status,403);
 }));
+test('private account export and session revocation are bound to a recent principal and preserve progress',use(async f=>{
+ const a=await f.login(),a2=await f.login(),b=await f.login('other');
+ const origin='https://fixture.invalid',api=isolatedUserAccountHttp(f.store,origin);
+ const cookie=x=>'__Host-cineorder-user-session='+x.token;
+ const read=await api(new Request(origin+'/account/progress',{headers:{cookie:cookie(a)}}));
+ const context=read.headers.get('x-cine-session-context');
+ const request=(route,data={},who=a)=>api(new Request(origin+'/account/'+route,{method:'POST',headers:{origin,'content-type':'application/json',cookie:cookie(who),'x-cine-session-context':context},body:JSON.stringify(data)}));
+ await f.store.replaceProgress(a.token,0,input(['movie']));
+ assert.equal((await request('export',{},b)).status,403);
+ assert.equal((await request('export',{id:'other'})).status,403);
+ const response=await request('export'),data=await response.json();
+ assert.equal(response.headers.get('cache-control'),'no-store');
+ assert.equal(response.headers.get('x-cine-session-context'),context);
+ assert.equal(data.account.googleSubject,'123456');assert.equal(data.progress.revision,1);
+ assert.deepEqual(data.progress.backup.watched,['movie']);
+ assert.deepEqual(Object.keys(data.account).sort(),['createdAt','googleSubject','id']);
+ assert.ok(!JSON.stringify(data).includes(a.token));
+ const confirm={confirmation:'SIGN OUT EVERYWHERE'};
+ assert.equal((await request('revoke-sessions',confirm,b)).status,403);
+ assert.equal((await request('revoke-sessions')).status,403);
+ assert.equal(await f.store.sessionActive(a2.token),true);
+ const revoke=await request('revoke-sessions',confirm);
+ assert.equal(revoke.status,200);assert.match(revoke.headers.get('set-cookie'),/Max-Age=0/);
+ for(const x of [a,a2])assert.equal(await f.store.sessionActive(x.token),false);
+ assert.equal(await f.store.sessionActive(b.token),true);
+ assert.equal((await request('export')).status,403);
+ assert.equal((await f.store.readProgress((await f.login()).token)).backup,input(['movie']));
+}));
+test('stale and future-issued sessions cannot export, revoke all or delete',use(async f=>{
+ const a=await f.login();
+ for(const delta of [-1,302]){
+  f.advance(delta);
+  await assert.rejects(f.store.exportAccount(a.token));
+  await assert.rejects(f.store.revokeSessions(a.token));
+  await assert.rejects(f.store.deleteAccount(a.token,'DELETE MY ACCOUNT'));
+ }
+ assert.equal(await f.store.sessionActive(a.token),true);
+}));

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test --test-concurrency=1",
     "dev": "cf dev",
     "build": "cf build",
     "deploy": "cf deploy --prebuilt"

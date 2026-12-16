@@ -44,7 +44,7 @@ def run(label, command, env=None):
         report['checks'][label]={'error':type(exc).__name__,'log_sha256':hash_file(target) if target.is_file() else None}
 
 try:
-    run('node-tests',['node','--test','--test-concurrency=2'])
+    run('node-tests',['node','--test','--test-reporter=tap','--test-concurrency=1'])
     log=out/'node-tests.log'
     if log.is_file():
         counts=dict(re.findall(r'^# (tests|pass|fail|skipped|cancelled) (\d+)\s*$',log.read_text(encoding='utf-8',errors='replace'),re.MULTILINE))

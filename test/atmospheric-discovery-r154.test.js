@@ -17,6 +17,7 @@ test('R154 Worker renders sorted catalogue and retains sort when changing layout
  const ids=[...html.matchAll(/class="tile universe-tile" data-category="[^"]+" data-universe="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(ids,sortUniverses(catalogue,'name').map(g=>g.id));
 });
 test('R154 passed and stale schedules remain distinct and never imply availability',async()=>{
- assert.equal(releaseView('invalid'),'upcoming');assert.equal(releaseRows('2026-12-19','passed').length,2);assert.equal(releaseRows('2027-01-11','recheck').length,4);assert.equal(releaseRows('2026-12-12','passed').length,0);
+ assert.equal(releaseView('invalid'),'upcoming');assert.equal(releaseRows('2026-12-19','passed').length,2);assert.deepEqual(releaseRows('2027-01-11','recheck').map(r=>r.id),['radar-supernova','radar-dragon-two','radar-fast-forever']);
+ assert.deepEqual(releaseRows('2027-01-15','recheck').map(r=>r.id),['radar-supernova','radar-dragon-two','radar-shrek-five','radar-fast-forever']);assert.equal(releaseRows('2026-12-12','passed').length,0);
  for(const view of ['passed','recheck']){const r=await worker.fetch(new Request('https://audit.invalid/release-radar?view='+view));assert.equal(r.status,200);assert.ok((await r.text()).includes('href="/release-radar?view='+view+'" aria-current="page"'));}
 });

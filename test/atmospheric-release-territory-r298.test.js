@@ -8,7 +8,10 @@ import worker from '../src/worker.js';
 const today='2026-12-14',now=new Date(today+'T12:00:00Z');
 test('R298 exact territory filtering intersects with existing planner and archive filters without inventing geographic coverage',()=>{
  const before=JSON.stringify(releaseAnnouncements),options=releasePlannerOptions();
- assert.equal(options.regions.length,4);
+ assert.equal(options.regions.length,5);
+ const shrek=releaseAnnouncements.find(r=>r.id==='radar-shrek-five');
+ assert.equal(shrek.region,"Territory not specified by DreamWorks' franchise listing");
+ assert.deepEqual(plannerRows(today,'all','',{region:shrek.region}).map(r=>r.id),[shrek.id]);
  for(const region of options.regions){const query={region,view:'all'};const expected=releaseAnnouncements.filter(r=>r.region===region);assert.deepEqual(new Set(plannerRows(today,'all','',query).map(r=>r.id)),new Set(expected.map(r=>r.id)));assert.deepEqual(new Set(archiveSelection(releaseAnnouncements,today,query).rows.map(r=>r.id)),new Set(expected.map(r=>r.id)));assert.deepEqual(calendarSelection(today,query).map(r=>r.id),plannerRows(today,'all','',query).filter(r=>calendarEligible(r,today)).map(r=>r.id));}
  assert.deepEqual(plannerRows(today,'all','',{region:'North America',horizon:'30'}).map(r=>r.id),['radar-dune-three']);assert.equal(plannerRows(today,'all','dune',{region:'US-facing studio listing'}).length,0);assert.equal(releasePlannerOptions({region:'Sri Lanka'}).region,'');assert.equal(JSON.stringify(releaseAnnouncements),before);
 });
