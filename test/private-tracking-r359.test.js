@@ -117,3 +117,17 @@ test('another rate limit during retry preserves all review copies and bulk recov
  assert.equal(f.data().revision,1);
  assert.ok(b.storage.getItem(P.recoveryKey));
 });
+test('private tracking never reads the guest search or local inventory and keeps the original guest controls',async()=>{
+ const app=createPrivateAccountApp({db:{prepare(){throw Error()},batch(){throw Error()}},clientId:'123-fixture.apps.googleusercontent.com',testEmails:['fixture@gmail.com'],enableLocalAcceptance:true});
+ assert.doesNotMatch(privateTrackingClient,/sessionStorage|window\.localStorage|globalThis\.localStorage|setupSearchBookmarks|setupDeviceDataReview/);
+ for(const [path,id] of [['/search?q=star%20wars','search-bookmarks'],['/data-vault','device-data-review']]){
+  const guest=await (await app(new Request(origin+path))).text();
+  assert.ok(guest.includes('id="'+id+'"'));
+  const response=await app(new Request(origin+'/private-tracking'+path));
+  assert.equal(response.status,200);
+  const html=await response.text();
+  assert.ok(!html.includes('id="'+id+'"'));
+  assert.match(html,/id="check-session"/);
+  assert.match(html,/src="\/private-tracking.js"/);
+ }
+});

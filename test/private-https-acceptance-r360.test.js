@@ -44,3 +44,74 @@ test('queued calls are bounded and invalid counter receipts never grant access',
  pending.at(-1)([{success:true,results:[row]}]);
  assert.equal(await next,true);
 });
+
+test('separate signed synthetic clients resolve concurrent tracking, recover a receipt and revoke sessions',async t=>{
+ const {createTrackingBridge}=await import('../src/private-tracking-bridge.js');
+ const {createProgress}=await import('../src/progress-source.js');
+ const {validatePrivateExport}=await import('../src/private-sync-receipts.js');
+ const P=createProgress(),f=fixture(t),clientId='123-fixture.apps.googleusercontent.com',email='fixture@gmail.com';
+ const keys=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+ const jwk={...await crypto.subtle.exportKey('jwk',keys.publicKey),kid:'test',alg:'RS256',use:'sig'};
+ const b64=x=>Buffer.from(x).toString('base64url');
+ let time=start;
+ async function connect(){
+  const app=createProtectedHttpsAcceptance({origin,db:f.binding(),clientId,testEmails:[email],
+   invitationDigest:digest,signingKey:'c'.repeat(64),clock:()=>time,enableSyntheticAcceptance:true,
+   fetchKeys:async()=>Response.json({keys:[jwk]},{headers:{'cache-control':'max-age=60'}})});
+  const jar=new Map();
+  let lost=false,writes=0;
+  async function send(path,options={}){
+   const headers={...options.headers,origin,cookie:[...jar.values()].join('; ')};
+   const r=await app(new Request(origin+path,{...options,headers}));
+   for(const item of r.headers.getSetCookie()){
+    const cookie=item.split(';')[0],name=cookie.split('=')[0];
+    if(cookie.endsWith('='))jar.delete(name);else jar.set(name,cookie);
+   }
+   if(path==='/account/progress'&&options.method==='POST'){
+    writes++;if(lost){lost=false;throw Error('Receipt lost');}
+   }
+   return r;
+  }
+  const enter=await send('/__acceptance/enter',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'code='+code});
+  assert.equal(enter.status,303);
+  assert.equal((await send('/private-signin')).status,200);
+  const post=(path,value,ctx)=>send(path,{method:'POST',headers:{'content-type':'application/json',...(ctx?{'x-cine-session-context':ctx}:{})},body:JSON.stringify(value)});
+  const challenge=await post('/account/login/start',{});
+  const {nonce}=await challenge.json();
+  const input=b64(JSON.stringify({alg:'RS256',kid:'test'}))+'.'+b64(JSON.stringify({
+   iss:'https://accounts.google.com',aud:clientId,sub:'user-1',iat:time,exp:time+3600,email,email_verified:true,nonce}));
+  const signed=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',keys.privateKey,new TextEncoder().encode(input));
+  const finish=await post('/account/login/finish',{credential:input+'.'+b64(signed)});
+  assert.equal(finish.status,200);assert.equal((await send('/private-signin')).status,403);
+  const bridge=await createTrackingBridge(P,send);
+  const ctx=bridge.sessionContext();
+  return {bridge,ctx,lose:()=>lost=true,writes:()=>writes,
+   probe:()=>send('/account/progress',{method:'HEAD',headers:{'x-cine-session-context':ctx}}),
+   command:(path,body)=>post('/account/'+path,body,ctx),
+   mark:id=>bridge.run(()=>{const raw=bridge.storage.getItem(P.key);P.commit(bridge.storage,raw,P.track(P.decode(raw),'title',id,true));})};
+ }
+ const a=await connect(),b=await connect();
+ assert.notEqual(a.ctx,b.ctx);
+ assert.equal((await a.probe()).status,204);
+ await a.mark('first');
+ await assert.rejects(b.mark('second'));
+ const review=await b.bridge.exportReview();
+ assert.deepEqual(P.parseBackup(review.remote).watched,['first']);
+ assert.deepEqual(P.parseBackup(review.draft).watched,['second']);
+ await b.bridge.resolveDraft('discard',true);
+ b.lose();await assert.rejects(b.mark('second'));
+ await b.bridge.resolveDraft('retry',true);
+ assert.equal(b.writes(),2);
+ await a.bridge.refresh();
+ const backup=P.encodeBackup(P.decode(a.bridge.storage.getItem(P.key)));
+ assert.deepEqual(P.parseBackup(backup).watched,['first','second']);
+ validatePrivateExport(P,await (await a.command('export',{})).json(),{revision:2,backup});
+ time+=301;assert.equal((await b.command('export',{})).status,403);
+ const c=await connect();
+ assert.equal((await c.command('revoke-sessions',{confirmation:'SIGN OUT EVERYWHERE'})).status,200);
+ for(const client of [a,b,c]){
+  assert.equal((await client.probe()).status,403);
+  await client.bridge.refresh();assert.equal(client.bridge.state().mode,'denied');
+ }
+ assert.equal(f.db.prepare('SELECT revision FROM user_progress').get().revision,2);
+});

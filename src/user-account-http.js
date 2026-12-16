@@ -1,3 +1,4 @@
+import {AccountStorageUnavailable} from './user-account-store.js';
 // Isolated API factory, not connected to the public Worker. Google GIS JavaScript
 // callback must POST JSON from the configured origin; form redirect is not supported.
 const bindingName='__Host-cineorder-user-binding',sessionName='__Host-cineorder-user-session';
@@ -24,7 +25,16 @@ export function isolatedUserAccountHttp(store,origin,{localAcceptance=false}={})
  const paths=new Set(['/account/login/start','/account/login/finish','/account/progress','/account/logout','/account/export','/account/revoke-sessions','/account/delete']);
  return async req=>{try{
   const url=new URL(req.url);if(url.origin!==origin||url.search||url.hash||url.href.length>512||req.headers.has('authorization'))denied();if(!paths.has(url.pathname))return response(404,{error:'Not found'});
-  const session=getCookie(req,sessionName),context=session?await sessionContext(session):null,expectedContext=req.headers.get('x-cine-session-context');if(req.method==='GET'&&url.pathname==='/account/progress'){if(req.body||!session||expectedContext&&expectedContext!==context)denied();try{return response(200,await store.readProgress(session),[],context);}catch{return response(403,{error:'Account operation denied'},[],context);}}
+  const session=getCookie(req,sessionName),context=session?await sessionContext(session):null,expectedContext=req.headers.get('x-cine-session-context');
+  if(req.method==='HEAD'&&url.pathname==='/account/progress'){
+   const h=new Headers(headers);
+   if(!session||!expectedContext||expectedContext!==context||req.body)return new Response(null,{status:403,headers:h});
+   try{
+    if(await store.sessionActive(session)!==true)return new Response(null,{status:403,headers:h});
+    h.set('x-cine-session-context',context);return new Response(null,{status:204,headers:h});
+   }catch{return new Response(null,{status:503,headers:h});}
+  }
+  if(req.method==='GET'&&url.pathname==='/account/progress'){if(req.body||!session||expectedContext&&expectedContext!==context)denied();try{return response(200,await store.readProgress(session),[],context);}catch(error){if(error instanceof AccountStorageUnavailable)throw error;return response(403,{error:'Account operation denied'},[],context);}}
   if(req.method!=='POST'||req.headers.get('origin')!==origin)denied();
   if(url.pathname==='/account/login/start'){
    if(session)denied();exactJSON(await bounded(req,128),[]);const r=await store.startLogin();if(!validSecret(r.binding)||!validSecret(r.nonce))denied();return response(200,{nonce:r.nonce,expiresAt:r.expiresAt},[cookie(bindingName,r.binding,300)]);
@@ -51,5 +61,8 @@ export function isolatedUserAccountHttp(store,origin,{localAcceptance=false}={})
   }
   if(url.pathname==='/account/logout'){exactJSON(await bounded(req,128),[]);await store.logout(session);return response(200,{signedIn:false},[cookie(sessionName,'',0),cookie(bindingName,'',0)],context);}
   const {confirmation}=exactJSON(await bounded(req,256),['confirmation']);const receipt=await store.deleteAccount(session,confirmation);if(receipt?.deleted!==true)denied();return response(200,{deleted:true},[cookie(sessionName,'',0),cookie(bindingName,'',0)],context);
- }catch{return response(403,{error:'Account operation denied'});}};
+ }catch(error){
+  if(error instanceof AccountStorageUnavailable)return response(503,{error:'Account temporarily unavailable'});
+  return response(403,{error:'Account operation denied'});
+ }};
 }

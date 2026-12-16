@@ -38,5 +38,5 @@ export function createHostedBudget(db,clock=()=>Math.floor(Date.now()/1000)){
  }
  return Object.freeze({reserve,entryLimiter:Object.freeze({async limit({key}={}){return {success:key==='cineorder-private-entry'&&await reserve('entry')};}})});
 }
-export function hostedRequestBucket(req){const path=new URL(req.url).pathname;if(!path.startsWith('/account/'))return 'page';if(path==='/account/login/start')return 'start';if(path==='/account/login/finish')return 'finish';if(path==='/account/progress')return req.method==='GET'?'read':'write';return 'other';}
+export function hostedRequestBucket(req){const path=new URL(req.url).pathname;if(!path.startsWith('/account/'))return 'page';if(path==='/account/login/start')return 'start';if(path==='/account/login/finish')return 'finish';if(path==='/account/progress')return ['GET','HEAD'].includes(req.method)?'read':'write';return 'other';}
 export const hostedBudgetLimits=limits;

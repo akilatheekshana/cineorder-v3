@@ -1,14 +1,14 @@
+import {accountBackup as canonicalBackup} from './private-sync-receipts.js';
 // Isolated regular-user data layer. No public route or deployed binding imports this module.
 // The verifier and progress codec are trusted server dependencies, not request-controlled inputs.
 // Never substitute a decoded JWT, tokeninfo debug call, or client-supplied claims for verification.
+export class AccountStorageUnavailable extends Error{}
 const deny=()=>{throw Error('Account operation denied');};
 const secret=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
 const random=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
 const digest=async v=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
-const bytes=v=>new TextEncoder().encode(v).length;
 const own=(v,k)=>Object.prototype.hasOwnProperty.call(v,k);
-const allowed=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>keys.includes(k));
 const maxRevision=2147483647;
 const revision=v=>Number.isSafeInteger(v)&&v>=0&&v<maxRevision;
 const challengeLifetime=300,sessionLifetime=86400*7;
@@ -29,21 +29,21 @@ function validateClaims(p,clientId,now){
 }
 // Preserve supported backup data including activity and list names; reject unknown extensions
 // rather than silently upload or strip them. Guest backups remain local until explicit transfer.
-export function canonicalBackup(codec,text){
- if(typeof text!=='string'||text.length>1000000||bytes(text)>1000000)deny();
- const v=codec.parseBackup(text);
- if(!allowed(v,['watched','saved','orders','cineorderV3','cineorderRoutesV1','cineorderCollectionsV1']))deny();
- if(own(v,'cineorderV3')&&!allowed(v.cineorderV3,['version','episodes','statuses','activity']))deny();
- if(own(v,'cineorderRoutesV1')&&!allowed(v.cineorderRoutesV1,['version','items']))deny();
- if(own(v,'cineorderCollectionsV1')&&(!allowed(v.cineorderCollectionsV1,['version','items'])||Object.values(v.cineorderCollectionsV1.items).some(x=>!allowed(x,['name','ids']))))deny();
- const output=codec.encodeBackup(v);if(bytes(output)>1000000)deny();return output;
-}
+export {canonicalBackup};
 export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=>Math.floor(Date.now()/1000),pruneOnLoginStart=false}){
  if(!db||typeof db.prepare!=='function'||typeof db.batch!=='function'||typeof codec?.parseBackup!=='function'||typeof codec?.encodeBackup!=='function'||typeof codec?.empty!=='function')deny();
  const verify=googleIdTokenVerifier(googleClient,clientId);
  const now=()=>{const n=clock();if(!Number.isSafeInteger(n)||n<0||n>Number.MAX_SAFE_INTEGER-sessionLifetime)deny();return n;};
- const statement=(sql,...args)=>db.prepare(sql).bind(...args);
- async function run(...statements){const result=await db.batch(statements);if(!Array.isArray(result)||result.length!==statements.length||result.some(r=>r?.success!==true||!Array.isArray(r.results)))deny();return result.map(r=>r.results);}
+ const statement=(sql,...args)=>{
+  try{return db.prepare(sql).bind(...args);}catch{throw new AccountStorageUnavailable();}
+ };
+ async function run(...statements){
+  let result;
+  try{result=await db.batch(statements);}catch{throw new AccountStorageUnavailable();}
+  if(!Array.isArray(result)||result.length!==statements.length||result.some(r=>r?.success!==true||!Array.isArray(r.results)))
+   throw new AccountStorageUnavailable();
+  return result.map(r=>r.results);
+ }
  const sessionHash=async token=>{if(!secret(token))deny();return digest(token);};
  // Every query derives the principal from a current server session; no account ID is accepted.
  const principal='SELECT account_id FROM user_session WHERE session_hash=? AND expires_at>? AND issued_at<=?';

@@ -126,3 +126,24 @@ test('HTTP session-ending receipts identify the original session and require del
   assert.equal(await f.store.sessionActive(token),false);
  }
 }));
+test('temporary storage outages return no account data and remain distinct from invalid sessions',use(async f=>{
+ const a=await f.login(),origin='https://acceptance.example.invalid',cookie='__Host-cineorder-user-session='+a.token;
+ const read=()=>new Request(origin+'/account/progress',{headers:{origin,cookie}});
+ const context=(await isolatedUserAccountHttp(f.store,origin)(read())).headers.get('x-cine-session-context');
+ for(const failure of ['prepare','batch','receipt']){
+  const db=shim(f.db);
+  if(failure==='prepare')db.prepare=()=>{throw Error('sensitive detail');};
+  else db.batch=async()=>{if(failure==='batch')throw Error('sensitive detail');return [{success:false}];};
+  const store=createUserAccountStore({db,clientId,googleClient:{verifyIdToken(){}},codec:P,clock:f.now});
+  const api=isolatedUserAccountHttp(store,origin);
+  for(const req of [read(),new Request(origin+'/account/progress',{method:'POST',headers:{origin,cookie,'x-cine-session-context':context,'if-match':'0','content-type':'application/json'},body:input(['movie'])})]){
+   const response=await api(req);
+   assert.equal(response.status,503);assert.equal(response.headers.get('cache-control'),'no-store');
+   assert.equal(response.headers.has('set-cookie'),false);
+   assert.deepEqual(await response.json(),{error:'Account temporarily unavailable'});
+  }
+ }
+ assert.equal((await f.store.readProgress(a.token)).revision,0);
+ await f.store.logout(a.token);
+ assert.equal((await isolatedUserAccountHttp(f.store,origin)(read())).status,403);
+}));

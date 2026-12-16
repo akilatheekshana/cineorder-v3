@@ -10,7 +10,7 @@ export function publicWorkerArchive(){
 const files=Object.create(null);
 function add(path){
  if(Object.hasOwn(files,path))return;
- if(!/^src\/[a-zA-Z0-9-]+\.js$/.test(path)||/^src\/(private-account|private-hosted|private-tracking|user-account|google-private|private-https)/.test(path))throw Error('Unexpected dependency '+path);
+ if(!/^src\/[a-zA-Z0-9-]+\.js$/.test(path)||/^src\/(private-(?!route-plan\.js$)|user-account|google-private)/.test(path))throw Error('Unexpected dependency '+path);
  const file=resolve(root,path);
  if(realpathSync(file)!==file)throw Error('Unexpected symlink');
  const text=files[path]=readFileSync(file,'utf8');
