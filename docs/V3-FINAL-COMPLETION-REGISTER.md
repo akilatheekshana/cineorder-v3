@@ -86,3 +86,11 @@ See R361-REMAINING-ORIGINAL-REQUIREMENTS.md: one corrected release date with exp
 
 ## Current focused release-source decision (following R361)
 DreamWorks Animation’s official Shrek franchise page explicitly lists June 30, 2027. The existing Shrek 5 schedule record now uses exact-day precision, with DreamWorks as the source and an explicit statement that the territory is unspecified. Universal’s broader upcoming list corroborates June 2027, without day precision. Stable title, guide and release IDs, historical research evidence, unverified availability and commercial clearance gates are unchanged. The distinct How to Train Your Dragon 2 publisher conflict remains held from calendar exports. A new pinned private catalogue fixture preserves the R361 historical snapshot while testing the changed source against R361. This closes the specific Shrek day-precision correction in development; full CAT-06 release-source acceptance and all 14 release gates remain pending.
+
+## Private synchronization and recovery evidence after R362
+
+R363 (1c56f4ec156db704b4e9c4abe22a8b6d62dde1c5) passed 62 sequential local checks covering private accounts, tracking, reconciliation and related controls. A lost response requires a matching next revision and matching contents to confirm a save. Manual reconciliation requires renewed consent. Unconfirmed drafts remain in memory only. Export before leaving. No guest storage migration ran.
+
+The additional test/account-restore-drill.test.js exercises a physical SQLite backup and isolated rebuild using synthetic data. A trusted, quiescent current inventory is required. Matching archived progress is reused, newer changes and current admission counts are retained, deleted identities stay excluded and credentials are discarded. Missing current progress, conflicting same-revision copies and invalid data abort the candidate. This does not demonstrate disaster recovery after total inventory loss, hosted D1 restore, production migration or retention approval.
+
+USR-01, USR-04, USR-05 and TECH-04 retain their acceptance status. 33 active, 9 local pending acceptance, 16 partial, 8 blocked, 24 incomplete. All 14 acceptance gates remain open.
