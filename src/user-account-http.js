@@ -7,7 +7,14 @@ const headers={'content-type':'application/json; charset=utf-8','cache-control':
 function response(status,body,cookies=[],context=null){const h=new Headers(headers);if(context)h.set('x-cine-session-context',context);for(const c of cookies)h.append('set-cookie',c);return new Response(JSON.stringify(body),{status,headers:h});}
 function cookie(name,value,age){return `${name}=${value}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=${age}`;}
 function getCookie(req,name){const raw=req.headers.get('cookie')??'';if(raw.length>4096)denied();const values=raw.split(';').map(s=>s.trim()).filter(s=>s.startsWith(name+'=')).map(s=>s.slice(name.length+1));if(!values.length)return null;if(values.length!==1||!validSecret(values[0]))denied();return values[0];}
-async function bounded(req,limit){if(req.headers.get('content-type')!=='application/json'||!req.body)denied();const reader=req.body.getReader(),chunks=[];let n=0;try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>limit){await reader.cancel();denied();}chunks.push(value);}}finally{reader.releaseLock();}const out=new Uint8Array(n);let offset=0;for(const c of chunks){out.set(c,offset);offset+=c.byteLength;}return new TextDecoder('utf-8',{fatal:true}).decode(out);}
+async function bounded(req,limit){
+ if(req.headers.get('content-type')!=='application/json'||!req.body)denied();
+ const length=req.headers.get('content-length');if(length!==null&&(!/^\d{1,16}$/.test(length)||Number(length)>limit))denied();
+ const reader=req.body.getReader();let out=new Uint8Array(Math.min(limit,4096)),n=0;
+ try{for(;;){const {done,value}=await reader.read();if(done)break;if(!(value instanceof Uint8Array)||value.byteLength>limit-n){await reader.cancel();denied();}const needed=n+value.byteLength;if(needed>out.length){const next=new Uint8Array(Math.min(limit,Math.max(needed,out.length*2)));next.set(out.subarray(0,n));out=next;}out.set(value,n);n=needed;}}finally{reader.releaseLock();}
+ if(length!==null&&Number(length)!==n)denied();
+ return new TextDecoder('utf-8',{fatal:true}).decode(out.subarray(0,n));
+}
 function exactJSON(raw,keys){const obj=JSON.parse(raw);if(!obj||Array.isArray(obj)||typeof obj!=='object'||Object.keys(obj).length!==keys.length||keys.some(k=>!Object.hasOwn(obj,k)))denied(); // all small request bodies are flat string maps
  let members=0,quoted=false;for(let i=0;i<raw.length;i++){const c=raw[i];if(quoted){if(c==='\\')i++;else if(c==='"')quoted=false;}else if(c==='"')quoted=true;else if(c===':')members++;}if(members!==keys.length||keys.some(k=>typeof obj[k]!=='string'))denied();return obj;
 }
