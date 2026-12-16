@@ -13,11 +13,11 @@ test("R118 source-attributed schedule records preserve precision, territory, rig
  assert.ok(!ids.has(r.id));assert.ok(dateBounds(r.date,r.precision));assert.equal(new URL(r.source).protocol,"https:");assert.ok(r.publisher&&r.region&&r.event&&r.checked&&r.rights);assert.equal(r.availability,"unverified");assert.equal(r.commercialClearance,false);assert.ok(["page","indexed"].includes(r.evidence));
  }
  assert.equal(new Set(releaseAnnouncements.map(r=>r.id)).size,6);
- assert.equal(releaseDateLabel(releaseAnnouncements.find(r=>r.id==="radar-shrek-five")),"June 2027");
+ assert.equal(releaseDateLabel(releaseAnnouncements.find(r=>r.id==="radar-shrek-five")),"June 30, 2027");
  assert.equal(local.length,39);assert.equal(titles.length,328);assert.equal(episodes.length,910);assert.equal(phase03Audit().counts.trackedMetadata.populated,7159);
 });
 test("R118 date precision, passed dates, stale evidence and invalid inputs never imply release availability",()=>{
- const r=releaseAnnouncements[0],m=releaseAnnouncements.find(r=>r.precision==="month");
+ const r=releaseAnnouncements[0],m={...releaseAnnouncements.find(r=>r.id==="radar-shrek-five"),date:"2027-06",precision:"month",checked:"2026-12-12"};
  assert.deepEqual(dateBounds("2028-02","month"),{start:"2028-02-01",end:"2028-02-29"});
  assert.equal(dateBounds("2027-02-30","day"),null);assert.equal(dateBounds("2027-13","month"),null);
  assert.equal(releaseState(r,"2026-12-12"),"announced");assert.equal(releaseState(r,"2026-12-18"),"scheduled-window");assert.equal(releaseState(r,"2026-12-19"),"date-passed");

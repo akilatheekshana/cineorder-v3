@@ -14,7 +14,7 @@ test('corrected live-action announcement remains separate from animated title, o
  assert.ok(!titles.some(t=>t.e.id===id));assert.equal(releaseAnnouncements.length,6);
  const historical=JSON.parse(readFileSync(new URL('../docs/PHASE05-E2-RELEASE-RADAR-R118.json',import.meta.url))).records;
  const recheck=JSON.parse(readFileSync(new URL('../docs/RELEASE-RECHECK-2026-12-16.json',import.meta.url)));
- assert.equal(historical.find(r=>r.id===id).date,'2027-06-11');assert.equal(releaseEvidenceReview(historical,recheck).changedDate,1);assert.equal(releaseEvidenceReview(releaseAnnouncements,recheck).changedDate,0);
+ assert.equal(historical.find(r=>r.id===id).date,'2027-06-11');assert.equal(releaseEvidenceReview(historical,recheck).changedDate,1);assert.equal(releaseEvidenceReview(releaseAnnouncements,recheck).changedDate,1);assert.equal(releaseEvidenceReview(releaseAnnouncements,recheck).precisionCandidates,0);
 });
 test('conflicting date surfaced consistently and held out of every calendar download path',()=>{
  assert.equal(calendarEligible(row,today),false);assert.equal(scheduleDistance(row,today),'');assert.equal(releaseCalendar(id,now),null);assert.doesNotMatch(releaseCalendarBatch({view:'all'},now)??'',new RegExp(id));assert.equal(reviewQueue(plannerRows(today,'recheck',''),today)[0].row.id,id);assert.ok(releaseRows(today,'recheck').some(r=>r.id===id));
@@ -28,4 +28,16 @@ test('story editorial updates are substantive and retain factual counts and runt
  assert.match(details['fast-and-furious-turbo'].summary,/dialogue-free/);assert.match(details['fast-and-furious-turbo'].summary,/6 minutes 10 seconds/);
  assert.match(details['fast-and-furious-bandoleros'].summary,/Dominican Republic/);assert.match(details['fast-and-furious-bandoleros'].summary,/20 minutes 20 seconds/);
  assert.equal(details['fast-and-furious-turbo'].runtime,6);assert.equal(details['fast-and-furious-bandoleros'].runtime,20);
+});
+test('DreamWorks exact Shrek date replaces month precision without a regional or availability claim',()=>{
+ const shrek=releaseAnnouncements.find(r=>r.id==='radar-shrek-five');
+ const historical=JSON.parse(readFileSync(new URL('../docs/PHASE05-E2-RELEASE-RADAR-R118.json',import.meta.url))).records.find(r=>r.id===shrek.id);
+ const research=JSON.parse(readFileSync(new URL('../docs/RELEASE-RECHECK-2026-12-16.json',import.meta.url))).records.find(r=>r.id===shrek.id);
+ assert.equal(historical.date,'2027-06');assert.equal(historical.precision,'month');assert.equal(research.precisionCandidate.date,shrek.date);
+ assert.equal(research.precisionCandidate.source,shrek.source);assert.equal(shrek.date,'2027-06-30');assert.equal(shrek.precision,'day');
+ assert.equal(shrek.publisher,'DreamWorks Animation');assert.match(shrek.region,/Territory not specified/);assert.equal(shrek.availability,'unverified');assert.equal(shrek.commercialClearance,false);
+ assert.equal(calendarEligible(shrek,today),true);
+ const event=releaseCalendar(shrek.id,now);assert.match(event,/DTSTART;VALUE=DATE:20270630/);assert.match(event,/STATUS:TENTATIVE/);assert.match(event,/Availability not verified/);
+ assert.match(renderRoute('/release-radar',{view:'all'}).html,/datetime="2027-06-30">June 30, 2027/);
+ assert.equal(calendarEligible({...shrek,date:'2027-06',precision:'month'},today),false);
 });

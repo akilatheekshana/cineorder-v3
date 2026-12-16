@@ -6,7 +6,7 @@ import {createOfflineAdmin,dashboardText} from "../scripts/offline-admin.js";
 import worker from "../src/worker.js";
 const read=p=>JSON.parse(readFileSync(new URL("../docs/"+p,import.meta.url),"utf8"));
 const r=read("PHASE06-C1-ADMIN-R130.json"),prior=read("PHASE06-B3-RECOVERY-R129.json");
-const fixture=JSON.parse(readFileSync(new URL("../docs/PHASE06-PRIVATE-CATALOGUE-FIXTURE-R361.json",import.meta.url),"utf8")).candidate;
+const fixture=JSON.parse(readFileSync(new URL("../docs/PHASE06-PRIVATE-CATALOGUE-FIXTURE-R362.json",import.meta.url),"utf8")).candidate;
 const snapshot=buildReviewSnapshot(fixture.sourceCommit);
 test("R130 offline dashboard, role denial, metadata proposal, optimistic conflicts, independent approval and audit parity",()=>{
  const harness=createOfflineAdmin(snapshot,[{id:"editor-a",role:"editor"},{id:"editor-b",role:"editor"},{id:"reviewer-a",role:"reviewer"},{id:"owner-a",role:"owner"},{id:"audit-a",role:"auditor"}]);

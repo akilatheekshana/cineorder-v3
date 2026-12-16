@@ -11,7 +11,7 @@ import {workspaceDescriptor} from "../scripts/offline-workspace-files.js";
 import {canonicalCandidateJSON,candidateDigest} from "../scripts/catalogue-candidate-core.js";
 import {buildOfflineCandidate,verifyOfflineCandidate,rollbackOfflineCandidate,saveOfflineCandidateReceipt,verifyOfflineCandidateReceipt} from "../scripts/offline-catalogue-candidate.js";
 const prior=JSON.parse(readFileSync(new URL("../docs/PHASE06-C2-WORKSPACE-R131.json",import.meta.url),"utf8"));
-const fixture=JSON.parse(readFileSync(new URL("../docs/PHASE06-PRIVATE-CATALOGUE-FIXTURE-R361.json",import.meta.url),"utf8")).candidate;
+const fixture=JSON.parse(readFileSync(new URL("../docs/PHASE06-PRIVATE-CATALOGUE-FIXTURE-R362.json",import.meta.url),"utf8")).candidate;
 const principals=[{id:"editor-a",role:"editor"},{id:"reviewer-a",role:"reviewer"},{id:"owner-a",role:"owner"},{id:"audit-a",role:"auditor"}];
 test("R132 real persistent workspace candidate and rollback preserve catalogue parity and identities",{skip:process.platform==="win32"?"Positive persistence requires POSIX; Windows rejection tested separately":false},()=>{
  const snapshot=buildReviewSnapshot(fixture.sourceCommit),rows=normalizeSnapshot(snapshot);

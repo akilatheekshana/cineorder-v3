@@ -11,12 +11,12 @@ const now=new Date('2026-12-14T12:00:00Z'),today='2026-12-14';
 test('R196 selected calendar combines eligible records with distinct UIDs',()=>{
  const q={view:'all',year:'2026'},text=releaseCalendarBatch(q,now);
  assert.equal(calendarSelection(today,q).length,2);assert.equal(text.match(/BEGIN:VCALENDAR/g).length,1);assert.equal(text.match(/BEGIN:VEVENT/g).length,2);assert.equal(new Set(text.match(/^UID:.*$/gm)).size,2);assert.equal(text.match(/STATUS:TENTATIVE/g).length,2);assert.doesNotMatch(text,/BEGIN:VALARM|Shrek/);
- assert.equal(releaseCalendarBatch({year:'2027',precision:'month'},now),null);assert.equal(releaseCalendarBatch({},new Date('2027-01-12')),null);assert.equal(releaseCalendarBatch({},new Date('bad')),null);
+ assert.equal(releaseCalendarBatch({year:'2027',precision:'month'},now),null);assert.equal(releaseCalendarBatch({},new Date('2027-01-16')),null);assert.equal(releaseCalendarBatch({},new Date('bad')),null);
  assert.equal(calendarSelection(today,{universe:'dune'}).length,1);
 });
 test('R196 summary independently reports stale passed dates and month precision',()=>{
- assert.deepEqual(releaseOverview(plannerRows(today,'all',''),today),{total:6,eligible:4,recheck:1,month:1,passed:0});
- const later='2027-01-12';assert.deepEqual(releaseOverview(plannerRows(later,'all',''),later),{total:6,eligible:0,recheck:6,month:1,passed:2});
+ assert.deepEqual(releaseOverview(plannerRows(today,'all',''),today),{total:6,eligible:4,recheck:2,month:0,passed:0});
+ const later='2027-01-16';assert.deepEqual(releaseOverview(plannerRows(later,'all',''),later),{total:6,eligible:0,recheck:6,month:0,passed:2});
  assert.equal(batchCalendarHref('all','dune',{year:'2026',evidence:'indexed',q:'private'}),'/release-calendar.ics?view=all&universe=dune&year=2026&evidence=indexed');
 });
 test('R196 calendar HTTP selection is read only, filtered, noindex and no-store',async()=>{

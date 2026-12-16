@@ -10,7 +10,7 @@ import {renderPrivateDashboard} from "../scripts/offline-admin-dashboard.js";
 import worker from "../src/worker.js";
 const r=JSON.parse(readFileSync(new URL("../docs/PHASE06-C2-WORKSPACE-R131.json",import.meta.url),"utf8"));
 const prior=JSON.parse(readFileSync(new URL("../docs/PHASE06-C1-ADMIN-R130.json",import.meta.url),"utf8"));
-const fixture=JSON.parse(readFileSync(new URL("../docs/PHASE06-PRIVATE-CATALOGUE-FIXTURE-R361.json",import.meta.url),"utf8")).candidate;
+const fixture=JSON.parse(readFileSync(new URL("../docs/PHASE06-PRIVATE-CATALOGUE-FIXTURE-R362.json",import.meta.url),"utf8")).candidate;
 const snapshot=buildReviewSnapshot(fixture.sourceCommit);
 const principals=[{id:"editor-a",role:"editor"},{id:"reviewer-a",role:"reviewer"},{id:"owner-a",role:"owner"},{id:"audit-a",role:"auditor"}];
 test("R131 persistent private workspace, expanded validation, audit replay and sealed restore",{skip:process.platform==="win32"?"Positive persistence requires POSIX; Windows rejection tested separately":false},()=>{

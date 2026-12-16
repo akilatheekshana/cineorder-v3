@@ -10,7 +10,7 @@ import {normalizeSnapshot,importCatalogue} from "../scripts/catalogue-import.js"
 import {runRecoveryAudit,restoreBackup,migrateIndexes,verifyDatabase,portableSchemaProbe} from "../scripts/catalogue-recovery-audit.js";
 const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
 const r=JSON.parse(read("docs/PHASE06-B3-RECOVERY-R129.json")),prior=JSON.parse(read("docs/PHASE06-B2-IMPORT-R128.json"));
-const fixture=JSON.parse(readFileSync(new URL("../docs/PHASE06-PRIVATE-CATALOGUE-FIXTURE-R361.json",import.meta.url),"utf8")).candidate;
+const fixture=JSON.parse(readFileSync(new URL("../docs/PHASE06-PRIVATE-CATALOGUE-FIXTURE-R362.json",import.meta.url),"utf8")).candidate;
 const snapshot=buildReviewSnapshot(fixture.sourceCommit);
 test("R129 full catalogue measured query plans, physical v2 migration, independent backups and rollback",()=>{
  const dir=mkdtempSync(join(tmpdir(),"cine-r129-")),folder=join(dir,"audit");

@@ -1,0 +1,279 @@
+{
+  "format": "cineorder-private-catalogue-fixture-v1",
+  "scope": "Offline synthetic parity and rollback only; historical R361 fixture remains immutable.",
+  "sourceCommit": "adc82680ed48ecb7583a1310aa7edb4f2493f83f",
+  "parent": {
+    "sourceCommit": "adc82680ed48ecb7583a1310aa7edb4f2493f83f",
+    "manifest": "1dc8c347aed5635dc179d4179a9400359889cd63d9edafc4b07668ce7d9c20d2",
+    "sections": [
+      {
+        "name": "approvedMedia",
+        "bytes": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "name": "brandProposals",
+        "bytes": 114240,
+        "sha256": "8f92082a04cdc75fe02eb035e798ef255a24cdc9c7856a9cd8f5c3a6c35018c6"
+      },
+      {
+        "name": "canonicalRights",
+        "bytes": 2003878,
+        "sha256": "1195f640bf0c8fab5e2f039679c7fff93a0a462d5ed63bfa71d28570f3cd19a4"
+      },
+      {
+        "name": "catalogue",
+        "bytes": 109049,
+        "sha256": "2ca0c3751e8914b547876f30c9dc3a463aab66aa056469abd1206047aebe6221"
+      },
+      {
+        "name": "cloneChronology",
+        "bytes": 28635,
+        "sha256": "ed79b6be0b6cd2165345fb17388a623b207a6a6b927090b1299e2d0ac6cf3920"
+      },
+      {
+        "name": "details",
+        "bytes": 533465,
+        "sha256": "4cb09cc6084d7a6ecdc4cf4f749c36475aef96e7991c6cadace5002ab1577f96"
+      },
+      {
+        "name": "episodeFacts",
+        "bytes": 453832,
+        "sha256": "b696b712b0bb07aa48282a336e50a6a6b036f14ab76330a650520c72fd0bd7cd"
+      },
+      {
+        "name": "episodes",
+        "bytes": 198462,
+        "sha256": "e2b44569a20b8714db0e7f9ff7d0867350fe8edb4939b18477d0f4f9d2eb01c4"
+      },
+      {
+        "name": "generatedAssets",
+        "bytes": 505031,
+        "sha256": "159c07a7b8a26d84f86c5b7d7cf189b74b0d82eb7369d3c731fa9487a953c22d"
+      },
+      {
+        "name": "identities",
+        "bytes": 114491,
+        "sha256": "0f00b76ac61630fe66ed1b16b18553652ae0b0216223190c02fe3b5a58e4d16c"
+      },
+      {
+        "name": "orders",
+        "bytes": 35567,
+        "sha256": "9ba0d8ad2f228dc61d51ac9465698aac508ebff50af5830acfc206cfe0f213a2"
+      },
+      {
+        "name": "originalAssets",
+        "bytes": 103086,
+        "sha256": "be9c590f46c7c677eff12b0491c139252930e4e969330f1ce88298180c245a25"
+      },
+      {
+        "name": "provenance",
+        "bytes": 3627117,
+        "sha256": "67c58d23c6746b9657e3157aeb10fd54fa610a05c6f17e65749c9ccdebf0376b"
+      },
+      {
+        "name": "providerRights",
+        "bytes": 23261,
+        "sha256": "3683aee9c7c652a99c542b0ef7ea04129ca8939fb20bed5028ab0ff71a9307df"
+      },
+      {
+        "name": "relationshipGroups",
+        "bytes": 664,
+        "sha256": "b4dbd884752ff2cfbf390aee9b2859438d529af4ba0fc576f7eaf1eadbac2a90"
+      },
+      {
+        "name": "releaseAnnouncements",
+        "bytes": 3924,
+        "sha256": "32bc845aadc079c9e5bf13e0536f3469d4b629614245c645e51dfc3fe18e2b9f"
+      },
+      {
+        "name": "sourceInventory",
+        "bytes": 480820,
+        "sha256": "7fc20eb5edeaf1ee0b68b45dd4f8f99145349d0d8c44c785df6bc8a8c910425c"
+      },
+      {
+        "name": "sourcePolicies",
+        "bytes": 9248,
+        "sha256": "76b9adf3872cce970320f8a7285e2c7a8cbdb5de0a80e0553adda001df344932"
+      }
+    ],
+    "counts": {
+      "catalogue_entities": 1278,
+      "guides": 40,
+      "titles": 328,
+      "episodes": 910,
+      "order_sets": 182,
+      "order_items": 1483,
+      "metadata_fields": 11768,
+      "sources": 2184,
+      "field_sources": 31774,
+      "rights_records": 4052,
+      "release_announcements": 6,
+      "catalogue_revisions": 1,
+      "review_queue": 0,
+      "audit_events": 0
+    },
+    "hashes": {
+      "catalogue_entities": "7d37605e5bdc6f101eaa9b0cf446e42eafefe925af704952531707f25d86c8c8",
+      "guides": "c76ecf2717fd45c5661a4b19f68f8e953bfa4fdc7a773f1faee2030b089623b6",
+      "titles": "303841e39996d5884450d64bf6a71df597ccfa855a99e3065f987a8d3b40967e",
+      "episodes": "1842d9805199b4a27959037013a2a9f4aa596286a4c82a143f1ed6f6800970d5",
+      "order_sets": "10d4427a4fb025b4a58aaab5f325dba606ab2ae23401e7427e53bbc16ffe9ac5",
+      "order_items": "8521c873ab683fe2883a48de1a182c2fbfca10d9fe593d26635758d164799cae",
+      "metadata_fields": "fd3f6cd2e8292f709906652f86f2f852ccaa5692b25f5c54787e77da7d7c15b9",
+      "sources": "8e09e983eec0026caa833e96258b968e97c92af2680c5ced3a282abd43ea9635",
+      "field_sources": "a8881124c4e8cc61d9e8a24f016af7748ea7aaef1b82773a82c648e18eabbf83",
+      "rights_records": "c29bb6edbf6f3485358444769b774fbdfe23262e58e0dc714c283908e2ff80c5",
+      "release_announcements": "b086fb58c2616897bb3cb250ed622abcb23a7e251194aae3806cdc0862cf21fc",
+      "catalogue_revisions": "d81d6224d56220acaa43b9d1baa7a152355a5d07e85f60fbb73fa57bfece505a",
+      "review_queue": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "audit_events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "parity": "a7d2cac955acdd28a5bcae57409bed8215e4cec6789d3fdc052570a33fe448cd",
+    "databaseBytes": 31522816
+  },
+  "candidate": {
+    "sourceCommit": "adc82680ed48ecb7583a1310aa7edb4f2493f83f",
+    "manifest": "cea0952ab83de5ba7234481d09ed67c8fe4b0960ee5599d57fd7767c4adb9f1d",
+    "sections": [
+      {
+        "name": "approvedMedia",
+        "bytes": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "name": "brandProposals",
+        "bytes": 114240,
+        "sha256": "8f92082a04cdc75fe02eb035e798ef255a24cdc9c7856a9cd8f5c3a6c35018c6"
+      },
+      {
+        "name": "canonicalRights",
+        "bytes": 2003878,
+        "sha256": "1195f640bf0c8fab5e2f039679c7fff93a0a462d5ed63bfa71d28570f3cd19a4"
+      },
+      {
+        "name": "catalogue",
+        "bytes": 109049,
+        "sha256": "2ca0c3751e8914b547876f30c9dc3a463aab66aa056469abd1206047aebe6221"
+      },
+      {
+        "name": "cloneChronology",
+        "bytes": 28635,
+        "sha256": "ed79b6be0b6cd2165345fb17388a623b207a6a6b927090b1299e2d0ac6cf3920"
+      },
+      {
+        "name": "details",
+        "bytes": 533465,
+        "sha256": "4cb09cc6084d7a6ecdc4cf4f749c36475aef96e7991c6cadace5002ab1577f96"
+      },
+      {
+        "name": "episodeFacts",
+        "bytes": 453832,
+        "sha256": "b696b712b0bb07aa48282a336e50a6a6b036f14ab76330a650520c72fd0bd7cd"
+      },
+      {
+        "name": "episodes",
+        "bytes": 198462,
+        "sha256": "e2b44569a20b8714db0e7f9ff7d0867350fe8edb4939b18477d0f4f9d2eb01c4"
+      },
+      {
+        "name": "generatedAssets",
+        "bytes": 505031,
+        "sha256": "159c07a7b8a26d84f86c5b7d7cf189b74b0d82eb7369d3c731fa9487a953c22d"
+      },
+      {
+        "name": "identities",
+        "bytes": 114491,
+        "sha256": "0f00b76ac61630fe66ed1b16b18553652ae0b0216223190c02fe3b5a58e4d16c"
+      },
+      {
+        "name": "orders",
+        "bytes": 35567,
+        "sha256": "9ba0d8ad2f228dc61d51ac9465698aac508ebff50af5830acfc206cfe0f213a2"
+      },
+      {
+        "name": "originalAssets",
+        "bytes": 103086,
+        "sha256": "be9c590f46c7c677eff12b0491c139252930e4e969330f1ce88298180c245a25"
+      },
+      {
+        "name": "provenance",
+        "bytes": 3627117,
+        "sha256": "67c58d23c6746b9657e3157aeb10fd54fa610a05c6f17e65749c9ccdebf0376b"
+      },
+      {
+        "name": "providerRights",
+        "bytes": 23261,
+        "sha256": "3683aee9c7c652a99c542b0ef7ea04129ca8939fb20bed5028ab0ff71a9307df"
+      },
+      {
+        "name": "relationshipGroups",
+        "bytes": 664,
+        "sha256": "b4dbd884752ff2cfbf390aee9b2859438d529af4ba0fc576f7eaf1eadbac2a90"
+      },
+      {
+        "name": "releaseAnnouncements",
+        "bytes": 4220,
+        "sha256": "8431c8bd776b72a2991f5b9cab4b2c3b8b9bf28447ef32443ce3eaeb0e2991b9"
+      },
+      {
+        "name": "sourceInventory",
+        "bytes": 480820,
+        "sha256": "7fc20eb5edeaf1ee0b68b45dd4f8f99145349d0d8c44c785df6bc8a8c910425c"
+      },
+      {
+        "name": "sourcePolicies",
+        "bytes": 9248,
+        "sha256": "76b9adf3872cce970320f8a7285e2c7a8cbdb5de0a80e0553adda001df344932"
+      }
+    ],
+    "counts": {
+      "catalogue_entities": 1278,
+      "guides": 40,
+      "titles": 328,
+      "episodes": 910,
+      "order_sets": 182,
+      "order_items": 1483,
+      "metadata_fields": 11768,
+      "sources": 2184,
+      "field_sources": 31774,
+      "rights_records": 4052,
+      "release_announcements": 6,
+      "catalogue_revisions": 1,
+      "review_queue": 0,
+      "audit_events": 0
+    },
+    "hashes": {
+      "catalogue_entities": "7d37605e5bdc6f101eaa9b0cf446e42eafefe925af704952531707f25d86c8c8",
+      "guides": "c76ecf2717fd45c5661a4b19f68f8e953bfa4fdc7a773f1faee2030b089623b6",
+      "titles": "303841e39996d5884450d64bf6a71df597ccfa855a99e3065f987a8d3b40967e",
+      "episodes": "1842d9805199b4a27959037013a2a9f4aa596286a4c82a143f1ed6f6800970d5",
+      "order_sets": "10d4427a4fb025b4a58aaab5f325dba606ab2ae23401e7427e53bbc16ffe9ac5",
+      "order_items": "8521c873ab683fe2883a48de1a182c2fbfca10d9fe593d26635758d164799cae",
+      "metadata_fields": "fd3f6cd2e8292f709906652f86f2f852ccaa5692b25f5c54787e77da7d7c15b9",
+      "sources": "8e09e983eec0026caa833e96258b968e97c92af2680c5ced3a282abd43ea9635",
+      "field_sources": "a8881124c4e8cc61d9e8a24f016af7748ea7aaef1b82773a82c648e18eabbf83",
+      "rights_records": "2b02172c1fc2b0331307ff058443a134ddb1ef568e49078c55361727bf86ef2b",
+      "release_announcements": "788f38dfca5f7dad8d3484220f0fc4141e17f0df27fd0c676022de7e94765295",
+      "catalogue_revisions": "97e8a022c67ee6110eb6ad3c2a221eaf7b26a5aa0cb2271455e2ae13b3c4e557",
+      "review_queue": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "audit_events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "parity": "ffde8556b65584c0da762068f89d22678558bcf111113acba0e2387d4d4de6f0",
+    "databaseBytes": 31522816
+  },
+  "reviewedRowChanges": {
+    "rights_records": [
+      "radar-shrek-five"
+    ],
+    "release_announcements": [
+      "radar-shrek-five"
+    ],
+    "catalogue_revisions": [
+      "derived manifest change"
+    ]
+  },
+  "stableCounts": true,
+  "publicationAuthorized": false,
+  "independentApproval": false
+}

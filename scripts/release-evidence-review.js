@@ -9,7 +9,10 @@ export function releaseEvidenceReview(records,recheck){
  const seen=new Set(),rows=[];
  for(const r of recheck.records){const base=byId.get(r.id);if(!base||seen.has(r.id)||!safeSource(r.source)||!dateBounds(r.date,r.date.length===7?'month':'day')||recheck.checked<base.checked)throw Error('Invalid recheck record');seen.add(r.id);
   const classification=r.date===base.date?'same-recorded-date':'changed-date-needs-review';let precisionCandidate=null;
-  if(r.precisionCandidate){const p=r.precisionCandidate,bounds=dateBounds(base.date,base.precision);if(base.precision!=='month'||!bounds||!dateBounds(p.date,'day')||p.date<bounds.start||p.date>bounds.end||!safeSource(p.source)||p.publicationAuthorized!==false||p.commercialClearance!==false)throw Error('Invalid precision candidate');precisionCandidate={date:p.date,source:p.source,publicationAuthorized:false,commercialClearance:false};}
+  if(r.precisionCandidate){const p=r.precisionCandidate,bounds=dateBounds(base.date,base.precision),alreadyRecorded=base.precision==='day'&&base.date===p.date;
+   if(!bounds||!dateBounds(p.date,'day')||!safeSource(p.source)||p.publicationAuthorized!==false||p.commercialClearance!==false||!alreadyRecorded&&(base.precision!=='month'||p.date<bounds.start||p.date>bounds.end))throw Error('Invalid precision candidate');
+   if(!alreadyRecorded)precisionCandidate={date:p.date,source:p.source,publicationAuthorized:false,commercialClearance:false};
+  }
   rows.push({id:r.id,recordedDate:base.date,recheckDate:r.date,classification,recordedSource:base.source,recheckSource:r.source,sourceChanged:base.source!==r.source,recordedChecked:base.checked,recheckChecked:recheck.checked,precisionCandidate,publicationAuthorized:false});
  }
  return {status:'research-only',publicationAuthorized:false,commercialClearance:false,recordCount:records.length,reviewed:rows.length,sameDate:rows.filter(r=>r.classification==='same-recorded-date').length,changedDate:rows.filter(r=>r.classification==='changed-date-needs-review').length,precisionCandidates:rows.filter(r=>r.precisionCandidate).length,missing:records.filter(r=>!seen.has(r.id)).map(r=>r.id),rows,note:'Recorded checks and research references compared offline; no new factual verification, freshness extension or authorization.'};
