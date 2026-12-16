@@ -94,3 +94,9 @@ R363 (1c56f4ec156db704b4e9c4abe22a8b6d62dde1c5) passed 62 sequential local check
 The additional test/account-restore-drill.test.js exercises a physical SQLite backup and isolated rebuild using synthetic data. A trusted, quiescent current inventory is required. Matching archived progress is reused, newer changes and current admission counts are retained, deleted identities stay excluded and credentials are discarded. Missing current progress, conflicting same-revision copies and invalid data abort the candidate. This does not demonstrate disaster recovery after total inventory loss, hosted D1 restore, production migration or retention approval.
 
 USR-01, USR-04, USR-05 and TECH-04 retain their acceptance status. 33 active, 9 local pending acceptance, 16 partial, 8 blocked, 24 incomplete. All 14 acceptance gates remain open.
+
+### Offline recovery after loss of the source database
+
+scripts/account-recovery.js seals a consistent SQLite read transaction into a new encrypted file. Use only with isolated test data in a private directory. sealAccounts(source,path,key) takes a separate random 32-byte key and returns a SHA-256 digest only after syncing the file. Keep the key and authoritative latest digest outside the database and archive. A failed export may leave an incomplete file. Never promote that file or overwrite an older checkpoint.
+
+recoverCandidate(path,key,latestDigest) requires the trusted pin, authenticates the encrypted stream and returns a temporary query-only SQLite candidate. Close it after inspection. Recovery requires a trusted host with protected temporary storage. Live credentials and login challenges are excluded. The latest snapshot cannot account for later deletions or edits. Before any activation, reconcile the deletion and mutation history since capture. If unavailable, keep the candidate isolated. Hosted key custody, retention, independent review, fresh deletion evidence and D1 restore remain open. No new gate closed.

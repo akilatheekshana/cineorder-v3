@@ -29,7 +29,7 @@ function validateClaims(p,clientId,now){
 }
 // Preserve supported backup data including activity and list names; reject unknown extensions
 // rather than silently upload or strip them. Guest backups remain local until explicit transfer.
-function canonicalBackup(codec,text){
+export function canonicalBackup(codec,text){
  if(typeof text!=='string'||text.length>1000000||bytes(text)>1000000)deny();
  const v=codec.parseBackup(text);
  if(!allowed(v,['watched','saved','orders','cineorderV3','cineorderRoutesV1','cineorderCollectionsV1']))deny();
