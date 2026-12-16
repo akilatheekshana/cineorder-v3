@@ -50,7 +50,7 @@ export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=
  const readSQL=`SELECT a.id,a.created_at AS createdAt,p.revision,p.backup,p.changed_at AS changedAt FROM user_account a LEFT JOIN user_progress p ON p.account_id=a.id WHERE a.id=(${principal})`;
  // Only an explicit all-null LEFT JOIN denotes an account with no progress.
  // Partial or malformed storage responses must never become an empty backup.
- function snapshot(rows,at){
+ function snapshot(rows,at,validated){
   if(!rows.length)deny();
   const r=rows[0];
   if(rows.length!==1||!secret(r?.id)||!Number.isSafeInteger(r.createdAt)||r.createdAt<0||r.createdAt>at)
@@ -61,7 +61,8 @@ export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=
      !Number.isSafeInteger(r.changedAt)||r.changedAt<r.createdAt||r.changedAt>at)
    throw new AccountStorageUnavailable();
   try{
-   if(canonicalBackup(codec,r.backup)!==r.backup)throw Error();
+   // Only the exact, already validated submission can skip a second parse.
+   if(typeof r.backup!=='string'||(r.backup!==validated&&canonicalBackup(codec,r.backup)!==r.backup))throw Error();
   }catch{throw new AccountStorageUnavailable();}
   return {revision:r.revision,backup:r.backup,...gates};
  }
@@ -111,7 +112,7 @@ export function createUserAccountStore({db,googleClient,clientId,codec,clock=()=
     WHERE account_id=(${principal}) AND account_id=? AND revision=? AND backup=? AND changed_at=?
     RETURNING revision`,backup,at,hash,at,at,prior[0].id,expectedRevision,existing.backup,prior[0].changedAt);
   const [written,rows]=await run(change,statement(readSQL,hash,at,at));
-  const current=snapshot(rows,at);
+  const current=snapshot(rows,at,backup);
   if(rows[0].id!==prior[0].id||written.length>1||
     (written.length===1?(written[0]?.revision!==expectedRevision+1||
       current.revision!==written[0].revision||current.backup!==backup):current.revision<=expectedRevision))

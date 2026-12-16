@@ -1,3 +1,4 @@
+import {readPrivateBody,PrivateUploadUnavailable} from './private-request-body.js';
 // Unwired candidate for a separate HTTPS acceptance origin. This outer invitation
 // gate is NOT Google authentication or administrator authorization. No credentials
 // or actual deployment configuration are embedded. Independent review required.
@@ -7,7 +8,11 @@ const out=v=>Array.from(new Uint8Array(v),x=>x.toString(16).padStart(2,'0')).joi
 const encoder=new TextEncoder(),cookieName='__Host-cineorder-acceptance';
 const headers={'cache-control':'no-store','x-robots-tag':'noindex, nofollow','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-frame-options':'DENY','content-security-policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"};
 const form='<!doctype html><html lang="en"><meta charset="utf-8"><title>Private acceptance</title><h1>Private acceptance</h1><form method="post" action="/__acceptance/enter"><label>Invitation code <input name="code" type="password" required maxlength="64" autocomplete="off"></label><button>Continue</button></form></html>';
-async function readCode(req){if(req.headers.get('content-type')!=='application/x-www-form-urlencoded'||!req.body)throw Error();const r=req.body.getReader();let n=0,raw='';try{for(;;){const {value,done}=await r.read();if(done)break;n+=value.byteLength;if(n>80){await r.cancel();throw Error();}raw+=new TextDecoder('utf-8',{fatal:true}).decode(value);}}finally{r.releaseLock();}if(!/^code=[a-f0-9]{64}$/.test(raw))throw Error();return raw.slice(5);}
+async function readCode(req){
+ const raw=await readPrivateBody(req,'application/x-www-form-urlencoded',69);
+ if(!/^code=[a-f0-9]{64}$/.test(raw))throw Error();
+ return raw.slice(5);
+}
 export function createPrivateHostedGate({origin,invitationDigest,signingKey,entryLimiter,app,clock=()=>Math.floor(Date.now()/1000),enableSyntheticAcceptance=false}){
  if(enableSyntheticAcceptance!==true||!hex(invitationDigest)||!hex(signingKey)||invitationDigest===signingKey||typeof entryLimiter?.limit!=='function'||typeof app!=='function')throw Error('Acceptance gate held');
  const u=new URL(origin);if(u.origin!==origin||u.protocol!=='https:'||u.username||u.password||u.port||!u.hostname.endsWith('.workers.dev')||!u.hostname.startsWith('cineorder-v3-auth-acceptance.'))throw Error('Dedicated acceptance origin required');
@@ -22,5 +27,5 @@ export function createPrivateHostedGate({origin,invitationDigest,signingKey,entr
  const result=await entryLimiter.limit({key:'cineorder-private-entry'});if(result?.success!==true)return reply(429,'Try later',{'retry-after':'60'});const code=await readCode(req),actual=new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(code))),expected=bytes(invitationDigest);let mismatch=0;for(let i=0;i<32;i++)mismatch|=actual[i]^expected[i];if(mismatch!==0)return reply(403);const expiry=String(now+900),nonce=out(crypto.getRandomValues(new Uint8Array(16))),tag=out(await crypto.subtle.sign('HMAC',await key,message(expiry,nonce)));return reply(303,'Continue',{location:'/', 'set-cookie':`${cookieName}=${expiry}.${nonce}.${tag}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=900`});}
  if(url.pathname.startsWith('/__acceptance'))return reply(404);if(!await valid(req,now))return req.method==='GET'&&url.pathname==='/'&&!url.search?reply(401,form,{'content-type':'text/html; charset=utf-8'}):reply(403);
  const res=await app(req);const h=new Headers(res.headers);h.set('cache-control','no-store');h.set('x-robots-tag','noindex, nofollow');h.set('referrer-policy','no-referrer');return new Response(res.body,{status:res.status,headers:h});
- }catch{return reply(403);}};
+ }catch(error){return error instanceof PrivateUploadUnavailable?reply(503,'Unavailable'):reply(403);}};
 }

@@ -119,3 +119,79 @@ test('separate signed synthetic clients resolve concurrent tracking, recover a r
  }
  assert.equal(f.db.prepare('SELECT revision FROM user_progress').get().revision,2);
 });
+
+async function uploadFixture(t){
+ const f=fixture(t),token='a'.repeat(64),account='e'.repeat(64);
+ const app=createProtectedHttpsAcceptance({origin,db:f.binding(),clientId:'123-fixture.apps.googleusercontent.com',
+  testEmails:['fixture@gmail.com'],invitationDigest:digest,signingKey:'c'.repeat(64),clock:()=>start,
+  enableSyntheticAcceptance:true,fetchKeys:async()=>{throw Error('Unexpected provider call');}});
+ // Seed a synthetic active session to isolate the upload path. Signed identity
+ // and credential exchange are covered separately by the multi-client test.
+ f.db.prepare('INSERT INTO user_account VALUES(?,?,?)').run(account,'upload-test',start);
+ f.db.prepare('INSERT INTO user_session VALUES(?,?,?,?)').run(
+  Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))).toString('hex'),account,start,start+600);
+ const invitation=body=>app(new Request(origin+'/__acceptance/enter',{method:'POST',duplex:'half',body,
+  headers:{origin,'content-type':'application/x-www-form-urlencoded'}}));
+ const entered=await invitation('code='+code);
+ assert.equal(entered.status,303);
+ const cookie=entered.headers.get('set-cookie').split(';')[0]+'; __Host-cineorder-user-session='+token;
+ const read=await app(new Request(origin+'/account/progress',{headers:{cookie}}));
+ assert.equal(read.status,200);
+ const context=read.headers.get('x-cine-session-context');
+ const send=(path,options)=>app(new Request(origin+path,{...options,duplex:'half',
+  headers:{cookie,origin,'x-cine-session-context':context,...options.headers}}));
+ const transport=privateTransport(send,['POST /account/progress','POST /account/export','GET /account/progress'],
+  {setTimeout,clearTimeout,addEventListener(){}},{'/account/progress':2001024,'/account/export':1004096});
+ const post=(body,rev,headers={})=>transport('/account/progress',{method:'POST',body,
+  headers:{'content-type':'application/json','if-match':String(rev),...headers}});
+ return {post,transport,invitation,db:f.db};
+}
+test('one million byte canonical progress survives a second write, conflict, export and one-byte overflow',async t=>{
+ const {post,transport,db}=await uploadFixture(t);
+ const P=(await import('../src/progress-source.js')).createProgress();
+ const watched=Array.from({length:7515},(_,i)=>String(i).padEnd(125,'x'));
+ const encode=()=>P.encodeBackup({...P.empty(),watched});
+ const gap=1000000-Buffer.byteLength(encode());
+ const add=Math.ceil(gap/136);
+ let remaining=gap-8*add;
+ for(let i=0;i<add;i++){
+  const size=Math.ceil(remaining/(add-i));
+  watched.push(String.fromCharCode(97+i).repeat(size));remaining-=size;
+ }
+ const first=encode();
+ assert.equal(Buffer.byteLength(first),1000000);
+ const initial=await post(first,0);
+ assert.equal(initial.status,200);assert.equal((await initial.json()).backup,first);
+ watched.reverse();const second=encode();
+ const saved=await post(second,1);
+ assert.equal(saved.status,200);assert.equal((await saved.json()).revision,2);
+ const conflict=await post(first,1);
+ assert.equal(conflict.status,409);assert.equal((await conflict.json()).backup,second);
+ assert.equal((await post(first+' ',2)).status,403);
+ assert.equal((await post(first,2,{'content-encoding':'gzip'})).status,403);
+ const result=await transport('/account/export',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+ assert.equal(result.status,200);assert.equal(JSON.stringify((await result.json()).progress.backup,null,2),second);
+ assert.equal((await (await transport('/account/progress')).json()).backup,second);
+ assert.equal(db.prepare('SELECT revision FROM user_progress').get().revision,2);
+});
+test('a stalled invitation or partial upload times out even when stream cancellation stalls',async t=>{
+ const {post,invitation,db}=await uploadFixture(t);
+ t.mock.timers.enable({apis:['setTimeout']});
+ let cancellations=0;
+ for(const enter of [true,false]){
+  let started;
+  const reading=new Promise(resolve=>started=resolve);
+  const body=new ReadableStream({
+   start(c){c.enqueue(new TextEncoder().encode(enter?'code='+code:'{"version":1}'));},
+   pull(){started();},
+   cancel(){cancellations++;return new Promise(()=>{});}
+  },{highWaterMark:0});
+  const pending=enter?invitation(body):post(body,0);
+  await reading;
+  t.mock.timers.tick(15000);
+  const response=await pending;
+  assert.equal(response.status,503);assert.equal(response.headers.has('set-cookie'),false);
+ }
+ assert.equal(cancellations,2);
+ assert.equal(db.prepare('SELECT count(*) n FROM user_progress').get().n,0);
+});

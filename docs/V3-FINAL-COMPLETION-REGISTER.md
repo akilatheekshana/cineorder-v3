@@ -198,3 +198,7 @@ For phases 06, 07 and 13, `sealCheckpoint(source,newDirectory,key,previous)` in 
 After loss, `openCheckpoint(directory,key,pins)` returns a temporary query-only database. Close it after inspection. Use only the latest independently trusted checkpoint with no subsequent changes. For later deletions the separate current inventory procedure above still applies. No restored sessions, automatic activation, or claim of hosted recovery.
 
 Account saves now check the existing copy before replacing it and compare the committed receipt with the submitted bytes. This adds one indexed read on the write path and can bind two large progress values. Actual hosted limits and CPU need measurement. The isolated checks extend existing work without changing the 75.89% planning estimate, 9 local pending, 16 partial, 8 blocked or 14 pending gates.
+
+### Protected request limits
+
+The synthetic HTTPS adapter now applies a 15-second total body deadline before account mutations or invitation issuance. In local tests a canonical 1,000,000-byte backup passed creation, replacement, conflict, export and readback. A one-byte overflow and an encoded upload left revision two intact. Stalled streams returned 503 without issuing a cookie or changing progress. These checks used SQLite and Node streams with a synthetic session. Cloudflare time, CPU, memory, SQL binding limits and account quotas remain unverified.
