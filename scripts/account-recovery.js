@@ -1,6 +1,6 @@
 // Offline only. The caller holds the high-entropy key and independently trusted
 // latest checkpoint digest separately. No restored database is automatically activated.
-import {createCipheriv,createDecipheriv,createHash,randomBytes} from 'node:crypto';
+import {createHmac,createCipheriv,createDecipheriv,createHash,randomBytes} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,openSync,closeSync,readSync,writeSync,fsyncSync,fstatSync} from 'node:fs';
 import {canonicalBackup} from '../src/user-account-store.js';
@@ -97,4 +97,86 @@ export function recoverCandidate(path,key,latestDigest){
   check(db);db.exec('COMMIT;PRAGMA query_only=ON');
   return db;
  }catch{db?.close();throw Error('Recovery denied');}finally{closeSync(fd);}
+}
+
+// A separate, latest inventory permits recovery after deletions without retaining
+// plaintext identities or copies of progress. Keep its pin outside both files.
+
+const inventoryVersion='cineorder-survivors-v1';
+const rowsOf=db=>db.prepare(`SELECT a.id,a.google_subject,a.created_at,p.revision,p.backup,p.changed_at
+ FROM user_account a LEFT JOIN user_progress p ON a.id=p.account_id ORDER BY a.id`);
+function fingerprint(key,salt,row){
+ validate('user_account',{id:row.id,google_subject:row.google_subject,created_at:row.created_at});
+ if(row.revision!==null)validate('user_progress',{revision:row.revision,backup:row.backup,changed_at:row.changed_at});
+ return createHmac('sha256',key).update(inventoryVersion).update(salt).update(JSON.stringify(row)).digest('hex');
+}
+function inventoryDigest(db,key){
+ const hash=createHmac('sha256',key).update(inventoryVersion+'-pin');
+ for(const query of ['SELECT salt FROM metadata','SELECT fingerprint FROM survivors ORDER BY fingerprint',
+  'SELECT bucket,minute,day,minute_count,day_count FROM budgets ORDER BY bucket']){
+  for(const row of db.prepare(query).iterate())hash.update(JSON.stringify(row)+'\n');
+  hash.update('\n');
+ }
+ return hash.digest('hex');
+}
+export function sealInventory(source,path,key){
+ requireValid(Buffer.isBuffer(key)&&key.length===32);
+ const live=new DatabaseSync(source,{readOnly:true});
+ let db;
+ try{
+  live.exec('BEGIN');check(live);
+  closeSync(openSync(path,'wx',0o600));
+  db=new DatabaseSync(path);
+  db.exec(`PRAGMA synchronous=FULL; BEGIN;
+   CREATE TABLE metadata(salt TEXT NOT NULL);
+   CREATE TABLE survivors(fingerprint TEXT PRIMARY KEY NOT NULL);
+   CREATE TABLE budgets(bucket TEXT PRIMARY KEY NOT NULL,minute INTEGER,day INTEGER,minute_count INTEGER,day_count INTEGER);`);
+  const salt=randomBytes(32).toString('hex');
+  db.prepare('INSERT INTO metadata VALUES(?)').run(salt);
+  const add=db.prepare('INSERT INTO survivors VALUES(?)');
+  for(const row of rowsOf(live).iterate())add.run(fingerprint(key,salt,row));
+  const budget=db.prepare('INSERT INTO budgets VALUES(?,?,?,?,?)');
+  for(const row of live.prepare('SELECT * FROM acceptance_budget').iterate())
+   budget.run(...tables.acceptance_budget.map(k=>row[k]));
+  db.exec('COMMIT;PRAGMA query_only=ON');check(db);
+  return inventoryDigest(db,key);
+ }finally{db?.close();live.close();}
+}
+export function reconcileCandidate(archive,key,archivePin,inventory,latestPin){
+ requireValid(typeof latestPin==='string'&&/^[a-f0-9]{64}$/.test(latestPin));
+ const proof=new DatabaseSync(inventory,{readOnly:true});
+ let db;
+ try{
+  proof.exec('PRAGMA trusted_schema=OFF;BEGIN');
+  check(proof);
+  requireValid(proof.prepare("SELECT count(*) AS n FROM sqlite_schema WHERE type='table' AND name IN ('metadata','survivors','budgets') AND sql NOT LIKE 'CREATE VIRTUAL%'").get().n===3);
+  requireValid(inventoryDigest(proof,key)===latestPin);
+  const salt=proof.prepare('SELECT salt FROM metadata').get().salt;
+  requireValid(/^[a-f0-9]{64}$/.test(salt));
+  db=recoverCandidate(archive,key,archivePin);
+  db.exec('PRAGMA query_only=OFF;PRAGMA secure_delete=ON;BEGIN;CREATE TEMP TABLE excluded(id TEXT PRIMARY KEY)');
+  const match=proof.prepare('SELECT 1 FROM survivors WHERE fingerprint COLLATE BINARY=?');
+  const exclude=db.prepare('INSERT INTO excluded VALUES(?)');
+  let found=0;
+  for(const row of rowsOf(db).iterate()){
+   if(match.get(fingerprint(key,salt,row)))found++;
+   else exclude.run(row.id);
+  }
+  // A new identity, re-registration or changed progress needs a newer backup.
+  requireValid(found===proof.prepare('SELECT count(*) AS n FROM survivors').get().n);
+  db.exec('DELETE FROM user_account WHERE id IN (SELECT id FROM excluded); DROP TABLE excluded');
+  const present=proof.prepare('SELECT 1 FROM budgets WHERE bucket=?');
+  for(const {bucket} of db.prepare('SELECT bucket FROM acceptance_budget').iterate())requireValid(present.get(bucket));
+  const old=db.prepare('SELECT * FROM acceptance_budget WHERE bucket=?');
+  const update=db.prepare('INSERT OR REPLACE INTO acceptance_budget VALUES(?,?,?,?,?)');
+  for(const current of proof.prepare('SELECT * FROM budgets').iterate()){
+   const prior=old.get(current.bucket);
+   if(prior)requireValid(current.minute>=prior.minute&&
+    (current.minute!==prior.minute||current.minute_count>=prior.minute_count)&&
+    (current.day!==prior.day||current.day_count>=prior.day_count));
+   update.run(...tables.acceptance_budget.map(k=>current[k]));
+  }
+  check(db);db.exec('COMMIT; PRAGMA query_only=ON');
+  return db;
+ }catch{db?.close();throw Error('Reconciliation denied');}finally{proof.close();}
 }

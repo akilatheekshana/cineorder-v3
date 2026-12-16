@@ -5,7 +5,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {sealAccounts,recoverCandidate} from '../scripts/account-recovery.js';
+import {sealAccounts,recoverCandidate,sealInventory,reconcileCandidate} from '../scripts/account-recovery.js';
 import {createProgress} from '../src/progress-source.js';
 function fixture(t){
  const dir=mkdtempSync(join(tmpdir(),'cine-loss-')),source=join(dir,'source'),archive=join(dir,'sealed'),key=randomBytes(32);
@@ -49,4 +49,59 @@ test('wrong key, missing pin, truncation, substitution and overwrite fail closed
 test('invalid stored progress cannot receive a recovery digest',t=>{
  const {source,archive,key,db}=fixture(t);db.exec("UPDATE user_progress SET backup='{}'");
  assert.throws(()=>sealAccounts(source,archive,key));
+});
+test('newer inventory suppresses deleted accounts after source loss without reviving credentials or resetting budgets',t=>{
+ const {source,archive,key,db,text}=fixture(t),proof=archive+'.inventory';
+ const pin=sealAccounts(source,archive,key);
+ db.prepare('DELETE FROM user_account WHERE id=?').run('b'.repeat(64));
+ db.exec("UPDATE acceptance_budget SET day_count=9");
+ const latest=sealInventory(source,proof,key);
+ assert.throws(()=>sealInventory(source,proof,key));
+ const data=readFileSync(proof);
+ for(const value of ['subject-a','a'.repeat(64),text])assert.equal(data.includes(value),false);
+ db.close();rmSync(source);
+ const restored=reconcileCandidate(archive,key,pin,proof,latest);t.after(()=>restored.close());
+ assert.deepEqual(restored.prepare('SELECT google_subject FROM user_account').all().map(x=>x.google_subject),['subject-a']);
+ assert.equal(restored.prepare('SELECT backup FROM user_progress').get().backup,text);
+ assert.equal(restored.prepare('SELECT day_count FROM acceptance_budget').get().day_count,9);
+ for(const table of ['user_session','user_login_challenge'])assert.equal(restored.prepare('SELECT count(*) AS n FROM '+table).get().n,0);
+ assert.throws(()=>restored.exec('DELETE FROM user_account'));
+});
+test('reconciliation blocks lost edits, re-registration, missing progress and quota rollback',t=>{
+ const {source,archive,key,db}=fixture(t),pin=sealAccounts(source,archive,key);
+ for(const [i,sql] of [
+  'UPDATE user_progress SET revision=8',
+  "DELETE FROM user_account; INSERT INTO user_account VALUES('"+'c'.repeat(64)+"','subject-a',3)",
+  'DELETE FROM user_progress',
+  'UPDATE acceptance_budget SET minute_count=1',
+  'DELETE FROM acceptance_budget'
+ ].entries()){
+  db.exec('BEGIN;'+sql+';COMMIT');
+  const path=archive+'.'+i,latest=sealInventory(source,path,key);
+  assert.throws(()=>reconcileCandidate(archive,key,pin,path,latest));
+  const original=recoverCandidate(archive,key,pin);
+  db.exec('DELETE FROM user_account;DELETE FROM acceptance_budget');
+  for(const table of ['user_account','user_progress','acceptance_budget']){
+   for(const row of original.prepare('SELECT * FROM '+table).all())
+    db.prepare('INSERT INTO '+table+' VALUES('+Object.keys(row).map(()=>'?').join(',')+')').run(...Object.values(row));
+  }
+  original.close();
+ }
+});
+test('inventory pin prevents substitutions and tampered deletion lists',t=>{
+ const {source,archive,key,db}=fixture(t),pin=sealAccounts(source,archive,key);
+ const path=archive+'.inventory',prior=sealInventory(source,path,key);
+ db.exec('DELETE FROM user_account');
+ const latest=sealInventory(source,path+'2',key);
+ assert.throws(()=>reconcileCandidate(archive,key,pin,path,latest));
+ const tampered=new DatabaseSync(path);tampered.exec('DELETE FROM survivors');tampered.close();
+ assert.throws(()=>reconcileCandidate(archive,key,pin,path,prior));
+ const empty=reconcileCandidate(archive,key,pin,path+'2',latest);t.after(()=>empty.close());
+ assert.equal(empty.prepare('SELECT count(*) AS n FROM user_account').get().n,0);
+});
+test('an empty inventory from another key cannot authorize removing every account',t=>{
+ const {source,archive,key,db}=fixture(t),pin=sealAccounts(source,archive,key);
+ db.exec('DELETE FROM user_account');
+ const path=archive+'.inventory',latest=sealInventory(source,path,randomBytes(32));
+ assert.throws(()=>reconcileCandidate(archive,key,pin,path,latest));
 });
