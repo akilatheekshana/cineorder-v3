@@ -101,7 +101,7 @@ test('the serialized account UI signs in on a separate page without touching gue
  const {accountClient}=await import('../src/private-account-interface.js');
  const {runInNewContext}=await import('node:vm');
  const calls=[];
- runInNewContext(accountClient,{document:doc,addEventListener(){},location:view.location,TextEncoder,fetch:async path=>{
+ runInNewContext(accountClient,{document:doc,addEventListener(){},location:view.location,TextEncoder,TextDecoder,AbortController,setTimeout,clearTimeout,fetch:async path=>{
   calls.push(path);return Response.json({},{status:403});
  }});
  await new Promise(resolve=>setImmediate(resolve));

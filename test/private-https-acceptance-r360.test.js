@@ -1,3 +1,4 @@
+import {privateTransport} from '../src/private-transport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
@@ -75,7 +76,10 @@ test('separate signed synthetic clients resolve concurrent tracking, recover a r
   const enter=await send('/__acceptance/enter',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'code='+code});
   assert.equal(enter.status,303);
   assert.equal((await send('/private-signin')).status,200);
-  const post=(path,value,ctx)=>send(path,{method:'POST',headers:{'content-type':'application/json',...(ctx?{'x-cine-session-context':ctx}:{})},body:JSON.stringify(value)});
+  const transport=privateTransport(send,['POST /account/login/start','POST /account/login/finish',
+   'GET /account/progress','POST /account/progress','HEAD /account/progress','POST /account/export',
+   'POST /account/revoke-sessions'],{setTimeout,clearTimeout,addEventListener(){}});
+  const post=(path,value,ctx)=>transport(path,{method:'POST',headers:{'content-type':'application/json',...(ctx?{'x-cine-session-context':ctx}:{})},body:JSON.stringify(value)});
   const challenge=await post('/account/login/start',{});
   const {nonce}=await challenge.json();
   const input=b64(JSON.stringify({alg:'RS256',kid:'test'}))+'.'+b64(JSON.stringify({
@@ -83,10 +87,10 @@ test('separate signed synthetic clients resolve concurrent tracking, recover a r
   const signed=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',keys.privateKey,new TextEncoder().encode(input));
   const finish=await post('/account/login/finish',{credential:input+'.'+b64(signed)});
   assert.equal(finish.status,200);assert.equal((await send('/private-signin')).status,403);
-  const bridge=await createTrackingBridge(P,send);
+  const bridge=await createTrackingBridge(P,transport);
   const ctx=bridge.sessionContext();
   return {bridge,ctx,lose:()=>lost=true,writes:()=>writes,
-   probe:()=>send('/account/progress',{method:'HEAD',headers:{'x-cine-session-context':ctx}}),
+   probe:()=>transport('/account/progress',{method:'HEAD',headers:{'x-cine-session-context':ctx}}),
    command:(path,body)=>post('/account/'+path,body,ctx),
    mark:id=>bridge.run(()=>{const raw=bridge.storage.getItem(P.key);P.commit(bridge.storage,raw,P.track(P.decode(raw),'title',id,true));})};
  }

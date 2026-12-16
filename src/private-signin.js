@@ -1,3 +1,4 @@
+import {privateTransport} from './private-transport.js';
 // Only the test sign-in document loads the provider SDK. No progress model,
 // account controls or guest migration code belongs on this page.
 export function signInPage(clientId){
@@ -53,4 +54,4 @@ export function setupSignIn(doc,view,fetcher){
  view.addEventListener('pagehide',end);
  view.addEventListener('pageshow',event=>{if(event.persisted)view.location.replace('/');});
 }
-export const signInClient='('+setupSignIn.toString()+')(document,window,fetch);';
+export const signInClient='('+setupSignIn.toString()+')(document,window,('+privateTransport.toString()+')(fetch,["POST /account/login/start","POST /account/login/finish"],globalThis,{},["/account/login/finish"]));';

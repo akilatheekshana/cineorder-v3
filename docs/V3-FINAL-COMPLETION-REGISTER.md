@@ -184,3 +184,9 @@ Run `node --experimental-vm-modules --max-old-space-size=256 scripts/search-rehe
 - Phases 10 and 12. The offline overlay verified 1,451 distinct titles and descriptions against the sitemap, 1,361 matching alias responses and 840 held routes. It includes stylesheet and script integrity values. Indexing remains disabled. Device testing, external validation, rights and release approval remain open.
 
 This extends local verification within previously estimated areas. The 14 gates remain pending and the 33 requirements remain 9 local pending acceptance, 16 partial and 8 blocked. The implementation estimate remains 75.89%.
+
+### Private account interruptions and session changes
+
+Phase 07 and 11 local checks now cover stalled requests before and after a progress commit, interrupted response bodies, page exit, response size and stale session checks. Private clients request same-origin routes only, reject redirects and stop waiting after 20 seconds. A timeout cannot prove a mutation failed. Refresh checks the retained draft against the server before a user can choose to retry. Closing a page still loses an unsaved in-memory draft.
+
+After sign-in, sign-out, revocation or deletion attempts, supported same-origin tabs receive only a request to recheck. A matching server response is required before the concealed view returns. Focus checks also work without the channel. Cross-device sessions still depend on server checks. The tests use synthetic identities and Node message channels. Hosted Google sign-in, independent review, browser suspension and real devices remain open. No change to the acceptance counts or planning estimate.
